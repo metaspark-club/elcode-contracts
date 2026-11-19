@@ -130,14 +130,19 @@ The release workflow checks that the tag points to a commit on `main` and that `
 
 ### TypeScript
 
-Add this to the consumer's `.npmrc`.
+Add the scope to the consumer's project `.npmrc`, and commit it:
 
 ```ini
 @elcode-org:registry=https://npm.pkg.github.com
+```
+
+The token line goes in your user-level `~/.npmrc`, never in the project. pnpm 11 ignores registry credentials from a project `.npmrc`, so the install fails with `401`.
+
+```ini
 //npm.pkg.github.com/:_authToken=${NODE_AUTH_TOKEN}
 ```
 
-For local development, set `NODE_AUTH_TOKEN` to a personal access token (classic) with `read:packages` and access to the package. In consumer CI, set `NODE_AUTH_TOKEN` to the job's `GITHUB_TOKEN` and grant it `packages: read` under `permissions`. In the package's **Manage Actions access** settings, grant read access to `elcode-api` and `elcode-web`.
+For local development, set `NODE_AUTH_TOKEN` to a personal access token (classic) with `read:packages` and access to the package. In consumer CI, `actions/setup-node` with `registry-url: https://npm.pkg.github.com` writes the token line to the user-level config for you. Set `NODE_AUTH_TOKEN` to the job's `GITHUB_TOKEN` and grant it `packages: read` under `permissions`. In the package's **Manage Actions access** settings, grant read access to `elcode-api` and `elcode-web`.
 
 Install the exact version and commit the lockfile.
 
