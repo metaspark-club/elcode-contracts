@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "provenance.json",
+  "x-schema-version": 1,
+  "title": "Provenance",
+  "description": "What produced a result. Stored with every proposal.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["prompt_version", "model", "pipeline_version"],
+  "properties": {
+    "prompt_version": {
+      "description": "Version of the prompt used, or null when no prompt was involved.",
+      "type": ["string", "null"],
+      "minLength": 1,
+      "maxLength": 200
+    },
+    "model": {
+      "description": "Model name and version, or null when no model was involved.",
+      "type": ["string", "null"],
+      "minLength": 1,
+      "maxLength": 200
+    },
+    "pipeline_version": {
+      "description": "Version of the AI service pipeline that ran the operation.",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+    }
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "name": "@elcode-org/contracts",
+  "version": "0.1.0",
+  "description": "Shared contracts for ELCODE Marketing Intelligence: JSON Schemas, fixtures, generated TypeScript types and a validate() helper.",
+  "license": "UNLICENSED",
+  "private": false,
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ELCODE-org/elcode-contracts.git"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "packageManager": "pnpm@11.23.0",
+  "exports": {
+    ".": {
+      "types": "./dist/src/index.d.ts",
+      "default": "./dist/src/index.js"
+    },
+    "./schemas/*": "./schemas/*",
+    "./fixtures/*": "./fixtures/*",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "schemas",
+    "fixtures"
+  ],
+  "scripts": {
+    "generate": "node scripts/generate.ts",
+    "schemas:lock": "node scripts/lock-schemas.ts",
+    "py:setup": "node scripts/setup-python.ts",
+    "py:test": "node scripts/test-python.ts",
+    "lint": "eslint . && prettier --check .",
+    "format": "prettier --write .",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test \"test/**/*.test.ts\"",
+    "build": "node scripts/clean.ts && tsc -p tsconfig.build.json"
+  },
+  "dependencies": {
+    "ajv": "8.20.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@types/node": "24.19.2",
+    "eslint": "10.15.0",
+    "json-schema-to-typescript": "16.0.0",
+    "prettier": "3.10.1",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.73.0"
+  }
+}

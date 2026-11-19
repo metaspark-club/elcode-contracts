@@ -1,0 +1,4 @@
+# Pinned tools for generating and testing the Python models. Installed by `pnpm py:setup`.
+datamodel-code-generator==0.98.0
+pydantic==2.14.3
+pytest==9.2.0
