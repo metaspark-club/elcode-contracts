@@ -34,17 +34,7 @@ Every operation type in `operation-type` has an input and an output schema named
 
 ### TypeScript (API and web app)
 
-The package is published to GitHub Packages as `@elcode-org/contracts`. Install an exact version:
-
-```sh
-pnpm add -E @elcode-org/contracts@<version>
-```
-
-With this in the consumer's `.npmrc`, and a token that can read the organisation's packages:
-
-```ini
-@elcode-org:registry=https://npm.pkg.github.com
-```
+Install the package as described in [Consumer setup](#consumer-setup).
 
 ```ts
 import { validate, validateOperationOutput, type OperationRequest } from '@elcode-org/contracts';
@@ -57,11 +47,7 @@ Exports: every generated type, `validate(schemaName, data)`, `validateOperationI
 
 ### Python (AI service)
 
-Install the models from the release tag (D-17). This needs read access to this repository.
-
-```sh
-pip install "git+https://github.com/ELCODE-org/elcode-contracts@v<version>#subdirectory=generated/python"
-```
+Install the models as described in [Consumer setup](#consumer-setup).
 
 ```python
 from elcode_contracts import OperationRequest, OPERATION_MODELS
@@ -104,8 +90,6 @@ Follow "Contract changes across repositories" in the planning repo's `.agents/wo
 4. Run `pnpm schemas:lock`, which records the new version's hash (it never rewrites an old one), then `pnpm generate`.
 5. Run the checks below and open a PR. CI fails if the generated files differ from a fresh `pnpm generate`.
 
-A breaking change (removing or renaming a field, tightening a rule, changing a type) is a major release.
-
 ## Commands
 
 Needs Node 24 LTS, pnpm and Python 3.12 (`uv` is used when installed).
@@ -122,4 +106,53 @@ Needs Node 24 LTS, pnpm and Python 3.12 (`uv` is used when installed).
 | `pnpm py:test`      | Install the Python package into `.venv`, then run the Python tests             |
 | `pnpm build`        | Build the package into `dist/`                                                 |
 
-Releases and publishing are described in the planning repo (MI-002).
+## Versioning
+
+Use semantic versions.
+
+- A **major** bump is required if a consumer on either version can reject a payload valid under the other. Most schemas are closed, so adding any field, even an optional one, is breaking. So are removing or renaming a field, tightening a rule, and changing a type.
+- A **minor** bump covers additions older consumers still accept, such as new error codes or new schemas or fixtures unused by existing messages. Error codes match a pattern, and consumers use `retryable` for unknown codes.
+- A **patch** bump covers descriptions, docs, and fixes that preserve which payloads validate.
+
+Add an entry to `CHANGELOG.md` for every release. `package.json` is the source for the release version. `pnpm generate` copies it into the Python package.
+
+## Releasing
+
+1. Set the new version in `package.json` and run `pnpm generate`.
+2. Add the release to `CHANGELOG.md`. Open a PR with the version, changelog and generated files.
+3. In the release PR, replace `Unreleased` with the release date (`YYYY-MM-DD`). Merge after CI passes.
+4. Update your local `main` with `git switch main` and `git pull --ff-only`. Run `git tag -a vX.Y.Z -m "Release vX.Y.Z"` on the merged release commit.
+5. Get permission to publish, then run `git push origin vX.Y.Z`.
+
+The release workflow checks that the tag points to a commit on `main` and that `vX.Y.Z` matches the versions in `package.json` and `generated/python/pyproject.toml`. It runs lint, type checks, generation and the generated-file check, TypeScript and Python tests, and the build. It then packs and publishes to GitHub Packages. A re-run succeeds without publishing if the registry already has the same tarball. It fails if the published checksums differ.
+
+## Consumer setup
+
+### TypeScript
+
+Add this to the consumer's `.npmrc`.
+
+```ini
+@elcode-org:registry=https://npm.pkg.github.com
+//npm.pkg.github.com/:_authToken=${NODE_AUTH_TOKEN}
+```
+
+For local development, set `NODE_AUTH_TOKEN` to a personal access token (classic) with `read:packages` and access to the package. In consumer CI, set `NODE_AUTH_TOKEN` to the job's `GITHUB_TOKEN` and grant it `packages: read` under `permissions`. In the package's **Manage Actions access** settings, grant read access to `elcode-api` and `elcode-web`.
+
+Install the exact version and commit the lockfile.
+
+```sh
+pnpm add -E @elcode-org/contracts@0.1.0
+```
+
+Use `pnpm install --frozen-lockfile` in CI.
+
+### Python
+
+Install the models from the release tag (D-17).
+
+```sh
+pip install "git+https://github.com/ELCODE-org/elcode-contracts@v0.1.0#subdirectory=generated/python"
+```
+
+The AI team needs read access to `ELCODE-org/elcode-contracts`. In the AI team's CI, configure Git to authenticate the clone with a token that has `Contents: read` on that repository, such as a GitHub App installation token with that access.
