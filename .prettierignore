@@ -1,0 +1,4 @@
+dist/
+generated/
+.venv/
+pnpm-lock.yaml

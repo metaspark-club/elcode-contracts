@@ -1,0 +1,50 @@
+{
+  "error": {
+    "1": "sha256:4c90d4af5feda8b08bc5e7c213a96dff150112f8c42d2aaa3450698b5b87e40c"
+  },
+  "input-hash": {
+    "1": "sha256:fd346aff6ebc24263de238baba5845f9ff249a66874afc9601dc2ef0ac64c7be"
+  },
+  "operation-id": {
+    "1": "sha256:bf0dc78541c067e8f01b5f4541fccf853d921fe3ccbd11846f6f2953d269917d"
+  },
+  "operation-request": {
+    "1": "sha256:de8bcf578ecc1de5e345718ec8cab563380076242fa0f6104e5bd1d74edf0696"
+  },
+  "operation-result": {
+    "1": "sha256:76ab07223fda4ee06565d9b9cf6e24ca5108cdd8e18862618ec3ee7b85e01548"
+  },
+  "operation-state": {
+    "1": "sha256:719c90a2ae87004ab11a3575cdf6f66e289e2e353f8224a5b79003650dbbf44e"
+  },
+  "operation-status": {
+    "1": "sha256:13a0bbc3c57a90b3532bf321cace046d976b8518bd4402e2bf34ddbc01e25605"
+  },
+  "operation-status-failed": {
+    "1": "sha256:ce0b4911ff6d4a8272b08f302482cbf69edd2a920906f97f7f5c1c2262dcf89e"
+  },
+  "operation-status-not-failed": {
+    "1": "sha256:1d491ee147ebce6aaed7e98e8837a3a57f6fd5a865a496c6cd3f11e96adb9e20"
+  },
+  "operation-submission": {
+    "1": "sha256:62e2abd697ea529215aaec50de249d9d1eec5be9b595321a04c66eb0f38dda6f"
+  },
+  "operation-type": {
+    "1": "sha256:91bccf4031daefea73d1139f441c61823ae59fb2f4aab6493290aa7c896b8c49"
+  },
+  "provenance": {
+    "1": "sha256:6ebe01c8fd2164c0e2154624637b9349372fa24a85511cb25f9762f14857e86b"
+  },
+  "revision-ref": {
+    "1": "sha256:e736ac3f3e526a9cc84a6c2b769f30550a8845a9fd9ce7fa9932a58a989e254b"
+  },
+  "system-echo-input": {
+    "1": "sha256:bdc3afd6dbf80dbde85e69fced4b3b2c71b89d7bb12d0477449f29f8a6b95429"
+  },
+  "system-echo-output": {
+    "1": "sha256:51abfcd07529944bc804eeb4f76af649033afa3eb0af5840f5204c8092fa577b"
+  },
+  "uuid": {
+    "1": "sha256:77b8ce77df934c76a357e01e44f12923652eefd9d0b195e2e00a35c76ddc4eeb"
+  }
+}
