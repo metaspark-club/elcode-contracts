@@ -1,4 +1,19 @@
 {
+  "api-error": {
+    "1": "sha256:7c9e3479dda0ce54804ffe9b2c0c31b5f103648c89d15c0745bd5de6bc41f6dd"
+  },
+  "api-health-live": {
+    "1": "sha256:e6cc09ea8056cb12b2b4858fd77f5ffbee50b7453bab4395635f8140cb7a78f2"
+  },
+  "api-health-ready": {
+    "1": "sha256:6da7af4175550f66e33d88b0fd8720b60e681e19ebd3ee39d1988a52d14b29e1"
+  },
+  "api-operation": {
+    "1": "sha256:8cddf796ae09ca6d8adc4be04f0c05afcbf8c129f628412781c9ca986eea72ff"
+  },
+  "api-operation-created": {
+    "1": "sha256:153c691598618bd88f8088567e4bdffac7ed70ece3406637d215e08dce1566ba"
+  },
   "error": {
     "1": "sha256:4c90d4af5feda8b08bc5e7c213a96dff150112f8c42d2aaa3450698b5b87e40c"
   },

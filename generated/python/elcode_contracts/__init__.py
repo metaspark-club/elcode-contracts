@@ -5,6 +5,16 @@ from typing import Any
 
 from . import models
 from .models import (
+    Error,
+    ApiHealthLive,
+    Status,
+    Postgres,
+    Redis,
+    S3,
+    Dependencies,
+    ApiHealthReady,
+    Failure,
+    State,
     ErrorInfo,
     InputHash,
     OperationId,
@@ -16,6 +26,11 @@ from .models import (
     SystemEchoInput,
     SystemEchoOutput,
     Uuid,
+    Error1,
+    ApiError,
+    ApiOperationCreated,
+    Proposal,
+    ApiOperation,
     OperationResult,
     OperationStatusFailed,
     OperationStatusNotFailed,
@@ -25,10 +40,15 @@ from .models import (
     OperationRequest,
 )
 
-__version__ = "0.1.0"
+__version__ = "0.2.0"
 
 #: Model per schema name (the schema's file name without .json).
 SCHEMA_MODELS: dict[str, Any] = {
+    "api-error": models.ApiError,
+    "api-health-live": models.ApiHealthLive,
+    "api-health-ready": models.ApiHealthReady,
+    "api-operation-created": models.ApiOperationCreated,
+    "api-operation": models.ApiOperation,
     "error": models.ErrorInfo,
     "input-hash": models.InputHash,
     "operation-id": models.OperationId,
@@ -53,6 +73,16 @@ OPERATION_MODELS: dict[str, tuple[Any, Any]] = {
 }
 
 __all__ = [
+    "Error",
+    "ApiHealthLive",
+    "Status",
+    "Postgres",
+    "Redis",
+    "S3",
+    "Dependencies",
+    "ApiHealthReady",
+    "Failure",
+    "State",
     "ErrorInfo",
     "InputHash",
     "OperationId",
@@ -64,6 +94,11 @@ __all__ = [
     "SystemEchoInput",
     "SystemEchoOutput",
     "Uuid",
+    "Error1",
+    "ApiError",
+    "ApiOperationCreated",
+    "Proposal",
+    "ApiOperation",
     "OperationResult",
     "OperationStatusFailed",
     "OperationStatusNotFailed",
