@@ -65,8 +65,9 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
   "operation-request": {
     "valid": {
       "no-dependencies": {
-        "schema_version": 1,
+        "schema_version": 2,
         "request_id": "3f2b8c1e-5d4a-4b6f-9a1c-2e7d8f0a1b2c",
+        "brand_id": "5b6c7d8e-9f0a-4b1c-8d2e-3f4a5b6c7d8e",
         "operation_type": "system.echo",
         "snapshot_id": "9c4e2a7b-1f3d-4e5a-8b6c-0d9e8f7a6b5c",
         "input_hash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
@@ -76,8 +77,9 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
         }
       },
       "system-echo": {
-        "schema_version": 1,
+        "schema_version": 2,
         "request_id": "3f2b8c1e-5d4a-4b6f-9a1c-2e7d8f0a1b2c",
+        "brand_id": "5b6c7d8e-9f0a-4b1c-8d2e-3f4a5b6c7d8e",
         "operation_type": "system.echo",
         "snapshot_id": "9c4e2a7b-1f3d-4e5a-8b6c-0d9e8f7a6b5c",
         "input_hash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
@@ -95,8 +97,9 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
     },
     "invalid": {
       "bad-input-hash": {
-        "schema_version": 1,
+        "schema_version": 2,
         "request_id": "3f2b8c1e-5d4a-4b6f-9a1c-2e7d8f0a1b2c",
+        "brand_id": "5b6c7d8e-9f0a-4b1c-8d2e-3f4a5b6c7d8e",
         "operation_type": "system.echo",
         "snapshot_id": "9c4e2a7b-1f3d-4e5a-8b6c-0d9e8f7a6b5c",
         "input_hash": "md5:abc",
@@ -112,8 +115,9 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
         }
       },
       "extra-field": {
-        "schema_version": 1,
+        "schema_version": 2,
         "request_id": "3f2b8c1e-5d4a-4b6f-9a1c-2e7d8f0a1b2c",
+        "brand_id": "5b6c7d8e-9f0a-4b1c-8d2e-3f4a5b6c7d8e",
         "operation_type": "system.echo",
         "snapshot_id": "9c4e2a7b-1f3d-4e5a-8b6c-0d9e8f7a6b5c",
         "input_hash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
@@ -129,8 +133,26 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
         },
         "brand_name": "EL-OS"
       },
+      "missing-brand-id": {
+        "schema_version": 2,
+        "request_id": "3f2b8c1e-5d4a-4b6f-9a1c-2e7d8f0a1b2c",
+        "operation_type": "system.echo",
+        "snapshot_id": "9c4e2a7b-1f3d-4e5a-8b6c-0d9e8f7a6b5c",
+        "input_hash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "depends_on": [
+          {
+            "record_type": "source_revision",
+            "record_id": "7a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d",
+            "revision": 3
+          }
+        ],
+        "input": {
+          "message": "hello"
+        }
+      },
       "missing-request-id": {
-        "schema_version": 1,
+        "schema_version": 2,
+        "brand_id": "5b6c7d8e-9f0a-4b1c-8d2e-3f4a5b6c7d8e",
         "operation_type": "system.echo",
         "snapshot_id": "9c4e2a7b-1f3d-4e5a-8b6c-0d9e8f7a6b5c",
         "input_hash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
@@ -146,8 +168,9 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
         }
       },
       "unknown-operation-type": {
-        "schema_version": 1,
+        "schema_version": 2,
         "request_id": "3f2b8c1e-5d4a-4b6f-9a1c-2e7d8f0a1b2c",
+        "brand_id": "5b6c7d8e-9f0a-4b1c-8d2e-3f4a5b6c7d8e",
         "operation_type": "parse_document",
         "snapshot_id": "9c4e2a7b-1f3d-4e5a-8b6c-0d9e8f7a6b5c",
         "input_hash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
@@ -163,7 +186,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
         }
       },
       "wrong-schema-version": {
-        "schema_version": 2,
+        "schema_version": 1,
         "request_id": "3f2b8c1e-5d4a-4b6f-9a1c-2e7d8f0a1b2c",
         "operation_type": "system.echo",
         "snapshot_id": "9c4e2a7b-1f3d-4e5a-8b6c-0d9e8f7a6b5c",
@@ -184,9 +207,10 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
   "operation-result": {
     "valid": {
       "system-echo": {
-        "schema_version": 1,
+        "schema_version": 2,
         "operation_id": "op_01JCX8Z4K2",
         "request_id": "3f2b8c1e-5d4a-4b6f-9a1c-2e7d8f0a1b2c",
+        "brand_id": "5b6c7d8e-9f0a-4b1c-8d2e-3f4a5b6c7d8e",
         "operation_type": "system.echo",
         "snapshot_id": "9c4e2a7b-1f3d-4e5a-8b6c-0d9e8f7a6b5c",
         "input_hash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
@@ -202,9 +226,10 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
     },
     "invalid": {
       "bad-input-hash": {
-        "schema_version": 1,
+        "schema_version": 2,
         "operation_id": "op_01JCX8Z4K2",
         "request_id": "3f2b8c1e-5d4a-4b6f-9a1c-2e7d8f0a1b2c",
+        "brand_id": "5b6c7d8e-9f0a-4b1c-8d2e-3f4a5b6c7d8e",
         "operation_type": "system.echo",
         "snapshot_id": "9c4e2a7b-1f3d-4e5a-8b6c-0d9e8f7a6b5c",
         "input_hash": "sha256:XYZ",
@@ -218,9 +243,10 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
         }
       },
       "missing-provenance": {
-        "schema_version": 1,
+        "schema_version": 2,
         "operation_id": "op_01JCX8Z4K2",
         "request_id": "3f2b8c1e-5d4a-4b6f-9a1c-2e7d8f0a1b2c",
+        "brand_id": "5b6c7d8e-9f0a-4b1c-8d2e-3f4a5b6c7d8e",
         "operation_type": "system.echo",
         "snapshot_id": "9c4e2a7b-1f3d-4e5a-8b6c-0d9e8f7a6b5c",
         "input_hash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
@@ -229,9 +255,10 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
         }
       },
       "output-not-object": {
-        "schema_version": 1,
+        "schema_version": 2,
         "operation_id": "op_01JCX8Z4K2",
         "request_id": "3f2b8c1e-5d4a-4b6f-9a1c-2e7d8f0a1b2c",
+        "brand_id": "5b6c7d8e-9f0a-4b1c-8d2e-3f4a5b6c7d8e",
         "operation_type": "system.echo",
         "snapshot_id": "9c4e2a7b-1f3d-4e5a-8b6c-0d9e8f7a6b5c",
         "input_hash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
@@ -256,7 +283,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
   "operation-status": {
     "valid": {
       "failed": {
-        "schema_version": 1,
+        "schema_version": 2,
         "operation_id": "op_01JCX8Z4K2",
         "request_id": "3f2b8c1e-5d4a-4b6f-9a1c-2e7d8f0a1b2c",
         "state": "failed",
@@ -266,15 +293,23 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
           "retryable": false
         }
       },
+      "running-with-stage": {
+        "schema_version": 2,
+        "operation_id": "op_01JCX8Z4K2",
+        "request_id": "3f2b8c1e-5d4a-4b6f-9a1c-2e7d8f0a1b2c",
+        "state": "running",
+        "progress_percent": 40,
+        "stage": "checking_claims"
+      },
       "running": {
-        "schema_version": 1,
+        "schema_version": 2,
         "operation_id": "op_01JCX8Z4K2",
         "request_id": "3f2b8c1e-5d4a-4b6f-9a1c-2e7d8f0a1b2c",
         "state": "running",
         "progress_percent": 40
       },
       "succeeded": {
-        "schema_version": 1,
+        "schema_version": 2,
         "operation_id": "op_01JCX8Z4K2",
         "request_id": "3f2b8c1e-5d4a-4b6f-9a1c-2e7d8f0a1b2c",
         "state": "succeeded"
@@ -282,20 +317,20 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
     },
     "invalid": {
       "failed-without-error": {
-        "schema_version": 1,
+        "schema_version": 2,
         "operation_id": "op_01JCX8Z4K2",
         "request_id": "3f2b8c1e-5d4a-4b6f-9a1c-2e7d8f0a1b2c",
         "state": "failed"
       },
       "progress-over-100": {
-        "schema_version": 1,
+        "schema_version": 2,
         "operation_id": "op_01JCX8Z4K2",
         "request_id": "3f2b8c1e-5d4a-4b6f-9a1c-2e7d8f0a1b2c",
         "state": "running",
         "progress_percent": 101
       },
       "running-with-error": {
-        "schema_version": 1,
+        "schema_version": 2,
         "operation_id": "op_01JCX8Z4K2",
         "request_id": "3f2b8c1e-5d4a-4b6f-9a1c-2e7d8f0a1b2c",
         "state": "running",
@@ -311,7 +346,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
   "operation-status-failed": {
     "valid": {
       "invalid-output": {
-        "schema_version": 1,
+        "schema_version": 2,
         "operation_id": "op_01JCX8Z4K2",
         "request_id": "3f2b8c1e-5d4a-4b6f-9a1c-2e7d8f0a1b2c",
         "state": "failed",
@@ -324,7 +359,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
     },
     "invalid": {
       "missing-error": {
-        "schema_version": 1,
+        "schema_version": 2,
         "operation_id": "op_01JCX8Z4K2",
         "request_id": "3f2b8c1e-5d4a-4b6f-9a1c-2e7d8f0a1b2c",
         "state": "failed"
@@ -334,7 +369,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
   "operation-status-not-failed": {
     "valid": {
       "queued": {
-        "schema_version": 1,
+        "schema_version": 2,
         "operation_id": "op_01JCX8Z4K2",
         "request_id": "3f2b8c1e-5d4a-4b6f-9a1c-2e7d8f0a1b2c",
         "state": "queued"
@@ -342,10 +377,18 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
     },
     "invalid": {
       "failed-state": {
-        "schema_version": 1,
+        "schema_version": 2,
         "operation_id": "op_01JCX8Z4K2",
         "request_id": "3f2b8c1e-5d4a-4b6f-9a1c-2e7d8f0a1b2c",
         "state": "failed"
+      },
+      "stage-not-snake-case": {
+        "schema_version": 2,
+        "operation_id": "op_01JCX8Z4K2",
+        "request_id": "3f2b8c1e-5d4a-4b6f-9a1c-2e7d8f0a1b2c",
+        "state": "running",
+        "progress_percent": 40,
+        "stage": "Checking claims"
       }
     }
   },
@@ -397,6 +440,35 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
         "model": null,
         "pipeline_version": "mock-0.1.0"
       },
+      "with-calls": {
+        "prompt_version": "caption.copywriter@1.0.0",
+        "model": "text-main-2026-11",
+        "pipeline_version": "0.1.0",
+        "calls": [
+          {
+            "node": "copywriter",
+            "prompt": "caption.copywriter@1.0.0",
+            "model": "text-main-2026-11",
+            "output_schema": "0.1.0",
+            "attempts": 1
+          },
+          {
+            "node": "claim_auditor",
+            "prompt": "caption.claim_auditor@1.0.0",
+            "model": "text-main-2026-11",
+            "output_schema": "0.1.0",
+            "attempts": 2
+          }
+        ],
+        "snapshot": {
+          "package_version": 3,
+          "content_hash": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+        },
+        "seeds": [
+          41,
+          42
+        ]
+      },
       "with-model": {
         "prompt_version": "captions-v3",
         "model": "example-model-2026-10",
@@ -404,6 +476,19 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
       }
     },
     "invalid": {
+      "call-missing-node": {
+        "prompt_version": null,
+        "model": null,
+        "pipeline_version": "0.1.0",
+        "calls": [
+          {
+            "prompt": "caption.copywriter@1.0.0",
+            "model": "text-main-2026-11",
+            "output_schema": "0.1.0",
+            "attempts": 1
+          }
+        ]
+      },
       "empty-model": {
         "prompt_version": null,
         "model": "",
@@ -412,6 +497,54 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
       "missing-pipeline-version": {
         "prompt_version": null,
         "model": null
+      }
+    }
+  },
+  "provenance-call": {
+    "valid": {
+      "copywriter": {
+        "node": "copywriter",
+        "prompt": "caption.copywriter@1.0.0",
+        "model": "text-main-2026-11",
+        "output_schema": "0.1.0",
+        "attempts": 1
+      },
+      "image-model": {
+        "node": "image_generation",
+        "prompt": null,
+        "model": "image-main-2026-11",
+        "output_schema": null,
+        "attempts": 1
+      }
+    },
+    "invalid": {
+      "prompt-without-version": {
+        "node": "copywriter",
+        "prompt": "caption.copywriter",
+        "model": "text-main-2026-11",
+        "output_schema": "0.1.0",
+        "attempts": 1
+      },
+      "zero-attempts": {
+        "node": "copywriter",
+        "prompt": "caption.copywriter@1.0.0",
+        "model": "text-main-2026-11",
+        "output_schema": "0.1.0",
+        "attempts": 0
+      }
+    }
+  },
+  "provenance-snapshot": {
+    "valid": {
+      "elcode": {
+        "package_version": 3,
+        "content_hash": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+      }
+    },
+    "invalid": {
+      "bare-hash": {
+        "package_version": 3,
+        "content_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
       }
     }
   },

@@ -99,9 +99,64 @@ class OperationType(StrEnum):
     system_echo = "system.echo"
 
 
+class ProvenanceCall(BaseModel):
+    """
+    One model call behind a result: which pipeline step made it, with which prompt version, model and output schema, and how many validation attempts it needed.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+    node: StrictStr = Field(..., pattern="^[a-z][a-z0-9_]{0,63}$")
+    """
+    Pipeline step that made the call, in snake_case, for example copywriter or vision_critic.
+    """
+    prompt: StrictStr | None = Field(
+        ...,
+        pattern="^[a-z][a-z0-9_.]*@(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$",
+    )
+    """
+    Prompt id and semantic version, for example caption.copywriter@1.0.0, or null for a call without a prompt (such as an embedding or image model).
+    """
+    model: StrictStr = Field(..., max_length=200, min_length=1)
+    """
+    Model name and version.
+    """
+    output_schema: StrictStr | None = Field(..., max_length=200, min_length=1)
+    """
+    Version of the output schema the answer was validated against, or null when the call has no structured output.
+    """
+    attempts: StrictInt = Field(..., ge=1, le=10)
+    """
+    Validation attempts, including the one repair retry.
+    """
+
+
+class ProvenanceSnapshot(BaseModel):
+    """
+    The frozen brand package a result was built from.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+    package_version: StrictInt = Field(..., ge=1)
+    """
+    Published version number of the brand strategy package.
+    """
+    content_hash: InputHash
+    """
+    Hash of the snapshot content the service received.
+    """
+
+
+class Seed(RootModel[StrictInt]):
+    root: StrictInt = Field(..., ge=0)
+
+
 class Provenance(BaseModel):
     """
-    What produced a result. Stored with every proposal.
+    What produced a result. Stored with every proposal. prompt_version and model summarise the run; calls lists every model call, so a multi-step pipeline can be reproduced and debugged.
     """
 
     model_config = ConfigDict(
@@ -118,6 +173,15 @@ class Provenance(BaseModel):
     pipeline_version: StrictStr = Field(..., max_length=200, min_length=1)
     """
     Version of the AI service pipeline that ran the operation.
+    """
+    calls: list[ProvenanceCall] | None = Field(None, max_length=500)
+    """
+    Optional. One entry per model call, in order, including repair attempts summarised by attempts.
+    """
+    snapshot: ProvenanceSnapshot | None = None
+    seeds: list[Seed] | None = Field(None, max_length=100)
+    """
+    Optional. Seeds of the generated images the result uses.
     """
 
 
@@ -186,12 +250,16 @@ class OperationResult(BaseModel):
     model_config = ConfigDict(
         extra="forbid",
     )
-    schema_version: Literal[1]
+    schema_version: Literal[2]
     """
     Version of this envelope.
     """
     operation_id: OperationId
     request_id: Uuid
+    brand_id: Uuid
+    """
+    The brand every id in the input and output belongs to. The AI service refuses a request whose input carries another brand's records. The API's own check that ids belong to the brand stays authoritative; this field is defence in depth.
+    """
     operation_type: OperationType
     snapshot_id: Uuid
     input_hash: InputHash
@@ -213,7 +281,7 @@ class OperationStatusFailed(BaseModel):
     model_config = ConfigDict(
         extra="forbid",
     )
-    schema_version: Literal[1]
+    schema_version: Literal[2]
     """
     Version of this envelope.
     """
@@ -224,6 +292,10 @@ class OperationStatusFailed(BaseModel):
     Always failed.
     """
     error: ErrorInfo
+    stage: StrictStr | None = Field(None, pattern="^[a-z][a-z0-9_]{0,63}$")
+    """
+    Optional name of the pipeline step, in snake_case, for example strategist, checking_claims or generating_background. Content pipelines loop, so a stage is more honest than a percentage alone. Consumers may ignore it.
+    """
 
 
 class OperationStatusNotFailed(BaseModel):
@@ -234,7 +306,7 @@ class OperationStatusNotFailed(BaseModel):
     model_config = ConfigDict(
         extra="forbid",
     )
-    schema_version: Literal[1]
+    schema_version: Literal[2]
     """
     Version of this envelope.
     """
@@ -247,6 +319,10 @@ class OperationStatusNotFailed(BaseModel):
     progress_percent: StrictInt | None = Field(None, ge=0, le=100)
     """
     Optional progress while running.
+    """
+    stage: StrictStr | None = Field(None, pattern="^[a-z][a-z0-9_]{0,63}$")
+    """
+    Optional name of the pipeline step, in snake_case, for example strategist, checking_claims or generating_background. Content pipelines loop, so a stage is more honest than a percentage alone. Consumers may ignore it.
     """
 
 
@@ -307,13 +383,17 @@ class OperationRequest(BaseModel):
     model_config = ConfigDict(
         extra="forbid",
     )
-    schema_version: Literal[1]
+    schema_version: Literal[2]
     """
     Version of this envelope.
     """
     request_id: Uuid
     """
     Idempotency key. Stable for one operation and reused on every retry. The same request_id with a different input_hash is rejected.
+    """
+    brand_id: Uuid
+    """
+    The brand every id in the input and output belongs to. The AI service refuses a request whose input carries another brand's records. The API's own check that ids belong to the brand stays authoritative; this field is defence in depth.
     """
     operation_type: OperationType
     snapshot_id: Uuid

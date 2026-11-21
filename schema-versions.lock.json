@@ -9,22 +9,27 @@
     "1": "sha256:bf0dc78541c067e8f01b5f4541fccf853d921fe3ccbd11846f6f2953d269917d"
   },
   "operation-request": {
-    "1": "sha256:de8bcf578ecc1de5e345718ec8cab563380076242fa0f6104e5bd1d74edf0696"
+    "1": "sha256:de8bcf578ecc1de5e345718ec8cab563380076242fa0f6104e5bd1d74edf0696",
+    "2": "sha256:52344c80846e613d05471ff8b0e8d41d58b73de0255aa17e6f2d166478ebb716"
   },
   "operation-result": {
-    "1": "sha256:76ab07223fda4ee06565d9b9cf6e24ca5108cdd8e18862618ec3ee7b85e01548"
+    "1": "sha256:76ab07223fda4ee06565d9b9cf6e24ca5108cdd8e18862618ec3ee7b85e01548",
+    "2": "sha256:cc1283d580b6919a77c427a78d2296e1a7a34f40c3e9b2edbf0b6109fada106b"
   },
   "operation-state": {
     "1": "sha256:719c90a2ae87004ab11a3575cdf6f66e289e2e353f8224a5b79003650dbbf44e"
   },
   "operation-status": {
-    "1": "sha256:13a0bbc3c57a90b3532bf321cace046d976b8518bd4402e2bf34ddbc01e25605"
+    "1": "sha256:13a0bbc3c57a90b3532bf321cace046d976b8518bd4402e2bf34ddbc01e25605",
+    "2": "sha256:4c60cd1946bbf6831f140d87b302282cdbb6fd14ff665ff268fe098c2c6f8527"
   },
   "operation-status-failed": {
-    "1": "sha256:ce0b4911ff6d4a8272b08f302482cbf69edd2a920906f97f7f5c1c2262dcf89e"
+    "1": "sha256:ce0b4911ff6d4a8272b08f302482cbf69edd2a920906f97f7f5c1c2262dcf89e",
+    "2": "sha256:de4404fe79594b7ceaaeeb7a59682417a76a58ecc42b9564a754a0acbcbc63ad"
   },
   "operation-status-not-failed": {
-    "1": "sha256:1d491ee147ebce6aaed7e98e8837a3a57f6fd5a865a496c6cd3f11e96adb9e20"
+    "1": "sha256:1d491ee147ebce6aaed7e98e8837a3a57f6fd5a865a496c6cd3f11e96adb9e20",
+    "2": "sha256:64c48cfe4a9c0e1e9d0fdcd8989b930e4512851851281b0162bf8eebbf3002cc"
   },
   "operation-submission": {
     "1": "sha256:62e2abd697ea529215aaec50de249d9d1eec5be9b595321a04c66eb0f38dda6f"
@@ -33,7 +38,14 @@
     "1": "sha256:91bccf4031daefea73d1139f441c61823ae59fb2f4aab6493290aa7c896b8c49"
   },
   "provenance": {
-    "1": "sha256:6ebe01c8fd2164c0e2154624637b9349372fa24a85511cb25f9762f14857e86b"
+    "1": "sha256:6ebe01c8fd2164c0e2154624637b9349372fa24a85511cb25f9762f14857e86b",
+    "2": "sha256:090ffea5566a1e2e18869da849434d5ce9e7dd7d4cbc0f77089f58cef0748b6f"
+  },
+  "provenance-call": {
+    "1": "sha256:99987ad3d6f5f8729e9e54933a271515b55235a4226b9e7fe9e0724333f8cc5a"
+  },
+  "provenance-snapshot": {
+    "1": "sha256:bdc0dd2351cbb8df326478c628fb0c531d3c09e044921e5013618901e3c6f306"
   },
   "revision-ref": {
     "1": "sha256:e736ac3f3e526a9cc84a6c2b769f30550a8845a9fd9ce7fa9932a58a989e254b"

@@ -16,6 +16,8 @@ export type AnyContract =
   | OperationStatus
   | OperationSubmission
   | OperationType
+  | ProvenanceCall
+  | ProvenanceSnapshot
   | Provenance
   | RevisionRef
   | SystemEchoInput
@@ -78,8 +80,9 @@ export interface OperationRequest {
   /**
    * Version of this envelope.
    */
-  schema_version: 1;
+  schema_version: 2;
   request_id: Uuid;
+  brand_id: Uuid;
   operation_type: OperationType;
   snapshot_id: Uuid;
   input_hash: InputHash;
@@ -115,9 +118,10 @@ export interface OperationResult {
   /**
    * Version of this envelope.
    */
-  schema_version: 1;
+  schema_version: 2;
   operation_id: OperationId;
   request_id: Uuid;
+  brand_id: Uuid;
   operation_type: OperationType;
   snapshot_id: Uuid;
   input_hash: InputHash;
@@ -128,7 +132,7 @@ export interface OperationResult {
   provenance: Provenance;
 }
 /**
- * What produced a result. Stored with every proposal.
+ * What produced a result. Stored with every proposal. prompt_version and model summarise the run; calls lists every model call, so a multi-step pipeline can be reproduced and debugged.
  */
 export interface Provenance {
   /**
@@ -143,6 +147,54 @@ export interface Provenance {
    * Version of the AI service pipeline that ran the operation.
    */
   pipeline_version: string;
+  /**
+   * Optional. One entry per model call, in order, including repair attempts summarised by attempts.
+   *
+   * @maxItems 500
+   */
+  calls?: ProvenanceCall[];
+  snapshot?: ProvenanceSnapshot;
+  /**
+   * Optional. Seeds of the generated images the result uses.
+   *
+   * @maxItems 100
+   */
+  seeds?: number[];
+}
+/**
+ * One model call behind a result: which pipeline step made it, with which prompt version, model and output schema, and how many validation attempts it needed.
+ */
+export interface ProvenanceCall {
+  /**
+   * Pipeline step that made the call, in snake_case, for example copywriter or vision_critic.
+   */
+  node: string;
+  /**
+   * Prompt id and semantic version, for example caption.copywriter@1.0.0, or null for a call without a prompt (such as an embedding or image model).
+   */
+  prompt: string | null;
+  /**
+   * Model name and version.
+   */
+  model: string;
+  /**
+   * Version of the output schema the answer was validated against, or null when the call has no structured output.
+   */
+  output_schema: string | null;
+  /**
+   * Validation attempts, including the one repair retry.
+   */
+  attempts: number;
+}
+/**
+ * The frozen brand package a result was built from.
+ */
+export interface ProvenanceSnapshot {
+  /**
+   * Published version number of the brand strategy package.
+   */
+  package_version: number;
+  content_hash: InputHash;
 }
 /**
  * Operation status when the operation has failed. Always carries the error.
@@ -151,7 +203,7 @@ export interface OperationStatusFailed {
   /**
    * Version of this envelope.
    */
-  schema_version: 1;
+  schema_version: 2;
   operation_id: OperationId;
   request_id: Uuid;
   /**
@@ -159,6 +211,10 @@ export interface OperationStatusFailed {
    */
   state: 'failed';
   error: ErrorInfo;
+  /**
+   * Optional name of the pipeline step, in snake_case, for example strategist, checking_claims or generating_background. Content pipelines loop, so a stage is more honest than a percentage alone. Consumers may ignore it.
+   */
+  stage?: string;
 }
 /**
  * Operation status in any state except failed. Never carries an error.
@@ -167,7 +223,7 @@ export interface OperationStatusNotFailed {
   /**
    * Version of this envelope.
    */
-  schema_version: 1;
+  schema_version: 2;
   operation_id: OperationId;
   request_id: Uuid;
   state: NotFailedState;
@@ -175,6 +231,10 @@ export interface OperationStatusNotFailed {
    * Optional progress while running.
    */
   progress_percent?: number;
+  /**
+   * Optional name of the pipeline step, in snake_case, for example strategist, checking_claims or generating_background. Content pipelines loop, so a stage is more honest than a percentage alone. Consumers may ignore it.
+   */
+  stage?: string;
 }
 /**
  * Response of POST /v1/operations. Returned quickly; the result is fetched later. A repeated request_id with the same input_hash returns the existing operation with created set to false.
