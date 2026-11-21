@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "content-claim-used.json",
+  "x-schema-version": 1,
+  "title": "ContentClaimUsed",
+  "description": "A span of content backed by a fact in the brand’s fact ledger.",
+  "type": "object",
+  "properties": {
+    "fact_id": {
+      "$ref": "content-fact-id.json"
+    },
+    "text_span": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "required": ["fact_id", "text_span"],
+  "additionalProperties": false
+}

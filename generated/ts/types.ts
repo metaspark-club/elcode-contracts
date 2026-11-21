@@ -6,13 +6,91 @@
  */
 export type AnyContract =
   | ContentAssetId
+  | ContentClaimUsed
+  | ContentClarifyInputContext
+  | ContentClarifyInput
+  | ContentClarifyOutput
   | ContentDate
   | ContentFactId
+  | ContentGenerateCaptionsAngle
+  | ContentGenerateCaptionsAudit
+  | ContentGenerateCaptionsAuditedClaimBelief
+  | ContentGenerateCaptionsAuditedClaimOther
+  | ContentGenerateCaptionsAuditedClaimSupported
+  | ContentGenerateCaptionsAuditedClaim
+  | ContentGenerateCaptionsBrief
+  | ContentGenerateCaptionsCandidate
+  | ContentGenerateCaptionsClarifyingIntent
+  | ContentGenerateCaptionsEvidenceSelectionRejectedItem
+  | ContentGenerateCaptionsEvidenceSelectionSelectedItem
+  | ContentGenerateCaptionsEvidenceSelection
+  | ContentGenerateCaptionsInputBrief
+  | ContentGenerateCaptionsInputOpen
+  | ContentGenerateCaptionsInputStructured
+  | ContentGenerateCaptionsInput
+  | ContentGenerateCaptionsIntentAmbiguitiesItem
+  | ContentGenerateCaptionsIntentRequestedClaimsItem
+  | ContentGenerateCaptionsIntent
+  | ContentGenerateCaptionsOutputClarifyingQuestion
+  | ContentGenerateCaptionsOutputNeedsInput
+  | ContentGenerateCaptionsOutputProposals
+  | ContentGenerateCaptionsOutput
+  | ContentGenerateCaptionsPassingAudit
+  | ContentGenerateCaptionsPassingClaim
+  | ContentGenerateCaptionsPassingVoiceScore
+  | ContentGenerateCaptionsProposalIntent
+  | ContentGenerateCaptionsVoiceScoreDimensionsAudienceRelevance
+  | ContentGenerateCaptionsVoiceScoreDimensionsCtaFit
+  | ContentGenerateCaptionsVoiceScoreDimensionsHookStrength
+  | ContentGenerateCaptionsVoiceScoreDimensionsOriginalityVsRecent
+  | ContentGenerateCaptionsVoiceScoreDimensionsPersonalityTraits
+  | ContentGenerateCaptionsVoiceScoreDimensionsReadabilityForPlatform
+  | ContentGenerateCaptionsVoiceScoreDimensionsSingleMessage
+  | ContentGenerateCaptionsVoiceScoreDimensionsSpecificity
+  | ContentGenerateCaptionsVoiceScoreDimensionsToneDialsOffBy
+  | ContentGenerateCaptionsVoiceScoreDimensionsToneDials
+  | ContentGenerateCaptionsVoiceScoreDimensionsVocabularyAndStyle
+  | ContentGenerateCaptionsVoiceScoreDimensions
+  | ContentGenerateCaptionsVoiceScore
+  | ContentGenerateVisualDraftInputApprovedCaption
+  | ContentGenerateVisualDraftInput
+  | ContentGenerateVisualDraftOutputVisionScoresItem
+  | ContentGenerateVisualDraftOutput
+  | ContentGenerateVisualDraftPosterCopySlots
+  | ContentGenerateVisualDraftPosterCopy
+  | ContentGenerateVisualDraftPosterSlot
+  | ContentGenerateVisualDraftVisionScoreChecksArtifacts
+  | ContentGenerateVisualDraftVisionScoreChecksBakedText
+  | ContentGenerateVisualDraftVisionScoreChecksCalmRegionsClear
+  | ContentGenerateVisualDraftVisionScoreChecksForbiddenMotif
+  | ContentGenerateVisualDraftVisionScoreChecksSubjectClash
+  | ContentGenerateVisualDraftVisionScoreChecks
+  | ContentGenerateVisualDraftVisionScore
+  | ContentGeneratedAsset
   | ContentHash
   | ContentHexColour
   | ContentId
+  | ContentInterpretFeedbackInputDesignSummaryItem
+  | ContentInterpretFeedbackInputRecentDiffItem
+  | ContentInterpretFeedbackInput
+  | ContentInterpretFeedbackOutput
+  | ContentInterpretFeedbackPropertyPatchSet
+  | ContentInterpretFeedbackPropertyPatch
+  | ContentInterpretFeedbackRoutingChangesItem
+  | ContentInterpretFeedbackRouting
   | ContentLanguage
+  | ContentNeedsInputItem
   | ContentPlatform
+  | ContentRegenerateBackgroundInput
+  | ContentRegenerateBackgroundOutput
+  | ContentRewriteCaptionFieldInputCaption
+  | ContentRewriteCaptionFieldInputLayer
+  | ContentRewriteCaptionFieldInput
+  | ContentRewriteCaptionFieldLintFindingsItem
+  | ContentRewriteCaptionFieldLint
+  | ContentRewriteCaptionFieldOption
+  | ContentRewriteCaptionFieldOutput
+  | ContentWarning
   | ContextSnapshotCampaign
   | ContextSnapshotCta
   | ContextSnapshotExemplar
@@ -114,50 +192,85 @@ export type AnyContract =
  */
 export type ContentAssetId = string;
 /**
- * A calendar date written as YYYY-MM-DD. Semantic rule: The value must be a valid calendar date.
- */
-export type ContentDate = string;
-/**
  * An opaque identifier for a fact in the brand’s fact ledger.
  */
 export type ContentFactId = string;
-/**
- * Lowercase hexadecimal SHA-256 digest of logical data, excluding transport URLs.
- */
-export type ContentHash = string;
-/**
- * An RGB colour in six-digit hexadecimal notation.
- */
-export type ContentHexColour = string;
-/**
- * An opaque, non-empty content identifier without whitespace.
- */
-export type ContentId = string;
 /**
  * Language supported by the content operations.
  */
 export type ContentLanguage = 'en';
 /**
+ * A non-empty warning about a content operation or proposal.
+ */
+export type ContentWarning = string;
+/**
+ * A missing field key when known, otherwise a short description of the input needed.
+ */
+export type ContentNeedsInputItem = string;
+/**
+ * A calendar date written as YYYY-MM-DD. Semantic rule: The value must be a valid calendar date.
+ */
+export type ContentDate = string;
+/**
+ * An opaque, non-empty content identifier without whitespace.
+ */
+export type ContentId = string;
+/**
+ * C6’s verdict and suggested action for a claim in the caption.
+ */
+export type ContentGenerateCaptionsAuditedClaim =
+  ContentGenerateCaptionsAuditedClaimSupported | ContentGenerateCaptionsAuditedClaimOther;
+/**
  * Channel supported by the content contracts.
  */
 export type ContentPlatform = 'linkedin' | 'instagram';
 /**
- * An eligible, confirmed fact from the snapshot’s fact ledger.
+ * A lowercase UUID, as generated by the API.
  */
-export type ContextSnapshotFact = ContextSnapshotFactPublic | ContextSnapshotFactConditional;
+export type Uuid = string;
+/**
+ * Lowercase hexadecimal SHA-256 digest of logical data, excluding transport URLs.
+ */
+export type ContentHash = string;
 /**
  * A hook style used in the package or in recent posts.
  */
 export type ContextSnapshotHookStyle =
   'question' | 'bold_claim' | 'story' | 'number' | 'contrarian' | 'direct';
 /**
- * A lowercase UUID, as generated by the API.
+ * An RGB colour in six-digit hexadecimal notation.
  */
-export type Uuid = string;
+export type ContentHexColour = string;
+/**
+ * An eligible, confirmed fact from the snapshot’s fact ledger.
+ */
+export type ContextSnapshotFact = ContextSnapshotFactPublic | ContextSnapshotFactConditional;
+/**
+ * PROVISIONAL — Start an English caption operation from a pinned structured brief or open request. Semantic rule: The request’s depends_on must contain package_version and brief_revision entries. Semantic rule: The embedded snapshot’s brand_id and snapshot_id must match the request envelope.
+ */
+export type ContentGenerateCaptionsInput =
+  ContentGenerateCaptionsInputStructured | ContentGenerateCaptionsInputOpen;
+/**
+ * A supported claim or a permitted statement of belief.
+ */
+export type ContentGenerateCaptionsPassingClaim =
+  ContentGenerateCaptionsAuditedClaimSupported | ContentGenerateCaptionsAuditedClaimBelief;
+/**
+ * PROVISIONAL — C0 clarification or C1–C7 caption proposals. C6 prior audits may explain a removed claim; displayed candidates must pass their final audit. Semantic rule: When exactly two candidates are returned, warnings must be non-empty.
+ */
+export type ContentGenerateCaptionsOutput =
+  | ContentGenerateCaptionsOutputProposals
+  | ContentGenerateCaptionsOutputClarifyingQuestion
+  | ContentGenerateCaptionsOutputNeedsInput;
 /**
  * An editable image, text or shape layer in a design.
  */
 export type DesignLayer = DesignLayerImage | DesignLayerText | DesignLayerShape;
+/**
+ * PROVISIONAL — Rewrite one caption field or one poster text layer, with exact revision pins. Semantic rule: The request’s depends_on must contain package_version and caption_revision entries; it must contain a design_revision entry for a layer target and must not contain one for a caption target. Semantic rule: The embedded snapshot’s brand_id and snapshot_id must match the request envelope.
+ */
+export type ContentRewriteCaptionFieldInput =
+  ContentRewriteCaptionFieldInputCaption | ContentRewriteCaptionFieldInputLayer;
 /**
  * SHA-256 of an operation's canonical input, written as sha256: followed by 64 lowercase hex characters.
  */
@@ -169,7 +282,14 @@ export type OperationId = string;
 /**
  * The AI operations the API may request. Each type has an input and an output schema named after it, for example system.echo uses system-echo-input.json and system-echo-output.json.
  */
-export type OperationType = 'system.echo';
+export type OperationType =
+  | 'system.echo'
+  | 'content.generate_captions'
+  | 'content.rewrite_caption_field'
+  | 'content.clarify'
+  | 'content.generate_visual_draft'
+  | 'content.regenerate_background'
+  | 'content.interpret_feedback';
 /**
  * State of an operation in the AI service: queued, then running, then succeeded, failed or cancelled.
  */
@@ -184,445 +304,373 @@ export type NotFailedState = 'queued' | 'running' | 'succeeded' | 'cancelled';
 export type OperationStatus = OperationStatusNotFailed | OperationStatusFailed;
 
 /**
- * A campaign in the brand strategy package.
+ * A span of content backed by a fact in the brand’s fact ledger.
  */
-export interface ContextSnapshotCampaign {
+export interface ContentClaimUsed {
+  fact_id: ContentFactId;
+  text_span: string;
+}
+/**
+ * The request, comment or design summary the clarification refers to. Semantic rule: Provide at least one of request, comment or design_summary.
+ */
+export interface ContentClarifyInputContext {
+  request?: string;
+  comment?: string;
+  design_summary?: string;
+}
+/**
+ * PROVISIONAL — Ask one focused clarification about the supplied request or design.
+ */
+export interface ContentClarifyInput {
+  ambiguity: string;
+  context: ContentClarifyInputContext;
+  language: ContentLanguage;
+}
+/**
+ * PROVISIONAL — C9 question and tappable options; the default must be one of the options. Semantic rule: Default must be one of the options.
+ */
+export interface ContentClarifyOutput {
+  question: string;
+  /**
+   * @minItems 2
+   * @maxItems 4
+   */
+  options: [string, string] | [string, string, string] | [string, string, string, string];
+  default: string;
+  affects: 'caption' | 'background' | 'layout' | 'text_field';
+  warnings: ContentWarning[];
+  needs_input: ContentNeedsInputItem[];
+  /**
+   * Whether prompt injection was suspected in untrusted input.
+   */
+  injection_suspected: boolean;
+}
+/**
+ * A creative angle the strategist can use for a caption proposal.
+ */
+export interface ContentGenerateCaptionsAngle {
   id: ContentId;
   name: string;
-  objective: ContentId;
-  audience?: ContentId[];
-  key_message?: ContentId;
-  pillars?: ContentId[];
-  start_date?: ContentDate;
-  end_date?: ContentDate;
-  offer?: ContentFactId;
-  cta?: ContentId;
-  channels?: ContentPlatform[];
-  hashtags?: string[];
-  visual_theme?: string;
-  assets?: ContentAssetId[];
-  kpis?: string[];
-  status?: string;
+  hook_style: 'question' | 'bold_claim' | 'story' | 'number' | 'contrarian' | 'direct';
+  emotional_lever: string;
+  approach: string;
+  allowed_fact_ids: ContentFactId[];
+  must_avoid: string[];
 }
 /**
- * A call to action in the brand strategy package.
+ * C6’s audit of the claims in a candidate.
  */
-export interface ContextSnapshotCta {
-  id: ContentId;
-  wording: string;
-  priority?: 'primary' | 'secondary';
-  destination?: string;
-  audience?: ContentId[];
+export interface ContentGenerateCaptionsAudit {
+  candidate: ContentId;
+  claims: ContentGenerateCaptionsAuditedClaim[];
+  pass: boolean;
 }
 /**
- * An approved caption example to emulate or avoid.
+ * C6’s verdict and suggested action for a claim in the caption.
  */
-export interface ContextSnapshotExemplar {
-  post_id: ContentId;
-  caption_revision_id: ContentId;
-  platform: ContentPlatform;
-  language: ContentLanguage;
-  pillar_id?: ContentId;
+export interface ContentGenerateCaptionsAuditedClaimSupported {
+  span: string;
+  type: 'offer' | 'number' | 'ownership' | 'comparison' | 'guarantee' | 'time' | 'other';
+  verdict: 'supported';
+  fact_id: ContentFactId;
+  fix: 'keep' | 'remove' | 'rephrase_as_belief' | 'add_fact';
+  suggested_rewrite: string | null;
+}
+/**
+ * C6’s verdict and suggested action for a claim in the caption.
+ */
+export interface ContentGenerateCaptionsAuditedClaimOther {
+  span: string;
+  type: 'offer' | 'number' | 'ownership' | 'comparison' | 'guarantee' | 'time' | 'other';
+  verdict: 'unsupported' | 'partial' | 'belief_ok';
+  fact_id: ContentFactId | null;
+  fix: 'keep' | 'remove' | 'rephrase_as_belief' | 'add_fact';
+  suggested_rewrite: string | null;
+}
+/**
+ * C6’s verdict and suggested action for a claim in the caption.
+ */
+export interface ContentGenerateCaptionsAuditedClaimBelief {
+  span: string;
+  type: 'offer' | 'number' | 'ownership' | 'comparison' | 'guarantee' | 'time' | 'other';
+  verdict: 'belief_ok';
+  fact_id: ContentFactId | null;
+  fix: 'keep' | 'remove' | 'rephrase_as_belief' | 'add_fact';
+  suggested_rewrite: string | null;
+}
+/**
+ * The strategist’s resolved brief and allowed creative angles.
+ */
+export interface ContentGenerateCaptionsBrief {
+  pillar_id: ContentId;
+  pillar_reason: string;
+  segment_id: ContentId;
+  objective_id: ContentId;
+  message_id: ContentId;
+  cta_id: ContentId | null;
+  central_message: string;
+  /**
+   * @minItems 3
+   * @maxItems 3
+   */
+  angles: [
+    ContentGenerateCaptionsAngle,
+    ContentGenerateCaptionsAngle,
+    ContentGenerateCaptionsAngle
+  ];
+  avoid_repeating: string[];
+  warnings: ContentWarning[];
+  needs_input: ContentNeedsInputItem[];
+}
+/**
+ * A proposed caption with supporting claims and assumptions.
+ */
+export interface ContentGenerateCaptionsCandidate {
+  angle_id: ContentId;
+  title: string;
+  hook: string;
   caption: string;
-  polarity: '+' | '-';
-  reason: string;
-}
-/**
- * An eligible, confirmed fact from the snapshot’s fact ledger.
- */
-export interface ContextSnapshotFactConditional {
-  fact_id: ContentFactId;
-  statement: string;
-  type:
-    | 'offer'
-    | 'price'
-    | 'number'
-    | 'proof'
-    | 'policy'
-    | 'credential'
-    | 'partnership'
-    | 'testimonial'
-    | 'claim_of_belief'
-    | 'date';
-  source: 'user_statement' | ContextSnapshotSourceLocator;
-  status: 'confirmed';
-  public_use: 'conditional';
-  condition: string;
-  valid_from?: ContentDate;
-  valid_to?: ContentDate;
-  support_level: 'documented' | 'stated' | 'aspirational';
-  linked_fields?: string[];
-}
-/**
- * Location of supporting information in an exact source revision.
- */
-export interface ContextSnapshotSourceLocator {
-  source_id: ContentId;
-  source_revision_id: ContentId;
-  locator: string;
-}
-/**
- * An eligible, confirmed fact from the snapshot’s fact ledger.
- */
-export interface ContextSnapshotFactPublic {
-  fact_id: ContentFactId;
-  statement: string;
-  type:
-    | 'offer'
-    | 'price'
-    | 'number'
-    | 'proof'
-    | 'policy'
-    | 'credential'
-    | 'partnership'
-    | 'testimonial'
-    | 'claim_of_belief'
-    | 'date';
-  source: 'user_statement' | ContextSnapshotSourceLocator;
-  status: 'confirmed';
-  public_use: 'yes';
-  condition?: string;
-  valid_from?: ContentDate;
-  valid_to?: ContentDate;
-  support_level: 'documented' | 'stated' | 'aspirational';
-  linked_fields?: string[];
-}
-/**
- * Values for this brand strategy field in the context snapshot.
- */
-export interface ContextSnapshotFieldsPChannelsItem {
-  platform: ContentPlatform;
-  handle?: string;
-  url?: string;
-  language: ContentLanguage;
-  goal?: string;
-  frequency?: string;
-}
-/**
- * Values for this brand strategy field in the context snapshot.
- */
-export interface ContextSnapshotFieldsPConstraintsLegal {
-  forbidden_claims?: string[];
-  disclaimers?: string[];
-}
-/**
- * Values for this brand strategy field in the context snapshot.
- */
-export interface ContextSnapshotFieldsPNameGlossaryItem {
-  name: string;
-  definition: string;
-  write_as?: string;
-}
-/**
- * Values for this brand strategy field in the context snapshot.
- */
-export interface ContextSnapshotFieldsPNameVariantsItem {
-  spelling: string;
-  allowed: boolean;
-}
-/**
- * Values for this brand strategy field in the context snapshot.
- */
-export interface ContextSnapshotFieldsPOfferItemsItem {
-  id: ContentId;
-  name: string;
-  description: string;
-  status: 'live' | 'beta' | 'planned';
-  prices_public?: boolean;
-  link?: string;
-  fact_ids?: ContentFactId[];
-}
-/**
- * Values for this brand strategy field in the context snapshot.
- */
-export interface ContextSnapshotFieldsPValuesItem {
-  name: string;
-  meaning: string;
-  proof?: string;
-}
-/**
- * Values for this brand strategy field in the context snapshot.
- */
-export interface ContextSnapshotFieldsS4KpiChannelItem {
-  platform: ContentPlatform;
-  kpi: string;
-}
-/**
- * Values for this brand strategy field in the context snapshot.
- */
-export interface ContextSnapshotFieldsS4OffersItem {
-  description: string;
-  fact_id: ContentFactId;
-  start_date?: ContentDate;
-  end_date?: ContentDate;
-  terms?: string;
-}
-/**
- * Values for this brand strategy field in the context snapshot.
- */
-export interface ContextSnapshotFieldsS4RtbItem {
-  statement: string;
-  fact_id: ContentFactId;
-}
-/**
- * Values for this brand strategy field in the context snapshot.
- */
-export interface ContextSnapshotFieldsS5CtaLibraryItem {
-  text: string;
-  when?: string;
-  strength?: string;
-}
-/**
- * Values for this brand strategy field in the context snapshot.
- */
-export interface ContextSnapshotFieldsS5Hashtags {
-  min?: number;
-  max: number;
-  branded?: string[];
-  placement?: string;
-}
-/**
- * Values for this brand strategy field in the context snapshot.
- */
-export interface ContextSnapshotFieldsS5HooksLibraryItem {
-  text: string;
-  pillar_id?: ContentId;
-}
-/**
- * Values for this brand strategy field in the context snapshot.
- */
-export interface ContextSnapshotFieldsS5HooksStylesItem {
-  style: ContextSnapshotHookStyle;
-  allowed: boolean;
-}
-/**
- * Values for this brand strategy field in the context snapshot.
- */
-export interface ContextSnapshotFieldsS5LengthPerChannelItem {
-  platform: ContentPlatform;
-  min_chars?: number;
-  max_chars: number;
-}
-/**
- * Values for this brand strategy field in the context snapshot.
- */
-export interface ContextSnapshotFieldsS5Pov {
-  speaker: 'we' | 'I' | 'they';
-  reader: 'you' | 'third_person';
-}
-/**
- * Values for this brand strategy field in the context snapshot.
- */
-export interface ContextSnapshotFieldsS5RewritesItem {
-  before: string;
-  after: string;
-}
-/**
- * Values for this brand strategy field in the context snapshot.
- */
-export interface ContextSnapshotFieldsS5SamplesGoldenItem {
-  sample_id: ContentId;
-  platform: ContentPlatform;
-  text: string;
-  reason: string;
-}
-/**
- * Values for this brand strategy field in the context snapshot.
- */
-export interface ContextSnapshotFieldsS5SamplesOffbrandItem {
-  sample_id: ContentId;
-  platform: ContentPlatform;
-  text: string;
-  reason: string;
-}
-/**
- * Values for this brand strategy field in the context snapshot.
- */
-export interface ContextSnapshotFieldsS5Stats {
-  average_length?: number;
-  sentence_length?: number;
-  emoji_rate?: number;
-  hashtag_count?: number;
-  question_rate?: number;
-  exclamation_rate?: number;
-  we_rate?: number;
-  reading_level?: string;
-}
-/**
- * Values for this brand strategy field in the context snapshot.
- */
-export interface ContextSnapshotFieldsS5StyleEmoji {
-  allowed: string[];
-  max_per_post: number;
-}
-/**
- * Values for this brand strategy field in the context snapshot.
- */
-export interface ContextSnapshotFieldsS5ToneByChannelItem {
-  platform: ContentPlatform;
-  guidance: string;
-}
-/**
- * Values for this brand strategy field in the context snapshot.
- */
-export interface ContextSnapshotFieldsS5ToneByContextItem {
-  context: string;
-  guidance: string;
-}
-/**
- * Values for this brand strategy field in the context snapshot.
- */
-export interface ContextSnapshotFieldsS5ToneDials {
-  humor: number;
-  formality: number;
-  respect: number;
-  enthusiasm: number;
-}
-/**
- * Values for this brand strategy field in the context snapshot.
- */
-export interface ContextSnapshotFieldsS5ToneExtraDials {
-  simplicity?: number;
-  directness?: number;
-  boldness?: number;
-  warmth?: number;
-}
-/**
- * Values for this brand strategy field in the context snapshot.
- */
-export interface ContextSnapshotFieldsS5VoiceTraitsItem {
-  trait: string;
-  meaning: string;
-  sounds_like?: string;
-  never_like?: string;
-}
-/**
- * Values for this brand strategy field in the context snapshot.
- */
-export interface ContextSnapshotFieldsS6Accessibility {
-  min_contrast?: number;
-  min_text_size?: number;
-}
-/**
- * Values for this brand strategy field in the context snapshot.
- */
-export interface ContextSnapshotFieldsS6CharactersItem {
-  name: string;
-  asset_ids: ContentAssetId[];
-  allowed_uses?: string[];
-}
-/**
- * Values for this brand strategy field in the context snapshot.
- */
-export interface ContextSnapshotFieldsS6ColoursItem {
-  name: string;
-  hex?: ContentHexColour;
-  role: 'primary' | 'secondary' | 'accent' | 'neutral' | 'background' | 'text';
-  share?: number;
-}
-/**
- * Values for this brand strategy field in the context snapshot.
- */
-export interface ContextSnapshotFieldsS6FontsItem {
-  family: string;
-  role: 'headline' | 'body' | 'mono';
-  weights?: number[];
-  asset_id?: ContentAssetId;
-  licence?: string;
-}
-/**
- * Values for this brand strategy field in the context snapshot.
- */
-export interface ContextSnapshotFieldsS6FormatsItem {
-  platform: ContentPlatform;
-  aspect: string;
-  width: number;
-  height: number;
-}
-/**
- * Values for this brand strategy field in the context snapshot.
- */
-export interface ContextSnapshotFieldsS6GraphicElements {
-  guidance?: string;
-  assets?: ContentAssetId[];
-}
-/**
- * Values for this brand strategy field in the context snapshot.
- */
-export interface ContextSnapshotFieldsS6LayoutGridMargins {
-  top: number;
-  right: number;
-  bottom: number;
-  left: number;
-}
-/**
- * Values for this brand strategy field in the context snapshot.
- */
-export interface ContextSnapshotFieldsS6LayoutGrid {
-  margins?: ContextSnapshotFieldsS6LayoutGridMargins;
-  columns?: number;
-  text_safe_zones?: string[];
-}
-/**
- * Values for this brand strategy field in the context snapshot.
- */
-export interface ContextSnapshotFieldsS6LayoutHierarchy {
-  guidance: string;
-  max_words: number;
-}
-/**
- * Values for this brand strategy field in the context snapshot.
- */
-export interface ContextSnapshotFieldsS6LogosItem {
-  asset_id: ContentAssetId;
-  variant: 'primary' | 'reversed' | 'icon' | 'mono';
-  allowed_uses?: string[];
-  min_size?: number;
-  clear_space?: number;
-}
-/**
- * Values for this brand strategy field in the context snapshot.
- */
-export interface ContextSnapshotFieldsS6PillarVisualsItem {
-  pillar_id: ContentId;
-  treatment: string;
-}
-/**
- * Values for this brand strategy field in the context snapshot.
- */
-export interface ContextSnapshotFieldsS6ReferencesItem {
-  asset_id: ContentAssetId;
-  take?: string;
-  avoid?: string;
-}
-/**
- * Values for this brand strategy field in the context snapshot.
- */
-export interface ContextSnapshotFieldsS7CadenceItem {
-  platform: ContentPlatform;
-  posts_per_week?: number;
-  best_days_and_times?: string[];
-}
-/**
- * Values for this brand strategy field in the context snapshot.
- */
-export interface ContextSnapshotFieldsS7CalendarKeyDatesItem {
-  date: ContentDate;
-  occasion: string;
-}
-/**
- * Values for this brand strategy field in the context snapshot.
- */
-export interface ContextSnapshotFieldsS7HashtagSetsItem {
-  pillar_id: ContentId;
+  cta: string | null;
+  cta_id: ContentId | null;
   hashtags: string[];
+  claims_used: ContentClaimUsed[];
+  assumptions: string[];
+  language: ContentLanguage;
+  char_count: number;
 }
 /**
- * Values for this brand strategy field in the context snapshot.
+ * C0’s resolved or ambiguous interpretation of a caption request.
  */
-export interface ContextSnapshotFieldsS7SeriesItem {
-  name: string;
-  pillar_id?: ContentId;
+export interface ContentGenerateCaptionsClarifyingIntent {
+  platform: ContentPlatform | null;
+  format: string | null;
+  language: ContentLanguage;
+  unsupported_language_detected: false;
+  segment_id: ContentId | null;
+  pillar_id: ContentId | null;
+  campaign_id: ContentId | null;
+  objective_id: ContentId | null;
+  cta_id: ContentId | null;
+  topic: string;
+  explicit_facts_mentioned: string[];
+  constraints_in_request: string[];
+  tone_overrides: string[];
+  requested_claims: ContentGenerateCaptionsIntentRequestedClaimsItem[];
+  ambiguities: ContentGenerateCaptionsIntentAmbiguitiesItem[];
+  clarifying_question: string;
+  assumptions: string[];
+}
+/**
+ * The claims entry used by the generate captions operation.
+ */
+export interface ContentGenerateCaptionsIntentRequestedClaimsItem {
+  text: string;
+  type: 'number' | 'offer' | 'comparison' | 'guarantee' | 'other';
+}
+/**
+ * The ambiguities entry used by the generate captions operation.
+ */
+export interface ContentGenerateCaptionsIntentAmbiguitiesItem {
+  field: string;
+  importance: 'high' | 'low';
+}
+/**
+ * The rejected entry used by the generate captions operation.
+ */
+export interface ContentGenerateCaptionsEvidenceSelectionRejectedItem {
+  id: ContentId;
+  reason: string;
+}
+/**
+ * The selected entry used by the generate captions operation.
+ */
+export interface ContentGenerateCaptionsEvidenceSelectionSelectedItem {
+  id: ContentId;
+  role: 'proof' | 'detail' | 'visual';
+  reason: string;
+}
+/**
+ * The selected and rejected evidence and any gaps found for the caption.
+ */
+export interface ContentGenerateCaptionsEvidenceSelection {
+  /**
+   * @minItems 0
+   * @maxItems 6
+   */
+  selected:
+    | []
+    | [ContentGenerateCaptionsEvidenceSelectionSelectedItem]
+    | [
+        ContentGenerateCaptionsEvidenceSelectionSelectedItem,
+        ContentGenerateCaptionsEvidenceSelectionSelectedItem
+      ]
+    | [
+        ContentGenerateCaptionsEvidenceSelectionSelectedItem,
+        ContentGenerateCaptionsEvidenceSelectionSelectedItem,
+        ContentGenerateCaptionsEvidenceSelectionSelectedItem
+      ]
+    | [
+        ContentGenerateCaptionsEvidenceSelectionSelectedItem,
+        ContentGenerateCaptionsEvidenceSelectionSelectedItem,
+        ContentGenerateCaptionsEvidenceSelectionSelectedItem,
+        ContentGenerateCaptionsEvidenceSelectionSelectedItem
+      ]
+    | [
+        ContentGenerateCaptionsEvidenceSelectionSelectedItem,
+        ContentGenerateCaptionsEvidenceSelectionSelectedItem,
+        ContentGenerateCaptionsEvidenceSelectionSelectedItem,
+        ContentGenerateCaptionsEvidenceSelectionSelectedItem,
+        ContentGenerateCaptionsEvidenceSelectionSelectedItem
+      ]
+    | [
+        ContentGenerateCaptionsEvidenceSelectionSelectedItem,
+        ContentGenerateCaptionsEvidenceSelectionSelectedItem,
+        ContentGenerateCaptionsEvidenceSelectionSelectedItem,
+        ContentGenerateCaptionsEvidenceSelectionSelectedItem,
+        ContentGenerateCaptionsEvidenceSelectionSelectedItem,
+        ContentGenerateCaptionsEvidenceSelectionSelectedItem
+      ];
+  rejected: ContentGenerateCaptionsEvidenceSelectionRejectedItem[];
+  gap: string | null;
+}
+/**
+ * The structured brief supplied by the app for caption generation.
+ */
+export interface ContentGenerateCaptionsInputBrief {
+  platform: ContentPlatform;
+  format?: string;
+  segment_id: ContentId | null;
+  pillar_id: ContentId | null;
+  campaign_id?: ContentId | null;
+  objective_id: ContentId | null;
+  cta_id?: ContentId | null;
+}
+/**
+ * PROVISIONAL — Start an English caption operation from a pinned structured brief or open request. Semantic rule: The request’s depends_on must contain package_version and brief_revision entries. Semantic rule: The embedded snapshot’s brand_id and snapshot_id must match the request envelope.
+ */
+export interface ContentGenerateCaptionsInputOpen {
+  user_request: string;
+  language: ContentLanguage;
+  revision_instructions?: string;
+  /**
+   * @minItems 1
+   * @maxItems 3
+   */
+  previous_candidates?:
+    | [ContentGenerateCaptionsCandidate]
+    | [ContentGenerateCaptionsCandidate, ContentGenerateCaptionsCandidate]
+    | [
+        ContentGenerateCaptionsCandidate,
+        ContentGenerateCaptionsCandidate,
+        ContentGenerateCaptionsCandidate
+      ];
+  snapshot: ContextSnapshot;
+}
+/**
+ * PROVISIONAL — Frozen content projection keyed by spec 13, with eligible facts, pre-retrieved candidates, and known gaps; not rendered prompt text. Semantic rule: Exemplars are either empty or contain two to three positive (+) and at most one negative (-) example.
+ */
+export interface ContextSnapshot {
+  schema_version: 1;
+  brand_id: Uuid;
+  language: ContentLanguage;
+  package_version: number;
+  content_hash: ContentHash;
+  fields: ContextSnapshotFields;
+  fact_ledger: ContextSnapshotFact[];
+  retrieval_candidates: ContextSnapshotRetrievalCandidates;
+  exemplars:
+    | []
+    | [ContextSnapshotExemplar, ContextSnapshotExemplar]
+    | [ContextSnapshotExemplar, ContextSnapshotExemplar, ContextSnapshotExemplar]
+    | [
+        ContextSnapshotExemplar,
+        ContextSnapshotExemplar,
+        ContextSnapshotExemplar,
+        ContextSnapshotExemplar
+      ];
+  /**
+   * @maxItems 10
+   */
+  recent_posts:
+    | []
+    | [ContextSnapshotRecentPost]
+    | [ContextSnapshotRecentPost, ContextSnapshotRecentPost]
+    | [ContextSnapshotRecentPost, ContextSnapshotRecentPost, ContextSnapshotRecentPost]
+    | [
+        ContextSnapshotRecentPost,
+        ContextSnapshotRecentPost,
+        ContextSnapshotRecentPost,
+        ContextSnapshotRecentPost
+      ]
+    | [
+        ContextSnapshotRecentPost,
+        ContextSnapshotRecentPost,
+        ContextSnapshotRecentPost,
+        ContextSnapshotRecentPost,
+        ContextSnapshotRecentPost
+      ]
+    | [
+        ContextSnapshotRecentPost,
+        ContextSnapshotRecentPost,
+        ContextSnapshotRecentPost,
+        ContextSnapshotRecentPost,
+        ContextSnapshotRecentPost,
+        ContextSnapshotRecentPost
+      ]
+    | [
+        ContextSnapshotRecentPost,
+        ContextSnapshotRecentPost,
+        ContextSnapshotRecentPost,
+        ContextSnapshotRecentPost,
+        ContextSnapshotRecentPost,
+        ContextSnapshotRecentPost,
+        ContextSnapshotRecentPost
+      ]
+    | [
+        ContextSnapshotRecentPost,
+        ContextSnapshotRecentPost,
+        ContextSnapshotRecentPost,
+        ContextSnapshotRecentPost,
+        ContextSnapshotRecentPost,
+        ContextSnapshotRecentPost,
+        ContextSnapshotRecentPost,
+        ContextSnapshotRecentPost
+      ]
+    | [
+        ContextSnapshotRecentPost,
+        ContextSnapshotRecentPost,
+        ContextSnapshotRecentPost,
+        ContextSnapshotRecentPost,
+        ContextSnapshotRecentPost,
+        ContextSnapshotRecentPost,
+        ContextSnapshotRecentPost,
+        ContextSnapshotRecentPost,
+        ContextSnapshotRecentPost
+      ]
+    | [
+        ContextSnapshotRecentPost,
+        ContextSnapshotRecentPost,
+        ContextSnapshotRecentPost,
+        ContextSnapshotRecentPost,
+        ContextSnapshotRecentPost,
+        ContextSnapshotRecentPost,
+        ContextSnapshotRecentPost,
+        ContextSnapshotRecentPost,
+        ContextSnapshotRecentPost,
+        ContextSnapshotRecentPost
+      ];
+  voice_anchors: ContextSnapshotVoiceAnchors;
+  template_catalogue_version: ContentId;
+  missing_context: string[];
+  /**
+   * Doc 13 keys (same path style as missing_context) whose values are present but PROPOSED, not yet confirmed by the brand (decision #11: 'with proposed values marked'). Distinct from missing_context: a proposed value is usable but renderers may flag it; a missing key is a gap.
+   */
+  proposed_keys?: string[];
+  /**
+   * @maxItems 0
+   */
+  learned_rules: [];
+  snapshot_id: Uuid;
 }
 /**
  * The field values present in this snapshot, keyed by brand strategy spec 13 paths.
@@ -863,6 +911,59 @@ export interface ContextSnapshotFields {
   's7.ugc_policy'?: string;
 }
 /**
+ * Values for this brand strategy field in the context snapshot.
+ */
+export interface ContextSnapshotFieldsPChannelsItem {
+  platform: ContentPlatform;
+  handle?: string;
+  url?: string;
+  language: ContentLanguage;
+  goal?: string;
+  frequency?: string;
+}
+/**
+ * Values for this brand strategy field in the context snapshot.
+ */
+export interface ContextSnapshotFieldsPConstraintsLegal {
+  forbidden_claims?: string[];
+  disclaimers?: string[];
+}
+/**
+ * Values for this brand strategy field in the context snapshot.
+ */
+export interface ContextSnapshotFieldsPNameGlossaryItem {
+  name: string;
+  definition: string;
+  write_as?: string;
+}
+/**
+ * Values for this brand strategy field in the context snapshot.
+ */
+export interface ContextSnapshotFieldsPNameVariantsItem {
+  spelling: string;
+  allowed: boolean;
+}
+/**
+ * Values for this brand strategy field in the context snapshot.
+ */
+export interface ContextSnapshotFieldsPOfferItemsItem {
+  id: ContentId;
+  name: string;
+  description: string;
+  status: 'live' | 'beta' | 'planned';
+  prices_public?: boolean;
+  link?: string;
+  fact_ids?: ContentFactId[];
+}
+/**
+ * Values for this brand strategy field in the context snapshot.
+ */
+export interface ContextSnapshotFieldsPValuesItem {
+  name: string;
+  meaning: string;
+  proof?: string;
+}
+/**
  * An audience segment in the brand strategy package.
  */
 export interface ContextSnapshotSegment {
@@ -917,6 +1018,16 @@ export interface ContextSnapshotSegmentVocPhrasesItem {
   evidence_id: ContentId;
 }
 /**
+ * A call to action in the brand strategy package.
+ */
+export interface ContextSnapshotCta {
+  id: ContentId;
+  wording: string;
+  priority?: 'primary' | 'secondary';
+  destination?: string;
+  audience?: ContentId[];
+}
+/**
  * A key message in the brand strategy package.
  */
 export interface ContextSnapshotMessage {
@@ -925,6 +1036,13 @@ export interface ContextSnapshotMessage {
   supporting_sentence?: string;
   audience?: ContentId[];
   linked_proof?: ContentFactId[];
+}
+/**
+ * Values for this brand strategy field in the context snapshot.
+ */
+export interface ContextSnapshotFieldsS4KpiChannelItem {
+  platform: ContentPlatform;
+  kpi: string;
 }
 /**
  * A measurable objective in the brand strategy package.
@@ -944,6 +1062,297 @@ export interface ContextSnapshotObjectiveBaselineTarget {
   baseline?: number;
   target?: number;
   by?: ContentDate;
+}
+/**
+ * Values for this brand strategy field in the context snapshot.
+ */
+export interface ContextSnapshotFieldsS4OffersItem {
+  description: string;
+  fact_id: ContentFactId;
+  start_date?: ContentDate;
+  end_date?: ContentDate;
+  terms?: string;
+}
+/**
+ * Values for this brand strategy field in the context snapshot.
+ */
+export interface ContextSnapshotFieldsS4RtbItem {
+  statement: string;
+  fact_id: ContentFactId;
+}
+/**
+ * Values for this brand strategy field in the context snapshot.
+ */
+export interface ContextSnapshotFieldsS5CtaLibraryItem {
+  text: string;
+  when?: string;
+  strength?: string;
+}
+/**
+ * Values for this brand strategy field in the context snapshot.
+ */
+export interface ContextSnapshotFieldsS5Hashtags {
+  min?: number;
+  max: number;
+  branded?: string[];
+  placement?: string;
+}
+/**
+ * Values for this brand strategy field in the context snapshot.
+ */
+export interface ContextSnapshotFieldsS5HooksLibraryItem {
+  text: string;
+  pillar_id?: ContentId;
+}
+/**
+ * Values for this brand strategy field in the context snapshot.
+ */
+export interface ContextSnapshotFieldsS5HooksStylesItem {
+  style: ContextSnapshotHookStyle;
+  allowed: boolean;
+}
+/**
+ * Values for this brand strategy field in the context snapshot.
+ */
+export interface ContextSnapshotFieldsS5LengthPerChannelItem {
+  platform: ContentPlatform;
+  min_chars?: number;
+  max_chars: number;
+}
+/**
+ * Values for this brand strategy field in the context snapshot.
+ */
+export interface ContextSnapshotFieldsS5Pov {
+  speaker: 'we' | 'I' | 'they';
+  reader: 'you' | 'third_person';
+}
+/**
+ * Values for this brand strategy field in the context snapshot.
+ */
+export interface ContextSnapshotFieldsS5RewritesItem {
+  before: string;
+  after: string;
+}
+/**
+ * Values for this brand strategy field in the context snapshot.
+ */
+export interface ContextSnapshotFieldsS5SamplesGoldenItem {
+  sample_id: ContentId;
+  platform: ContentPlatform;
+  text: string;
+  reason: string;
+}
+/**
+ * Values for this brand strategy field in the context snapshot.
+ */
+export interface ContextSnapshotFieldsS5SamplesOffbrandItem {
+  sample_id: ContentId;
+  platform: ContentPlatform;
+  text: string;
+  reason: string;
+}
+/**
+ * Values for this brand strategy field in the context snapshot.
+ */
+export interface ContextSnapshotFieldsS5Stats {
+  average_length?: number;
+  sentence_length?: number;
+  emoji_rate?: number;
+  hashtag_count?: number;
+  question_rate?: number;
+  exclamation_rate?: number;
+  we_rate?: number;
+  reading_level?: string;
+}
+/**
+ * Values for this brand strategy field in the context snapshot.
+ */
+export interface ContextSnapshotFieldsS5StyleEmoji {
+  allowed: string[];
+  max_per_post: number;
+}
+/**
+ * Values for this brand strategy field in the context snapshot.
+ */
+export interface ContextSnapshotFieldsS5ToneByChannelItem {
+  platform: ContentPlatform;
+  guidance: string;
+}
+/**
+ * Values for this brand strategy field in the context snapshot.
+ */
+export interface ContextSnapshotFieldsS5ToneByContextItem {
+  context: string;
+  guidance: string;
+}
+/**
+ * Values for this brand strategy field in the context snapshot.
+ */
+export interface ContextSnapshotFieldsS5ToneDials {
+  humor: number;
+  formality: number;
+  respect: number;
+  enthusiasm: number;
+}
+/**
+ * Values for this brand strategy field in the context snapshot.
+ */
+export interface ContextSnapshotFieldsS5ToneExtraDials {
+  simplicity?: number;
+  directness?: number;
+  boldness?: number;
+  warmth?: number;
+}
+/**
+ * Values for this brand strategy field in the context snapshot.
+ */
+export interface ContextSnapshotFieldsS5VoiceTraitsItem {
+  trait: string;
+  meaning: string;
+  sounds_like?: string;
+  never_like?: string;
+}
+/**
+ * Values for this brand strategy field in the context snapshot.
+ */
+export interface ContextSnapshotFieldsS6Accessibility {
+  min_contrast?: number;
+  min_text_size?: number;
+}
+/**
+ * Values for this brand strategy field in the context snapshot.
+ */
+export interface ContextSnapshotFieldsS6CharactersItem {
+  name: string;
+  asset_ids: ContentAssetId[];
+  allowed_uses?: string[];
+}
+/**
+ * Values for this brand strategy field in the context snapshot.
+ */
+export interface ContextSnapshotFieldsS6ColoursItem {
+  name: string;
+  hex?: ContentHexColour;
+  role: 'primary' | 'secondary' | 'accent' | 'neutral' | 'background' | 'text';
+  share?: number;
+}
+/**
+ * Values for this brand strategy field in the context snapshot.
+ */
+export interface ContextSnapshotFieldsS6FontsItem {
+  family: string;
+  role: 'headline' | 'body' | 'mono';
+  weights?: number[];
+  asset_id?: ContentAssetId;
+  licence?: string;
+}
+/**
+ * Values for this brand strategy field in the context snapshot.
+ */
+export interface ContextSnapshotFieldsS6FormatsItem {
+  platform: ContentPlatform;
+  aspect: string;
+  width: number;
+  height: number;
+}
+/**
+ * Values for this brand strategy field in the context snapshot.
+ */
+export interface ContextSnapshotFieldsS6GraphicElements {
+  guidance?: string;
+  assets?: ContentAssetId[];
+}
+/**
+ * Values for this brand strategy field in the context snapshot.
+ */
+export interface ContextSnapshotFieldsS6LayoutGrid {
+  margins?: ContextSnapshotFieldsS6LayoutGridMargins;
+  columns?: number;
+  text_safe_zones?: string[];
+}
+/**
+ * Values for this brand strategy field in the context snapshot.
+ */
+export interface ContextSnapshotFieldsS6LayoutGridMargins {
+  top: number;
+  right: number;
+  bottom: number;
+  left: number;
+}
+/**
+ * Values for this brand strategy field in the context snapshot.
+ */
+export interface ContextSnapshotFieldsS6LayoutHierarchy {
+  guidance: string;
+  max_words: number;
+}
+/**
+ * Values for this brand strategy field in the context snapshot.
+ */
+export interface ContextSnapshotFieldsS6LogosItem {
+  asset_id: ContentAssetId;
+  variant: 'primary' | 'reversed' | 'icon' | 'mono';
+  allowed_uses?: string[];
+  min_size?: number;
+  clear_space?: number;
+}
+/**
+ * Values for this brand strategy field in the context snapshot.
+ */
+export interface ContextSnapshotFieldsS6PillarVisualsItem {
+  pillar_id: ContentId;
+  treatment: string;
+}
+/**
+ * Values for this brand strategy field in the context snapshot.
+ */
+export interface ContextSnapshotFieldsS6ReferencesItem {
+  asset_id: ContentAssetId;
+  take?: string;
+  avoid?: string;
+}
+/**
+ * Values for this brand strategy field in the context snapshot.
+ */
+export interface ContextSnapshotFieldsS7CadenceItem {
+  platform: ContentPlatform;
+  posts_per_week?: number;
+  best_days_and_times?: string[];
+}
+/**
+ * Values for this brand strategy field in the context snapshot.
+ */
+export interface ContextSnapshotFieldsS7CalendarKeyDatesItem {
+  date: ContentDate;
+  occasion: string;
+}
+/**
+ * A campaign in the brand strategy package.
+ */
+export interface ContextSnapshotCampaign {
+  id: ContentId;
+  name: string;
+  objective: ContentId;
+  audience?: ContentId[];
+  key_message?: ContentId;
+  pillars?: ContentId[];
+  start_date?: ContentDate;
+  end_date?: ContentDate;
+  offer?: ContentFactId;
+  cta?: ContentId;
+  channels?: ContentPlatform[];
+  hashtags?: string[];
+  visual_theme?: string;
+  assets?: ContentAssetId[];
+  kpis?: string[];
+  status?: string;
+}
+/**
+ * Values for this brand strategy field in the context snapshot.
+ */
+export interface ContextSnapshotFieldsS7HashtagSetsItem {
+  pillar_id: ContentId;
+  hashtags: string[];
 }
 /**
  * A content pillar in the brand strategy package.
@@ -968,18 +1377,80 @@ export interface ContextSnapshotPillar {
   examples?: ContentId[];
 }
 /**
- * An eligible logo from the asset registry.
+ * Values for this brand strategy field in the context snapshot.
  */
-export interface ContextSnapshotLogo {
-  asset_id: ContentAssetId;
-  kind: 'logo';
+export interface ContextSnapshotFieldsS7SeriesItem {
+  name: string;
+  pillar_id?: ContentId;
+}
+/**
+ * An eligible, confirmed fact from the snapshot’s fact ledger.
+ */
+export interface ContextSnapshotFactPublic {
+  fact_id: ContentFactId;
+  statement: string;
+  type:
+    | 'offer'
+    | 'price'
+    | 'number'
+    | 'proof'
+    | 'policy'
+    | 'credential'
+    | 'partnership'
+    | 'testimonial'
+    | 'claim_of_belief'
+    | 'date';
+  source: 'user_statement' | ContextSnapshotSourceLocator;
+  status: 'confirmed';
+  public_use: 'yes';
+  condition?: string;
+  valid_from?: ContentDate;
+  valid_to?: ContentDate;
+  support_level: 'documented' | 'stated' | 'aspirational';
+  linked_fields?: string[];
+}
+/**
+ * Location of supporting information in an exact source revision.
+ */
+export interface ContextSnapshotSourceLocator {
+  source_id: ContentId;
   source_revision_id: ContentId;
-  description: string;
-  mood?: string[];
-  tags?: string[];
-  flags: string[];
-  people_consent: 'yes' | 'not_applicable';
-  mask_asset_id?: ContentAssetId;
+  locator: string;
+}
+/**
+ * An eligible, confirmed fact from the snapshot’s fact ledger.
+ */
+export interface ContextSnapshotFactConditional {
+  fact_id: ContentFactId;
+  statement: string;
+  type:
+    | 'offer'
+    | 'price'
+    | 'number'
+    | 'proof'
+    | 'policy'
+    | 'credential'
+    | 'partnership'
+    | 'testimonial'
+    | 'claim_of_belief'
+    | 'date';
+  source: 'user_statement' | ContextSnapshotSourceLocator;
+  status: 'confirmed';
+  public_use: 'conditional';
+  condition: string;
+  valid_from?: ContentDate;
+  valid_to?: ContentDate;
+  support_level: 'documented' | 'stated' | 'aspirational';
+  linked_fields?: string[];
+}
+/**
+ * About 20 eligible candidates per type before reranking; not a wire limit.
+ */
+export interface ContextSnapshotRetrievalCandidates {
+  facts: ContextSnapshotFact[];
+  passages: ContextSnapshotPassage[];
+  photos: ContextSnapshotPhoto[];
+  logos: ContextSnapshotLogo[];
 }
 /**
  * An eligible retrieved passage from a pinned source revision.
@@ -1007,6 +1478,33 @@ export interface ContextSnapshotPhoto {
   mask_asset_id?: ContentAssetId;
 }
 /**
+ * An eligible logo from the asset registry.
+ */
+export interface ContextSnapshotLogo {
+  asset_id: ContentAssetId;
+  kind: 'logo';
+  source_revision_id: ContentId;
+  description: string;
+  mood?: string[];
+  tags?: string[];
+  flags: string[];
+  people_consent: 'yes' | 'not_applicable';
+  mask_asset_id?: ContentAssetId;
+}
+/**
+ * An approved caption example to emulate or avoid.
+ */
+export interface ContextSnapshotExemplar {
+  post_id: ContentId;
+  caption_revision_id: ContentId;
+  platform: ContentPlatform;
+  language: ContentLanguage;
+  pillar_id?: ContentId;
+  caption: string;
+  polarity: '+' | '-';
+  reason: string;
+}
+/**
  * A recent post used to avoid repetition.
  */
 export interface ContextSnapshotRecentPost {
@@ -1019,13 +1517,20 @@ export interface ContextSnapshotRecentPost {
   visual_description?: string;
 }
 /**
- * About 20 eligible candidates per type before reranking; not a wire limit.
+ * Approved on-brand and off-brand writing examples, before prompt assembly.
  */
-export interface ContextSnapshotRetrievalCandidates {
-  facts: ContextSnapshotFact[];
-  passages: ContextSnapshotPassage[];
-  photos: ContextSnapshotPhoto[];
-  logos: ContextSnapshotLogo[];
+export interface ContextSnapshotVoiceAnchors {
+  /**
+   * @maxItems 2
+   */
+  golden:
+    | []
+    | [ContextSnapshotVoiceAnchorsGoldenItem]
+    | [ContextSnapshotVoiceAnchorsGoldenItem, ContextSnapshotVoiceAnchorsGoldenItem];
+  /**
+   * @maxItems 1
+   */
+  off_brand: [] | [ContextSnapshotVoiceAnchorsOffBrandItem];
 }
 /**
  * The golden entry used by the context snapshot.
@@ -1048,144 +1553,419 @@ export interface ContextSnapshotVoiceAnchorsOffBrandItem {
   reason: string;
 }
 /**
- * Approved on-brand and off-brand writing examples, before prompt assembly.
+ * PROVISIONAL — Start an English caption operation from a pinned structured brief or open request. Semantic rule: The request’s depends_on must contain package_version and brief_revision entries. Semantic rule: The embedded snapshot’s brand_id and snapshot_id must match the request envelope.
  */
-export interface ContextSnapshotVoiceAnchors {
+export interface ContentGenerateCaptionsInputStructured {
+  brief: ContentGenerateCaptionsInputBrief;
+  language: ContentLanguage;
+  revision_instructions?: string;
   /**
-   * @maxItems 2
+   * @minItems 1
+   * @maxItems 3
    */
-  golden:
-    | []
-    | [ContextSnapshotVoiceAnchorsGoldenItem]
-    | [ContextSnapshotVoiceAnchorsGoldenItem, ContextSnapshotVoiceAnchorsGoldenItem];
-  /**
-   * @maxItems 1
-   */
-  off_brand: [] | [ContextSnapshotVoiceAnchorsOffBrandItem];
+  previous_candidates?:
+    | [ContentGenerateCaptionsCandidate]
+    | [ContentGenerateCaptionsCandidate, ContentGenerateCaptionsCandidate]
+    | [
+        ContentGenerateCaptionsCandidate,
+        ContentGenerateCaptionsCandidate,
+        ContentGenerateCaptionsCandidate
+      ];
+  snapshot: ContextSnapshot;
 }
 /**
- * PROVISIONAL — Frozen content projection keyed by spec 13, with eligible facts, pre-retrieved candidates, and known gaps; not rendered prompt text. Semantic rule: Exemplars are either empty or contain two to three positive (+) and at most one negative (-) example.
+ * C0’s resolved or ambiguous interpretation of a caption request.
  */
-export interface ContextSnapshot {
-  schema_version: 1;
-  brand_id: Uuid;
+export interface ContentGenerateCaptionsIntent {
+  platform: ContentPlatform | null;
+  format: string | null;
   language: ContentLanguage;
-  package_version: number;
-  content_hash: ContentHash;
-  fields: ContextSnapshotFields;
-  fact_ledger: ContextSnapshotFact[];
-  retrieval_candidates: ContextSnapshotRetrievalCandidates;
-  exemplars:
-    | []
-    | [ContextSnapshotExemplar, ContextSnapshotExemplar]
-    | [ContextSnapshotExemplar, ContextSnapshotExemplar, ContextSnapshotExemplar]
+  unsupported_language_detected: boolean;
+  segment_id: ContentId | null;
+  pillar_id: ContentId | null;
+  campaign_id: ContentId | null;
+  objective_id: ContentId | null;
+  cta_id: ContentId | null;
+  topic: string;
+  explicit_facts_mentioned: string[];
+  constraints_in_request: string[];
+  tone_overrides: string[];
+  requested_claims: ContentGenerateCaptionsIntentRequestedClaimsItem[];
+  ambiguities: ContentGenerateCaptionsIntentAmbiguitiesItem[];
+  clarifying_question: string | null;
+  assumptions: string[];
+}
+/**
+ * Caption generation paused to ask the user a clarifying question.
+ */
+export interface ContentGenerateCaptionsOutputClarifyingQuestion {
+  intent: ContentGenerateCaptionsClarifyingIntent;
+  warnings: ContentWarning[];
+  needs_input: ContentNeedsInputItem[];
+  /**
+   * Whether prompt injection was suspected in untrusted input.
+   */
+  injection_suspected: boolean;
+}
+/**
+ * Missing brand package fields reported before any caption proposal is produced. A failed operation uses the envelope error and reports these keys in details.needs_input.
+ */
+export interface ContentGenerateCaptionsOutputNeedsInput {
+  warnings: ContentWarning[];
+  /**
+   * @minItems 1
+   */
+  needs_input: [ContentNeedsInputItem, ...ContentNeedsInputItem[]];
+  /**
+   * Whether prompt injection was suspected in untrusted input.
+   */
+  injection_suspected: boolean;
+}
+/**
+ * Caption proposals, ranking and supporting audit information.
+ */
+export interface ContentGenerateCaptionsOutputProposals {
+  intent: ContentGenerateCaptionsProposalIntent;
+  brief: ContentGenerateCaptionsBrief;
+  evidence_selection: ContentGenerateCaptionsEvidenceSelection;
+  /**
+   * @minItems 2
+   * @maxItems 3
+   */
+  candidates:
+    | [ContentGenerateCaptionsCandidate, ContentGenerateCaptionsCandidate]
     | [
-        ContextSnapshotExemplar,
-        ContextSnapshotExemplar,
-        ContextSnapshotExemplar,
-        ContextSnapshotExemplar
+        ContentGenerateCaptionsCandidate,
+        ContentGenerateCaptionsCandidate,
+        ContentGenerateCaptionsCandidate
       ];
   /**
-   * @maxItems 10
+   * @minItems 2
+   * @maxItems 3
    */
-  recent_posts:
-    | []
-    | [ContextSnapshotRecentPost]
-    | [ContextSnapshotRecentPost, ContextSnapshotRecentPost]
-    | [ContextSnapshotRecentPost, ContextSnapshotRecentPost, ContextSnapshotRecentPost]
+  scores:
+    | [ContentGenerateCaptionsPassingVoiceScore, ContentGenerateCaptionsPassingVoiceScore]
     | [
-        ContextSnapshotRecentPost,
-        ContextSnapshotRecentPost,
-        ContextSnapshotRecentPost,
-        ContextSnapshotRecentPost
-      ]
-    | [
-        ContextSnapshotRecentPost,
-        ContextSnapshotRecentPost,
-        ContextSnapshotRecentPost,
-        ContextSnapshotRecentPost,
-        ContextSnapshotRecentPost
-      ]
-    | [
-        ContextSnapshotRecentPost,
-        ContextSnapshotRecentPost,
-        ContextSnapshotRecentPost,
-        ContextSnapshotRecentPost,
-        ContextSnapshotRecentPost,
-        ContextSnapshotRecentPost
-      ]
-    | [
-        ContextSnapshotRecentPost,
-        ContextSnapshotRecentPost,
-        ContextSnapshotRecentPost,
-        ContextSnapshotRecentPost,
-        ContextSnapshotRecentPost,
-        ContextSnapshotRecentPost,
-        ContextSnapshotRecentPost
-      ]
-    | [
-        ContextSnapshotRecentPost,
-        ContextSnapshotRecentPost,
-        ContextSnapshotRecentPost,
-        ContextSnapshotRecentPost,
-        ContextSnapshotRecentPost,
-        ContextSnapshotRecentPost,
-        ContextSnapshotRecentPost,
-        ContextSnapshotRecentPost
-      ]
-    | [
-        ContextSnapshotRecentPost,
-        ContextSnapshotRecentPost,
-        ContextSnapshotRecentPost,
-        ContextSnapshotRecentPost,
-        ContextSnapshotRecentPost,
-        ContextSnapshotRecentPost,
-        ContextSnapshotRecentPost,
-        ContextSnapshotRecentPost,
-        ContextSnapshotRecentPost
-      ]
-    | [
-        ContextSnapshotRecentPost,
-        ContextSnapshotRecentPost,
-        ContextSnapshotRecentPost,
-        ContextSnapshotRecentPost,
-        ContextSnapshotRecentPost,
-        ContextSnapshotRecentPost,
-        ContextSnapshotRecentPost,
-        ContextSnapshotRecentPost,
-        ContextSnapshotRecentPost,
-        ContextSnapshotRecentPost
+        ContentGenerateCaptionsPassingVoiceScore,
+        ContentGenerateCaptionsPassingVoiceScore,
+        ContentGenerateCaptionsPassingVoiceScore
       ];
-  voice_anchors: ContextSnapshotVoiceAnchors;
-  template_catalogue_version: ContentId;
-  missing_context: string[];
   /**
-   * Doc 13 keys (same path style as missing_context) whose values are present but PROPOSED, not yet confirmed by the brand (decision #11: 'with proposed values marked'). Distinct from missing_context: a proposed value is usable but renderers may flag it; a missing key is a gap.
+   * @minItems 2
+   * @maxItems 3
    */
-  proposed_keys?: string[];
+  audits:
+    | [ContentGenerateCaptionsPassingAudit, ContentGenerateCaptionsPassingAudit]
+    | [
+        ContentGenerateCaptionsPassingAudit,
+        ContentGenerateCaptionsPassingAudit,
+        ContentGenerateCaptionsPassingAudit
+      ];
+  /**
+   * @minItems 2
+   * @maxItems 3
+   */
+  rank: [ContentId, ContentId] | [ContentId, ContentId, ContentId];
+  recommended: ContentId;
+  /**
+   * @minItems 1
+   */
+  prior_audits?: [ContentGenerateCaptionsAudit, ...ContentGenerateCaptionsAudit[]];
+  warnings: ContentWarning[];
+  needs_input: ContentNeedsInputItem[];
+  /**
+   * Whether prompt injection was suspected in untrusted input.
+   */
+  injection_suspected: boolean;
+}
+/**
+ * C0’s resolved or ambiguous interpretation of a caption request.
+ */
+export interface ContentGenerateCaptionsProposalIntent {
+  platform: ContentPlatform | null;
+  format: string | null;
+  language: ContentLanguage;
+  unsupported_language_detected: false;
+  segment_id: ContentId | null;
+  pillar_id: ContentId | null;
+  campaign_id: ContentId | null;
+  objective_id: ContentId | null;
+  cta_id: ContentId | null;
+  topic: string;
+  explicit_facts_mentioned: string[];
+  constraints_in_request: string[];
+  tone_overrides: string[];
+  requested_claims: ContentGenerateCaptionsIntentRequestedClaimsItem[];
+  ambiguities: ContentGenerateCaptionsIntentAmbiguitiesItem[];
+  clarifying_question: null;
+  assumptions: string[];
+}
+/**
+ * C5’s brand-voice scores for a displayed caption candidate, with no hard failures.
+ */
+export interface ContentGenerateCaptionsPassingVoiceScore {
+  candidate: ContentId;
+  dimensions: ContentGenerateCaptionsVoiceScoreDimensions;
+  overall: number;
   /**
    * @maxItems 0
    */
-  learned_rules: [];
-  snapshot_id: Uuid;
+  hard_fail: [];
+  /**
+   * @minItems 0
+   * @maxItems 3
+   */
+  fix: [] | [string] | [string, string] | [string, string, string];
 }
 /**
- * The pixel position and dimensions of a layer on a 1080 × 1350 canvas.
+ * The dimensions record used by the generate captions operation.
  */
-export interface DesignBbox {
-  x: number;
-  y: number;
-  w: number;
-  h: number;
+export interface ContentGenerateCaptionsVoiceScoreDimensions {
+  tone_dials: ContentGenerateCaptionsVoiceScoreDimensionsToneDials;
+  personality_traits: ContentGenerateCaptionsVoiceScoreDimensionsPersonalityTraits;
+  vocabulary_and_style: ContentGenerateCaptionsVoiceScoreDimensionsVocabularyAndStyle;
+  hook_strength: ContentGenerateCaptionsVoiceScoreDimensionsHookStrength;
+  specificity: ContentGenerateCaptionsVoiceScoreDimensionsSpecificity;
+  audience_relevance: ContentGenerateCaptionsVoiceScoreDimensionsAudienceRelevance;
+  single_message: ContentGenerateCaptionsVoiceScoreDimensionsSingleMessage;
+  cta_fit: ContentGenerateCaptionsVoiceScoreDimensionsCtaFit;
+  originality_vs_recent: ContentGenerateCaptionsVoiceScoreDimensionsOriginalityVsRecent;
+  readability_for_platform: ContentGenerateCaptionsVoiceScoreDimensionsReadabilityForPlatform;
 }
 /**
- * The fixed-size Instagram canvas and its selected template.
+ * The dials record used by the generate captions operation.
  */
-export interface DesignCanvas {
-  w: 1080;
-  h: 1350;
-  format: 'instagram_static_4_5';
-  template: ContentId;
+export interface ContentGenerateCaptionsVoiceScoreDimensionsToneDials {
+  score: number;
+  evidence: string;
+  off_by: ContentGenerateCaptionsVoiceScoreDimensionsToneDialsOffBy;
+}
+/**
+ * The by record used by the generate captions operation.
+ */
+export interface ContentGenerateCaptionsVoiceScoreDimensionsToneDialsOffBy {
+  humor?: string;
+  formality?: string;
+  respect?: string;
+  enthusiasm?: string;
+}
+/**
+ * The traits record used by the generate captions operation.
+ */
+export interface ContentGenerateCaptionsVoiceScoreDimensionsPersonalityTraits {
+  score: number;
+  evidence: string;
+}
+/**
+ * The style record used by the generate captions operation.
+ */
+export interface ContentGenerateCaptionsVoiceScoreDimensionsVocabularyAndStyle {
+  score: number;
+  evidence: string;
+}
+/**
+ * The strength record used by the generate captions operation.
+ */
+export interface ContentGenerateCaptionsVoiceScoreDimensionsHookStrength {
+  score: number;
+  evidence: string;
+}
+/**
+ * The specificity record used by the generate captions operation.
+ */
+export interface ContentGenerateCaptionsVoiceScoreDimensionsSpecificity {
+  score: number;
+  evidence: string;
+}
+/**
+ * The relevance record used by the generate captions operation.
+ */
+export interface ContentGenerateCaptionsVoiceScoreDimensionsAudienceRelevance {
+  score: number;
+  evidence: string;
+}
+/**
+ * The message record used by the generate captions operation.
+ */
+export interface ContentGenerateCaptionsVoiceScoreDimensionsSingleMessage {
+  score: number;
+  evidence: string;
+}
+/**
+ * The fit record used by the generate captions operation.
+ */
+export interface ContentGenerateCaptionsVoiceScoreDimensionsCtaFit {
+  score: number;
+  evidence: string;
+}
+/**
+ * The recent record used by the generate captions operation.
+ */
+export interface ContentGenerateCaptionsVoiceScoreDimensionsOriginalityVsRecent {
+  score: number;
+  evidence: string;
+}
+/**
+ * The platform record used by the generate captions operation.
+ */
+export interface ContentGenerateCaptionsVoiceScoreDimensionsReadabilityForPlatform {
+  score: number;
+  evidence: string;
+}
+/**
+ * The final audit of a displayed candidate: all claims must be supported or permitted as beliefs.
+ */
+export interface ContentGenerateCaptionsPassingAudit {
+  candidate: ContentId;
+  claims: ContentGenerateCaptionsPassingClaim[];
+  pass: true;
+}
+/**
+ * C5’s brand-voice scores, hard failures and suggested fixes for a caption.
+ */
+export interface ContentGenerateCaptionsVoiceScore {
+  candidate: ContentId;
+  dimensions: ContentGenerateCaptionsVoiceScoreDimensions;
+  overall: number;
+  hard_fail: string[];
+  /**
+   * @minItems 0
+   * @maxItems 3
+   */
+  fix: [] | [string] | [string, string] | [string, string, string];
+}
+/**
+ * The exact approved caption and its cited claims.
+ */
+export interface ContentGenerateVisualDraftInputApprovedCaption {
+  post_id: ContentId;
+  caption: string;
+  claims_used: ContentClaimUsed[];
+}
+/**
+ * PROVISIONAL — Generate a design proposal from an exact approved caption revision, pinned brief context, and eligible asset IDs. Semantic rule: The request’s depends_on must contain package_version, brief_revision and caption_revision entries. Semantic rule: The embedded snapshot’s brand_id and snapshot_id must match the request envelope.
+ */
+export interface ContentGenerateVisualDraftInput {
+  approved_caption: ContentGenerateVisualDraftInputApprovedCaption;
+  brief: ContentGenerateCaptionsBrief;
+  /**
+   * Selected campaign in the pinned snapshot, or null when no campaign was selected.
+   */
+  campaign_id: ContentId | null;
+  template_preference: ContentId | null;
+  background_mode: 'generate' | 'asset' | 'solid';
+  selected_asset_ids: ContentAssetId[];
+  language: ContentLanguage;
+  snapshot: ContextSnapshot;
+}
+/**
+ * A visual quality score linked to the asset that was assessed.
+ */
+export interface ContentGenerateVisualDraftOutputVisionScoresItem {
+  asset_id: ContentAssetId;
+  score: ContentGenerateVisualDraftVisionScore;
+}
+/**
+ * V3’s visual checks and score for a draft asset. Semantic rule: When pass is true, checks must report no baked text, clear calm regions and no forbidden motif.
+ */
+export interface ContentGenerateVisualDraftVisionScore {
+  checks: ContentGenerateVisualDraftVisionScoreChecks;
+  overall: number;
+  pass: boolean;
+  retry_advice: string | null;
+}
+/**
+ * Quality and safety checks for a draft background.
+ */
+export interface ContentGenerateVisualDraftVisionScoreChecks {
+  baked_text: ContentGenerateVisualDraftVisionScoreChecksBakedText;
+  calm_regions_clear: ContentGenerateVisualDraftVisionScoreChecksCalmRegionsClear;
+  palette_adherence: number;
+  mood_match: number;
+  clutter: number;
+  artifacts: ContentGenerateVisualDraftVisionScoreChecksArtifacts;
+  forbidden_motif: ContentGenerateVisualDraftVisionScoreChecksForbiddenMotif;
+  subject_clash: ContentGenerateVisualDraftVisionScoreChecksSubjectClash;
+}
+/**
+ * The text record used by the generate visual draft operation.
+ */
+export interface ContentGenerateVisualDraftVisionScoreChecksBakedText {
+  found: boolean;
+  where: string | null;
+}
+/**
+ * The clear record used by the generate visual draft operation.
+ */
+export interface ContentGenerateVisualDraftVisionScoreChecksCalmRegionsClear {
+  clear: boolean;
+  issues: string[];
+}
+/**
+ * The artifacts record used by the generate visual draft operation.
+ */
+export interface ContentGenerateVisualDraftVisionScoreChecksArtifacts {
+  found: boolean;
+  where: string | null;
+}
+/**
+ * The motif record used by the generate visual draft operation.
+ */
+export interface ContentGenerateVisualDraftVisionScoreChecksForbiddenMotif {
+  found: boolean;
+  which: string | null;
+}
+/**
+ * The clash record used by the generate visual draft operation.
+ */
+export interface ContentGenerateVisualDraftVisionScoreChecksSubjectClash {
+  found: boolean;
+}
+/**
+ * PROVISIONAL — V0 poster copy, V1 rationale, design proposal, V3 scores and V4 alt text. Full V1 and V2 shapes are internal references only. Semantic rule: When background_fallback_used is true, warnings must be non-empty.
+ */
+export interface ContentGenerateVisualDraftOutput {
+  poster_copy: ContentGenerateVisualDraftPosterCopy;
+  rationale: string;
+  design_document: DesignDocument;
+  vision_scores: ContentGenerateVisualDraftOutputVisionScoresItem[];
+  alt_text: string;
+  background_fallback_used: boolean;
+  generated_assets: ContentGeneratedAsset[];
+  warnings: ContentWarning[];
+  needs_input: ContentNeedsInputItem[];
+  /**
+   * Whether prompt injection was suspected in untrusted input.
+   */
+  injection_suspected: boolean;
+}
+/**
+ * V0’s proposed copy for the editable text slots of a visual draft.
+ */
+export interface ContentGenerateVisualDraftPosterCopy {
+  slots: ContentGenerateVisualDraftPosterCopySlots;
+  total_words: number;
+  meaning_risk: 'none' | 'low' | 'medium';
+  notes: string;
+}
+/**
+ * Editable text slots of the proposed poster copy; unused slots are null.
+ */
+export interface ContentGenerateVisualDraftPosterCopySlots {
+  headline: ContentGenerateVisualDraftPosterSlot | null;
+  subhead: ContentGenerateVisualDraftPosterSlot | null;
+  cta: ContentGenerateVisualDraftPosterSlot | null;
+  tag: ContentGenerateVisualDraftPosterSlot | null;
+}
+/**
+ * Proposed poster text and the approved-caption span it came from. Semantic rule: When modified is true and meaning_risk is low or medium, review_required must be true.
+ */
+export interface ContentGenerateVisualDraftPosterSlot {
+  text: string;
+  source_span: string;
+  modified: boolean;
+  meaning_risk: 'none' | 'low' | 'medium';
+  review_required: boolean;
 }
 /**
  * PROVISIONAL — Editable 1080 × 1350 draft from diagram 03; layers run back to front and use asset IDs, not URLs. It mirrors the app’s design format; the app team owns its final shape. Semantic rule: There must be exactly one background layer, and it must be the first layer.
@@ -1203,6 +1983,15 @@ export interface DesignDocument {
   layers: [DesignLayer, ...DesignLayer[]];
 }
 /**
+ * The fixed-size Instagram canvas and its selected template.
+ */
+export interface DesignCanvas {
+  w: 1080;
+  h: 1350;
+  format: 'instagram_static_4_5';
+  template: ContentId;
+}
+/**
  * An editable image, text or shape layer in a design.
  */
 export interface DesignLayerImage {
@@ -1213,6 +2002,15 @@ export interface DesignLayerImage {
   props: DesignImageProps;
   last_changed_by: 'ai' | 'user' | 'system';
   provenance: DesignLayerProvenance;
+}
+/**
+ * The pixel position and dimensions of a layer on a 1080 × 1350 canvas.
+ */
+export interface DesignBbox {
+  x: number;
+  y: number;
+  w: number;
+  h: number;
 }
 /**
  * Rendering properties for an asset-backed image layer.
@@ -1278,6 +2076,228 @@ export interface DesignLayerShape {
 export interface DesignShapeProps {
   fill: ContentHexColour;
   opacity: number;
+}
+/**
+ * PROVISIONAL (decision #142): a generated image this result refers to by asset_id. The app registers asset_id -> s3_key before showing the design. asset_id = 'asset_gen_' + the first 20 hex chars of sha256(s3_key).
+ */
+export interface ContentGeneratedAsset {
+  asset_id: ContentAssetId;
+  s3_key: string;
+  seed: number;
+  model: string;
+  model_version: string;
+  width: number;
+  height: number;
+}
+/**
+ * A layer from the pinned design provided to the feedback interpreter.
+ */
+export interface ContentInterpretFeedbackInputDesignSummaryItem {
+  layer_id: ContentId;
+  role:
+    | 'headline'
+    | 'subhead'
+    | 'cta'
+    | 'logo'
+    | 'cutout'
+    | 'background'
+    | 'scrim'
+    | 'tag'
+    | 'photo'
+    | 'graphic'
+    | 'disclaimer';
+  type: 'image' | 'text' | 'shape';
+  bbox?: DesignBbox;
+  props: DesignImageProps | DesignTextProps | DesignShapeProps;
+}
+/**
+ * A recent edit to the design, optionally linked to its layer.
+ */
+export interface ContentInterpretFeedbackInputRecentDiffItem {
+  layer_id?: ContentId;
+  summary: string;
+}
+/**
+ * PROVISIONAL — Interpret a comment against a pinned caption or design, without applying edits. Semantic rule: The request’s depends_on must contain a caption_revision entry and, when gate is canvas, a design_revision entry. Semantic rule: The embedded snapshot’s brand_id and snapshot_id must match the request envelope.
+ */
+export interface ContentInterpretFeedbackInput {
+  comment: string;
+  gate: 'caption' | 'canvas';
+  remember_ticked: boolean;
+  design_summary: ContentInterpretFeedbackInputDesignSummaryItem[];
+  recent_diff: ContentInterpretFeedbackInputRecentDiffItem[];
+  caption: string;
+  language: ContentLanguage;
+  snapshot: ContextSnapshot;
+}
+/**
+ * PROVISIONAL — R1 routing and an allowlisted property patch for the app to apply; no design mutation. Semantic rule: The property_patch must be non-null if routing.target is parameter; for any other target it must be null.
+ */
+export interface ContentInterpretFeedbackOutput {
+  routing: ContentInterpretFeedbackRouting;
+  property_patch: ContentInterpretFeedbackPropertyPatch | null;
+  warnings: ContentWarning[];
+  needs_input: ContentNeedsInputItem[];
+  /**
+   * Whether prompt injection was suspected in untrusted input.
+   */
+  injection_suspected: boolean;
+}
+/**
+ * R1’s classification and routing for user feedback. Semantic rule: If confidence is below 0.5, target must be ambiguous and clarifying_question must be a non-empty string. Semantic rule: Remember must be true exactly when scope is remember, and false otherwise.
+ */
+export interface ContentInterpretFeedbackRouting {
+  scope: 'this_post' | 'remember';
+  target: 'parameter' | 'text_field' | 'caption' | 'background' | 'ambiguous';
+  layer_role: ('headline' | 'subhead' | 'cta' | 'logo' | 'cutout' | 'background' | 'scrim') | null;
+  changes: ContentInterpretFeedbackRoutingChangesItem[];
+  constraint_text: string;
+  rule_candidate: string | null;
+  polarity: 'prefer' | 'avoid' | 'fix';
+  confidence: number;
+  clarifying_question: string | null;
+  remember: boolean;
+}
+/**
+ * The changes entry used by the interpret feedback operation.
+ */
+export interface ContentInterpretFeedbackRoutingChangesItem {
+  attribute: ContentId;
+  direction: 'increase' | 'decrease' | 'set';
+  value: string | null;
+}
+/**
+ * An allowlisted patch for a design layer; the app decides whether to apply it.
+ */
+export interface ContentInterpretFeedbackPropertyPatch {
+  layer_id: ContentId;
+  set: ContentInterpretFeedbackPropertyPatchSet;
+}
+/**
+ * Editable properties addressed by the patch. Semantic rule: At least one property must be supplied.
+ */
+export interface ContentInterpretFeedbackPropertyPatchSet {
+  opacity?: number;
+  font_size?: number;
+  colour?: ContentHexColour;
+  fill?: ContentHexColour;
+  align?: 'left' | 'center' | 'right';
+  x?: number;
+  y?: number;
+  w?: number;
+  h?: number;
+}
+/**
+ * PROVISIONAL — Regenerate the background of a pinned design, using its approved caption revision and snapshot. Semantic rule: The request’s depends_on must contain package_version, caption_revision and design_revision entries. Semantic rule: The embedded snapshot’s brand_id and snapshot_id must match the request envelope.
+ */
+export interface ContentRegenerateBackgroundInput {
+  design_document: DesignDocument;
+  constraint_text: string;
+  language: ContentLanguage;
+  snapshot: ContextSnapshot;
+}
+/**
+ * PROVISIONAL — Only the background layer may differ from the input design; cross-document comparison is an app-side check. Semantic rule: When background_fallback_used is true, warnings must be non-empty.
+ */
+export interface ContentRegenerateBackgroundOutput {
+  design_document: DesignDocument;
+  background_fallback_used: boolean;
+  generated_assets: ContentGeneratedAsset[];
+  warnings: ContentWarning[];
+  needs_input: ContentNeedsInputItem[];
+  /**
+   * Whether prompt injection was suspected in untrusted input.
+   */
+  injection_suspected: boolean;
+}
+/**
+ * PROVISIONAL — Rewrite one caption field or one poster text layer, with exact revision pins. Semantic rule: The request’s depends_on must contain package_version and caption_revision entries; it must contain a design_revision entry for a layer target and must not contain one for a caption target. Semantic rule: The embedded snapshot’s brand_id and snapshot_id must match the request envelope.
+ */
+export interface ContentRewriteCaptionFieldInputCaption {
+  target_kind: 'caption';
+  field_role: 'hook' | 'cta';
+  current_text: string;
+  max_chars: number;
+  comment: string;
+  caption: string;
+  language: ContentLanguage;
+  snapshot: ContextSnapshot;
+}
+/**
+ * PROVISIONAL — Rewrite one caption field or one poster text layer, with exact revision pins. Semantic rule: The request’s depends_on must contain package_version and caption_revision entries; it must contain a design_revision entry for a layer target and must not contain one for a caption target. Semantic rule: The embedded snapshot’s brand_id and snapshot_id must match the request envelope.
+ */
+export interface ContentRewriteCaptionFieldInputLayer {
+  target_kind: 'layer';
+  field_role: 'headline' | 'subhead' | 'cta' | 'tag';
+  layer_id: ContentId;
+  current_text: string;
+  max_chars: number;
+  comment: string;
+  caption: string;
+  language: ContentLanguage;
+  snapshot: ContextSnapshot;
+}
+/**
+ * The findings entry used by the rewrite caption field operation.
+ */
+export interface ContentRewriteCaptionFieldLintFindingsItem {
+  code: ContentId;
+  severity: 'soft';
+  message: string;
+}
+/**
+ * C4’s lint findings for a rewrite option.
+ */
+export interface ContentRewriteCaptionFieldLint {
+  option_index: number;
+  pass: true;
+  findings: ContentRewriteCaptionFieldLintFindingsItem[];
+}
+/**
+ * A proposed replacement for the caption field or poster text layer.
+ */
+export interface ContentRewriteCaptionFieldOption {
+  text: string;
+  claims_used: ContentClaimUsed[];
+  why: string;
+}
+/**
+ * PROVISIONAL — Three C8 options with C4 lint and C6 audit per option. Semantic rule: The three lint entries must have option_index values 1, 2 and 3 in that order. The three audit entries must have candidate values "1", "2" and "3" in that order.
+ */
+export interface ContentRewriteCaptionFieldOutput {
+  /**
+   * @minItems 3
+   * @maxItems 3
+   */
+  options: [
+    ContentRewriteCaptionFieldOption,
+    ContentRewriteCaptionFieldOption,
+    ContentRewriteCaptionFieldOption
+  ];
+  warnings: ContentWarning[];
+  /**
+   * @minItems 3
+   * @maxItems 3
+   */
+  lint: [
+    ContentRewriteCaptionFieldLint,
+    ContentRewriteCaptionFieldLint,
+    ContentRewriteCaptionFieldLint
+  ];
+  /**
+   * @minItems 3
+   * @maxItems 3
+   */
+  audits: [
+    ContentGenerateCaptionsPassingAudit,
+    ContentGenerateCaptionsPassingAudit,
+    ContentGenerateCaptionsPassingAudit
+  ];
+  needs_input: ContentNeedsInputItem[];
+  /**
+   * Whether prompt injection was suspected in untrusted input.
+   */
+  injection_suspected: boolean;
 }
 /**
  * The one error format. Known codes are listed in the README; consumers handle an unknown code by reading retryable.

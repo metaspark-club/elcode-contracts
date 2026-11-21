@@ -33,6 +33,30 @@ class ContentAssetId(RootModel[StrictStr]):
     """
 
 
+class ContentClarifyInputContext(BaseModel):
+    """
+    The request, comment or design summary the clarification refers to. Semantic rule: Provide at least one of request, comment or design_summary.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+    request: StrictStr | None = Field(None, min_length=1)
+    comment: StrictStr | None = Field(None, min_length=1)
+    design_summary: StrictStr | None = Field(None, min_length=1)
+
+
+class Option(RootModel[StrictStr]):
+    root: StrictStr = Field(..., min_length=1)
+
+
+class Affects(Enum):
+    caption = "caption"
+    background = "background"
+    layout = "layout"
+    text_field = "text_field"
+
+
 class ContentDate(RootModel[StrictStr]):
     root: StrictStr = Field(
         ..., pattern="^[0-9]{4}-[0-9]{2}-[0-9]{2}$", title="ContentDate"
@@ -47,6 +71,525 @@ class ContentFactId(RootModel[StrictStr]):
     """
     An opaque identifier for a fact in the brand’s fact ledger.
     """
+
+
+class HookStyle(Enum):
+    question = "question"
+    bold_claim = "bold_claim"
+    story = "story"
+    number = "number"
+    contrarian = "contrarian"
+    direct = "direct"
+
+
+class MustAvoidItem(RootModel[StrictStr]):
+    root: StrictStr = Field(..., min_length=1)
+
+
+class Type(Enum):
+    offer = "offer"
+    number = "number"
+    ownership = "ownership"
+    comparison = "comparison"
+    guarantee = "guarantee"
+    time = "time"
+    other = "other"
+
+
+class Fix(Enum):
+    keep = "keep"
+    remove = "remove"
+    rephrase_as_belief = "rephrase_as_belief"
+    add_fact = "add_fact"
+
+
+class SuggestedRewrite(RootModel[StrictStr]):
+    root: StrictStr = Field(..., pattern="^\\s*\\S+(?:\\s+\\S+){0,24}\\s*$")
+
+
+class ContentGenerateCaptionsAuditedClaimBelief(BaseModel):
+    """
+    C6’s verdict and suggested action for a claim in the caption.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+    span: StrictStr = Field(..., min_length=1)
+    type: Type
+    verdict: Literal["belief_ok"]
+    fact_id: ContentFactId | None
+    fix: Fix
+    suggested_rewrite: SuggestedRewrite | None
+
+
+class Verdict(Enum):
+    unsupported = "unsupported"
+    partial = "partial"
+    belief_ok = "belief_ok"
+
+
+class ContentGenerateCaptionsAuditedClaimOther(BaseModel):
+    """
+    C6’s verdict and suggested action for a claim in the caption.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+    span: StrictStr = Field(..., min_length=1)
+    type: Type
+    verdict: Verdict
+    fact_id: ContentFactId | None
+    fix: Fix
+    suggested_rewrite: SuggestedRewrite | None
+
+
+class ContentGenerateCaptionsAuditedClaimSupported(BaseModel):
+    """
+    C6’s verdict and suggested action for a claim in the caption.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+    span: StrictStr = Field(..., min_length=1)
+    type: Type
+    verdict: Literal["supported"]
+    fact_id: ContentFactId
+    fix: Fix
+    suggested_rewrite: SuggestedRewrite | None
+
+
+class ContentGenerateCaptionsAuditedClaim(
+    RootModel[
+        ContentGenerateCaptionsAuditedClaimSupported
+        | ContentGenerateCaptionsAuditedClaimOther
+    ]
+):
+    root: (
+        ContentGenerateCaptionsAuditedClaimSupported
+        | ContentGenerateCaptionsAuditedClaimOther
+    ) = Field(..., title="ContentGenerateCaptionsAuditedClaim")
+    """
+    C6’s verdict and suggested action for a claim in the caption.
+    """
+
+
+class AvoidRepeatingItem(RootModel[StrictStr]):
+    root: StrictStr = Field(..., min_length=1)
+
+
+class Cta(RootModel[StrictStr]):
+    root: StrictStr = Field(..., min_length=1)
+
+
+class Hashtag(RootModel[StrictStr]):
+    root: StrictStr = Field(..., min_length=1)
+
+
+class Assumption(RootModel[StrictStr]):
+    root: StrictStr = Field(..., min_length=1)
+
+
+class Format(RootModel[StrictStr]):
+    root: StrictStr = Field(..., min_length=1)
+
+
+class ExplicitFactsMentionedItem(RootModel[StrictStr]):
+    root: StrictStr = Field(..., min_length=1)
+
+
+class ConstraintsInRequestItem(RootModel[StrictStr]):
+    root: StrictStr = Field(..., min_length=1)
+
+
+class ToneOverride(RootModel[StrictStr]):
+    root: StrictStr = Field(..., min_length=1)
+
+
+class Role(Enum):
+    proof = "proof"
+    detail = "detail"
+    visual = "visual"
+
+
+class Gap(RootModel[StrictStr]):
+    root: StrictStr = Field(..., min_length=1)
+
+
+class Importance(Enum):
+    high = "high"
+    low = "low"
+
+
+class ContentGenerateCaptionsIntentAmbiguitiesItem(BaseModel):
+    """
+    The ambiguities entry used by the generate captions operation.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+    field: StrictStr = Field(..., min_length=1)
+    importance: Importance
+
+
+class Type3(Enum):
+    number = "number"
+    offer = "offer"
+    comparison = "comparison"
+    guarantee = "guarantee"
+    other = "other"
+
+
+class ContentGenerateCaptionsIntentRequestedClaimsItem(BaseModel):
+    """
+    The claims entry used by the generate captions operation.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+    text: StrictStr = Field(..., min_length=1)
+    type: Type3
+
+
+class ClarifyingQuestion(RootModel[StrictStr]):
+    root: StrictStr = Field(..., min_length=1)
+
+
+class ContentGenerateCaptionsPassingClaim(
+    RootModel[
+        ContentGenerateCaptionsAuditedClaimSupported
+        | ContentGenerateCaptionsAuditedClaimBelief
+    ]
+):
+    root: (
+        ContentGenerateCaptionsAuditedClaimSupported
+        | ContentGenerateCaptionsAuditedClaimBelief
+    ) = Field(..., title="ContentGenerateCaptionsPassingClaim")
+    """
+    A supported claim or a permitted statement of belief.
+    """
+
+
+class HardFailItem(RootModel[StrictStr]):
+    root: StrictStr = Field(..., min_length=1)
+
+
+class FixItem(RootModel[StrictStr]):
+    root: StrictStr = Field(..., pattern="^\\s*\\S+(?:\\s+\\S+){0,19}\\s*$")
+
+
+class ContentGenerateCaptionsVoiceScoreDimensionsAudienceRelevance(BaseModel):
+    """
+    The relevance record used by the generate captions operation.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+    score: StrictInt = Field(..., ge=1, le=5)
+    evidence: StrictStr = Field(..., pattern="^\\s*\\S+(?:\\s+\\S+){0,11}\\s*$")
+
+
+class ContentGenerateCaptionsVoiceScoreDimensionsCtaFit(BaseModel):
+    """
+    The fit record used by the generate captions operation.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+    score: StrictInt = Field(..., ge=1, le=5)
+    evidence: StrictStr = Field(..., pattern="^\\s*\\S+(?:\\s+\\S+){0,11}\\s*$")
+
+
+class ContentGenerateCaptionsVoiceScoreDimensionsHookStrength(BaseModel):
+    """
+    The strength record used by the generate captions operation.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+    score: StrictInt = Field(..., ge=1, le=5)
+    evidence: StrictStr = Field(..., pattern="^\\s*\\S+(?:\\s+\\S+){0,11}\\s*$")
+
+
+class ContentGenerateCaptionsVoiceScoreDimensionsOriginalityVsRecent(BaseModel):
+    """
+    The recent record used by the generate captions operation.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+    score: StrictInt = Field(..., ge=1, le=5)
+    evidence: StrictStr = Field(..., pattern="^\\s*\\S+(?:\\s+\\S+){0,11}\\s*$")
+
+
+class ContentGenerateCaptionsVoiceScoreDimensionsPersonalityTraits(BaseModel):
+    """
+    The traits record used by the generate captions operation.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+    score: StrictInt = Field(..., ge=1, le=5)
+    evidence: StrictStr = Field(..., pattern="^\\s*\\S+(?:\\s+\\S+){0,11}\\s*$")
+
+
+class ContentGenerateCaptionsVoiceScoreDimensionsReadabilityForPlatform(BaseModel):
+    """
+    The platform record used by the generate captions operation.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+    score: StrictInt = Field(..., ge=1, le=5)
+    evidence: StrictStr = Field(..., pattern="^\\s*\\S+(?:\\s+\\S+){0,11}\\s*$")
+
+
+class ContentGenerateCaptionsVoiceScoreDimensionsSingleMessage(BaseModel):
+    """
+    The message record used by the generate captions operation.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+    score: StrictInt = Field(..., ge=1, le=5)
+    evidence: StrictStr = Field(..., pattern="^\\s*\\S+(?:\\s+\\S+){0,11}\\s*$")
+
+
+class ContentGenerateCaptionsVoiceScoreDimensionsSpecificity(BaseModel):
+    """
+    The specificity record used by the generate captions operation.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+    score: StrictInt = Field(..., ge=1, le=5)
+    evidence: StrictStr = Field(..., pattern="^\\s*\\S+(?:\\s+\\S+){0,11}\\s*$")
+
+
+class ContentGenerateCaptionsVoiceScoreDimensionsToneDialsOffBy(BaseModel):
+    """
+    The by record used by the generate captions operation.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+    humor: StrictStr | None = Field(None, pattern="^[+-]?(?:100|[0-9]{1,2})$")
+    formality: StrictStr | None = Field(None, pattern="^[+-]?(?:100|[0-9]{1,2})$")
+    respect: StrictStr | None = Field(None, pattern="^[+-]?(?:100|[0-9]{1,2})$")
+    enthusiasm: StrictStr | None = Field(None, pattern="^[+-]?(?:100|[0-9]{1,2})$")
+
+
+class ContentGenerateCaptionsVoiceScoreDimensionsToneDials(BaseModel):
+    """
+    The dials record used by the generate captions operation.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+    score: StrictInt = Field(..., ge=1, le=5)
+    evidence: StrictStr = Field(..., pattern="^\\s*\\S+(?:\\s+\\S+){0,11}\\s*$")
+    off_by: ContentGenerateCaptionsVoiceScoreDimensionsToneDialsOffBy
+
+
+class ContentGenerateCaptionsVoiceScoreDimensionsVocabularyAndStyle(BaseModel):
+    """
+    The style record used by the generate captions operation.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+    score: StrictInt = Field(..., ge=1, le=5)
+    evidence: StrictStr = Field(..., pattern="^\\s*\\S+(?:\\s+\\S+){0,11}\\s*$")
+
+
+class ContentGenerateCaptionsVoiceScoreDimensions(BaseModel):
+    """
+    The dimensions record used by the generate captions operation.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+    tone_dials: ContentGenerateCaptionsVoiceScoreDimensionsToneDials
+    personality_traits: ContentGenerateCaptionsVoiceScoreDimensionsPersonalityTraits
+    vocabulary_and_style: ContentGenerateCaptionsVoiceScoreDimensionsVocabularyAndStyle
+    hook_strength: ContentGenerateCaptionsVoiceScoreDimensionsHookStrength
+    specificity: ContentGenerateCaptionsVoiceScoreDimensionsSpecificity
+    audience_relevance: ContentGenerateCaptionsVoiceScoreDimensionsAudienceRelevance
+    single_message: ContentGenerateCaptionsVoiceScoreDimensionsSingleMessage
+    cta_fit: ContentGenerateCaptionsVoiceScoreDimensionsCtaFit
+    originality_vs_recent: (
+        ContentGenerateCaptionsVoiceScoreDimensionsOriginalityVsRecent
+    )
+    readability_for_platform: (
+        ContentGenerateCaptionsVoiceScoreDimensionsReadabilityForPlatform
+    )
+
+
+class BackgroundMode(Enum):
+    generate = "generate"
+    asset = "asset"
+    solid = "solid"
+
+
+class MeaningRisk(Enum):
+    none = "none"
+    low = "low"
+    medium = "medium"
+
+
+class ContentGenerateVisualDraftPosterSlot(BaseModel):
+    """
+    Proposed poster text and the approved-caption span it came from. Semantic rule: When modified is true and meaning_risk is low or medium, review_required must be true.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+    text: StrictStr = Field(..., max_length=500, min_length=1)
+    source_span: StrictStr = Field(..., min_length=1)
+    modified: StrictBool
+    meaning_risk: MeaningRisk
+    review_required: StrictBool
+
+
+class Where(RootModel[StrictStr]):
+    root: StrictStr = Field(..., min_length=1)
+
+
+class ContentGenerateVisualDraftVisionScoreChecksArtifacts(BaseModel):
+    """
+    The artifacts record used by the generate visual draft operation.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+    found: StrictBool
+    where: Where | None
+
+
+class ContentGenerateVisualDraftVisionScoreChecksBakedText(BaseModel):
+    """
+    The text record used by the generate visual draft operation.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+    found: StrictBool
+    where: Where | None
+
+
+class Issue(RootModel[StrictStr]):
+    root: StrictStr = Field(..., min_length=1)
+
+
+class ContentGenerateVisualDraftVisionScoreChecksCalmRegionsClear(BaseModel):
+    """
+    The clear record used by the generate visual draft operation.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+    clear: StrictBool
+    issues: list[Issue]
+
+
+class Which(RootModel[StrictStr]):
+    root: StrictStr = Field(..., min_length=1)
+
+
+class ContentGenerateVisualDraftVisionScoreChecksForbiddenMotif(BaseModel):
+    """
+    The motif record used by the generate visual draft operation.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+    found: StrictBool
+    which: Which | None
+
+
+class ContentGenerateVisualDraftVisionScoreChecksSubjectClash(BaseModel):
+    """
+    The clash record used by the generate visual draft operation.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+    found: StrictBool
+
+
+class ContentGenerateVisualDraftVisionScoreChecks(BaseModel):
+    """
+    Quality and safety checks for a draft background.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+    baked_text: ContentGenerateVisualDraftVisionScoreChecksBakedText
+    calm_regions_clear: ContentGenerateVisualDraftVisionScoreChecksCalmRegionsClear
+    palette_adherence: StrictInt = Field(..., ge=0, le=5)
+    mood_match: StrictInt = Field(..., ge=0, le=5)
+    clutter: StrictInt = Field(..., ge=0, le=5)
+    artifacts: ContentGenerateVisualDraftVisionScoreChecksArtifacts
+    forbidden_motif: ContentGenerateVisualDraftVisionScoreChecksForbiddenMotif
+    subject_clash: ContentGenerateVisualDraftVisionScoreChecksSubjectClash
+
+
+class RetryAdvice(RootModel[StrictStr]):
+    root: StrictStr = Field(..., pattern="^\\s*\\S+(?:\\s+\\S+){0,39}\\s*$")
+
+
+class ContentGenerateVisualDraftVisionScore(BaseModel):
+    """
+    V3’s visual checks and score for a draft asset. Semantic rule: When pass is true, checks must report no baked text, clear calm regions and no forbidden motif.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+    checks: ContentGenerateVisualDraftVisionScoreChecks
+    overall: StrictInt = Field(..., ge=0, le=100)
+    pass_: StrictBool = Field(..., alias="pass")
+    retry_advice: RetryAdvice | None
+
+
+class ContentGeneratedAsset(BaseModel):
+    """
+    PROVISIONAL (decision #142): a generated image this result refers to by asset_id. The app registers asset_id -> s3_key before showing the design. asset_id = 'asset_gen_' + the first 20 hex chars of sha256(s3_key).
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+    asset_id: ContentAssetId
+    s3_key: StrictStr = Field(..., min_length=1)
+    seed: StrictInt = Field(..., ge=0)
+    model: StrictStr = Field(..., min_length=1)
+    model_version: StrictStr = Field(..., min_length=1)
+    width: StrictInt = Field(..., ge=1)
+    height: StrictInt = Field(..., ge=1)
 
 
 class ContentHash(RootModel[StrictStr]):
@@ -70,12 +613,169 @@ class ContentId(RootModel[StrictStr]):
     """
 
 
+class Role1(Enum):
+    headline = "headline"
+    subhead = "subhead"
+    cta = "cta"
+    logo = "logo"
+    cutout = "cutout"
+    background = "background"
+    scrim = "scrim"
+    tag = "tag"
+    photo = "photo"
+    graphic = "graphic"
+    disclaimer = "disclaimer"
+
+
+class Type4(Enum):
+    image = "image"
+    text = "text"
+    shape = "shape"
+
+
+class ContentInterpretFeedbackInputRecentDiffItem(BaseModel):
+    """
+    A recent edit to the design, optionally linked to its layer.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+    layer_id: ContentId | None = None
+    summary: StrictStr = Field(..., min_length=1)
+
+
+class Gate(Enum):
+    caption = "caption"
+    canvas = "canvas"
+
+
+class Align(Enum):
+    left = "left"
+    center = "center"
+    right = "right"
+
+
+class ContentInterpretFeedbackPropertyPatchSet(BaseModel):
+    """
+    Editable properties addressed by the patch. Semantic rule: At least one property must be supplied.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+    opacity: float | None = Field(None, ge=0.0, le=1.0)
+    font_size: float | None = Field(None, ge=1.0)
+    colour: ContentHexColour | None = None
+    fill: ContentHexColour | None = None
+    align: Align | None = None
+    x: StrictInt | None = Field(None, ge=0, le=1079)
+    y: StrictInt | None = Field(None, ge=0, le=1349)
+    w: StrictInt | None = Field(None, ge=1, le=1080)
+    h: StrictInt | None = Field(None, ge=1, le=1350)
+
+
+class ContentInterpretFeedbackPropertyPatch(BaseModel):
+    """
+    An allowlisted patch for a design layer; the app decides whether to apply it.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+    layer_id: ContentId
+    set: ContentInterpretFeedbackPropertyPatchSet
+
+
+class Direction(Enum):
+    increase = "increase"
+    decrease = "decrease"
+    set = "set"
+
+
+class Value(RootModel[StrictStr]):
+    root: StrictStr = Field(..., min_length=1)
+
+
+class ContentInterpretFeedbackRoutingChangesItem(BaseModel):
+    """
+    The changes entry used by the interpret feedback operation.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+    attribute: ContentId
+    direction: Direction
+    value: Value | None
+
+
+class Scope(Enum):
+    this_post = "this_post"
+    remember = "remember"
+
+
+class Target(Enum):
+    parameter = "parameter"
+    text_field = "text_field"
+    caption = "caption"
+    background = "background"
+    ambiguous = "ambiguous"
+
+
+class LayerRole(Enum):
+    headline = "headline"
+    subhead = "subhead"
+    cta = "cta"
+    logo = "logo"
+    cutout = "cutout"
+    background = "background"
+    scrim = "scrim"
+
+
+class RuleCandidate(RootModel[StrictStr]):
+    root: StrictStr = Field(..., min_length=1)
+
+
+class Polarity(Enum):
+    prefer = "prefer"
+    avoid = "avoid"
+    fix = "fix"
+
+
+class ContentInterpretFeedbackRouting(BaseModel):
+    """
+    R1’s classification and routing for user feedback. Semantic rule: If confidence is below 0.5, target must be ambiguous and clarifying_question must be a non-empty string. Semantic rule: Remember must be true exactly when scope is remember, and false otherwise.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+    scope: Scope
+    target: Target
+    layer_role: LayerRole | None
+    changes: list[ContentInterpretFeedbackRoutingChangesItem]
+    constraint_text: StrictStr = Field(..., min_length=1)
+    rule_candidate: RuleCandidate | None
+    polarity: Polarity
+    confidence: float = Field(..., ge=0.0, le=1.0)
+    clarifying_question: ClarifyingQuestion | None
+    remember: StrictBool
+
+
 class ContentLanguage(StrEnum):
     """
     Language supported by the content operations.
     """
 
     en = "en"
+
+
+class ContentNeedsInputItem(RootModel[StrictStr]):
+    root: StrictStr = Field(..., min_length=1, title="ContentNeedsInputItem")
+    """
+    A missing field key when known, otherwise a short description of the input needed.
+    """
 
 
 class ContentPlatform(Enum):
@@ -87,8 +787,49 @@ class ContentPlatform(Enum):
     instagram = "instagram"
 
 
-class Hashtag(RootModel[StrictStr]):
-    root: StrictStr = Field(..., min_length=1)
+class FieldRole(Enum):
+    hook = "hook"
+    cta = "cta"
+
+
+class FieldRole1(Enum):
+    headline = "headline"
+    subhead = "subhead"
+    cta = "cta"
+    tag = "tag"
+
+
+class ContentRewriteCaptionFieldLintFindingsItem(BaseModel):
+    """
+    The findings entry used by the rewrite caption field operation.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+    code: ContentId
+    severity: Literal["soft"]
+    message: StrictStr = Field(..., min_length=1)
+
+
+class ContentRewriteCaptionFieldLint(BaseModel):
+    """
+    C4’s lint findings for a rewrite option.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+    option_index: StrictInt = Field(..., ge=1, le=3)
+    pass_: Literal[True] = Field(..., alias="pass")
+    findings: list[ContentRewriteCaptionFieldLintFindingsItem]
+
+
+class ContentWarning(RootModel[StrictStr]):
+    root: StrictStr = Field(..., min_length=1, title="ContentWarning")
+    """
+    A non-empty warning about a content operation or proposal.
+    """
 
 
 class Kpi(RootModel[StrictStr]):
@@ -141,7 +882,7 @@ class ContextSnapshotCta(BaseModel):
     audience: list[ContentId] | None = None
 
 
-class Polarity(Enum):
+class Polarity1(Enum):
     field_ = "+"
     field__1 = "-"
 
@@ -160,11 +901,11 @@ class ContextSnapshotExemplar(BaseModel):
     language: ContentLanguage
     pillar_id: ContentId | None = None
     caption: StrictStr = Field(..., min_length=1)
-    polarity: Polarity
+    polarity: Polarity1
     reason: StrictStr = Field(..., min_length=1)
 
 
-class Type(Enum):
+class Type5(Enum):
     offer = "offer"
     price = "price"
     number = "number"
@@ -571,7 +1312,7 @@ class ContextSnapshotFieldsS6CharactersItem(BaseModel):
     allowed_uses: list[AllowedUs] | None = None
 
 
-class Role(Enum):
+class Role2(Enum):
     primary = "primary"
     secondary = "secondary"
     accent = "accent"
@@ -593,11 +1334,11 @@ class ContextSnapshotFieldsS6ColoursItem(BaseModel):
     """
     Optional: a package may name a colour without a hex value (decision #11 sparse package). A missing hex is reported in missing_context; renderers write the named colour plus its hex when present (decision #32).
     """
-    role: Role
+    role: Role2
     share: float | None = Field(None, ge=0.0, le=100.0)
 
 
-class Role1(Enum):
+class Role3(Enum):
     headline = "headline"
     body = "body"
     mono = "mono"
@@ -616,7 +1357,7 @@ class ContextSnapshotFieldsS6FontsItem(BaseModel):
         extra="forbid",
     )
     family: StrictStr = Field(..., min_length=1)
-    role: Role1
+    role: Role3
     weights: list[Weight] | None = None
     asset_id: ContentAssetId | None = None
     licence: StrictStr | None = Field(None, min_length=1)
@@ -988,10 +1729,6 @@ class Topic(RootModel[StrictStr]):
     root: StrictStr = Field(..., min_length=1)
 
 
-class Format(RootModel[StrictStr]):
-    root: StrictStr = Field(..., min_length=1)
-
-
 class Hook(RootModel[StrictStr]):
     root: StrictStr = Field(..., min_length=1)
 
@@ -1081,7 +1818,7 @@ class ContextSnapshotSegmentVoc(BaseModel):
     phrases: list[ContextSnapshotSegmentVocPhrasesItem]
 
 
-class Type2(Enum):
+class Type7(Enum):
     business_customers = "business_customers"
     individual_customers = "individual_customers"
     talent_or_collaborators = "talent_or_collaborators"
@@ -1140,7 +1877,7 @@ class ContextSnapshotSegment(BaseModel):
     id: ContentId
     name: StrictStr = Field(..., min_length=1)
     priority: StrictInt | None = Field(None, ge=1)
-    type: Type2 | None = None
+    type: Type7 | None = None
     description: StrictStr | None = Field(None, min_length=1)
     demographics: list[Demographic] | None = None
     firmographics: list[Firmographic] | None = None
@@ -1281,7 +2018,7 @@ class DesignImageProps(BaseModel):
     alt: StrictStr | None = Field(None, min_length=1)
 
 
-class Role2(Enum):
+class Role4(Enum):
     background = "background"
     logo = "logo"
     cutout = "cutout"
@@ -1318,13 +2055,13 @@ class DesignLayerProvenance(BaseModel):
     bundle_version: StrictInt = Field(..., ge=1)
 
 
-class Role3(Enum):
+class Role5(Enum):
     background = "background"
     scrim = "scrim"
     graphic = "graphic"
 
 
-class Role4(Enum):
+class Role6(Enum):
     headline = "headline"
     subhead = "subhead"
     cta = "cta"
@@ -1342,12 +2079,6 @@ class DesignShapeProps(BaseModel):
     )
     fill: ContentHexColour
     opacity: float = Field(..., ge=0.0, le=1.0)
-
-
-class Align(Enum):
-    left = "left"
-    center = "center"
-    right = "right"
 
 
 class DesignTextProps(BaseModel):
@@ -1440,6 +2171,12 @@ class OperationType(StrEnum):
     """
 
     system_echo = "system.echo"
+    content_generate_captions = "content.generate_captions"
+    content_rewrite_caption_field = "content.rewrite_caption_field"
+    content_clarify = "content.clarify"
+    content_generate_visual_draft = "content.generate_visual_draft"
+    content_regenerate_background = "content.regenerate_background"
+    content_interpret_feedback = "content.interpret_feedback"
 
 
 class ProvenanceCall(BaseModel):
@@ -1581,6 +2318,459 @@ class Uuid(RootModel[StrictStr]):
     """
 
 
+class ContentClaimUsed(BaseModel):
+    """
+    A span of content backed by a fact in the brand’s fact ledger.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+    fact_id: ContentFactId
+    text_span: StrictStr = Field(..., min_length=1)
+
+
+class ContentClarifyInput(BaseModel):
+    """
+    PROVISIONAL — Ask one focused clarification about the supplied request or design.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+    ambiguity: StrictStr = Field(..., min_length=1)
+    context: ContentClarifyInputContext
+    language: ContentLanguage
+
+
+class ContentClarifyOutput(BaseModel):
+    """
+    PROVISIONAL — C9 question and tappable options; the default must be one of the options. Semantic rule: Default must be one of the options.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+    question: StrictStr = Field(..., min_length=1)
+    options: list[Option] = Field(..., max_length=4, min_length=2)
+    default: StrictStr = Field(..., min_length=1)
+    affects: Affects
+    warnings: list[ContentWarning]
+    needs_input: list[ContentNeedsInputItem]
+    injection_suspected: StrictBool
+    """
+    Whether prompt injection was suspected in untrusted input.
+    """
+
+
+class ContentGenerateCaptionsAngle(BaseModel):
+    """
+    A creative angle the strategist can use for a caption proposal.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+    id: ContentId
+    name: StrictStr = Field(..., min_length=1)
+    hook_style: HookStyle
+    emotional_lever: StrictStr = Field(..., pattern="^[a-z][a-z0-9_]*$")
+    approach: StrictStr = Field(..., pattern="^\\s*\\S+(?:\\s+\\S+){0,29}\\s*$")
+    allowed_fact_ids: list[ContentFactId]
+    must_avoid: list[MustAvoidItem]
+
+
+class ContentGenerateCaptionsAudit(BaseModel):
+    """
+    C6’s audit of the claims in a candidate.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+    candidate: ContentId
+    claims: list[ContentGenerateCaptionsAuditedClaim]
+    pass_: StrictBool = Field(..., alias="pass")
+
+
+class ContentGenerateCaptionsBrief(BaseModel):
+    """
+    The strategist’s resolved brief and allowed creative angles.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+    pillar_id: ContentId
+    pillar_reason: StrictStr = Field(..., pattern="^\\s*\\S+(?:\\s+\\S+){0,19}\\s*$")
+    segment_id: ContentId
+    objective_id: ContentId
+    message_id: ContentId
+    cta_id: ContentId | None
+    central_message: StrictStr = Field(..., min_length=1)
+    angles: list[ContentGenerateCaptionsAngle] = Field(..., max_length=3, min_length=3)
+    avoid_repeating: list[AvoidRepeatingItem]
+    warnings: list[ContentWarning]
+    needs_input: list[ContentNeedsInputItem]
+
+
+class ContentGenerateCaptionsCandidate(BaseModel):
+    """
+    A proposed caption with supporting claims and assumptions.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+    angle_id: ContentId
+    title: StrictStr = Field(..., min_length=1)
+    hook: StrictStr = Field(..., min_length=1)
+    caption: StrictStr = Field(..., min_length=1)
+    cta: Cta | None
+    cta_id: ContentId | None
+    hashtags: list[Hashtag]
+    claims_used: list[ContentClaimUsed]
+    assumptions: list[Assumption]
+    language: ContentLanguage
+    char_count: StrictInt = Field(..., ge=1)
+
+
+class ContentGenerateCaptionsClarifyingIntent(BaseModel):
+    """
+    C0’s resolved or ambiguous interpretation of a caption request.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+    platform: ContentPlatform | None
+    format: Format | None
+    language: ContentLanguage
+    unsupported_language_detected: Literal[False]
+    segment_id: ContentId | None
+    pillar_id: ContentId | None
+    campaign_id: ContentId | None
+    objective_id: ContentId | None
+    cta_id: ContentId | None
+    topic: StrictStr = Field(..., min_length=1)
+    explicit_facts_mentioned: list[ExplicitFactsMentionedItem]
+    constraints_in_request: list[ConstraintsInRequestItem]
+    tone_overrides: list[ToneOverride]
+    requested_claims: list[ContentGenerateCaptionsIntentRequestedClaimsItem]
+    ambiguities: list[ContentGenerateCaptionsIntentAmbiguitiesItem]
+    clarifying_question: StrictStr = Field(..., min_length=1)
+    assumptions: list[Assumption]
+
+
+class ContentGenerateCaptionsEvidenceSelectionRejectedItem(BaseModel):
+    """
+    The rejected entry used by the generate captions operation.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+    id: ContentId
+    reason: StrictStr = Field(..., min_length=1)
+
+
+class ContentGenerateCaptionsEvidenceSelectionSelectedItem(BaseModel):
+    """
+    The selected entry used by the generate captions operation.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+    id: ContentId
+    role: Role
+    reason: StrictStr = Field(..., pattern="^\\s*\\S+(?:\\s+\\S+){0,14}\\s*$")
+
+
+class ContentGenerateCaptionsEvidenceSelection(BaseModel):
+    """
+    The selected and rejected evidence and any gaps found for the caption.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+    selected: list[ContentGenerateCaptionsEvidenceSelectionSelectedItem] = Field(
+        ..., max_length=6, min_length=0
+    )
+    rejected: list[ContentGenerateCaptionsEvidenceSelectionRejectedItem]
+    gap: Gap | None
+
+
+class ContentGenerateCaptionsInputBrief(BaseModel):
+    """
+    The structured brief supplied by the app for caption generation.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+    platform: ContentPlatform
+    format: StrictStr | None = Field(None, min_length=1)
+    segment_id: ContentId | None
+    pillar_id: ContentId | None
+    campaign_id: ContentId | None = None
+    objective_id: ContentId | None
+    cta_id: ContentId | None = None
+
+
+class ContentGenerateCaptionsIntent(BaseModel):
+    """
+    C0’s resolved or ambiguous interpretation of a caption request.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+    platform: ContentPlatform | None
+    format: Format | None
+    language: ContentLanguage
+    unsupported_language_detected: StrictBool
+    segment_id: ContentId | None
+    pillar_id: ContentId | None
+    campaign_id: ContentId | None
+    objective_id: ContentId | None
+    cta_id: ContentId | None
+    topic: StrictStr = Field(..., min_length=1)
+    explicit_facts_mentioned: list[ExplicitFactsMentionedItem]
+    constraints_in_request: list[ConstraintsInRequestItem]
+    tone_overrides: list[ToneOverride]
+    requested_claims: list[ContentGenerateCaptionsIntentRequestedClaimsItem]
+    ambiguities: list[ContentGenerateCaptionsIntentAmbiguitiesItem]
+    clarifying_question: ClarifyingQuestion | None
+    assumptions: list[Assumption]
+
+
+class ContentGenerateCaptionsOutputClarifyingQuestion(BaseModel):
+    """
+    Caption generation paused to ask the user a clarifying question.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+    intent: ContentGenerateCaptionsClarifyingIntent
+    warnings: list[ContentWarning]
+    needs_input: list[ContentNeedsInputItem]
+    injection_suspected: StrictBool
+    """
+    Whether prompt injection was suspected in untrusted input.
+    """
+
+
+class ContentGenerateCaptionsOutputNeedsInput(BaseModel):
+    """
+    Missing brand package fields reported before any caption proposal is produced. A failed operation uses the envelope error and reports these keys in details.needs_input.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+    warnings: list[ContentWarning]
+    needs_input: list[ContentNeedsInputItem] = Field(..., min_length=1)
+    injection_suspected: StrictBool
+    """
+    Whether prompt injection was suspected in untrusted input.
+    """
+
+
+class ContentGenerateCaptionsPassingAudit(BaseModel):
+    """
+    The final audit of a displayed candidate: all claims must be supported or permitted as beliefs.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+    candidate: ContentId
+    claims: list[ContentGenerateCaptionsPassingClaim]
+    pass_: Literal[True] = Field(..., alias="pass")
+
+
+class ContentGenerateCaptionsPassingVoiceScore(BaseModel):
+    """
+    C5’s brand-voice scores for a displayed caption candidate, with no hard failures.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+    candidate: ContentId
+    dimensions: ContentGenerateCaptionsVoiceScoreDimensions
+    overall: StrictInt = Field(..., ge=0, le=100)
+    hard_fail: list[HardFailItem] = Field(..., max_length=0)
+    fix: list[FixItem] = Field(..., max_length=3, min_length=0)
+
+
+class ContentGenerateCaptionsProposalIntent(BaseModel):
+    """
+    C0’s resolved or ambiguous interpretation of a caption request.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+    platform: ContentPlatform | None
+    format: Format | None
+    language: ContentLanguage
+    unsupported_language_detected: Literal[False]
+    segment_id: ContentId | None
+    pillar_id: ContentId | None
+    campaign_id: ContentId | None
+    objective_id: ContentId | None
+    cta_id: ContentId | None
+    topic: StrictStr = Field(..., min_length=1)
+    explicit_facts_mentioned: list[ExplicitFactsMentionedItem]
+    constraints_in_request: list[ConstraintsInRequestItem]
+    tone_overrides: list[ToneOverride]
+    requested_claims: list[ContentGenerateCaptionsIntentRequestedClaimsItem]
+    ambiguities: list[ContentGenerateCaptionsIntentAmbiguitiesItem]
+    clarifying_question: None
+    assumptions: list[Assumption]
+
+
+class ContentGenerateCaptionsVoiceScore(BaseModel):
+    """
+    C5’s brand-voice scores, hard failures and suggested fixes for a caption.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+    candidate: ContentId
+    dimensions: ContentGenerateCaptionsVoiceScoreDimensions
+    overall: StrictInt = Field(..., ge=0, le=100)
+    hard_fail: list[HardFailItem]
+    fix: list[FixItem] = Field(..., max_length=3, min_length=0)
+
+
+class ContentGenerateVisualDraftInputApprovedCaption(BaseModel):
+    """
+    The exact approved caption and its cited claims.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+    post_id: ContentId
+    caption: StrictStr = Field(..., min_length=1)
+    claims_used: list[ContentClaimUsed]
+
+
+class ContentGenerateVisualDraftOutputVisionScoresItem(BaseModel):
+    """
+    A visual quality score linked to the asset that was assessed.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+    asset_id: ContentAssetId
+    score: ContentGenerateVisualDraftVisionScore
+
+
+class ContentGenerateVisualDraftPosterCopySlots(BaseModel):
+    """
+    Editable text slots of the proposed poster copy; unused slots are null.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+    headline: ContentGenerateVisualDraftPosterSlot | None
+    subhead: ContentGenerateVisualDraftPosterSlot | None
+    cta: ContentGenerateVisualDraftPosterSlot | None
+    tag: ContentGenerateVisualDraftPosterSlot | None
+
+
+class ContentGenerateVisualDraftPosterCopy(BaseModel):
+    """
+    V0’s proposed copy for the editable text slots of a visual draft.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+    slots: ContentGenerateVisualDraftPosterCopySlots
+    total_words: StrictInt = Field(..., ge=0)
+    meaning_risk: MeaningRisk
+    notes: StrictStr
+
+
+class ContentInterpretFeedbackInputDesignSummaryItem(BaseModel):
+    """
+    A layer from the pinned design provided to the feedback interpreter.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+    layer_id: ContentId
+    role: Role1
+    type: Type4
+    bbox: DesignBbox | None = None
+    props: DesignImageProps | DesignTextProps | DesignShapeProps
+
+
+class ContentInterpretFeedbackOutput(BaseModel):
+    """
+    PROVISIONAL — R1 routing and an allowlisted property patch for the app to apply; no design mutation. Semantic rule: The property_patch must be non-null if routing.target is parameter; for any other target it must be null.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+    routing: ContentInterpretFeedbackRouting
+    property_patch: ContentInterpretFeedbackPropertyPatch | None
+    warnings: list[ContentWarning]
+    needs_input: list[ContentNeedsInputItem]
+    injection_suspected: StrictBool
+    """
+    Whether prompt injection was suspected in untrusted input.
+    """
+
+
+class ContentRewriteCaptionFieldOption(BaseModel):
+    """
+    A proposed replacement for the caption field or poster text layer.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+    text: StrictStr = Field(..., min_length=1)
+    claims_used: list[ContentClaimUsed]
+    why: StrictStr = Field(..., pattern="^\\s*\\S+(?:\\s+\\S+){0,11}\\s*$")
+
+
+class ContentRewriteCaptionFieldOutput(BaseModel):
+    """
+    PROVISIONAL — Three C8 options with C4 lint and C6 audit per option. Semantic rule: The three lint entries must have option_index values 1, 2 and 3 in that order. The three audit entries must have candidate values "1", "2" and "3" in that order.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+    options: list[ContentRewriteCaptionFieldOption] = Field(
+        ..., max_length=3, min_length=3
+    )
+    warnings: list[ContentWarning]
+    lint: list[ContentRewriteCaptionFieldLint] = Field(..., max_length=3, min_length=3)
+    audits: list[ContentGenerateCaptionsPassingAudit] = Field(
+        ..., max_length=3, min_length=3
+    )
+    needs_input: list[ContentNeedsInputItem]
+    injection_suspected: StrictBool
+    """
+    Whether prompt injection was suspected in untrusted input.
+    """
+
+
 class ContextSnapshotFactConditional(BaseModel):
     """
     An eligible, confirmed fact from the snapshot’s fact ledger.
@@ -1591,7 +2781,7 @@ class ContextSnapshotFactConditional(BaseModel):
     )
     fact_id: ContentFactId
     statement: StrictStr = Field(..., min_length=1)
-    type: Type
+    type: Type5
     source: Literal["user_statement"] | ContextSnapshotSourceLocator
     status: Literal["confirmed"]
     public_use: Literal["conditional"]
@@ -1612,7 +2802,7 @@ class ContextSnapshotFactPublic(BaseModel):
     )
     fact_id: ContentFactId
     statement: StrictStr = Field(..., min_length=1)
-    type: Type
+    type: Type5
     source: Literal["user_statement"] | ContextSnapshotSourceLocator
     status: Literal["confirmed"]
     public_use: Literal["yes"]
@@ -1990,7 +3180,7 @@ class DesignLayerImage(BaseModel):
     )
     id: ContentId
     type: Literal["image"]
-    role: Role2
+    role: Role4
     bbox: DesignBbox
     props: DesignImageProps
     last_changed_by: LastChangedBy
@@ -2007,7 +3197,7 @@ class DesignLayerShape(BaseModel):
     )
     id: ContentId
     type: Literal["shape"]
-    role: Role3
+    role: Role5
     bbox: DesignBbox
     props: DesignShapeProps
     last_changed_by: LastChangedBy
@@ -2024,7 +3214,7 @@ class DesignLayerText(BaseModel):
     )
     id: ContentId
     type: Literal["text"]
-    role: Role4
+    role: Role6
     bbox: DesignBbox
     props: DesignTextProps
     last_changed_by: LastChangedBy
@@ -2173,6 +3363,188 @@ class RevisionRef(BaseModel):
     """
 
 
+class ContentGenerateCaptionsInputOpen(BaseModel):
+    """
+    PROVISIONAL — Start an English caption operation from a pinned structured brief or open request. Semantic rule: The request’s depends_on must contain package_version and brief_revision entries. Semantic rule: The embedded snapshot’s brand_id and snapshot_id must match the request envelope.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+    user_request: StrictStr = Field(..., min_length=1)
+    language: ContentLanguage
+    revision_instructions: StrictStr | None = Field(None, min_length=1)
+    previous_candidates: list[ContentGenerateCaptionsCandidate] | None = Field(
+        None, max_length=3, min_length=1
+    )
+    snapshot: ContextSnapshot
+
+
+class ContentGenerateCaptionsInputStructured(BaseModel):
+    """
+    PROVISIONAL — Start an English caption operation from a pinned structured brief or open request. Semantic rule: The request’s depends_on must contain package_version and brief_revision entries. Semantic rule: The embedded snapshot’s brand_id and snapshot_id must match the request envelope.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+    brief: ContentGenerateCaptionsInputBrief
+    language: ContentLanguage
+    revision_instructions: StrictStr | None = Field(None, min_length=1)
+    previous_candidates: list[ContentGenerateCaptionsCandidate] | None = Field(
+        None, max_length=3, min_length=1
+    )
+    snapshot: ContextSnapshot
+
+
+class ContentGenerateCaptionsInput(
+    RootModel[ContentGenerateCaptionsInputStructured | ContentGenerateCaptionsInputOpen]
+):
+    root: ContentGenerateCaptionsInputStructured | ContentGenerateCaptionsInputOpen = (
+        Field(..., title="ContentGenerateCaptionsInput")
+    )
+    """
+    PROVISIONAL — Start an English caption operation from a pinned structured brief or open request. Semantic rule: The request’s depends_on must contain package_version and brief_revision entries. Semantic rule: The embedded snapshot’s brand_id and snapshot_id must match the request envelope.
+    """
+
+
+class ContentGenerateCaptionsOutputProposals(BaseModel):
+    """
+    Caption proposals, ranking and supporting audit information.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+    intent: ContentGenerateCaptionsProposalIntent
+    brief: ContentGenerateCaptionsBrief
+    evidence_selection: ContentGenerateCaptionsEvidenceSelection
+    candidates: list[ContentGenerateCaptionsCandidate] = Field(
+        ..., max_length=3, min_length=2
+    )
+    scores: list[ContentGenerateCaptionsPassingVoiceScore] = Field(
+        ..., max_length=3, min_length=2
+    )
+    audits: list[ContentGenerateCaptionsPassingAudit] = Field(
+        ..., max_length=3, min_length=2
+    )
+    rank: list[ContentId] = Field(..., max_length=3, min_length=2)
+    recommended: ContentId
+    prior_audits: list[ContentGenerateCaptionsAudit] | None = Field(None, min_length=1)
+    warnings: list[ContentWarning]
+    needs_input: list[ContentNeedsInputItem]
+    injection_suspected: StrictBool
+    """
+    Whether prompt injection was suspected in untrusted input.
+    """
+
+
+class ContentGenerateCaptionsOutput(
+    RootModel[
+        ContentGenerateCaptionsOutputProposals
+        | ContentGenerateCaptionsOutputClarifyingQuestion
+        | ContentGenerateCaptionsOutputNeedsInput
+    ]
+):
+    root: (
+        ContentGenerateCaptionsOutputProposals
+        | ContentGenerateCaptionsOutputClarifyingQuestion
+        | ContentGenerateCaptionsOutputNeedsInput
+    ) = Field(..., title="ContentGenerateCaptionsOutput")
+    """
+    PROVISIONAL — C0 clarification or C1–C7 caption proposals. C6 prior audits may explain a removed claim; displayed candidates must pass their final audit. Semantic rule: When exactly two candidates are returned, warnings must be non-empty.
+    """
+
+
+class ContentGenerateVisualDraftInput(BaseModel):
+    """
+    PROVISIONAL — Generate a design proposal from an exact approved caption revision, pinned brief context, and eligible asset IDs. Semantic rule: The request’s depends_on must contain package_version, brief_revision and caption_revision entries. Semantic rule: The embedded snapshot’s brand_id and snapshot_id must match the request envelope.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+    approved_caption: ContentGenerateVisualDraftInputApprovedCaption
+    brief: ContentGenerateCaptionsBrief
+    campaign_id: ContentId | None
+    """
+    Selected campaign in the pinned snapshot, or null when no campaign was selected.
+    """
+    template_preference: ContentId | None
+    background_mode: BackgroundMode
+    selected_asset_ids: list[ContentAssetId]
+    language: ContentLanguage
+    snapshot: ContextSnapshot
+
+
+class ContentInterpretFeedbackInput(BaseModel):
+    """
+    PROVISIONAL — Interpret a comment against a pinned caption or design, without applying edits. Semantic rule: The request’s depends_on must contain a caption_revision entry and, when gate is canvas, a design_revision entry. Semantic rule: The embedded snapshot’s brand_id and snapshot_id must match the request envelope.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+    comment: StrictStr = Field(..., min_length=1)
+    gate: Gate
+    remember_ticked: StrictBool
+    design_summary: list[ContentInterpretFeedbackInputDesignSummaryItem]
+    recent_diff: list[ContentInterpretFeedbackInputRecentDiffItem]
+    caption: StrictStr = Field(..., min_length=1)
+    language: ContentLanguage
+    snapshot: ContextSnapshot
+
+
+class ContentRewriteCaptionFieldInputCaption(BaseModel):
+    """
+    PROVISIONAL — Rewrite one caption field or one poster text layer, with exact revision pins. Semantic rule: The request’s depends_on must contain package_version and caption_revision entries; it must contain a design_revision entry for a layer target and must not contain one for a caption target. Semantic rule: The embedded snapshot’s brand_id and snapshot_id must match the request envelope.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+    target_kind: Literal["caption"]
+    field_role: FieldRole
+    current_text: StrictStr = Field(..., min_length=1)
+    max_chars: StrictInt = Field(..., ge=1)
+    comment: StrictStr = Field(..., min_length=1)
+    caption: StrictStr = Field(..., min_length=1)
+    language: ContentLanguage
+    snapshot: ContextSnapshot
+
+
+class ContentRewriteCaptionFieldInputLayer(BaseModel):
+    """
+    PROVISIONAL — Rewrite one caption field or one poster text layer, with exact revision pins. Semantic rule: The request’s depends_on must contain package_version and caption_revision entries; it must contain a design_revision entry for a layer target and must not contain one for a caption target. Semantic rule: The embedded snapshot’s brand_id and snapshot_id must match the request envelope.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+    target_kind: Literal["layer"]
+    field_role: FieldRole1
+    layer_id: ContentId
+    current_text: StrictStr = Field(..., min_length=1)
+    max_chars: StrictInt = Field(..., ge=1)
+    comment: StrictStr = Field(..., min_length=1)
+    caption: StrictStr = Field(..., min_length=1)
+    language: ContentLanguage
+    snapshot: ContextSnapshot
+
+
+class ContentRewriteCaptionFieldInput(
+    RootModel[
+        ContentRewriteCaptionFieldInputCaption | ContentRewriteCaptionFieldInputLayer
+    ]
+):
+    root: (
+        ContentRewriteCaptionFieldInputCaption | ContentRewriteCaptionFieldInputLayer
+    ) = Field(..., title="ContentRewriteCaptionFieldInput")
+    """
+    PROVISIONAL — Rewrite one caption field or one poster text layer, with exact revision pins. Semantic rule: The request’s depends_on must contain package_version and caption_revision entries; it must contain a design_revision entry for a layer target and must not contain one for a caption target. Semantic rule: The embedded snapshot’s brand_id and snapshot_id must match the request envelope.
+    """
+
+
 class DesignDocument(BaseModel):
     """
     PROVISIONAL — Editable 1080 × 1350 draft from diagram 03; layers run back to front and use asset IDs, not URLs. It mirrors the app’s design format; the app team owns its final shape. Semantic rule: There must be exactly one background layer, and it must be the first layer.
@@ -2226,4 +3598,60 @@ class OperationRequest(BaseModel):
     input: dict[str, Any]
     """
     The operation's input. Validated against the input schema for operation_type.
+    """
+
+
+class ContentGenerateVisualDraftOutput(BaseModel):
+    """
+    PROVISIONAL — V0 poster copy, V1 rationale, design proposal, V3 scores and V4 alt text. Full V1 and V2 shapes are internal references only. Semantic rule: When background_fallback_used is true, warnings must be non-empty.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+    poster_copy: ContentGenerateVisualDraftPosterCopy
+    rationale: StrictStr = Field(..., pattern="^\\s*\\S+(?:\\s+\\S+){0,39}\\s*$")
+    design_document: DesignDocument
+    vision_scores: list[ContentGenerateVisualDraftOutputVisionScoresItem]
+    alt_text: StrictStr = Field(..., max_length=125, min_length=1)
+    background_fallback_used: StrictBool
+    generated_assets: list[ContentGeneratedAsset]
+    warnings: list[ContentWarning]
+    needs_input: list[ContentNeedsInputItem]
+    injection_suspected: StrictBool
+    """
+    Whether prompt injection was suspected in untrusted input.
+    """
+
+
+class ContentRegenerateBackgroundInput(BaseModel):
+    """
+    PROVISIONAL — Regenerate the background of a pinned design, using its approved caption revision and snapshot. Semantic rule: The request’s depends_on must contain package_version, caption_revision and design_revision entries. Semantic rule: The embedded snapshot’s brand_id and snapshot_id must match the request envelope.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+    design_document: DesignDocument
+    constraint_text: StrictStr = Field(..., min_length=1)
+    language: ContentLanguage
+    snapshot: ContextSnapshot
+
+
+class ContentRegenerateBackgroundOutput(BaseModel):
+    """
+    PROVISIONAL — Only the background layer may differ from the input design; cross-document comparison is an app-side check. Semantic rule: When background_fallback_used is true, warnings must be non-empty.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+    design_document: DesignDocument
+    background_fallback_used: StrictBool
+    generated_assets: list[ContentGeneratedAsset]
+    warnings: list[ContentWarning]
+    needs_input: list[ContentNeedsInputItem]
+    injection_suspected: StrictBool
+    """
+    Whether prompt injection was suspected in untrusted input.
     """
