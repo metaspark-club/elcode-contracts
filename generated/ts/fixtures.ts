@@ -9,6 +9,186 @@ export interface FixtureSet {
 }
 
 export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
+  "api-error": {
+    "valid": {
+      "dependencies-unavailable": {
+        "error": {
+          "code": "DEPENDENCIES_UNAVAILABLE",
+          "message": "Dependencies are unavailable",
+          "request_id": "ready-123",
+          "details": {
+            "status": "not_ready",
+            "dependencies": {
+              "postgres": "up",
+              "redis": "down",
+              "s3": "up"
+            }
+          }
+        }
+      },
+      "example": {
+        "error": {
+          "code": "NOT_FOUND",
+          "message": "Operation not found",
+          "request_id": "operation-missing"
+        }
+      }
+    },
+    "invalid": {
+      "details-on-other-code": {
+        "error": {
+          "code": "NOT_FOUND",
+          "message": "Operation not found",
+          "request_id": "missing-123",
+          "details": {
+            "status": "not_ready",
+            "dependencies": {
+              "postgres": "up",
+              "redis": "down",
+              "s3": "up"
+            }
+          }
+        }
+      },
+      "example": {
+        "error": {
+          "code": "NOT_FOUND",
+          "message": "Operation not found",
+          "requestId": "operation-missing"
+        }
+      },
+      "invalid-request-id": {
+        "error": {
+          "code": "BAD_REQUEST",
+          "message": "Invalid operation input",
+          "request_id": "contains spaces"
+        }
+      },
+      "lowercase-code": {
+        "error": {
+          "code": "not_found",
+          "message": "Operation not found",
+          "request_id": "missing-123"
+        }
+      }
+    }
+  },
+  "api-health-live": {
+    "valid": {
+      "example": {
+        "status": "ok"
+      }
+    },
+    "invalid": {
+      "example": {
+        "status": "down"
+      }
+    }
+  },
+  "api-health-ready": {
+    "valid": {
+      "example": {
+        "status": "not_ready",
+        "dependencies": {
+          "postgres": "up",
+          "redis": "down",
+          "s3": "up"
+        }
+      }
+    },
+    "invalid": {
+      "example": {
+        "status": "not_ready",
+        "dependencies": {
+          "postgres": "up",
+          "redis": "missing",
+          "s3": "up"
+        }
+      }
+    }
+  },
+  "api-operation": {
+    "valid": {
+      "example": {
+        "id": "019a8f00-0000-7000-8000-000000000002",
+        "type": "system.echo",
+        "state": "running",
+        "failure": null,
+        "proposal": null,
+        "created_at": "2026-11-20T00:00:00.000Z",
+        "updated_at": "2026-11-20T00:00:00.000Z",
+        "finished_at": null
+      },
+      "failed": {
+        "id": "019a8f00-0000-7000-8000-000000000002",
+        "type": "system.echo",
+        "state": "failed",
+        "failure": {
+          "code": "timeout",
+          "reason": "The AI service did not finish in time."
+        },
+        "proposal": null,
+        "created_at": "2026-11-20T00:00:00.000Z",
+        "updated_at": "2026-11-20T00:00:00.000Z",
+        "finished_at": "2026-11-20T00:00:01.000Z"
+      },
+      "succeeded": {
+        "id": "019a8f00-0000-7000-8000-000000000002",
+        "type": "system.echo",
+        "state": "succeeded",
+        "failure": null,
+        "proposal": {
+          "id": "019a8f00-0000-7000-8000-000000000002",
+          "state": "available",
+          "output": {
+            "message": "hello"
+          },
+          "provenance": {
+            "prompt_version": null,
+            "model": "mock-ai",
+            "pipeline_version": "1"
+          }
+        },
+        "created_at": "2026-11-20T00:00:00.000Z",
+        "updated_at": "2026-11-20T00:00:00.000Z",
+        "finished_at": "2026-11-20T00:00:01.000Z"
+      }
+    },
+    "invalid": {
+      "example": {
+        "id": "019a8f00-0000-7000-8000-000000000002",
+        "type": "system.echo",
+        "state": "pending",
+        "failure": null,
+        "proposal": null,
+        "created_at": "2026-11-20T00:00:00.000Z",
+        "updated_at": "2026-11-20T00:00:00.000Z",
+        "finished_at": null
+      },
+      "invalid-timestamp": {
+        "id": "019a8f00-0000-7000-8000-000000000002",
+        "type": "system.echo",
+        "state": "running",
+        "failure": null,
+        "proposal": null,
+        "created_at": "not-a-date",
+        "updated_at": "2026-11-20T00:00:00.000Z",
+        "finished_at": null
+      }
+    }
+  },
+  "api-operation-created": {
+    "valid": {
+      "example": {
+        "operation_id": "019a8f00-0000-7000-8000-000000000002"
+      }
+    },
+    "invalid": {
+      "example": {
+        "operation_id": "bad"
+      }
+    }
+  },
   "error": {
     "valid": {
       "unavailable": {

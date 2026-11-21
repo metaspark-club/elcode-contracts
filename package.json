@@ -1,6 +1,6 @@
 {
   "name": "@elcode-org/contracts",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Shared contracts for ELCODE Marketing Intelligence: JSON Schemas, fixtures, generated TypeScript types and a validate() helper.",
   "license": "UNLICENSED",
   "private": false,
@@ -23,19 +23,21 @@
     },
     "./schemas/*": "./schemas/*",
     "./fixtures/*": "./fixtures/*",
-    "./package.json": "./package.json"
+    "./package.json": "./package.json",
+    "./openapi/*": "./openapi/*"
   },
   "files": [
     "dist",
     "schemas",
-    "fixtures"
+    "fixtures",
+    "openapi"
   ],
   "scripts": {
     "generate": "node scripts/generate.ts",
     "schemas:lock": "node scripts/lock-schemas.ts",
     "py:setup": "node scripts/setup-python.ts",
     "py:test": "node scripts/test-python.ts",
-    "lint": "eslint . && prettier --check .",
+    "lint": "eslint . && prettier --check . && node scripts/lint-openapi.ts",
     "format": "prettier --write .",
     "typecheck": "tsc --noEmit",
     "test": "node --test \"test/**/*.test.ts\"",
@@ -46,6 +48,7 @@
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",
+    "@redocly/cli": "2.76.0",
     "@types/node": "24.19.2",
     "eslint": "10.15.0",
     "json-schema-to-typescript": "16.0.0",

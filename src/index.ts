@@ -1,5 +1,6 @@
 // Public entry point of @elcode-org/contracts.
 import { Ajv2020, type ValidateFunction } from 'ajv/dist/2020.js';
+import { isDateTime } from './date-time.ts';
 
 import { operationSchemas } from '../generated/ts/operations.ts';
 import { schemaNames, schemas, type SchemaName } from '../generated/ts/schemas.ts';
@@ -21,6 +22,7 @@ export type ValidationResult = { valid: true } | { valid: false; errors: Validat
 
 // allErrors stays off: the data is often untrusted (AI responses), so stop at the first problem.
 const ajv = new Ajv2020({ strict: true });
+ajv.addFormat('date-time', isDateTime);
 ajv.addVocabulary(['x-schema-version']);
 for (const name of schemaNames) ajv.addSchema({ ...schemas[name] }, `${name}.json`);
 

@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.2.0 - 2026-11-21
+
+### Added
+
+- Generated OpenAPI description of the public HTTP API, shipped in the package.
+- Public `api-*` response schemas, fixtures, and generated TypeScript and Python models.
+- Redocly recommended OpenAPI lint, including relative schema reference resolution.
+
+### Changed
+
+- None to existing schemas.
+
 ## 0.1.0 - 2026-11-19
 
 ### Added

@@ -8,6 +8,7 @@ Plans, decisions and task state live in the planning repository, [`ELCODE-org/el
 
 | Path                                                     | What                                                                                       |
 | -------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
+| `openapi/`                                               | Generated public HTTP API description, with relative references to `schemas/`              |
 | `schemas/`                                               | The JSON Schemas. One file per shape; files refer to each other by file name               |
 | `fixtures/<schema>/valid/`, `fixtures/<schema>/invalid/` | Example payloads for every schema, used by the tests here and by consumers' contract tests |
 | `generated/ts/`                                          | TypeScript types, the schemas and fixtures as modules, the operation registry. Generated   |
@@ -19,11 +20,15 @@ Plans, decisions and task state live in the planning repository, [`ELCODE-org/el
 
 | Name                                                        | Used for                                                                                                                                |
 | ----------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
+| `api-operation-created`                                     | Public API create-operation response (202)                                                                                              |
+| `api-operation`                                             | Public API read and cancel responses, including failures and proposals                                                                  |
+| `api-error`                                                 | Public API error envelope with upper-case codes and `request_id`; readiness details only for `DEPENDENCIES_UNAVAILABLE`                 |
+| `api-health-live`, `api-health-ready`                       | Public API liveness and dependency readiness reports                                                                                    |
 | `operation-request`                                         | Body of `POST /v1/operations` (API worker → AI service)                                                                                 |
 | `operation-submission`                                      | Response to `POST /v1/operations`                                                                                                       |
 | `operation-status`                                          | Response to `GET /v1/operations/{id}` and `POST /v1/operations/{id}/cancel`: `operation-status-not-failed` or `operation-status-failed` |
 | `operation-result`                                          | Response to `GET /v1/operations/{id}/result`                                                                                            |
-| `error`                                                     | The one error format                                                                                                                    |
+| `error`                                                     | AI-service error format                                                                                                                 |
 | `provenance`                                                | Prompt, model and pipeline versions behind a result                                                                                     |
 | `operation-type`, `operation-state`, `revision-ref`, `uuid` | Shared building blocks                                                                                                                  |
 | `system-echo-input`, `system-echo-output`                   | `system.echo`, a harmless test operation that checks the whole pipeline                                                                 |
@@ -63,7 +68,7 @@ input_model, output_model = OPERATION_MODELS[request.operation_type.value]
 - **Names:** fields and enum values are `snake_case`.
 - **Service authentication (D-15):** every call between the API and the AI service carries the shared secret for its environment in the `X-Service-Secret` header, over HTTPS. A missing or wrong secret gets `401` with an `error` body whose code is `unauthorized`.
 - **Idempotency:** `request_id` is the idempotency key. Sending the same `request_id` with the same `input_hash` returns the existing operation (`created: false`). The same `request_id` with a different `input_hash` is rejected with `409` and the code `request_conflict`.
-- **Errors:** every error body follows `error`. Known codes:
+- **AI-service errors:** AI-service error bodies follow `error`. Public HTTP API errors follow `api-error` instead, with upper-case codes and `request_id`. Known AI-service codes:
 
   | Code               | Meaning                                           | Retryable |
   | ------------------ | ------------------------------------------------- | --------- |
@@ -80,6 +85,12 @@ input_model, output_model = OPERATION_MODELS[request.operation_type.value]
 
 - **Semantic rules** that a schema can't express are written in the schema's `description` and checked by the API, for example: `system.echo` output must repeat the input message.
 
+## Public API description
+
+`openapi/elcode-api.openapi.json` is generated by `elcode-api`, never edited by hand. It describes the HTTP API the web app calls; the web app generates its client from this description (D-03). Response bodies reference the JSON Schemas in `schemas/` rather than duplicating them. The `api-*` response schemas have no AI-envelope `schema_version` field.
+
+To update it, run `pnpm openapi:generate ../elcode-contracts/openapi/elcode-api.openapi.json` in the API checkout and commit the output as written (the file is excluded from Prettier). Open a contracts PR with the schemas, fixtures and regenerated models, release the new contracts version, then install that exact version in the API. API drift tests use the installed package. `pnpm lint` runs Redocly with telemetry and update notices disabled, using the same settings locally and in CI.
+
 ## Changing a contract
 
 Follow "Contract changes across repositories" in the planning repo's `.agents/workflow.md`. In this repository:
@@ -94,17 +105,17 @@ Follow "Contract changes across repositories" in the planning repo's `.agents/wo
 
 Needs Node 24 LTS, pnpm and Python 3.12 (`uv` is used when installed).
 
-| Command             | What it does                                                                   |
-| ------------------- | ------------------------------------------------------------------------------ |
-| `pnpm install`      | Install Node dependencies                                                      |
-| `pnpm py:setup`     | Create `.venv` with Python 3.12 and the pinned generator and test tools        |
-| `pnpm generate`     | Regenerate `generated/ts` and `generated/python` from the schemas and fixtures |
-| `pnpm schemas:lock` | Record the hash of new schema versions                                         |
-| `pnpm lint`         | ESLint and Prettier                                                            |
-| `pnpm typecheck`    | Type-check                                                                     |
-| `pnpm test`         | TypeScript tests: fixtures, schema rules, version lock, `validate()`           |
-| `pnpm py:test`      | Install the Python package into `.venv`, then run the Python tests             |
-| `pnpm build`        | Build the package into `dist/`                                                 |
+| Command             | What it does                                                                         |
+| ------------------- | ------------------------------------------------------------------------------------ |
+| `pnpm install`      | Install Node dependencies                                                            |
+| `pnpm py:setup`     | Create `.venv` with Python 3.12 and the pinned generator and test tools              |
+| `pnpm generate`     | Regenerate `generated/ts` and `generated/python` from the schemas and fixtures       |
+| `pnpm schemas:lock` | Record the hash of new schema versions                                               |
+| `pnpm lint`         | ESLint, Prettier and Redocly recommended OpenAPI lint (relative references resolved) |
+| `pnpm typecheck`    | Type-check                                                                           |
+| `pnpm test`         | TypeScript tests: fixtures, schema rules, version lock, `validate()`                 |
+| `pnpm py:test`      | Install the Python package into `.venv`, then run the Python tests                   |
+| `pnpm build`        | Build the package into `dist/`                                                       |
 
 ## Versioning
 
