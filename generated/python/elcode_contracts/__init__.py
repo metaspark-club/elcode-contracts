@@ -302,7 +302,7 @@ from .models import (
     ContentRegenerateBackgroundOutput,
 )
 
-__version__ = "0.1.0"
+__version__ = "0.2.0"
 
 #: Model per schema name (the schema's file name without .json).
 SCHEMA_MODELS: dict[str, Any] = {
