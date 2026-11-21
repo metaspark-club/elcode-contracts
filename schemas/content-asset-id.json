@@ -1,0 +1,9 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "content-asset-id.json",
+  "x-schema-version": 1,
+  "title": "ContentAssetId",
+  "description": "Opaque asset registry ID; URLs are not asset IDs.",
+  "type": "string",
+  "pattern": "^asset_[a-z0-9_]+$"
+}

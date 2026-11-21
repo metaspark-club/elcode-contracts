@@ -1,4 +1,262 @@
 {
+  "content-asset-id": {
+    "1": "sha256:241463477f0349aa089d552924b1e6f6bc026144d786a8b2f4b8772cf6dcc378"
+  },
+  "content-date": {
+    "1": "sha256:7af739c2c595b00c0a248178ac04a06c635ebf0c1a6e071071a007a734bc7eba"
+  },
+  "content-fact-id": {
+    "1": "sha256:26f5f825fa21d4f2b1dc1fe937ba26b556491b1c7deeecced0db5a78224d1f3f"
+  },
+  "content-hash": {
+    "1": "sha256:bb4500b00c1602b54fe4c039f9da19f63a0bef7aab819ddc9a331516d203fe87"
+  },
+  "content-hex-colour": {
+    "1": "sha256:7b84d66c35c2269d6e47def652b25100451e2c4e0c6aff97f3866bef5ad8e9f4"
+  },
+  "content-id": {
+    "1": "sha256:91d29007c4c5ab5976f98065c8ffa13e43e273649772499a33ef8e23e4d1dc07"
+  },
+  "content-language": {
+    "1": "sha256:d57203551ce155a9c13dcbb90fd8f3257ed43038a51d793e12c87c9021f25b29"
+  },
+  "content-platform": {
+    "1": "sha256:b650b6dcebd433d654d54d9e94b74a57b5549a5ab12cb43f05aab7f1aa3c42c7"
+  },
+  "context-snapshot": {
+    "1": "sha256:9884668fefb997b40c154578714adb4a5ba6c07d38a691b3cad71c93ab1e63a5"
+  },
+  "context-snapshot-campaign": {
+    "1": "sha256:80f61b2ff238ec58a0a34b4313772f0e883b04a21424082d2314585d514a0635"
+  },
+  "context-snapshot-cta": {
+    "1": "sha256:6b4be93daed7f28b2fe96fba086b18fed322f02ffa944d70d4e7989113dcf432"
+  },
+  "context-snapshot-exemplar": {
+    "1": "sha256:bc2dc40795e4e94ad28af73558ac2829692d24a30ca93619e47a960a2813cdba"
+  },
+  "context-snapshot-fact": {
+    "1": "sha256:20263bb03d0b02484989947d77c4dd2ac35b0304b4668a3583b79a31acad2fc9"
+  },
+  "context-snapshot-fact-conditional": {
+    "1": "sha256:7380a4b2a42d9c6bdfa58fbd83376c0c5fd39a1cfec656633e8de3c557b0fcc6"
+  },
+  "context-snapshot-fact-public": {
+    "1": "sha256:7d8a7fbec4ce0ccf26094cbb75490331694121816dec8ab29898f4e2da36d255"
+  },
+  "context-snapshot-fields": {
+    "1": "sha256:83cf421fa31629a63ffeaf689f272d79dd8aac25d9ea8674d04281a4a3d57255"
+  },
+  "context-snapshot-fields-p-channels-item": {
+    "1": "sha256:31d144c9239135c43c7ab84176dcad3a62f1b681076da520ca4884985a7854d9"
+  },
+  "context-snapshot-fields-p-constraints-legal": {
+    "1": "sha256:ce6b7af8a055a5ec1bf9a0a9cfc107bb5d4e48cebb08f57750c94310f345083f"
+  },
+  "context-snapshot-fields-p-name-glossary-item": {
+    "1": "sha256:9827f5a40c3d7a0d550114838cb34172434dda990224d079ba6c9c206714760b"
+  },
+  "context-snapshot-fields-p-name-variants-item": {
+    "1": "sha256:31afc25bd57c46a039d2e75c8637f2886c28a7e5d3e857b6ee2dcbaf66042243"
+  },
+  "context-snapshot-fields-p-offer-items-item": {
+    "1": "sha256:bfa4f82a2768712145724380c1de484548fc6104f7fad0a1799456debc24166d"
+  },
+  "context-snapshot-fields-p-values-item": {
+    "1": "sha256:4120736f8c03bb91eba01cb857de5772e4b07f2fea5872e2472c4c41fee00981"
+  },
+  "context-snapshot-fields-s4-kpi-channel-item": {
+    "1": "sha256:5903be745ea0043499ec6528706c7a71dba72a58546e538666501a528687d2ab"
+  },
+  "context-snapshot-fields-s4-offers-item": {
+    "1": "sha256:5c433ca101c75df6aed5c406855b6017e7b1eaedf555834c6c612629f3e62161"
+  },
+  "context-snapshot-fields-s4-rtb-item": {
+    "1": "sha256:6a3b9e4cb85b70eb68b7a9fdbd0cfacbd9ab3e2ed40981d697fd35ae5ed04a72"
+  },
+  "context-snapshot-fields-s5-cta-library-item": {
+    "1": "sha256:91eb00e983b7aa015e450451b9304cf3f4d9c469e8b8d15cbbe0c94657fe08c5"
+  },
+  "context-snapshot-fields-s5-hashtags": {
+    "1": "sha256:39324c01bd8855e614b1eb5050a6f9322a18938e5fe50f08ba20c9694543478b"
+  },
+  "context-snapshot-fields-s5-hooks-library-item": {
+    "1": "sha256:a289a81c8a74fcaeb439bddcc5a8f37a8b1c6d8d835cdf77349d8d3ef24a08b6"
+  },
+  "context-snapshot-fields-s5-hooks-styles-item": {
+    "1": "sha256:58456e0e0aff241168448e8e66f9c8e11443972873ba33d26a240951d57d5a8a"
+  },
+  "context-snapshot-fields-s5-length-per-channel-item": {
+    "1": "sha256:7a76216ba2e01c83db1cb5919451d566034e268476919e7fb47108263c7ec4c3"
+  },
+  "context-snapshot-fields-s5-pov": {
+    "1": "sha256:53648121bd375c97cb8f5da395d9bbcc640b0271348bc789a70d7dde2c10a9df"
+  },
+  "context-snapshot-fields-s5-rewrites-item": {
+    "1": "sha256:d3d636e6bea7421ab08ed7b9ae8011fb3a7e19f6200e1a2548a94ece058ac02a"
+  },
+  "context-snapshot-fields-s5-samples-golden-item": {
+    "1": "sha256:70186a587889d58debe189c4399d29f84bfaf94299e230096eb49051b5d67bb8"
+  },
+  "context-snapshot-fields-s5-samples-offbrand-item": {
+    "1": "sha256:6a0665f4649510a1eb6995392aaf3dcf31ed6d501c7669298fe6e4cba6a6a756"
+  },
+  "context-snapshot-fields-s5-stats": {
+    "1": "sha256:d417679661a13739ab3a309a5a05f36162845df5a16ca97a828d6c5ee00822d6"
+  },
+  "context-snapshot-fields-s5-style-emoji": {
+    "1": "sha256:5dea0f389ec92454c1001f3c85be9cdf351ebd776b2d3dcb39b61019a7ee993a"
+  },
+  "context-snapshot-fields-s5-tone-by-channel-item": {
+    "1": "sha256:269745d15d3bf1f40b35885a0d250a87d6725c7120d0e2e0d541c3ec2bae9b86"
+  },
+  "context-snapshot-fields-s5-tone-by-context-item": {
+    "1": "sha256:77c5ae31dd15f1c64a85fb3a6be7f3a145b3bd3bfdb52deafde0f90b661191fe"
+  },
+  "context-snapshot-fields-s5-tone-dials": {
+    "1": "sha256:d9f78f934794e18f06bf7cbd8d9ccff980f16a754abe830957af7fdf5c7bd419"
+  },
+  "context-snapshot-fields-s5-tone-extra-dials": {
+    "1": "sha256:4fb1c3ad7e332fa7126b2cd108f9a7f12ad1661dfa34c25f5a47a0c92fd018f8"
+  },
+  "context-snapshot-fields-s5-voice-traits-item": {
+    "1": "sha256:c7c0f9af7eb9ad49bb3d1e83eb0250dc942844638ed75b60e537df6529e592d8"
+  },
+  "context-snapshot-fields-s6-accessibility": {
+    "1": "sha256:fd96c728f0b7ce0d04310148b37e046d206ba58f7520cac9f2506658b3118f18"
+  },
+  "context-snapshot-fields-s6-characters-item": {
+    "1": "sha256:739dfba599825111ac5e78975cef04944a5e1c1d3cec90a5260037d026428d70"
+  },
+  "context-snapshot-fields-s6-colours-item": {
+    "1": "sha256:05d3bb948393d99fd5485f161b41db3c311a86d7c8017253e4d8e6c09c72d25d"
+  },
+  "context-snapshot-fields-s6-fonts-item": {
+    "1": "sha256:97805aad91a730fb49d367a2361944a20d8a09be49116b28d0182b3bbce5d5bd"
+  },
+  "context-snapshot-fields-s6-formats-item": {
+    "1": "sha256:d96c43d5ee4d94c1c0dce08d4136bb70a6ccf2ed10fee3f83e1e3a8a0391300b"
+  },
+  "context-snapshot-fields-s6-graphic-elements": {
+    "1": "sha256:20ad8778712ce3aa071dfff25c1b8181f8cc52efff8dad87d9fd590278ffdb7d"
+  },
+  "context-snapshot-fields-s6-layout-grid": {
+    "1": "sha256:eab7cb3cd6463d42851b931e0e3b090fc27d2767ed31930b37fea3ddfdc0378c"
+  },
+  "context-snapshot-fields-s6-layout-grid-margins": {
+    "1": "sha256:8473801ffb90ed88a836a4720e0d22801d93c8b1664abab7ca9bfe059da73fde"
+  },
+  "context-snapshot-fields-s6-layout-hierarchy": {
+    "1": "sha256:c60d9b879f3cccc9da05291709ce1118975eec1c08101ed96863527ca836dacd"
+  },
+  "context-snapshot-fields-s6-logos-item": {
+    "1": "sha256:9836ef040558495ba794e9d14d578fca176db39b027fc3004c9c4af2031651b3"
+  },
+  "context-snapshot-fields-s6-pillar-visuals-item": {
+    "1": "sha256:8eaf33fa91220341e39eadb5355bdafb926b8d71c7745368150b227f2bbb1390"
+  },
+  "context-snapshot-fields-s6-references-item": {
+    "1": "sha256:ab535a6aa8faa0b060b7c8d091c44dd3abd74ca3c518f1d02e2b3f04cf53a764"
+  },
+  "context-snapshot-fields-s7-cadence-item": {
+    "1": "sha256:2afc19c707592bfe626b8af5bd8ccb9ecfe2e20a7a7bb048a3535793ee079429"
+  },
+  "context-snapshot-fields-s7-calendar-key-dates-item": {
+    "1": "sha256:bd25f3ed89d4c9712d08d1916000cf7bb4452d100dd32d27c8e170d2c07529cb"
+  },
+  "context-snapshot-fields-s7-hashtag-sets-item": {
+    "1": "sha256:44929b602f7b7538fc531fe1aa2b6595f34c0fc9ddbaf0d79f10520df7b3873d"
+  },
+  "context-snapshot-fields-s7-series-item": {
+    "1": "sha256:dc46350b266ecba560275dabd9924b0b39fd9378e205522605d03a6ca9a22845"
+  },
+  "context-snapshot-hook-style": {
+    "1": "sha256:8b6fe38c4ebb90bb85fb8783ac69c14783fe0e2be63aebef79ab00763df0e1a5"
+  },
+  "context-snapshot-logo": {
+    "1": "sha256:def7711c064320c20be4e9fd735851e521546ce26712239fa3160f7edef246ef"
+  },
+  "context-snapshot-message": {
+    "1": "sha256:02c08806da0755910f4ea7905662b952fb74732f54372d0cdd2bebcbb9e0deb4"
+  },
+  "context-snapshot-objective": {
+    "1": "sha256:43f1fd5551c3e7c770389143590cdbc67d380a9168d9512854c23d80f33e40c4"
+  },
+  "context-snapshot-objective-baseline-target": {
+    "1": "sha256:5c26bb0a16d3a5671c00cf445ad431c923133eea57fa5eb979681580b717521d"
+  },
+  "context-snapshot-passage": {
+    "1": "sha256:3f9163b5f1b091b44796ae67a1ee1c233d3fddb1e9d750aa01a492e92cedb4a0"
+  },
+  "context-snapshot-photo": {
+    "1": "sha256:a1cfb9bddd5871f3f9587816274d86133dae91b1fc97593c45590481ad69d801"
+  },
+  "context-snapshot-pillar": {
+    "1": "sha256:124fdd907db05a1be3985b5cd1a2877d9f4499fd18ca7c4f1c48086617144b75"
+  },
+  "context-snapshot-recent-post": {
+    "1": "sha256:7e94cac7410efabc2728d8785d9cdcd3090885470ac7feaf0359a5d8c885a975"
+  },
+  "context-snapshot-retrieval-candidates": {
+    "1": "sha256:0ea8171d803871180554ed86a1bb665eb697c6e94d87283b27705f59dbefb2f1"
+  },
+  "context-snapshot-segment": {
+    "1": "sha256:bb09b7ff6f4e620876b3f66838746cdd0597e3d08d88744fe122d8d6ebccab86"
+  },
+  "context-snapshot-segment-jobs": {
+    "1": "sha256:db93db8519034e2f58bddb2664ba689f6165a2ed210643cc304e6f3b2005af4e"
+  },
+  "context-snapshot-segment-voc": {
+    "1": "sha256:87a8e5ec7352f51a10b804555192f14815f24c7629af98d3d10c695a277909ff"
+  },
+  "context-snapshot-segment-voc-phrases-item": {
+    "1": "sha256:143dcbcccb6cd6733d59bdabc7d5559b90d3ceb1e3b28cc3aea54c96ad560f71"
+  },
+  "context-snapshot-source-locator": {
+    "1": "sha256:5a2ef022f379e121e25d596fe18d992caded34c154cc4ba3506a2af8f1a21f91"
+  },
+  "context-snapshot-voice-anchors": {
+    "1": "sha256:805fc375db70e8fe6e336549d5ab1badfe470b5ecab4e9f0b9bd72298be22757"
+  },
+  "context-snapshot-voice-anchors-golden-item": {
+    "1": "sha256:039965de7ed42cfda1e911f5f6607ac5b9b876e9ac9e83da586f175741a9a789"
+  },
+  "context-snapshot-voice-anchors-off-brand-item": {
+    "1": "sha256:246fa290fb606f483a9fc08dd9d4d1ec0e7f66b0749d3c9f221cc3a026312bf9"
+  },
+  "design-bbox": {
+    "1": "sha256:019971cabbe286f1fcba42846138638564cc4fb5ebac8ac128b5b4d14ce1a6bf"
+  },
+  "design-canvas": {
+    "1": "sha256:bd408d82e23a4181050ed187ee97dca2259281ab1bdcf9c9e74cadf4e8aa1447"
+  },
+  "design-document": {
+    "1": "sha256:2e4b654a9816a0891502950196e75ff20420b2756b26c858c3246c35ff60c1e1"
+  },
+  "design-image-props": {
+    "1": "sha256:9d90eac1d4baf0dad9dfa1e6a6d9cf8f9fc039e70a89202cf05b03436c89621c"
+  },
+  "design-layer": {
+    "1": "sha256:6e419e210d798f38381b1d76eeb19bcf2103e5e3385cfc32db3f6ecebf87f70a"
+  },
+  "design-layer-image": {
+    "1": "sha256:f9ed409e325bc8651aaff2acf3b912138eed58b2b857c60447cbb6dc4882224c"
+  },
+  "design-layer-provenance": {
+    "1": "sha256:4db106ecfaa649647352c7accf430b1ddbe2c138487a69ce5fbc2f7971bfffab"
+  },
+  "design-layer-shape": {
+    "1": "sha256:cb6f0b172ac76736418127a474250fddf5d12b7c8bb99a6a93755ee477b26a08"
+  },
+  "design-layer-text": {
+    "1": "sha256:acdb5aa3518b305c43e6c85a9ede58b8967ebb3edcb022aa3185c2df0c643a41"
+  },
+  "design-shape-props": {
+    "1": "sha256:c49ac566c8bfe9fee9d49c80a2b8329d71583249d0947a34f25017553ca5ba31"
+  },
+  "design-text-props": {
+    "1": "sha256:51c8ba11909bf079da047aef7e5ebd823874de5d1cf49fe3a49d0e3c2266299b"
+  },
   "error": {
     "1": "sha256:4c90d4af5feda8b08bc5e7c213a96dff150112f8c42d2aaa3450698b5b87e40c"
   },

@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from enum import StrEnum
+from enum import Enum, StrEnum
 from typing import Any, Literal
 
 from pydantic import (
@@ -24,6 +24,1349 @@ class ElcodeContracts(BaseModel):
     model_config = ConfigDict(
         extra="forbid",
     )
+
+
+class ContentAssetId(RootModel[StrictStr]):
+    root: StrictStr = Field(..., pattern="^asset_[a-z0-9_]+$", title="ContentAssetId")
+    """
+    Opaque asset registry ID; URLs are not asset IDs.
+    """
+
+
+class ContentDate(RootModel[StrictStr]):
+    root: StrictStr = Field(
+        ..., pattern="^[0-9]{4}-[0-9]{2}-[0-9]{2}$", title="ContentDate"
+    )
+    """
+    A calendar date written as YYYY-MM-DD. Semantic rule: The value must be a valid calendar date.
+    """
+
+
+class ContentFactId(RootModel[StrictStr]):
+    root: StrictStr = Field(..., min_length=1, pattern="^\\S+$", title="ContentFactId")
+    """
+    An opaque identifier for a fact in the brand’s fact ledger.
+    """
+
+
+class ContentHash(RootModel[StrictStr]):
+    root: StrictStr = Field(..., pattern="^[a-f0-9]{64}$", title="ContentHash")
+    """
+    Lowercase hexadecimal SHA-256 digest of logical data, excluding transport URLs.
+    """
+
+
+class ContentHexColour(RootModel[StrictStr]):
+    root: StrictStr = Field(..., pattern="^#[0-9a-fA-F]{6}$", title="ContentHexColour")
+    """
+    An RGB colour in six-digit hexadecimal notation.
+    """
+
+
+class ContentId(RootModel[StrictStr]):
+    root: StrictStr = Field(..., min_length=1, pattern="^\\S+$", title="ContentId")
+    """
+    An opaque, non-empty content identifier without whitespace.
+    """
+
+
+class ContentLanguage(StrEnum):
+    """
+    Language supported by the content operations.
+    """
+
+    en = "en"
+
+
+class ContentPlatform(Enum):
+    """
+    Channel supported by the content contracts.
+    """
+
+    linkedin = "linkedin"
+    instagram = "instagram"
+
+
+class Hashtag(RootModel[StrictStr]):
+    root: StrictStr = Field(..., min_length=1)
+
+
+class Kpi(RootModel[StrictStr]):
+    root: StrictStr = Field(..., min_length=1)
+
+
+class ContextSnapshotCampaign(BaseModel):
+    """
+    A campaign in the brand strategy package.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+    id: ContentId
+    name: StrictStr = Field(..., min_length=1)
+    objective: ContentId
+    audience: list[ContentId] | None = None
+    key_message: ContentId | None = None
+    pillars: list[ContentId] | None = None
+    start_date: ContentDate | None = None
+    end_date: ContentDate | None = None
+    offer: ContentFactId | None = None
+    cta: ContentId | None = None
+    channels: list[ContentPlatform] | None = None
+    hashtags: list[Hashtag] | None = None
+    visual_theme: StrictStr | None = Field(None, min_length=1)
+    assets: list[ContentAssetId] | None = None
+    kpis: list[Kpi] | None = None
+    status: StrictStr | None = Field(None, min_length=1)
+
+
+class Priority(Enum):
+    primary = "primary"
+    secondary = "secondary"
+
+
+class ContextSnapshotCta(BaseModel):
+    """
+    A call to action in the brand strategy package.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+    id: ContentId
+    wording: StrictStr = Field(..., min_length=1)
+    priority: Priority | None = None
+    destination: StrictStr | None = Field(None, min_length=1)
+    audience: list[ContentId] | None = None
+
+
+class Polarity(Enum):
+    field_ = "+"
+    field__1 = "-"
+
+
+class ContextSnapshotExemplar(BaseModel):
+    """
+    An approved caption example to emulate or avoid.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+    post_id: ContentId
+    caption_revision_id: ContentId
+    platform: ContentPlatform
+    language: ContentLanguage
+    pillar_id: ContentId | None = None
+    caption: StrictStr = Field(..., min_length=1)
+    polarity: Polarity
+    reason: StrictStr = Field(..., min_length=1)
+
+
+class Type(Enum):
+    offer = "offer"
+    price = "price"
+    number = "number"
+    proof = "proof"
+    policy = "policy"
+    credential = "credential"
+    partnership = "partnership"
+    testimonial = "testimonial"
+    claim_of_belief = "claim_of_belief"
+    date = "date"
+
+
+class SupportLevel(Enum):
+    documented = "documented"
+    stated = "stated"
+    aspirational = "aspirational"
+
+
+class LinkedField(RootModel[StrictStr]):
+    root: StrictStr = Field(..., min_length=1)
+
+
+class ContextSnapshotFieldsPChannelsItem(BaseModel):
+    """
+    Values for this brand strategy field in the context snapshot.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+    platform: ContentPlatform
+    handle: StrictStr | None = Field(None, min_length=1)
+    url: StrictStr | None = Field(None, min_length=1)
+    language: ContentLanguage
+    goal: StrictStr | None = Field(None, min_length=1)
+    frequency: StrictStr | None = Field(None, min_length=1)
+
+
+class ForbiddenClaim(RootModel[StrictStr]):
+    root: StrictStr = Field(..., min_length=1)
+
+
+class Disclaimer(RootModel[StrictStr]):
+    root: StrictStr = Field(..., min_length=1)
+
+
+class ContextSnapshotFieldsPConstraintsLegal(BaseModel):
+    """
+    Values for this brand strategy field in the context snapshot.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+    forbidden_claims: list[ForbiddenClaim] | None = None
+    disclaimers: list[Disclaimer] | None = None
+
+
+class ContextSnapshotFieldsPNameGlossaryItem(BaseModel):
+    """
+    Values for this brand strategy field in the context snapshot.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+    name: StrictStr = Field(..., min_length=1)
+    definition: StrictStr = Field(..., min_length=1)
+    write_as: StrictStr | None = Field(None, min_length=1)
+
+
+class ContextSnapshotFieldsPNameVariantsItem(BaseModel):
+    """
+    Values for this brand strategy field in the context snapshot.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+    spelling: StrictStr = Field(..., min_length=1)
+    allowed: StrictBool
+
+
+class Status(Enum):
+    live = "live"
+    beta = "beta"
+    planned = "planned"
+
+
+class ContextSnapshotFieldsPOfferItemsItem(BaseModel):
+    """
+    Values for this brand strategy field in the context snapshot.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+    id: ContentId
+    name: StrictStr = Field(..., min_length=1)
+    description: StrictStr = Field(..., min_length=1)
+    status: Status
+    prices_public: StrictBool | None = None
+    link: StrictStr | None = Field(None, min_length=1)
+    fact_ids: list[ContentFactId] | None = None
+
+
+class ContextSnapshotFieldsPValuesItem(BaseModel):
+    """
+    Values for this brand strategy field in the context snapshot.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+    name: StrictStr = Field(..., min_length=1)
+    meaning: StrictStr = Field(..., min_length=1)
+    proof: StrictStr | None = Field(None, min_length=1)
+
+
+class ContextSnapshotFieldsS4KpiChannelItem(BaseModel):
+    """
+    Values for this brand strategy field in the context snapshot.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+    platform: ContentPlatform
+    kpi: StrictStr = Field(..., min_length=1)
+
+
+class ContextSnapshotFieldsS4OffersItem(BaseModel):
+    """
+    Values for this brand strategy field in the context snapshot.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+    description: StrictStr = Field(..., min_length=1)
+    fact_id: ContentFactId
+    start_date: ContentDate | None = None
+    end_date: ContentDate | None = None
+    terms: StrictStr | None = Field(None, min_length=1)
+
+
+class ContextSnapshotFieldsS4RtbItem(BaseModel):
+    """
+    Values for this brand strategy field in the context snapshot.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+    statement: StrictStr = Field(..., min_length=1)
+    fact_id: ContentFactId
+
+
+class ContextSnapshotFieldsS5CtaLibraryItem(BaseModel):
+    """
+    Values for this brand strategy field in the context snapshot.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+    text: StrictStr = Field(..., min_length=1)
+    when: StrictStr | None = Field(None, min_length=1)
+    strength: StrictStr | None = Field(None, min_length=1)
+
+
+class BrandedItem(RootModel[StrictStr]):
+    root: StrictStr = Field(..., min_length=1)
+
+
+class ContextSnapshotFieldsS5Hashtags(BaseModel):
+    """
+    Values for this brand strategy field in the context snapshot.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+    min: StrictInt | None = Field(None, ge=0)
+    max: StrictInt = Field(..., ge=0)
+    branded: list[BrandedItem] | None = None
+    placement: StrictStr | None = Field(None, min_length=1)
+
+
+class ContextSnapshotFieldsS5HooksLibraryItem(BaseModel):
+    """
+    Values for this brand strategy field in the context snapshot.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+    text: StrictStr = Field(..., min_length=1)
+    pillar_id: ContentId | None = None
+
+
+class ContextSnapshotFieldsS5LengthPerChannelItem(BaseModel):
+    """
+    Values for this brand strategy field in the context snapshot.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+    platform: ContentPlatform
+    min_chars: StrictInt | None = Field(None, ge=1)
+    max_chars: StrictInt = Field(..., ge=1)
+
+
+class Speaker(Enum):
+    we = "we"
+    I = "I"
+    they = "they"
+
+
+class Reader(Enum):
+    you = "you"
+    third_person = "third_person"
+
+
+class ContextSnapshotFieldsS5Pov(BaseModel):
+    """
+    Values for this brand strategy field in the context snapshot.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+    speaker: Speaker
+    reader: Reader
+
+
+class ContextSnapshotFieldsS5RewritesItem(BaseModel):
+    """
+    Values for this brand strategy field in the context snapshot.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+    before: StrictStr = Field(..., min_length=1)
+    after: StrictStr = Field(..., min_length=1)
+
+
+class ContextSnapshotFieldsS5SamplesGoldenItem(BaseModel):
+    """
+    Values for this brand strategy field in the context snapshot.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+    sample_id: ContentId
+    platform: ContentPlatform
+    text: StrictStr = Field(..., min_length=1)
+    reason: StrictStr = Field(..., min_length=1)
+
+
+class ContextSnapshotFieldsS5SamplesOffbrandItem(BaseModel):
+    """
+    Values for this brand strategy field in the context snapshot.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+    sample_id: ContentId
+    platform: ContentPlatform
+    text: StrictStr = Field(..., min_length=1)
+    reason: StrictStr = Field(..., min_length=1)
+
+
+class ContextSnapshotFieldsS5Stats(BaseModel):
+    """
+    Values for this brand strategy field in the context snapshot.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+    average_length: float | None = Field(None, ge=0.0)
+    sentence_length: float | None = Field(None, ge=0.0)
+    emoji_rate: float | None = Field(None, ge=0.0)
+    hashtag_count: float | None = Field(None, ge=0.0)
+    question_rate: float | None = Field(None, ge=0.0, le=1.0)
+    exclamation_rate: float | None = Field(None, ge=0.0, le=1.0)
+    we_rate: float | None = Field(None, ge=0.0, le=1.0)
+    reading_level: StrictStr | None = Field(None, min_length=1)
+
+
+class AllowedItem(RootModel[StrictStr]):
+    root: StrictStr = Field(..., min_length=1)
+
+
+class ContextSnapshotFieldsS5StyleEmoji(BaseModel):
+    """
+    Values for this brand strategy field in the context snapshot.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+    allowed: list[AllowedItem]
+    max_per_post: StrictInt = Field(..., ge=0)
+
+
+class ContextSnapshotFieldsS5ToneByChannelItem(BaseModel):
+    """
+    Values for this brand strategy field in the context snapshot.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+    platform: ContentPlatform
+    guidance: StrictStr = Field(..., min_length=1)
+
+
+class ContextSnapshotFieldsS5ToneByContextItem(BaseModel):
+    """
+    Values for this brand strategy field in the context snapshot.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+    context: StrictStr = Field(..., min_length=1)
+    guidance: StrictStr = Field(..., min_length=1)
+
+
+class ContextSnapshotFieldsS5ToneDials(BaseModel):
+    """
+    Values for this brand strategy field in the context snapshot.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+    humor: StrictInt = Field(..., ge=0, le=100)
+    formality: StrictInt = Field(..., ge=0, le=100)
+    respect: StrictInt = Field(..., ge=0, le=100)
+    enthusiasm: StrictInt = Field(..., ge=0, le=100)
+
+
+class ContextSnapshotFieldsS5ToneExtraDials(BaseModel):
+    """
+    Values for this brand strategy field in the context snapshot.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+    simplicity: StrictInt | None = Field(None, ge=0, le=100)
+    directness: StrictInt | None = Field(None, ge=0, le=100)
+    boldness: StrictInt | None = Field(None, ge=0, le=100)
+    warmth: StrictInt | None = Field(None, ge=0, le=100)
+
+
+class ContextSnapshotFieldsS5VoiceTraitsItem(BaseModel):
+    """
+    Values for this brand strategy field in the context snapshot.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+    trait: StrictStr = Field(..., min_length=1)
+    meaning: StrictStr = Field(..., min_length=1)
+    sounds_like: StrictStr | None = Field(None, min_length=1)
+    never_like: StrictStr | None = Field(None, min_length=1)
+
+
+class ContextSnapshotFieldsS6Accessibility(BaseModel):
+    """
+    Values for this brand strategy field in the context snapshot.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+    min_contrast: float | None = Field(None, ge=1.0, le=21.0)
+    min_text_size: float | None = Field(None, ge=1.0)
+
+
+class AllowedUs(RootModel[StrictStr]):
+    root: StrictStr = Field(..., min_length=1)
+
+
+class ContextSnapshotFieldsS6CharactersItem(BaseModel):
+    """
+    Values for this brand strategy field in the context snapshot.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+    name: StrictStr = Field(..., min_length=1)
+    asset_ids: list[ContentAssetId]
+    allowed_uses: list[AllowedUs] | None = None
+
+
+class Role(Enum):
+    primary = "primary"
+    secondary = "secondary"
+    accent = "accent"
+    neutral = "neutral"
+    background = "background"
+    text = "text"
+
+
+class ContextSnapshotFieldsS6ColoursItem(BaseModel):
+    """
+    Values for this brand strategy field in the context snapshot.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+    name: StrictStr = Field(..., min_length=1)
+    hex: ContentHexColour | None = None
+    """
+    Optional: a package may name a colour without a hex value (decision #11 sparse package). A missing hex is reported in missing_context; renderers write the named colour plus its hex when present (decision #32).
+    """
+    role: Role
+    share: float | None = Field(None, ge=0.0, le=100.0)
+
+
+class Role1(Enum):
+    headline = "headline"
+    body = "body"
+    mono = "mono"
+
+
+class Weight(RootModel[StrictInt]):
+    root: StrictInt = Field(..., ge=1, le=1000)
+
+
+class ContextSnapshotFieldsS6FontsItem(BaseModel):
+    """
+    Values for this brand strategy field in the context snapshot.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+    family: StrictStr = Field(..., min_length=1)
+    role: Role1
+    weights: list[Weight] | None = None
+    asset_id: ContentAssetId | None = None
+    licence: StrictStr | None = Field(None, min_length=1)
+
+
+class ContextSnapshotFieldsS6FormatsItem(BaseModel):
+    """
+    Values for this brand strategy field in the context snapshot.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+    platform: ContentPlatform
+    aspect: StrictStr = Field(..., min_length=1)
+    width: StrictInt = Field(..., ge=1)
+    height: StrictInt = Field(..., ge=1)
+
+
+class ContextSnapshotFieldsS6GraphicElements(BaseModel):
+    """
+    Values for this brand strategy field in the context snapshot.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+    guidance: StrictStr | None = Field(None, min_length=1)
+    assets: list[ContentAssetId] | None = None
+
+
+class ContextSnapshotFieldsS6LayoutGridMargins(BaseModel):
+    """
+    Values for this brand strategy field in the context snapshot.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+    top: float = Field(..., ge=0.0)
+    right: float = Field(..., ge=0.0)
+    bottom: float = Field(..., ge=0.0)
+    left: float = Field(..., ge=0.0)
+
+
+class TextSafeZone(RootModel[StrictStr]):
+    root: StrictStr = Field(..., min_length=1)
+
+
+class ContextSnapshotFieldsS6LayoutGrid(BaseModel):
+    """
+    Values for this brand strategy field in the context snapshot.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+    margins: ContextSnapshotFieldsS6LayoutGridMargins | None = None
+    columns: StrictInt | None = Field(None, ge=1)
+    text_safe_zones: list[TextSafeZone] | None = None
+
+
+class ContextSnapshotFieldsS6LayoutHierarchy(BaseModel):
+    """
+    Values for this brand strategy field in the context snapshot.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+    guidance: StrictStr = Field(..., min_length=1)
+    max_words: StrictInt = Field(..., ge=1)
+
+
+class Variant(Enum):
+    primary = "primary"
+    reversed = "reversed"
+    icon = "icon"
+    mono = "mono"
+
+
+class ContextSnapshotFieldsS6LogosItem(BaseModel):
+    """
+    Values for this brand strategy field in the context snapshot.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+    asset_id: ContentAssetId
+    variant: Variant
+    allowed_uses: list[AllowedUs] | None = None
+    min_size: float | None = Field(None, ge=1.0)
+    clear_space: float | None = Field(None, ge=0.0)
+
+
+class ContextSnapshotFieldsS6PillarVisualsItem(BaseModel):
+    """
+    Values for this brand strategy field in the context snapshot.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+    pillar_id: ContentId
+    treatment: StrictStr = Field(..., min_length=1)
+
+
+class ContextSnapshotFieldsS6ReferencesItem(BaseModel):
+    """
+    Values for this brand strategy field in the context snapshot.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+    asset_id: ContentAssetId
+    take: StrictStr | None = Field(None, min_length=1)
+    avoid: StrictStr | None = Field(None, min_length=1)
+
+
+class BestDaysAndTime(RootModel[StrictStr]):
+    root: StrictStr = Field(..., min_length=1)
+
+
+class ContextSnapshotFieldsS7CadenceItem(BaseModel):
+    """
+    Values for this brand strategy field in the context snapshot.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+    platform: ContentPlatform
+    posts_per_week: float | None = Field(None, ge=0.0)
+    best_days_and_times: list[BestDaysAndTime] | None = None
+
+
+class ContextSnapshotFieldsS7CalendarKeyDatesItem(BaseModel):
+    """
+    Values for this brand strategy field in the context snapshot.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+    date: ContentDate
+    occasion: StrictStr = Field(..., min_length=1)
+
+
+class ContextSnapshotFieldsS7HashtagSetsItem(BaseModel):
+    """
+    Values for this brand strategy field in the context snapshot.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+    pillar_id: ContentId
+    hashtags: list[Hashtag]
+
+
+class ContextSnapshotFieldsS7SeriesItem(BaseModel):
+    """
+    Values for this brand strategy field in the context snapshot.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+    name: StrictStr = Field(..., min_length=1)
+    pillar_id: ContentId | None = None
+
+
+class PConstraintsSensitiveItem(RootModel[StrictStr]):
+    root: StrictStr = Field(..., min_length=1)
+
+
+class PGeoItem(RootModel[StrictStr]):
+    root: StrictStr = Field(..., min_length=1)
+
+
+class S4Differentiator(RootModel[StrictStr]):
+    root: StrictStr = Field(..., min_length=1)
+
+
+class S4GoalsBusinessItem(RootModel[StrictStr]):
+    root: StrictStr = Field(..., min_length=1)
+
+
+class S5ClaimsForbiddenItem(RootModel[StrictStr]):
+    root: StrictStr = Field(..., min_length=1)
+
+
+class S5LanguageRule(RootModel[StrictStr]):
+    root: StrictStr = Field(..., min_length=1)
+
+
+class S5StylePunctuationItem(RootModel[StrictStr]):
+    root: StrictStr = Field(..., min_length=1)
+
+
+class S5StyleStructureItem(RootModel[StrictStr]):
+    root: StrictStr = Field(..., min_length=1)
+
+
+class S5TopicsAvoidItem(RootModel[StrictStr]):
+    root: StrictStr = Field(..., min_length=1)
+
+
+class S5VocabBannedItem(RootModel[StrictStr]):
+    root: StrictStr = Field(..., min_length=1)
+
+
+class S5VocabPreferredItem(RootModel[StrictStr]):
+    root: StrictStr = Field(..., min_length=1)
+
+
+class S5VocabSignatureItem(RootModel[StrictStr]):
+    root: StrictStr = Field(..., min_length=1)
+
+
+class S6AiAllowedSubject(RootModel[StrictStr]):
+    root: StrictStr = Field(..., min_length=1)
+
+
+class S6AiForbiddenMotif(RootModel[StrictStr]):
+    root: StrictStr = Field(..., min_length=1)
+
+
+class S6AiPeopleGeneration(Enum):
+    yes = "yes"
+    no = "no"
+
+
+class S6ImageryStyleItem(RootModel[StrictStr]):
+    root: StrictStr = Field(..., min_length=1)
+
+
+class S6MoodAntiItem(RootModel[StrictStr]):
+    root: StrictStr = Field(..., min_length=1)
+
+
+class S6MoodWord(RootModel[StrictStr]):
+    root: StrictStr = Field(..., min_length=1)
+
+
+class S7BacklogItem(RootModel[StrictStr]):
+    root: StrictStr = Field(..., min_length=1)
+
+
+class S7MixRule(RootModel[StrictStr]):
+    root: StrictStr = Field(..., min_length=1)
+
+
+class ContextSnapshotHookStyle(Enum):
+    """
+    A hook style used in the package or in recent posts.
+    """
+
+    question = "question"
+    bold_claim = "bold_claim"
+    story = "story"
+    number = "number"
+    contrarian = "contrarian"
+    direct = "direct"
+
+
+class MoodItem(RootModel[StrictStr]):
+    root: StrictStr = Field(..., min_length=1)
+
+
+class Tag(RootModel[StrictStr]):
+    root: StrictStr = Field(..., min_length=1)
+
+
+class Flag(RootModel[StrictStr]):
+    root: StrictStr = Field(..., min_length=1)
+
+
+class PeopleConsent(Enum):
+    yes = "yes"
+    not_applicable = "not_applicable"
+
+
+class ContextSnapshotLogo(BaseModel):
+    """
+    An eligible logo from the asset registry.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+    asset_id: ContentAssetId
+    kind: Literal["logo"]
+    source_revision_id: ContentId
+    description: StrictStr = Field(..., min_length=1)
+    mood: list[MoodItem] | None = None
+    tags: list[Tag] | None = None
+    flags: list[Flag]
+    people_consent: PeopleConsent
+    mask_asset_id: ContentAssetId | None = None
+
+
+class ContextSnapshotMessage(BaseModel):
+    """
+    A key message in the brand strategy package.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+    id: ContentId
+    message: StrictStr = Field(..., min_length=1)
+    supporting_sentence: StrictStr | None = Field(None, min_length=1)
+    audience: list[ContentId] | None = None
+    linked_proof: list[ContentFactId] | None = None
+
+
+class ContextSnapshotObjectiveBaselineTarget(BaseModel):
+    """
+    The target record used by the context snapshot.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+    baseline: float | None = None
+    target: float | None = None
+    by: ContentDate | None = None
+
+
+class ContextSnapshotObjective(BaseModel):
+    """
+    A measurable objective in the brand strategy package.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+    id: ContentId
+    statement: StrictStr = Field(..., min_length=1)
+    priority: StrictInt | None = Field(None, ge=1)
+    metric: StrictStr | None = Field(None, min_length=1)
+    baseline_target: ContextSnapshotObjectiveBaselineTarget | None = None
+    channel: list[ContentPlatform] | None = None
+
+
+class ContextSnapshotPhoto(BaseModel):
+    """
+    An eligible photo from the asset registry.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+    asset_id: ContentAssetId
+    kind: Literal["photo"]
+    source_revision_id: ContentId
+    description: StrictStr = Field(..., min_length=1)
+    mood: list[MoodItem] | None = None
+    tags: list[Tag] | None = None
+    flags: list[Flag]
+    people_consent: PeopleConsent
+    mask_asset_id: ContentAssetId | None = None
+
+
+class Topic(RootModel[StrictStr]):
+    root: StrictStr = Field(..., min_length=1)
+
+
+class Format(RootModel[StrictStr]):
+    root: StrictStr = Field(..., min_length=1)
+
+
+class Hook(RootModel[StrictStr]):
+    root: StrictStr = Field(..., min_length=1)
+
+
+class CadenceType(Enum):
+    evergreen = "evergreen"
+    seasonal = "seasonal"
+
+
+class ContextSnapshotPillar(BaseModel):
+    """
+    A content pillar in the brand strategy package.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+    id: ContentId
+    name: StrictStr = Field(..., min_length=1)
+    purpose: StrictStr | None = Field(None, min_length=1)
+    audiences: list[ContentId] | None = None
+    topics: list[Topic] | None = None
+    formats: list[Format] | None = None
+    hooks: list[Hook] | None = None
+    ctas: list[ContentId] | None = None
+    tone_variant: StrictStr | None = Field(None, min_length=1)
+    visual_treatment: StrictStr | None = Field(None, min_length=1)
+    proof_needed: list[ContentId] | None = None
+    weight: float | None = Field(None, ge=0.0, le=100.0)
+    channels: list[ContentPlatform] | None = None
+    cadence_type: CadenceType | None = None
+    success_metric: StrictStr | None = Field(None, min_length=1)
+    do_dont: StrictStr | None = Field(None, min_length=1)
+    examples: list[ContentId] | None = None
+
+
+class ContextSnapshotRecentPost(BaseModel):
+    """
+    A recent post used to avoid repetition.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+    post_id: ContentId
+    date: ContentDate
+    platform: ContentPlatform
+    pillar_id: ContentId
+    hook_style: ContextSnapshotHookStyle
+    first_line: StrictStr = Field(..., min_length=1)
+    visual_description: StrictStr | None = Field(None, min_length=1)
+
+
+class ContextSnapshotSegmentJobs(BaseModel):
+    """
+    The jobs record used by the context snapshot.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+    functional: StrictStr | None = Field(None, min_length=1)
+    emotional: StrictStr | None = Field(None, min_length=1)
+    social: StrictStr | None = Field(None, min_length=1)
+
+
+class ContextSnapshotSegmentVocPhrasesItem(BaseModel):
+    """
+    The phrases entry used by the context snapshot.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+    text: StrictStr = Field(..., min_length=1)
+    evidence_id: ContentId
+
+
+class ContextSnapshotSegmentVoc(BaseModel):
+    """
+    The voc record used by the context snapshot.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+    phrases: list[ContextSnapshotSegmentVocPhrasesItem]
+
+
+class Type2(Enum):
+    business_customers = "business_customers"
+    individual_customers = "individual_customers"
+    talent_or_collaborators = "talent_or_collaborators"
+    partners = "partners"
+    other = "other"
+
+
+class Demographic(RootModel[StrictStr]):
+    root: StrictStr = Field(..., min_length=1)
+
+
+class Firmographic(RootModel[StrictStr]):
+    root: StrictStr = Field(..., min_length=1)
+
+
+class Need(RootModel[StrictStr]):
+    root: StrictStr = Field(..., min_length=1)
+
+
+class Pain(RootModel[StrictStr]):
+    root: StrictStr = Field(..., min_length=1)
+
+
+class Motivation(RootModel[StrictStr]):
+    root: StrictStr = Field(..., min_length=1)
+
+
+class Objection(RootModel[StrictStr]):
+    root: StrictStr = Field(..., min_length=1)
+
+
+class Trigger(RootModel[StrictStr]):
+    root: StrictStr = Field(..., min_length=1)
+
+
+class AlternativesUsedItem(RootModel[StrictStr]):
+    root: StrictStr = Field(..., min_length=1)
+
+
+class ProofNeededItem(RootModel[StrictStr]):
+    root: StrictStr = Field(..., min_length=1)
+
+
+class Disqualifier(RootModel[StrictStr]):
+    root: StrictStr = Field(..., min_length=1)
+
+
+class ContextSnapshotSegment(BaseModel):
+    """
+    An audience segment in the brand strategy package.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+    id: ContentId
+    name: StrictStr = Field(..., min_length=1)
+    priority: StrictInt | None = Field(None, ge=1)
+    type: Type2 | None = None
+    description: StrictStr | None = Field(None, min_length=1)
+    demographics: list[Demographic] | None = None
+    firmographics: list[Firmographic] | None = None
+    jobs: ContextSnapshotSegmentJobs | None = None
+    needs: list[Need] | None = None
+    pains: list[Pain] | None = None
+    motivations: list[Motivation] | None = None
+    objections: list[Objection] | None = None
+    triggers: list[Trigger] | None = None
+    alternatives_used: list[AlternativesUsedItem] | None = None
+    decision: StrictStr | None = Field(None, min_length=1)
+    channels: list[ContentPlatform] | None = None
+    voc: ContextSnapshotSegmentVoc | None = None
+    proof_needed: list[ProofNeededItem] | None = None
+    desired_action: StrictStr | None = Field(None, min_length=1)
+    awareness: StrictStr | None = Field(None, min_length=1)
+    language_pref: StrictStr | None = Field(None, min_length=1)
+    disqualifiers: list[Disqualifier] | None = None
+    evidence: list[ContentId] | None = None
+
+
+class ContextSnapshotSourceLocator(BaseModel):
+    """
+    Location of supporting information in an exact source revision.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+    source_id: ContentId
+    source_revision_id: ContentId
+    locator: StrictStr = Field(..., min_length=1)
+
+
+class ContextSnapshotVoiceAnchorsGoldenItem(BaseModel):
+    """
+    The golden entry used by the context snapshot.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+    sample_id: ContentId
+    platform: ContentPlatform
+    language: ContentLanguage
+    text: StrictStr = Field(..., min_length=1)
+    reason: StrictStr = Field(..., min_length=1)
+
+
+class ContextSnapshotVoiceAnchorsOffBrandItem(BaseModel):
+    """
+    The brand entry used by the context snapshot.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+    sample_id: ContentId
+    platform: ContentPlatform
+    language: ContentLanguage
+    text: StrictStr = Field(..., min_length=1)
+    reason: StrictStr = Field(..., min_length=1)
+
+
+class ContextSnapshotVoiceAnchors(BaseModel):
+    """
+    Approved on-brand and off-brand writing examples, before prompt assembly.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+    golden: list[ContextSnapshotVoiceAnchorsGoldenItem] = Field(..., max_length=2)
+    off_brand: list[ContextSnapshotVoiceAnchorsOffBrandItem] = Field(..., max_length=1)
+
+
+class Exemplars(RootModel[list[ContextSnapshotExemplar]]):
+    root: list[ContextSnapshotExemplar] = Field(..., max_length=0)
+
+
+class Exemplars1(RootModel[list[ContextSnapshotExemplar]]):
+    root: list[ContextSnapshotExemplar] = Field(..., max_length=4, min_length=2)
+
+
+class MissingContextItem(RootModel[StrictStr]):
+    root: StrictStr = Field(..., min_length=1)
+
+
+class ProposedKey(RootModel[StrictStr]):
+    root: StrictStr = Field(..., min_length=1)
+
+
+class DesignBbox(BaseModel):
+    """
+    The pixel position and dimensions of a layer on a 1080 × 1350 canvas.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+    x: StrictInt = Field(..., ge=0, le=1079)
+    y: StrictInt = Field(..., ge=0, le=1349)
+    w: StrictInt = Field(..., ge=1, le=1080)
+    h: StrictInt = Field(..., ge=1, le=1350)
+
+
+class DesignCanvas(BaseModel):
+    """
+    The fixed-size Instagram canvas and its selected template.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+    w: Literal[1080]
+    h: Literal[1350]
+    format: Literal["instagram_static_4_5"]
+    template: ContentId
+
+
+class Fit(Enum):
+    cover = "cover"
+    contain = "contain"
+
+
+class DesignImageProps(BaseModel):
+    """
+    Rendering properties for an asset-backed image layer.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+    asset_id: ContentAssetId
+    mask_asset_id: ContentAssetId | None = None
+    fit: Fit
+    opacity: float = Field(..., ge=0.0, le=1.0)
+    alt: StrictStr | None = Field(None, min_length=1)
+
+
+class Role2(Enum):
+    background = "background"
+    logo = "logo"
+    cutout = "cutout"
+    photo = "photo"
+    graphic = "graphic"
+
+
+class LastChangedBy(Enum):
+    ai = "ai"
+    user = "user"
+    system = "system"
+
+
+class Seed(RootModel[StrictInt]):
+    root: StrictInt = Field(..., ge=0)
+
+
+class Prompt(RootModel[StrictStr]):
+    root: StrictStr = Field(..., pattern="^\\S+@\\d+\\.\\d+\\.\\d+(?:[-+][\\w.+-]+)?$")
+
+
+class DesignLayerProvenance(BaseModel):
+    """
+    The pipeline step, model and prompt behind a layer.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+    node: ContentId
+    model: StrictStr = Field(..., min_length=1)
+    seed: Seed | None
+    prompt: Prompt | None
+    bundle_version: StrictInt = Field(..., ge=1)
+
+
+class Role3(Enum):
+    background = "background"
+    scrim = "scrim"
+    graphic = "graphic"
+
+
+class Role4(Enum):
+    headline = "headline"
+    subhead = "subhead"
+    cta = "cta"
+    tag = "tag"
+    disclaimer = "disclaimer"
+
+
+class DesignShapeProps(BaseModel):
+    """
+    Rendering properties for a solid shape layer.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+    fill: ContentHexColour
+    opacity: float = Field(..., ge=0.0, le=1.0)
+
+
+class Align(Enum):
+    left = "left"
+    center = "center"
+    right = "right"
+
+
+class DesignTextProps(BaseModel):
+    """
+    Rendering properties for a text layer.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+    text: StrictStr = Field(..., min_length=1)
+    font_family: StrictStr = Field(..., min_length=1)
+    font_asset_id: ContentAssetId | None = None
+    font_weight: StrictInt = Field(..., ge=1, le=1000)
+    font_size: float = Field(..., ge=1.0)
+    colour: ContentHexColour
+    align: Align
+    line_height: float | None = Field(None, ge=0.1)
+    opacity: float = Field(..., ge=0.0, le=1.0)
 
 
 class ErrorInfo(BaseModel):
@@ -150,10 +1493,6 @@ class ProvenanceSnapshot(BaseModel):
     """
 
 
-class Seed(RootModel[StrictInt]):
-    root: StrictInt = Field(..., ge=0)
-
-
 class Provenance(BaseModel):
     """
     What produced a result. Stored with every proposal. prompt_version and model summarise the run; calls lists every model call, so a multi-step pipeline can be reproduced and debugged.
@@ -239,6 +1578,465 @@ class Uuid(RootModel[StrictStr]):
     )
     """
     A lowercase UUID, as generated by the API.
+    """
+
+
+class ContextSnapshotFactConditional(BaseModel):
+    """
+    An eligible, confirmed fact from the snapshot’s fact ledger.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+    fact_id: ContentFactId
+    statement: StrictStr = Field(..., min_length=1)
+    type: Type
+    source: Literal["user_statement"] | ContextSnapshotSourceLocator
+    status: Literal["confirmed"]
+    public_use: Literal["conditional"]
+    condition: StrictStr = Field(..., min_length=1)
+    valid_from: ContentDate | None = None
+    valid_to: ContentDate | None = None
+    support_level: SupportLevel
+    linked_fields: list[LinkedField] | None = None
+
+
+class ContextSnapshotFactPublic(BaseModel):
+    """
+    An eligible, confirmed fact from the snapshot’s fact ledger.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+    fact_id: ContentFactId
+    statement: StrictStr = Field(..., min_length=1)
+    type: Type
+    source: Literal["user_statement"] | ContextSnapshotSourceLocator
+    status: Literal["confirmed"]
+    public_use: Literal["yes"]
+    condition: StrictStr | None = Field(None, min_length=1)
+    valid_from: ContentDate | None = None
+    valid_to: ContentDate | None = None
+    support_level: SupportLevel
+    linked_fields: list[LinkedField] | None = None
+
+
+class ContextSnapshotFact(
+    RootModel[ContextSnapshotFactPublic | ContextSnapshotFactConditional]
+):
+    root: ContextSnapshotFactPublic | ContextSnapshotFactConditional = Field(
+        ..., title="ContextSnapshotFact"
+    )
+    """
+    An eligible, confirmed fact from the snapshot’s fact ledger.
+    """
+
+
+class ContextSnapshotFieldsS5HooksStylesItem(BaseModel):
+    """
+    Values for this brand strategy field in the context snapshot.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+    style: ContextSnapshotHookStyle
+    allowed: StrictBool
+
+
+class ContextSnapshotFields(BaseModel):
+    """
+    The field values present in this snapshot, keyed by brand strategy spec 13 paths.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+    p_channels: list[ContextSnapshotFieldsPChannelsItem] | None = Field(
+        None, alias="p.channels"
+    )
+    p_constraints_competitor_policy: StrictStr | None = Field(
+        None, alias="p.constraints.competitor_policy", min_length=1
+    )
+    p_constraints_legal: ContextSnapshotFieldsPConstraintsLegal | None = Field(
+        None, alias="p.constraints.legal"
+    )
+    p_constraints_people_privacy: StrictStr | None = Field(
+        None, alias="p.constraints.people_privacy", min_length=1
+    )
+    p_constraints_sensitive: list[PConstraintsSensitiveItem] | None = Field(
+        None, alias="p.constraints.sensitive"
+    )
+    p_geo: list[PGeoItem] | None = Field(None, alias="p.geo")
+    p_languages: list[ContentLanguage] | None = Field(
+        None, alias="p.languages", max_length=1
+    )
+    p_name_display: StrictStr | None = Field(None, alias="p.name.display", min_length=1)
+    p_name_glossary: list[ContextSnapshotFieldsPNameGlossaryItem] | None = Field(
+        None, alias="p.name.glossary"
+    )
+    p_name_variants: list[ContextSnapshotFieldsPNameVariantsItem] | None = Field(
+        None, alias="p.name.variants"
+    )
+    p_offer_items: list[ContextSnapshotFieldsPOfferItemsItem] | None = Field(
+        None, alias="p.offer.items"
+    )
+    p_offer_oneliner: StrictStr | None = Field(
+        None, alias="p.offer.oneliner", min_length=1
+    )
+    p_purpose: StrictStr | None = Field(None, alias="p.purpose", min_length=1)
+    p_values: list[ContextSnapshotFieldsPValuesItem] | None = Field(
+        None, alias="p.values"
+    )
+    s3_segments: list[ContextSnapshotSegment] | None = Field(
+        None, alias="s3.segments", max_length=5
+    )
+    s4_competitive_framing: StrictStr | None = Field(
+        None, alias="s4.competitive_framing", min_length=1
+    )
+    s4_ctas: list[ContextSnapshotCta] | None = Field(None, alias="s4.ctas")
+    s4_differentiators: list[S4Differentiator] | None = Field(
+        None, alias="s4.differentiators"
+    )
+    s4_goals_business: list[S4GoalsBusinessItem] | None = Field(
+        None, alias="s4.goals.business"
+    )
+    s4_key_messages: list[ContextSnapshotMessage] | None = Field(
+        None, alias="s4.key_messages"
+    )
+    s4_kpi_channel: list[ContextSnapshotFieldsS4KpiChannelItem] | None = Field(
+        None, alias="s4.kpi.channel"
+    )
+    s4_objectives: list[ContextSnapshotObjective] | None = Field(
+        None, alias="s4.objectives"
+    )
+    s4_offers: list[ContextSnapshotFieldsS4OffersItem] | None = Field(
+        None, alias="s4.offers"
+    )
+    s4_philosophy: StrictStr | None = Field(None, alias="s4.philosophy", min_length=1)
+    s4_positioning_category: StrictStr | None = Field(
+        None, alias="s4.positioning.category", min_length=1
+    )
+    s4_positioning_statement: StrictStr | None = Field(
+        None, alias="s4.positioning.statement", min_length=1
+    )
+    s4_pricing_policy: StrictStr | None = Field(
+        None, alias="s4.pricing_policy", min_length=1
+    )
+    s4_promise: StrictStr | None = Field(None, alias="s4.promise", min_length=1)
+    s4_rtb: list[ContextSnapshotFieldsS4RtbItem] | None = Field(None, alias="s4.rtb")
+    s4_story: StrictStr | None = Field(None, alias="s4.story", min_length=1)
+    s4_success: StrictStr | None = Field(None, alias="s4.success", min_length=1)
+    s4_value_prop: StrictStr | None = Field(None, alias="s4.value_prop", min_length=1)
+    s5_claims_allowed: list[ContentFactId] | None = Field(
+        None, alias="s5.claims.allowed"
+    )
+    s5_claims_forbidden: list[S5ClaimsForbiddenItem] | None = Field(
+        None, alias="s5.claims.forbidden"
+    )
+    s5_cta_library: list[ContextSnapshotFieldsS5CtaLibraryItem] | None = Field(
+        None, alias="s5.cta.library"
+    )
+    s5_hashtags: ContextSnapshotFieldsS5Hashtags | None = Field(
+        None, alias="s5.hashtags"
+    )
+    s5_hooks_library: list[ContextSnapshotFieldsS5HooksLibraryItem] | None = Field(
+        None, alias="s5.hooks.library"
+    )
+    s5_hooks_styles: list[ContextSnapshotFieldsS5HooksStylesItem] | None = Field(
+        None, alias="s5.hooks.styles"
+    )
+    s5_humor_rules: StrictStr | None = Field(None, alias="s5.humor_rules", min_length=1)
+    s5_language_rules: list[S5LanguageRule] | None = Field(
+        None, alias="s5.language.rules"
+    )
+    s5_language_variety: StrictStr | None = Field(
+        None, alias="s5.language.variety", min_length=1
+    )
+    s5_length_per_channel: list[ContextSnapshotFieldsS5LengthPerChannelItem] | None = (
+        Field(None, alias="s5.length.per_channel")
+    )
+    s5_pov: ContextSnapshotFieldsS5Pov | None = Field(None, alias="s5.pov")
+    s5_rewrites: list[ContextSnapshotFieldsS5RewritesItem] | None = Field(
+        None, alias="s5.rewrites"
+    )
+    s5_samples_golden: list[ContextSnapshotFieldsS5SamplesGoldenItem] | None = Field(
+        None, alias="s5.samples.golden", max_length=10
+    )
+    s5_samples_offbrand: list[ContextSnapshotFieldsS5SamplesOffbrandItem] | None = (
+        Field(None, alias="s5.samples.offbrand", max_length=3)
+    )
+    s5_stats: ContextSnapshotFieldsS5Stats | None = Field(None, alias="s5.stats")
+    s5_style_emoji: ContextSnapshotFieldsS5StyleEmoji | None = Field(
+        None, alias="s5.style.emoji"
+    )
+    s5_style_punctuation: list[S5StylePunctuationItem] | None = Field(
+        None, alias="s5.style.punctuation"
+    )
+    s5_style_reading_level: StrictStr | None = Field(
+        None, alias="s5.style.reading_level", min_length=1
+    )
+    s5_style_sentence_length: StrictStr | None = Field(
+        None, alias="s5.style.sentence_length", min_length=1
+    )
+    s5_style_structure: list[S5StyleStructureItem] | None = Field(
+        None, alias="s5.style.structure"
+    )
+    s5_tone_by_channel: list[ContextSnapshotFieldsS5ToneByChannelItem] | None = Field(
+        None, alias="s5.tone.by_channel"
+    )
+    s5_tone_by_context: list[ContextSnapshotFieldsS5ToneByContextItem] | None = Field(
+        None, alias="s5.tone.by_context"
+    )
+    s5_tone_dials: ContextSnapshotFieldsS5ToneDials | None = Field(
+        None, alias="s5.tone.dials"
+    )
+    s5_tone_extra_dials: ContextSnapshotFieldsS5ToneExtraDials | None = Field(
+        None, alias="s5.tone.extra_dials"
+    )
+    s5_topics_avoid: list[S5TopicsAvoidItem] | None = Field(
+        None, alias="s5.topics.avoid"
+    )
+    s5_vocab_banned: list[S5VocabBannedItem] | None = Field(
+        None, alias="s5.vocab.banned"
+    )
+    s5_vocab_jargon_policy: StrictStr | None = Field(
+        None, alias="s5.vocab.jargon_policy", min_length=1
+    )
+    s5_vocab_preferred: list[S5VocabPreferredItem] | None = Field(
+        None, alias="s5.vocab.preferred"
+    )
+    s5_vocab_signature: list[S5VocabSignatureItem] | None = Field(
+        None, alias="s5.vocab.signature"
+    )
+    s5_voice_archetype: StrictStr | None = Field(
+        None, alias="s5.voice.archetype", min_length=1
+    )
+    s5_voice_summary: StrictStr | None = Field(
+        None, alias="s5.voice.summary", min_length=1
+    )
+    s5_voice_traits: list[ContextSnapshotFieldsS5VoiceTraitsItem] | None = Field(
+        None, alias="s5.voice.traits"
+    )
+    s6_accessibility: ContextSnapshotFieldsS6Accessibility | None = Field(
+        None, alias="s6.accessibility"
+    )
+    s6_ai_allowed_subjects: list[S6AiAllowedSubject] | None = Field(
+        None, alias="s6.ai.allowed_subjects"
+    )
+    s6_ai_forbidden_motifs: list[S6AiForbiddenMotif] | None = Field(
+        None, alias="s6.ai.forbidden_motifs"
+    )
+    s6_ai_palette_strictness: StrictStr | None = Field(
+        None, alias="s6.ai.palette_strictness", min_length=1
+    )
+    s6_ai_people_generation: S6AiPeopleGeneration | None = Field(
+        None, alias="s6.ai.people_generation"
+    )
+    s6_ai_text_in_image: Literal["none"] | None = Field(
+        None, alias="s6.ai.text_in_image"
+    )
+    s6_characters: list[ContextSnapshotFieldsS6CharactersItem] | None = Field(
+        None, alias="s6.characters"
+    )
+    s6_colour_rules: StrictStr | None = Field(
+        None, alias="s6.colour_rules", min_length=1
+    )
+    s6_colours: list[ContextSnapshotFieldsS6ColoursItem] | None = Field(
+        None, alias="s6.colours"
+    )
+    s6_fonts: list[ContextSnapshotFieldsS6FontsItem] | None = Field(
+        None, alias="s6.fonts"
+    )
+    s6_formats: list[ContextSnapshotFieldsS6FormatsItem] | None = Field(
+        None, alias="s6.formats"
+    )
+    s6_graphic_elements: ContextSnapshotFieldsS6GraphicElements | None = Field(
+        None, alias="s6.graphic_elements"
+    )
+    s6_imagery_details: StrictStr | None = Field(
+        None, alias="s6.imagery.details", min_length=1
+    )
+    s6_imagery_people: StrictStr | None = Field(
+        None, alias="s6.imagery.people", min_length=1
+    )
+    s6_imagery_stock: StrictStr | None = Field(
+        None, alias="s6.imagery.stock", min_length=1
+    )
+    s6_imagery_style: list[S6ImageryStyleItem] | None = Field(
+        None, alias="s6.imagery.style"
+    )
+    s6_layout_grid: ContextSnapshotFieldsS6LayoutGrid | None = Field(
+        None, alias="s6.layout.grid"
+    )
+    s6_layout_hierarchy: ContextSnapshotFieldsS6LayoutHierarchy | None = Field(
+        None, alias="s6.layout.hierarchy"
+    )
+    s6_layout_logo_position: StrictStr | None = Field(
+        None, alias="s6.layout.logo_position", min_length=1
+    )
+    s6_logo_rules: StrictStr | None = Field(None, alias="s6.logo_rules", min_length=1)
+    s6_logos: list[ContextSnapshotFieldsS6LogosItem] | None = Field(
+        None, alias="s6.logos"
+    )
+    s6_mood_anti: list[S6MoodAntiItem] | None = Field(None, alias="s6.mood.anti")
+    s6_mood_words: list[S6MoodWord] | None = Field(None, alias="s6.mood.words")
+    s6_motion: StrictStr | None = Field(None, alias="s6.motion", min_length=1)
+    s6_photo_library: list[ContentAssetId] | None = Field(
+        None, alias="s6.photo_library"
+    )
+    s6_pillar_visuals: list[ContextSnapshotFieldsS6PillarVisualsItem] | None = Field(
+        None, alias="s6.pillar_visuals"
+    )
+    s6_references: list[ContextSnapshotFieldsS6ReferencesItem] | None = Field(
+        None, alias="s6.references"
+    )
+    s6_templates: list[ContentId] | None = Field(None, alias="s6.templates")
+    s6_type_rules: StrictStr | None = Field(None, alias="s6.type_rules", min_length=1)
+    s7_backlog: list[S7BacklogItem] | None = Field(None, alias="s7.backlog")
+    s7_cadence: list[ContextSnapshotFieldsS7CadenceItem] | None = Field(
+        None, alias="s7.cadence"
+    )
+    s7_calendar_key_dates: list[ContextSnapshotFieldsS7CalendarKeyDatesItem] | None = (
+        Field(None, alias="s7.calendar.key_dates")
+    )
+    s7_campaigns: list[ContextSnapshotCampaign] | None = Field(
+        None, alias="s7.campaigns"
+    )
+    s7_hashtag_sets: list[ContextSnapshotFieldsS7HashtagSetsItem] | None = Field(
+        None, alias="s7.hashtag_sets"
+    )
+    s7_mix_rules: list[S7MixRule] | None = Field(None, alias="s7.mix_rules")
+    s7_pillars: list[ContextSnapshotPillar] | None = Field(
+        None, alias="s7.pillars", max_length=6
+    )
+    s7_series: list[ContextSnapshotFieldsS7SeriesItem] | None = Field(
+        None, alias="s7.series"
+    )
+    s7_ugc_policy: StrictStr | None = Field(None, alias="s7.ugc_policy", min_length=1)
+
+
+class ContextSnapshotPassage(BaseModel):
+    """
+    An eligible retrieved passage from a pinned source revision.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+    passage_id: ContentId
+    text: StrictStr = Field(..., min_length=1)
+    source: ContextSnapshotSourceLocator
+    language: ContentLanguage
+    evidence_ids: list[ContentId] | None = None
+    instruction_like: Literal[False]
+
+
+class ContextSnapshotRetrievalCandidates(BaseModel):
+    """
+    About 20 eligible candidates per type before reranking; not a wire limit.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+    facts: list[ContextSnapshotFact]
+    passages: list[ContextSnapshotPassage]
+    photos: list[ContextSnapshotPhoto]
+    logos: list[ContextSnapshotLogo]
+
+
+class ContextSnapshot(BaseModel):
+    """
+    PROVISIONAL — Frozen content projection keyed by spec 13, with eligible facts, pre-retrieved candidates, and known gaps; not rendered prompt text. Semantic rule: Exemplars are either empty or contain two to three positive (+) and at most one negative (-) example.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+    schema_version: Literal[1]
+    brand_id: Uuid
+    language: ContentLanguage
+    package_version: StrictInt = Field(..., ge=1)
+    content_hash: ContentHash
+    fields: ContextSnapshotFields
+    fact_ledger: list[ContextSnapshotFact]
+    retrieval_candidates: ContextSnapshotRetrievalCandidates
+    exemplars: Exemplars | Exemplars1
+    recent_posts: list[ContextSnapshotRecentPost] = Field(..., max_length=10)
+    voice_anchors: ContextSnapshotVoiceAnchors
+    template_catalogue_version: ContentId
+    missing_context: list[MissingContextItem]
+    proposed_keys: list[ProposedKey] | None = None
+    """
+    Doc 13 keys (same path style as missing_context) whose values are present but PROPOSED, not yet confirmed by the brand (decision #11: 'with proposed values marked'). Distinct from missing_context: a proposed value is usable but renderers may flag it; a missing key is a gap.
+    """
+    learned_rules: list[Any] = Field(..., max_length=0)
+    snapshot_id: Uuid
+    """
+    The immutable snapshot identifier from the operation envelope.
+    """
+
+
+class DesignLayerImage(BaseModel):
+    """
+    An editable image, text or shape layer in a design.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+    id: ContentId
+    type: Literal["image"]
+    role: Role2
+    bbox: DesignBbox
+    props: DesignImageProps
+    last_changed_by: LastChangedBy
+    provenance: DesignLayerProvenance
+
+
+class DesignLayerShape(BaseModel):
+    """
+    An editable image, text or shape layer in a design.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+    id: ContentId
+    type: Literal["shape"]
+    role: Role3
+    bbox: DesignBbox
+    props: DesignShapeProps
+    last_changed_by: LastChangedBy
+    provenance: DesignLayerProvenance
+
+
+class DesignLayerText(BaseModel):
+    """
+    An editable image, text or shape layer in a design.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+    id: ContentId
+    type: Literal["text"]
+    role: Role4
+    bbox: DesignBbox
+    props: DesignTextProps
+    last_changed_by: LastChangedBy
+    provenance: DesignLayerProvenance
+
+
+class DesignLayer(RootModel[DesignLayerImage | DesignLayerText | DesignLayerShape]):
+    root: DesignLayerImage | DesignLayerText | DesignLayerShape = Field(
+        ..., title="DesignLayer"
+    )
+    """
+    An editable image, text or shape layer in a design.
     """
 
 
@@ -373,6 +2171,23 @@ class RevisionRef(BaseModel):
     """
     Revision number of that record, starting at 1.
     """
+
+
+class DesignDocument(BaseModel):
+    """
+    PROVISIONAL — Editable 1080 × 1350 draft from diagram 03; layers run back to front and use asset IDs, not URLs. It mirrors the app’s design format; the app team owns its final shape. Semantic rule: There must be exactly one background layer, and it must be the first layer.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+    schema_version: Literal[1]
+    post_id: ContentId
+    version: StrictInt = Field(..., ge=1)
+    language: ContentLanguage
+    canvas: DesignCanvas
+    tokens_ref: ContentId
+    layers: list[DesignLayer] = Field(..., min_length=1)
 
 
 class OperationRequest(BaseModel):
