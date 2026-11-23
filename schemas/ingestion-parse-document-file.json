@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "ingestion-parse-document-file.json",
+  "x-schema-version": 1,
+  "title": "IngestionParseDocumentFile",
+  "description": "A document fetched from a signed file URL.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["source_revision_id", "file_url", "mime_type"],
+  "properties": {
+    "source_revision_id": {
+      "$ref": "content-id.json"
+    },
+    "file_url": {
+      "$ref": "ingestion-file-url.json"
+    },
+    "mime_type": {
+      "type": "string",
+      "minLength": 1
+    },
+    "file_name": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    }
+  }
+}

@@ -2,7 +2,14 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 
-import { validate, validateOperationInput, validateOperationOutput } from '../src/index.ts';
+import {
+  fixtures,
+  operationSchemas,
+  validate,
+  validateOperationInput,
+  validateOperationOutput,
+  type OperationType,
+} from '../src/index.ts';
 
 describe('validate()', () => {
   it('reports where and why data is invalid', () => {
@@ -39,6 +46,24 @@ describe('operation input and output', () => {
   it('validates output by operation type', () => {
     assert.equal(validateOperationOutput('system.echo', { message: 'hello' }).valid, true);
     assert.equal(validateOperationOutput('system.echo', {}).valid, false);
+  });
+
+  it('dispatches ingestion inputs and outputs to their registered schemas', () => {
+    for (const type of Object.keys(operationSchemas) as OperationType[]) {
+      if (!type.startsWith('ingestion.')) continue;
+
+      const { input, output } = operationSchemas[type];
+      const inputFixtures = fixtures[input];
+      const outputFixtures = fixtures[output];
+      assert.ok(inputFixtures && outputFixtures, type);
+
+      for (const fixture of Object.values(inputFixtures.valid)) {
+        assert.equal(validateOperationInput(type, fixture).valid, true, type);
+      }
+      for (const fixture of Object.values(outputFixtures.valid)) {
+        assert.equal(validateOperationOutput(type, fixture).valid, true, type);
+      }
+    }
   });
 
   it('rejects an unknown operation type', () => {

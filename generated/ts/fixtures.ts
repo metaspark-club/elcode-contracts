@@ -211,6 +211,16 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
         "updated_at": "2026-11-20T00:00:00.000Z",
         "finished_at": "2026-11-20T00:00:01.000Z"
       },
+      "parse-document": {
+        "id": "019a8f00-0000-7000-8000-000000000002",
+        "type": "ingestion.parse_document",
+        "state": "running",
+        "failure": null,
+        "proposal": null,
+        "created_at": "2026-11-20T00:00:00.000Z",
+        "updated_at": "2026-11-20T00:00:00.000Z",
+        "finished_at": null
+      },
       "succeeded": {
         "id": "019a8f00-0000-7000-8000-000000000002",
         "type": "system.echo",
@@ -251,6 +261,16 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
         "failure": null,
         "proposal": null,
         "created_at": "not-a-date",
+        "updated_at": "2026-11-20T00:00:00.000Z",
+        "finished_at": null
+      },
+      "unknown-ingestion-type": {
+        "id": "019a8f00-0000-7000-8000-000000000002",
+        "type": "ingestion.parse_documents",
+        "state": "running",
+        "failure": null,
+        "proposal": null,
+        "created_at": "2026-11-20T00:00:00.000Z",
         "updated_at": "2026-11-20T00:00:00.000Z",
         "finished_at": null
       }
@@ -16780,6 +16800,4724 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
       }
     }
   },
+  "ingestion-analyse-answers-answer": {
+    "valid": {
+      "happy-path": {
+        "answer_id": "7b1c2f4e-3a52-4d8e-9c10-5e6f7a8b9c01",
+        "field_key": "p.constraints.legal",
+        "question": "How many days do customers have to return unopened soap bars?",
+        "answer_text": "We accept unopened bars for 30 days after purchase."
+      }
+    },
+    "invalid": {
+      "answer-id-not-uuid": {
+        "answer_id": "nile-answer-01",
+        "field_key": "p.constraints.legal",
+        "question": "How many days do customers have to return unopened soap bars?",
+        "answer_text": "We accept unopened bars for 30 days after purchase."
+      },
+      "empty-answer-text": {
+        "answer_id": "7b1c2f4e-3a52-4d8e-9c10-5e6f7a8b9c01",
+        "field_key": "p.constraints.legal",
+        "question": "How many days do customers have to return unopened soap bars?",
+        "answer_text": ""
+      }
+    }
+  },
+  "ingestion-analyse-answers-claim": {
+    "valid": {
+      "happy-path": {
+        "answer_id": "7b1c2f4e-3a52-4d8e-9c10-5e6f7a8b9c01",
+        "text": "Unopened bars can be returned within 30 days.",
+        "quote": "We accept unopened bars for 30 days after purchase.",
+        "kind": "number",
+        "needs_evidence": false
+      }
+    },
+    "invalid": {
+      "unknown-kind": {
+        "answer_id": "7b1c2f4e-3a52-4d8e-9c10-5e6f7a8b9c01",
+        "text": "Unopened bars can be returned within 30 days.",
+        "quote": "We accept unopened bars for 30 days after purchase.",
+        "kind": "policy",
+        "needs_evidence": false
+      }
+    }
+  },
+  "ingestion-analyse-answers-gap": {
+    "valid": {
+      "happy-path": {
+        "answer_id": "7b1c2f4e-3a52-4d8e-9c10-5e6f7a8b9c01",
+        "field_key": "p.constraints.legal",
+        "reason": "missing_detail",
+        "detail": "The answer leaves the condition of the original packaging unspecified."
+      }
+    },
+    "invalid": {
+      "unknown-reason": {
+        "answer_id": "7b1c2f4e-3a52-4d8e-9c10-5e6f7a8b9c01",
+        "field_key": "p.constraints.legal",
+        "reason": "skipped",
+        "detail": "The answer leaves the condition of the original packaging unspecified."
+      }
+    }
+  },
+  "ingestion-analyse-answers-input": {
+    "valid": {
+      "happy-path": {
+        "answers": [
+          {
+            "answer_id": "7b1c2f4e-3a52-4d8e-9c10-5e6f7a8b9c01",
+            "field_key": "p.constraints.legal",
+            "question": "How many days do customers have to return unopened soap bars?",
+            "answer_text": "We accept unopened bars for 30 days after purchase."
+          }
+        ]
+      }
+    },
+    "invalid": {
+      "answer-id-not-uuid": {
+        "answers": [
+          {
+            "answer_id": "nile-answer-01",
+            "field_key": "p.constraints.legal",
+            "question": "How many days do customers have to return unopened soap bars?",
+            "answer_text": "We accept unopened bars for 30 days after purchase."
+          }
+        ]
+      },
+      "no-answers": {
+        "answers": []
+      }
+    }
+  },
+  "ingestion-analyse-answers-output": {
+    "valid": {
+      "happy-path": {
+        "statements": [
+          {
+            "answer_id": "7b1c2f4e-3a52-4d8e-9c10-5e6f7a8b9c01",
+            "text": "Unopened bars can be returned within 30 days.",
+            "quote": "We accept unopened bars for 30 days after purchase."
+          }
+        ],
+        "claims": [
+          {
+            "answer_id": "7b1c2f4e-3a52-4d8e-9c10-5e6f7a8b9c01",
+            "text": "Unopened bars can be returned within 30 days.",
+            "quote": "We accept unopened bars for 30 days after purchase.",
+            "kind": "number",
+            "needs_evidence": false
+          }
+        ],
+        "gaps": [
+          {
+            "answer_id": "7b1c2f4e-3a52-4d8e-9c10-5e6f7a8b9c01",
+            "field_key": "p.constraints.legal",
+            "reason": "missing_detail",
+            "detail": "The answer leaves the condition of the original packaging unspecified."
+          }
+        ],
+        "dropped_items": 0
+      }
+    },
+    "invalid": {
+      "missing-dropped-items": {
+        "statements": [
+          {
+            "answer_id": "7b1c2f4e-3a52-4d8e-9c10-5e6f7a8b9c01",
+            "text": "Unopened bars can be returned within 30 days.",
+            "quote": "We accept unopened bars for 30 days after purchase."
+          }
+        ],
+        "claims": [
+          {
+            "answer_id": "7b1c2f4e-3a52-4d8e-9c10-5e6f7a8b9c01",
+            "text": "Unopened bars can be returned within 30 days.",
+            "quote": "We accept unopened bars for 30 days after purchase.",
+            "kind": "number",
+            "needs_evidence": false
+          }
+        ],
+        "gaps": [
+          {
+            "answer_id": "7b1c2f4e-3a52-4d8e-9c10-5e6f7a8b9c01",
+            "field_key": "p.constraints.legal",
+            "reason": "missing_detail",
+            "detail": "The answer leaves the condition of the original packaging unspecified."
+          }
+        ]
+      }
+    }
+  },
+  "ingestion-analyse-answers-statement": {
+    "valid": {
+      "happy-path": {
+        "answer_id": "7b1c2f4e-3a52-4d8e-9c10-5e6f7a8b9c01",
+        "text": "Unopened bars can be returned within 30 days.",
+        "quote": "We accept unopened bars for 30 days after purchase."
+      }
+    },
+    "invalid": {
+      "empty-quote": {
+        "answer_id": "7b1c2f4e-3a52-4d8e-9c10-5e6f7a8b9c01",
+        "text": "Unopened bars can be returned within 30 days.",
+        "quote": ""
+      }
+    }
+  },
+  "ingestion-classify-source-input": {
+    "valid": {
+      "happy-path": {
+        "upload_slot": null,
+        "file_name": "return-policy.pdf",
+        "page_count": 2,
+        "outline": [
+          "Returns"
+        ],
+        "passages": [
+          {
+            "label": "P1",
+            "text": "Nile Soap Co. accepts returns within 30 days for unopened bars."
+          }
+        ]
+      }
+    },
+    "invalid": {
+      "zero-page-count": {
+        "upload_slot": null,
+        "file_name": "return-policy.pdf",
+        "page_count": 0,
+        "outline": [
+          "Returns"
+        ],
+        "passages": [
+          {
+            "label": "P1",
+            "text": "Nile Soap Co. accepts returns within 30 days for unopened bars."
+          }
+        ]
+      }
+    }
+  },
+  "ingestion-classify-source-output": {
+    "valid": {
+      "happy-path": {
+        "document_type": "legal_compliance",
+        "language": "en",
+        "language_supported": true,
+        "readable": true,
+        "quality": 0.94,
+        "section_hints": [
+          {
+            "field_prefix": "p",
+            "relevance": 0.9
+          }
+        ],
+        "contains_instruction_like_text": false,
+        "notes": "The document sets out the returns policy."
+      }
+    },
+    "invalid": {
+      "unknown-language": {
+        "document_type": "legal_compliance",
+        "language": "fr",
+        "language_supported": true,
+        "readable": true,
+        "quality": 0.94,
+        "section_hints": [
+          {
+            "field_prefix": "p",
+            "relevance": 0.9
+          }
+        ],
+        "contains_instruction_like_text": false,
+        "notes": "The document sets out the returns policy."
+      }
+    }
+  },
+  "ingestion-classify-source-section-hint": {
+    "valid": {
+      "happy-path": {
+        "field_prefix": "p",
+        "relevance": 0.9
+      }
+    },
+    "invalid": {
+      "invalid-relevance": {
+        "field_prefix": "p",
+        "relevance": 2
+      }
+    }
+  },
+  "ingestion-describe-photo-input": {
+    "valid": {
+      "happy-path": {
+        "source_revision_id": "src_nile_soap_photo_r01",
+        "file_url": "https://files.example.test/nile-soap/lavender-bars.webp?expires=300&signature=fixture",
+        "media_type": "image/webp",
+        "file_name": "lavender-bars.webp",
+        "caption": "Lavender bar collection",
+        "mood_words": [
+          "calm",
+          "earthy"
+        ],
+        "pillar_names": [
+          "Everyday routines"
+        ]
+      }
+    },
+    "invalid": {
+      "insecure-url": {
+        "source_revision_id": "src_nile_soap_photo_r01",
+        "file_url": "http://files.example.test/nile-soap/lavender-bars.webp?expires=300&signature=fixture",
+        "media_type": "image/webp",
+        "file_name": "lavender-bars.webp",
+        "caption": "Lavender bar collection",
+        "mood_words": [
+          "calm",
+          "earthy"
+        ],
+        "pillar_names": [
+          "Everyday routines"
+        ]
+      }
+    }
+  },
+  "ingestion-describe-photo-output": {
+    "valid": {
+      "happy-path": {
+        "description": "Three lavender soap bars sit on a slate tray.",
+        "subjects": [
+          "lavender soap bars",
+          "slate tray"
+        ],
+        "setting": "Bathroom countertop",
+        "mood": [
+          "calm"
+        ],
+        "occasions": [],
+        "dominant_colours": [
+          "lavender",
+          "charcoal"
+        ],
+        "text_in_image": null,
+        "people": {
+          "count": 0,
+          "faces_visible": false,
+          "minors_possible": false
+        },
+        "quality": {
+          "sharp": true,
+          "resolution_ok": true,
+          "issues": []
+        },
+        "suggested_uses": [
+          {
+            "pillar": "Everyday routines",
+            "use": "gallery",
+            "reason": "The top-down composition shows the full collection."
+          }
+        ],
+        "tags": [
+          "soap",
+          "lavender"
+        ],
+        "brand_fit_notes": "The slate tray fits the earthy visual direction.",
+        "review_flags": []
+      }
+    },
+    "invalid": {
+      "empty-description": {
+        "description": "",
+        "subjects": [
+          "lavender soap bars",
+          "slate tray"
+        ],
+        "setting": "Bathroom countertop",
+        "mood": [
+          "calm"
+        ],
+        "occasions": [],
+        "dominant_colours": [
+          "lavender",
+          "charcoal"
+        ],
+        "text_in_image": null,
+        "people": {
+          "count": 0,
+          "faces_visible": false,
+          "minors_possible": false
+        },
+        "quality": {
+          "sharp": true,
+          "resolution_ok": true,
+          "issues": []
+        },
+        "suggested_uses": [
+          {
+            "pillar": "Everyday routines",
+            "use": "gallery",
+            "reason": "The top-down composition shows the full collection."
+          }
+        ],
+        "tags": [
+          "soap",
+          "lavender"
+        ],
+        "brand_fit_notes": "The slate tray fits the earthy visual direction.",
+        "review_flags": []
+      }
+    }
+  },
+  "ingestion-describe-photo-people": {
+    "valid": {
+      "happy-path": {
+        "count": 0,
+        "faces_visible": false,
+        "minors_possible": false
+      }
+    },
+    "invalid": {
+      "negative-count": {
+        "count": -1,
+        "faces_visible": false,
+        "minors_possible": false
+      }
+    }
+  },
+  "ingestion-describe-photo-quality": {
+    "valid": {
+      "happy-path": {
+        "sharp": true,
+        "resolution_ok": true,
+        "issues": []
+      }
+    },
+    "invalid": {
+      "extra-property": {
+        "sharp": true,
+        "resolution_ok": true,
+        "issues": [],
+        "score": 1
+      }
+    }
+  },
+  "ingestion-describe-photo-suggested-use": {
+    "valid": {
+      "happy-path": {
+        "pillar": "Everyday routines",
+        "use": "gallery",
+        "reason": "The top-down composition shows the full collection."
+      }
+    },
+    "invalid": {
+      "unknown-use": {
+        "pillar": "Everyday routines",
+        "use": "avatar",
+        "reason": "The top-down composition shows the full collection."
+      }
+    }
+  },
+  "ingestion-detect-conflicts-cluster": {
+    "valid": {
+      "happy-path": {
+        "cluster_id": "returns",
+        "statements": [
+          {
+            "id": "returns-01",
+            "text": "Unopened bars can be returned within 30 days.",
+            "source": "Nile Soap Co. returns policy",
+            "date": "2026-04-12"
+          },
+          {
+            "id": "returns-02",
+            "text": "Unopened bars can be returned within 14 days.",
+            "source": "Nile Soap Co. draft FAQ",
+            "date": null
+          }
+        ]
+      }
+    },
+    "invalid": {
+      "single-statement": {
+        "cluster_id": "returns",
+        "statements": [
+          {
+            "id": "returns-01",
+            "text": "Unopened bars can be returned within 30 days.",
+            "source": "Nile Soap Co. returns policy",
+            "date": "2026-04-12"
+          }
+        ]
+      }
+    }
+  },
+  "ingestion-detect-conflicts-cluster-result": {
+    "valid": {
+      "happy-path": {
+        "cluster_id": "returns",
+        "conflicts": [
+          {
+            "ids": [
+              "returns-01",
+              "returns-02"
+            ],
+            "topic": "Return window",
+            "explanation": "The sources give different deadlines for unopened-bar returns.",
+            "severity": "material",
+            "suggested_question": "How many days do customers have to return unopened bars?"
+          }
+        ],
+        "consistent": []
+      }
+    },
+    "invalid": {
+      "missing-consistent": {
+        "cluster_id": "returns",
+        "conflicts": []
+      }
+    }
+  },
+  "ingestion-detect-conflicts-conflict": {
+    "valid": {
+      "happy-path": {
+        "ids": [
+          "returns-01",
+          "returns-02"
+        ],
+        "topic": "Return window",
+        "explanation": "The sources give different deadlines for unopened-bar returns.",
+        "severity": "material",
+        "suggested_question": "How many days do customers have to return unopened bars?"
+      }
+    },
+    "invalid": {
+      "single-id": {
+        "ids": [
+          "returns-01"
+        ],
+        "topic": "Return window",
+        "explanation": "The sources give different deadlines for unopened-bar returns.",
+        "severity": "material",
+        "suggested_question": "How many days do customers have to return unopened bars?"
+      }
+    }
+  },
+  "ingestion-detect-conflicts-input": {
+    "valid": {
+      "happy-path": {
+        "clusters": [
+          {
+            "cluster_id": "returns",
+            "statements": [
+              {
+                "id": "returns-01",
+                "text": "Unopened bars can be returned within 30 days.",
+                "source": "Nile Soap Co. returns policy",
+                "date": "2026-04-12"
+              },
+              {
+                "id": "returns-02",
+                "text": "Unopened bars can be returned within 14 days.",
+                "source": "Nile Soap Co. draft FAQ",
+                "date": null
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "invalid": {
+      "no-clusters": {
+        "clusters": []
+      }
+    }
+  },
+  "ingestion-detect-conflicts-output": {
+    "valid": {
+      "happy-path": {
+        "results": [
+          {
+            "cluster_id": "returns",
+            "conflicts": [
+              {
+                "ids": [
+                  "returns-01",
+                  "returns-02"
+                ],
+                "topic": "Return window",
+                "explanation": "The sources give different deadlines for unopened-bar returns.",
+                "severity": "material",
+                "suggested_question": "How many days do customers have to return unopened bars?"
+              }
+            ],
+            "consistent": []
+          }
+        ]
+      }
+    },
+    "invalid": {
+      "missing-results": {}
+    }
+  },
+  "ingestion-detect-conflicts-statement": {
+    "valid": {
+      "happy-path": {
+        "id": "returns-01",
+        "text": "Unopened bars can be returned within 30 days.",
+        "source": "Nile Soap Co. returns policy",
+        "date": "2026-04-12"
+      }
+    },
+    "invalid": {
+      "empty-source": {
+        "id": "returns-01",
+        "text": "Unopened bars can be returned within 30 days.",
+        "source": "",
+        "date": "2026-04-12"
+      }
+    }
+  },
+  "ingestion-document-locator": {
+    "valid": {
+      "happy-path": {
+        "page": 2,
+        "page_end": null,
+        "heading_path": [
+          "Returns"
+        ],
+        "paragraph": 1,
+        "table": null
+      }
+    },
+    "invalid": {
+      "page-is-text": {
+        "page": "2",
+        "page_end": null,
+        "heading_path": [
+          "Returns"
+        ],
+        "paragraph": 1,
+        "table": null
+      }
+    }
+  },
+  "ingestion-document-passage": {
+    "valid": {
+      "happy-path": {
+        "ordinal": 1,
+        "text": "Nile Soap Co. accepts returns within 30 days.",
+        "language": "en",
+        "locator": {
+          "page": 2,
+          "page_end": null,
+          "heading_path": [
+            "Returns"
+          ],
+          "paragraph": 1,
+          "table": null
+        }
+      }
+    },
+    "invalid": {
+      "zero-ordinal": {
+        "ordinal": 0,
+        "text": "Nile Soap Co. accepts returns within 30 days.",
+        "language": "en",
+        "locator": {
+          "page": 2,
+          "page_end": null,
+          "heading_path": [
+            "Returns"
+          ],
+          "paragraph": 1,
+          "table": null
+        }
+      }
+    }
+  },
+  "ingestion-embed-texts-fields": {
+    "valid": {
+      "happy-path": {
+        "text": "Three lavender soap bars sit on a slate tray.",
+        "tags": [
+          "soap",
+          "lavender"
+        ]
+      }
+    },
+    "invalid": {
+      "non-text-value": {
+        "text": "Three lavender soap bars sit on a slate tray.",
+        "tags": [
+          "soap",
+          "lavender"
+        ],
+        "score": 1
+      }
+    }
+  },
+  "ingestion-embed-texts-input": {
+    "valid": {
+      "happy-path": {
+        "items": [
+          {
+            "item_id": "photo_nile_01",
+            "type": "photo_description",
+            "fields": {
+              "text": "Three lavender soap bars sit on a slate tray.",
+              "tags": [
+                "soap",
+                "lavender"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "invalid": {
+      "no-items": {
+        "items": []
+      }
+    }
+  },
+  "ingestion-embed-texts-item": {
+    "valid": {
+      "happy-path": {
+        "item_id": "photo_nile_01",
+        "type": "photo_description",
+        "fields": {
+          "text": "Three lavender soap bars sit on a slate tray.",
+          "tags": [
+            "soap",
+            "lavender"
+          ]
+        }
+      }
+    },
+    "invalid": {
+      "unknown-type": {
+        "item_id": "photo_nile_01",
+        "type": "author",
+        "fields": {
+          "text": "Three lavender soap bars sit on a slate tray.",
+          "tags": [
+            "soap",
+            "lavender"
+          ]
+        }
+      }
+    }
+  },
+  "ingestion-embed-texts-output": {
+    "valid": {
+      "happy-path": {
+        "dimensions": 1024,
+        "results": [
+          {
+            "item_id": "photo_nile_01",
+            "text": "Three lavender soap bars sit on a slate tray.\nsoap, lavender",
+            "vector": [
+              0.029,
+              -0.017,
+              0.043,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        ]
+      }
+    },
+    "invalid": {
+      "short-vector": {
+        "dimensions": 1024,
+        "results": [
+          {
+            "item_id": "photo_nile_01",
+            "text": "Three lavender soap bars sit on a slate tray.\nsoap, lavender",
+            "vector": [
+              0.029,
+              -0.017,
+              0.043,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      "wrong-dimensions": {
+        "dimensions": 768,
+        "results": []
+      }
+    }
+  },
+  "ingestion-embed-texts-result": {
+    "valid": {
+      "happy-path": {
+        "item_id": "photo_nile_01",
+        "text": "Three lavender soap bars sit on a slate tray.\nsoap, lavender",
+        "vector": [
+          0.029,
+          -0.017,
+          0.043,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    "invalid": {
+      "missing-vector": {
+        "item_id": "photo_nile_01",
+        "text": "Three lavender soap bars sit on a slate tray."
+      }
+    }
+  },
+  "ingestion-extract-evidence-field-hint": {
+    "valid": {
+      "happy-path": {
+        "key": "p.constraints.legal",
+        "confidence": 0.92
+      }
+    },
+    "invalid": {
+      "undotted-key": {
+        "key": "legal",
+        "confidence": 0.92
+      }
+    }
+  },
+  "ingestion-extract-evidence-input": {
+    "valid": {
+      "happy-path": {
+        "passages": [
+          {
+            "label": "P1",
+            "text": "Nile Soap Co. accepts returns within 30 days for unopened bars.",
+            "locator": "Page 2, Returns"
+          }
+        ],
+        "section_hints": [
+          "p"
+        ]
+      }
+    },
+    "invalid": {
+      "too-many-passages": {
+        "passages": [
+          {
+            "label": "P1",
+            "text": "Nile Soap Co. accepts returns within 30 days for unopened bars.",
+            "locator": "Page 2, Returns"
+          },
+          {
+            "label": "P2",
+            "text": "Nile Soap Co. accepts returns within 30 days for unopened bars.",
+            "locator": "Page 2, Returns"
+          },
+          {
+            "label": "P3",
+            "text": "Nile Soap Co. accepts returns within 30 days for unopened bars.",
+            "locator": "Page 2, Returns"
+          },
+          {
+            "label": "P4",
+            "text": "Nile Soap Co. accepts returns within 30 days for unopened bars.",
+            "locator": "Page 2, Returns"
+          },
+          {
+            "label": "P5",
+            "text": "Nile Soap Co. accepts returns within 30 days for unopened bars.",
+            "locator": "Page 2, Returns"
+          },
+          {
+            "label": "P6",
+            "text": "Nile Soap Co. accepts returns within 30 days for unopened bars.",
+            "locator": "Page 2, Returns"
+          },
+          {
+            "label": "P7",
+            "text": "Nile Soap Co. accepts returns within 30 days for unopened bars.",
+            "locator": "Page 2, Returns"
+          }
+        ]
+      }
+    }
+  },
+  "ingestion-extract-evidence-item": {
+    "valid": {
+      "happy-path": {
+        "passage": "P2",
+        "text": "Nile Soap Co. offers an extra wrapping sleeve on sampler orders in May.",
+        "quote": "Sampler orders placed in May include an extra wrapping sleeve.",
+        "type": "offer",
+        "support_level": "documented",
+        "condition": "Sampler orders only",
+        "entities": [
+          "Nile Soap Co."
+        ],
+        "field_hints": [
+          {
+            "key": "p.offer.items",
+            "confidence": 0.9
+          }
+        ],
+        "sensitivity": "public",
+        "confidence": 0.96,
+        "valid_from": "2026-05-01",
+        "valid_to": "2026-05-31"
+      }
+    },
+    "invalid": {
+      "fact-type": {
+        "passage": "P2",
+        "text": "Nile Soap Co. offers an extra wrapping sleeve on sampler orders in May.",
+        "quote": "Sampler orders placed in May include an extra wrapping sleeve.",
+        "type": "fact",
+        "support_level": "documented",
+        "condition": "Sampler orders only",
+        "entities": [
+          "Nile Soap Co."
+        ],
+        "field_hints": [
+          {
+            "key": "p.offer.items",
+            "confidence": 0.9
+          }
+        ],
+        "sensitivity": "public",
+        "confidence": 0.96,
+        "valid_from": "2026-05-01",
+        "valid_to": "2026-05-31"
+      },
+      "invalid-valid-to": {
+        "passage": "P2",
+        "text": "Nile Soap Co. offers an extra wrapping sleeve on sampler orders in May.",
+        "quote": "Sampler orders placed in May include an extra wrapping sleeve.",
+        "type": "offer",
+        "support_level": "documented",
+        "condition": "Sampler orders only",
+        "entities": [
+          "Nile Soap Co."
+        ],
+        "field_hints": [
+          {
+            "key": "p.offer.items",
+            "confidence": 0.9
+          }
+        ],
+        "sensitivity": "public",
+        "confidence": 0.96,
+        "valid_from": "2026-05-01",
+        "valid_to": "31-05-2026"
+      }
+    }
+  },
+  "ingestion-extract-evidence-output": {
+    "valid": {
+      "happy-path": {
+        "items": [
+          {
+            "passage": "P1",
+            "text": "Unopened bars can be returned within 30 days.",
+            "quote": "Nile Soap Co. accepts returns within 30 days for unopened bars.",
+            "type": "policy",
+            "support_level": "documented",
+            "condition": "Unopened bars only",
+            "entities": [
+              "Nile Soap Co."
+            ],
+            "field_hints": [
+              {
+                "key": "p.constraints.legal",
+                "confidence": 0.92
+              }
+            ],
+            "sensitivity": "public",
+            "confidence": 0.96
+          },
+          {
+            "passage": "P2",
+            "text": "Nile Soap Co. offers an extra wrapping sleeve on sampler orders in May.",
+            "quote": "Sampler orders placed in May include an extra wrapping sleeve.",
+            "type": "offer",
+            "support_level": "documented",
+            "condition": "Sampler orders only",
+            "entities": [
+              "Nile Soap Co."
+            ],
+            "field_hints": [
+              {
+                "key": "p.offer.items",
+                "confidence": 0.9
+              }
+            ],
+            "sensitivity": "public",
+            "confidence": 0.96,
+            "valid_from": "2026-05-01",
+            "valid_to": "2026-05-31"
+          }
+        ],
+        "dropped_items": 1
+      },
+      "quotation": {
+        "items": [
+          {
+            "passage": "P1",
+            "text": "A shopper called the lavender bar a bathroom staple.",
+            "quote": "The lavender bar is a bathroom staple.",
+            "type": "quotation",
+            "support_level": "stated",
+            "entities": [
+              "Nile Soap Co."
+            ],
+            "field_hints": [],
+            "sensitivity": "public",
+            "confidence": 0.96
+          }
+        ],
+        "dropped_items": 0
+      }
+    },
+    "invalid": {
+      "missing-support-level": {
+        "items": [
+          {
+            "passage": "P1",
+            "text": "Unopened bars can be returned within 30 days.",
+            "quote": "Nile Soap Co. accepts returns within 30 days for unopened bars.",
+            "type": "policy",
+            "condition": "Unopened bars only",
+            "entities": [
+              "Nile Soap Co."
+            ],
+            "field_hints": [
+              {
+                "key": "p.constraints.legal",
+                "confidence": 0.92
+              }
+            ],
+            "sensitivity": "public",
+            "confidence": 0.96
+          }
+        ],
+        "dropped_items": 0
+      },
+      "old-quote-type": {
+        "items": [
+          {
+            "passage": "P1",
+            "text": "Unopened bars can be returned within 30 days.",
+            "quote": "Nile Soap Co. accepts returns within 30 days for unopened bars.",
+            "type": "quote",
+            "support_level": "documented",
+            "condition": "Unopened bars only",
+            "entities": [
+              "Nile Soap Co."
+            ],
+            "field_hints": [
+              {
+                "key": "p.constraints.legal",
+                "confidence": 0.92
+              }
+            ],
+            "sensitivity": "public",
+            "confidence": 0.96
+          }
+        ],
+        "dropped_items": 0
+      },
+      "price-type": {
+        "items": [
+          {
+            "passage": "P1",
+            "text": "Unopened bars can be returned within 30 days.",
+            "quote": "Nile Soap Co. accepts returns within 30 days for unopened bars.",
+            "type": "price",
+            "support_level": "documented",
+            "condition": "Unopened bars only",
+            "entities": [
+              "Nile Soap Co."
+            ],
+            "field_hints": [
+              {
+                "key": "p.constraints.legal",
+                "confidence": 0.92
+              }
+            ],
+            "sensitivity": "public",
+            "confidence": 0.96
+          }
+        ],
+        "dropped_items": 0
+      }
+    }
+  },
+  "ingestion-extract-evidence-passage": {
+    "valid": {
+      "happy-path": {
+        "label": "P1",
+        "text": "Nile Soap Co. accepts returns within 30 days for unopened bars.",
+        "locator": "Page 2, Returns"
+      }
+    },
+    "invalid": {
+      "invalid-label": {
+        "label": "1",
+        "text": "Nile Soap Co. accepts returns within 30 days for unopened bars.",
+        "locator": "Page 2, Returns"
+      }
+    }
+  },
+  "ingestion-field-key": {
+    "valid": {
+      "array-path": "p.offer.items[].name",
+      "happy-path": "p.constraints.legal"
+    },
+    "invalid": {
+      "undotted-key": "returns"
+    }
+  },
+  "ingestion-file-url": {
+    "valid": {
+      "happy-path": "https://files.example.test/nile-soap/return-policy.pdf?expires=300&signature=fixture"
+    },
+    "invalid": {
+      "missing-host": "https:///return-policy.pdf"
+    }
+  },
+  "ingestion-generate-questions-conflict": {
+    "valid": {
+      "happy-path": {
+        "ids": [
+          "returns-01",
+          "returns-02"
+        ],
+        "topic": "Return window",
+        "explanation": "The sources give different deadlines for unopened-bar returns.",
+        "suggested_question": "How many days do customers have to return unopened bars?"
+      }
+    },
+    "invalid": {
+      "single-id": {
+        "ids": [
+          "returns-01"
+        ],
+        "topic": "Return window",
+        "explanation": "The sources give different deadlines for unopened-bar returns.",
+        "suggested_question": "How many days do customers have to return unopened bars?"
+      }
+    }
+  },
+  "ingestion-generate-questions-gap": {
+    "valid": {
+      "happy-path": {
+        "rank": 1,
+        "field_key": "p.constraints.legal",
+        "why_it_matters": "Customers need a clear deadline for returns.",
+        "known_context": "The policy and draft FAQ disagree."
+      }
+    },
+    "invalid": {
+      "zero-rank": {
+        "rank": 0,
+        "field_key": "p.constraints.legal",
+        "why_it_matters": "Customers need a clear deadline for returns.",
+        "known_context": "The policy and draft FAQ disagree."
+      }
+    }
+  },
+  "ingestion-generate-questions-input": {
+    "valid": {
+      "happy-path": {
+        "brand_summary": "Nile Soap Co. sells small-batch soap bars.",
+        "gaps": [
+          {
+            "rank": 1,
+            "field_key": "p.constraints.legal",
+            "why_it_matters": "Customers need a clear deadline for returns.",
+            "known_context": "The policy and draft FAQ disagree."
+          }
+        ],
+        "conflicts": [
+          {
+            "ids": [
+              "returns-01",
+              "returns-02"
+            ],
+            "topic": "Return window",
+            "explanation": "The sources give different deadlines for unopened-bar returns.",
+            "suggested_question": "How many days do customers have to return unopened bars?"
+          }
+        ],
+        "already_asked": []
+      }
+    },
+    "invalid": {
+      "no-gaps": {
+        "brand_summary": "Nile Soap Co. sells small-batch soap bars.",
+        "gaps": [],
+        "conflicts": [
+          {
+            "ids": [
+              "returns-01",
+              "returns-02"
+            ],
+            "topic": "Return window",
+            "explanation": "The sources give different deadlines for unopened-bar returns.",
+            "suggested_question": "How many days do customers have to return unopened bars?"
+          }
+        ],
+        "already_asked": []
+      }
+    }
+  },
+  "ingestion-generate-questions-output": {
+    "valid": {
+      "happy-path": {
+        "questions": [
+          {
+            "field_keys": [
+              "p.constraints.legal"
+            ],
+            "text": "How many days do customers have to return unopened bars?",
+            "answer_type": "choice",
+            "options": [
+              "14 days",
+              "30 days"
+            ],
+            "needed_for": "A consistent returns policy",
+            "skippable": true
+          }
+        ]
+      }
+    },
+    "invalid": {
+      "too-many-questions": {
+        "questions": [
+          {
+            "field_keys": [
+              "p.constraints.legal"
+            ],
+            "text": "How many days do customers have to return unopened bars?",
+            "answer_type": "choice",
+            "options": [
+              "14 days",
+              "30 days"
+            ],
+            "needed_for": "A consistent returns policy",
+            "skippable": true
+          },
+          {
+            "field_keys": [
+              "p.constraints.legal"
+            ],
+            "text": "How many days do customers have to return unopened bars?",
+            "answer_type": "choice",
+            "options": [
+              "14 days",
+              "30 days"
+            ],
+            "needed_for": "A consistent returns policy",
+            "skippable": true
+          },
+          {
+            "field_keys": [
+              "p.constraints.legal"
+            ],
+            "text": "How many days do customers have to return unopened bars?",
+            "answer_type": "choice",
+            "options": [
+              "14 days",
+              "30 days"
+            ],
+            "needed_for": "A consistent returns policy",
+            "skippable": true
+          },
+          {
+            "field_keys": [
+              "p.constraints.legal"
+            ],
+            "text": "How many days do customers have to return unopened bars?",
+            "answer_type": "choice",
+            "options": [
+              "14 days",
+              "30 days"
+            ],
+            "needed_for": "A consistent returns policy",
+            "skippable": true
+          }
+        ]
+      }
+    }
+  },
+  "ingestion-generate-questions-question": {
+    "valid": {
+      "happy-path": {
+        "field_keys": [
+          "p.constraints.legal"
+        ],
+        "text": "How many days do customers have to return unopened bars?",
+        "answer_type": "choice",
+        "options": [
+          "14 days",
+          "30 days"
+        ],
+        "needed_for": "A consistent returns policy",
+        "skippable": true
+      }
+    },
+    "invalid": {
+      "undotted-field-key": {
+        "field_keys": [
+          "returns"
+        ],
+        "text": "How many days do customers have to return unopened bars?",
+        "answer_type": "choice",
+        "options": [
+          "14 days",
+          "30 days"
+        ],
+        "needed_for": "A consistent returns policy",
+        "skippable": true
+      }
+    }
+  },
+  "ingestion-labelled-passage": {
+    "valid": {
+      "happy-path": {
+        "label": "P1",
+        "text": "Nile Soap Co. accepts returns within 30 days for unopened bars."
+      }
+    },
+    "invalid": {
+      "empty-text": {
+        "label": "P1",
+        "text": ""
+      }
+    }
+  },
+  "ingestion-parse-document-file": {
+    "valid": {
+      "happy-path": {
+        "source_revision_id": "src_nile_soap_r03",
+        "file_url": "https://files.example.test/nile-soap/return-policy.pdf?expires=300&signature=fixture",
+        "mime_type": "application/pdf",
+        "file_name": "return-policy.pdf"
+      }
+    },
+    "invalid": {
+      "missing-mime-type": {
+        "source_revision_id": "src_nile_soap_r03",
+        "file_url": "https://files.example.test/nile-soap/return-policy.pdf?expires=300&signature=fixture"
+      }
+    }
+  },
+  "ingestion-parse-document-input": {
+    "valid": {
+      "replacement-text": {
+        "source_revision_id": "src_nile_soap_r03",
+        "text": "Nile Soap Co. accepts returns within 30 days."
+      },
+      "signed-file": {
+        "source_revision_id": "src_nile_soap_r03",
+        "file_url": "https://files.example.test/nile-soap/return-policy.pdf?expires=300&signature=fixture",
+        "mime_type": "application/pdf",
+        "file_name": "return-policy.pdf"
+      }
+    },
+    "invalid": {
+      "both-file-and-text": {
+        "source_revision_id": "src_nile_soap_r03",
+        "file_url": "https://files.example.test/nile-soap/return-policy.pdf?expires=300&signature=fixture",
+        "mime_type": "application/pdf",
+        "file_name": "return-policy.pdf",
+        "text": "Nile Soap Co. accepts returns within 30 days."
+      },
+      "missing-source-revision": {
+        "text": "Nile Soap Co. accepts returns within 30 days."
+      },
+      "neither-file-nor-text": {
+        "source_revision_id": "src_nile_soap_r03"
+      }
+    }
+  },
+  "ingestion-parse-document-output": {
+    "valid": {
+      "happy-path": {
+        "passages": [
+          {
+            "ordinal": 1,
+            "text": "Nile Soap Co. accepts returns within 30 days.",
+            "language": "en",
+            "locator": {
+              "page": 2,
+              "page_end": null,
+              "heading_path": [
+                "Returns"
+              ],
+              "paragraph": 1,
+              "table": null
+            }
+          }
+        ],
+        "language": "en",
+        "parser": "docling",
+        "page_count": 2,
+        "text_coverage": 0.95
+      }
+    },
+    "invalid": {
+      "coverage-above-one": {
+        "passages": [
+          {
+            "ordinal": 1,
+            "text": "Nile Soap Co. accepts returns within 30 days.",
+            "language": "en",
+            "locator": {
+              "page": 2,
+              "page_end": null,
+              "heading_path": [
+                "Returns"
+              ],
+              "paragraph": 1,
+              "table": null
+            }
+          }
+        ],
+        "language": "en",
+        "parser": "docling",
+        "page_count": 2,
+        "text_coverage": 1.1
+      }
+    }
+  },
+  "ingestion-parse-document-text": {
+    "valid": {
+      "happy-path": {
+        "source_revision_id": "src_nile_soap_r03",
+        "text": "Nile Soap Co. accepts returns within 30 days."
+      }
+    },
+    "invalid": {
+      "empty-text": {
+        "source_revision_id": "src_nile_soap_r03",
+        "text": ""
+      }
+    }
+  },
+  "ingestion-passage-label": {
+    "valid": {
+      "happy-path": "P1"
+    },
+    "invalid": {
+      "invalid-prefix": "A1"
+    }
+  },
+  "ingestion-screen-passages-input": {
+    "valid": {
+      "happy-path": {
+        "passages": [
+          {
+            "label": "P1",
+            "text": "Nile Soap Co. accepts returns within 30 days for unopened bars."
+          }
+        ]
+      }
+    },
+    "invalid": {
+      "empty-passages": {
+        "passages": []
+      },
+      "extra-property": {
+        "passages": [
+          {
+            "label": "P1",
+            "text": "Nile Soap Co. accepts returns within 30 days for unopened bars."
+          }
+        ],
+        "brand_id": "nile-soap"
+      }
+    }
+  },
+  "ingestion-screen-passages-item": {
+    "valid": {
+      "happy-path": {
+        "passage": "P1",
+        "instruction_like": false,
+        "quote": null,
+        "confidence": 0.97
+      }
+    },
+    "invalid": {
+      "invalid-confidence": {
+        "passage": "P1",
+        "instruction_like": false,
+        "quote": null,
+        "confidence": -0.1
+      }
+    }
+  },
+  "ingestion-screen-passages-output": {
+    "valid": {
+      "happy-path": {
+        "results": [
+          {
+            "passage": "P1",
+            "instruction_like": false,
+            "quote": null,
+            "confidence": 0.97
+          }
+        ]
+      }
+    },
+    "invalid": {
+      "missing-results": {}
+    }
+  },
+  "ingestion-suggest-answers-evidence": {
+    "valid": {
+      "happy-path": {
+        "id": "nile-returns-01",
+        "text": "Unopened bars can be returned within 30 days.",
+        "quote": "We accept unopened bars for 30 days after purchase.",
+        "source": "Nile Soap Co. return policy"
+      }
+    },
+    "invalid": {
+      "empty-source": {
+        "id": "nile-returns-01",
+        "text": "Unopened bars can be returned within 30 days.",
+        "quote": "We accept unopened bars for 30 days after purchase.",
+        "source": ""
+      }
+    }
+  },
+  "ingestion-suggest-answers-input": {
+    "valid": {
+      "happy-path": {
+        "questions": [
+          {
+            "field_key": "p.constraints.legal",
+            "question": "How many days do customers have to return unopened soap bars?",
+            "answer_type": "choice",
+            "options": [
+              "14 days",
+              "30 days"
+            ]
+          },
+          {
+            "field_key": "p.values",
+            "question": "Which values should guide Nile Soap Co.'s packaging?",
+            "answer_type": "long"
+          }
+        ],
+        "evidence": [
+          {
+            "id": "nile-returns-01",
+            "text": "Unopened bars can be returned within 30 days.",
+            "quote": "We accept unopened bars for 30 days after purchase.",
+            "source": "Nile Soap Co. return policy"
+          }
+        ],
+        "known_gaps": [
+          "p.values"
+        ]
+      },
+      "without-known-gaps": {
+        "questions": [
+          {
+            "field_key": "p.constraints.legal",
+            "question": "How many days do customers have to return unopened soap bars?",
+            "answer_type": "choice",
+            "options": [
+              "14 days",
+              "30 days"
+            ]
+          },
+          {
+            "field_key": "p.values",
+            "question": "Which values should guide Nile Soap Co.'s packaging?",
+            "answer_type": "long"
+          }
+        ],
+        "evidence": [
+          {
+            "id": "nile-returns-01",
+            "text": "Unopened bars can be returned within 30 days.",
+            "quote": "We accept unopened bars for 30 days after purchase.",
+            "source": "Nile Soap Co. return policy"
+          }
+        ]
+      }
+    },
+    "invalid": {
+      "no-evidence": {
+        "questions": [
+          {
+            "field_key": "p.constraints.legal",
+            "question": "How many days do customers have to return unopened soap bars?",
+            "answer_type": "choice",
+            "options": [
+              "14 days",
+              "30 days"
+            ]
+          },
+          {
+            "field_key": "p.values",
+            "question": "Which values should guide Nile Soap Co.'s packaging?",
+            "answer_type": "long"
+          }
+        ],
+        "evidence": [],
+        "known_gaps": [
+          "p.values"
+        ]
+      }
+    }
+  },
+  "ingestion-suggest-answers-output": {
+    "valid": {
+      "happy-path": {
+        "suggestions": [
+          {
+            "field_key": "p.constraints.legal",
+            "answer": "30 days",
+            "confidence": 0.96,
+            "supporting_ids": [
+              "nile-returns-01"
+            ],
+            "rationale": "The published policy gives a 30-day window for unopened bars."
+          }
+        ],
+        "unanswerable": [
+          "p.values"
+        ],
+        "dropped_suggestions": 0
+      }
+    },
+    "invalid": {
+      "negative-dropped-suggestions": {
+        "suggestions": [
+          {
+            "field_key": "p.constraints.legal",
+            "answer": "30 days",
+            "confidence": 0.96,
+            "supporting_ids": [
+              "nile-returns-01"
+            ],
+            "rationale": "The published policy gives a 30-day window for unopened bars."
+          }
+        ],
+        "unanswerable": [
+          "p.values"
+        ],
+        "dropped_suggestions": -1
+      }
+    }
+  },
+  "ingestion-suggest-answers-question": {
+    "valid": {
+      "happy-path": {
+        "field_key": "p.constraints.legal",
+        "question": "How many days do customers have to return unopened soap bars?",
+        "answer_type": "choice",
+        "options": [
+          "14 days",
+          "30 days"
+        ]
+      }
+    },
+    "invalid": {
+      "upload-answer-type": {
+        "field_key": "p.constraints.legal",
+        "question": "How many days do customers have to return unopened soap bars?",
+        "answer_type": "upload",
+        "options": [
+          "14 days",
+          "30 days"
+        ]
+      }
+    }
+  },
+  "ingestion-suggest-answers-suggestion": {
+    "valid": {
+      "happy-path": {
+        "field_key": "p.constraints.legal",
+        "answer": "30 days",
+        "confidence": 0.96,
+        "supporting_ids": [
+          "nile-returns-01"
+        ],
+        "rationale": "The published policy gives a 30-day window for unopened bars."
+      }
+    },
+    "invalid": {
+      "no-supporting-ids": {
+        "field_key": "p.constraints.legal",
+        "answer": "30 days",
+        "confidence": 0.96,
+        "supporting_ids": [],
+        "rationale": "The published policy gives a 30-day window for unopened bars."
+      }
+    }
+  },
   "input-hash": {
     "valid": {
       "sha256": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
@@ -16800,6 +21538,31 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
   },
   "operation-request": {
     "valid": {
+      "analyse-answers": {
+        "schema_version": 2,
+        "request_id": "0d6e7f80-91a2-4b3c-8d4e-5f6a7b8c9d0e",
+        "brand_id": "5b6c7d8e-9f0a-4b1c-8d2e-3f4a5b6c7d8e",
+        "operation_type": "ingestion.analyse_answers",
+        "snapshot_id": "9c4e2a7b-1f3d-4e5a-8b6c-0d9e8f7a6b5c",
+        "input_hash": "sha256:ae318a06d3ea8278737b6209191ebed269661da5df18ed9664ef90add582f490",
+        "depends_on": [
+          {
+            "record_type": "answer_revision",
+            "record_id": "7b1c2f4e-3a52-4d8e-9c10-5e6f7a8b9c01",
+            "revision": 2
+          }
+        ],
+        "input": {
+          "answers": [
+            {
+              "answer_id": "7b1c2f4e-3a52-4d8e-9c10-5e6f7a8b9c01",
+              "field_key": "p.constraints.legal",
+              "question": "How many days do customers have to return unopened soap bars?",
+              "answer_text": "We accept unopened bars for 30 days after purchase."
+            }
+          ]
+        }
+      },
       "generate-captions": {
         "schema_version": 2,
         "request_id": "00000000-0000-4000-8000-000000000020",
@@ -17213,6 +21976,25 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
           "message": "hello"
         }
       },
+      "parse-document": {
+        "schema_version": 2,
+        "request_id": "3f2b8c1e-5d4a-4b6f-9a1c-2e7d8f0a1b2c",
+        "brand_id": "5b6c7d8e-9f0a-4b1c-8d2e-3f4a5b6c7d8e",
+        "operation_type": "ingestion.parse_document",
+        "snapshot_id": "9c4e2a7b-1f3d-4e5a-8b6c-0d9e8f7a6b5c",
+        "input_hash": "sha256:ae318a06d3ea8278737b6209191ebed269661da5df18ed9664ef90add582f490",
+        "depends_on": [
+          {
+            "record_type": "source_revision",
+            "record_id": "7a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d",
+            "revision": 3
+          }
+        ],
+        "input": {
+          "source_revision_id": "7a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d",
+          "text": "Nile Soap Co. accepts returns within 30 days."
+        }
+      },
       "system-echo": {
         "schema_version": 2,
         "request_id": "3f2b8c1e-5d4a-4b6f-9a1c-2e7d8f0a1b2c",
@@ -17302,6 +22084,25 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
         ],
         "input": {
           "message": "hello"
+        }
+      },
+      "previous-schema-version": {
+        "schema_version": 1,
+        "request_id": "3f2b8c1e-5d4a-4b6f-9a1c-2e7d8f0a1b2c",
+        "brand_id": "5b6c7d8e-9f0a-4b1c-8d2e-3f4a5b6c7d8e",
+        "operation_type": "ingestion.parse_document",
+        "snapshot_id": "9c4e2a7b-1f3d-4e5a-8b6c-0d9e8f7a6b5c",
+        "input_hash": "sha256:ae318a06d3ea8278737b6209191ebed269661da5df18ed9664ef90add582f490",
+        "depends_on": [
+          {
+            "record_type": "source_revision",
+            "record_id": "7a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d",
+            "revision": 3
+          }
+        ],
+        "input": {
+          "source_revision_id": "7a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d",
+          "text": "Nile Soap Co. accepts returns within 30 days."
         }
       },
       "unknown-operation-type": {
@@ -17727,6 +22528,36 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
           ]
         }
       },
+      "parse-document": {
+        "schema_version": 2,
+        "operation_id": "op_01JCX8Z4K2",
+        "request_id": "3f2b8c1e-5d4a-4b6f-9a1c-2e7d8f0a1b2c",
+        "brand_id": "5b6c7d8e-9f0a-4b1c-8d2e-3f4a5b6c7d8e",
+        "operation_type": "ingestion.parse_document",
+        "snapshot_id": "9c4e2a7b-1f3d-4e5a-8b6c-0d9e8f7a6b5c",
+        "input_hash": "sha256:ae318a06d3ea8278737b6209191ebed269661da5df18ed9664ef90add582f490",
+        "output": {
+          "passages": [
+            {
+              "ordinal": 1,
+              "text": "Nile Soap Co. accepts returns within 30 days.",
+              "language": "en",
+              "locator": {
+                "paragraph": 1
+              }
+            }
+          ],
+          "language": "en",
+          "parser": "text",
+          "page_count": null,
+          "text_coverage": 1
+        },
+        "provenance": {
+          "prompt_version": null,
+          "model": null,
+          "pipeline_version": "fixture-0.1.0"
+        }
+      },
       "system-echo": {
         "schema_version": 2,
         "operation_id": "op_01JCX8Z4K2",
@@ -17788,6 +22619,36 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
           "prompt_version": null,
           "model": null,
           "pipeline_version": "mock-0.1.0"
+        }
+      },
+      "previous-schema-version": {
+        "schema_version": 1,
+        "operation_id": "op_01JCX8Z4K2",
+        "request_id": "3f2b8c1e-5d4a-4b6f-9a1c-2e7d8f0a1b2c",
+        "brand_id": "5b6c7d8e-9f0a-4b1c-8d2e-3f4a5b6c7d8e",
+        "operation_type": "ingestion.parse_document",
+        "snapshot_id": "9c4e2a7b-1f3d-4e5a-8b6c-0d9e8f7a6b5c",
+        "input_hash": "sha256:ae318a06d3ea8278737b6209191ebed269661da5df18ed9664ef90add582f490",
+        "output": {
+          "passages": [
+            {
+              "ordinal": 1,
+              "text": "Nile Soap Co. accepts returns within 30 days.",
+              "language": "en",
+              "locator": {
+                "paragraph": 1
+              }
+            }
+          ],
+          "language": "en",
+          "parser": "text",
+          "page_count": null,
+          "text_coverage": 1
+        },
+        "provenance": {
+          "prompt_version": null,
+          "model": null,
+          "pipeline_version": "fixture-0.1.0"
         }
       }
     }
@@ -17949,9 +22810,11 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
   "operation-type": {
     "valid": {
       "generate-captions": "content.generate_captions",
+      "parse-document": "ingestion.parse_document",
       "system-echo": "system.echo"
     },
     "invalid": {
+      "unknown-ingestion-type": "ingestion.parse_documents",
       "unknown-type": "parse_document"
     }
   },
