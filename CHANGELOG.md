@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Deprecated
+
+- `openapi/elcode-api.openapi.json`, the `api-*` schemas (`api-brand`, `api-brand-list`, `api-error`, `api-health-live`, `api-health-ready`, `api-operation`, `api-operation-created`) and their fixtures. The HTTP API description and its response schemas now live in `elcode-api`, and the web app generates its types from there (D-28). They are no longer updated and are removed in the next AI release.
+
 ## 0.3.0 - 2026-11-23
 
 ### Added
