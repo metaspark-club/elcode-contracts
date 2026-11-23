@@ -9,7 +9,7 @@
   "required": ["answer_id", "field_key", "reason", "detail"],
   "properties": {
     "answer_id": {
-      "type": "string"
+      "$ref": "uuid.json"
     },
     "field_key": {
       "$ref": "ingestion-field-key.json"

@@ -9,7 +9,7 @@
   "required": ["answer_id", "text", "quote", "kind", "needs_evidence"],
   "properties": {
     "answer_id": {
-      "type": "string"
+      "$ref": "uuid.json"
     },
     "text": {
       "type": "string",

@@ -3,7 +3,7 @@
   "$id": "ingestion-detect-conflicts-input.json",
   "x-schema-version": 1,
   "title": "IngestionDetectConflictsInput",
-  "description": "Input of ingestion.detect_conflicts. Semantic rule: The request’s depends_on has no required entries.",
+  "description": "Input of ingestion.detect_conflicts. Semantic rule: The request’s depends_on must contain a source_revision entry for the source revision behind each statement supplied. A conflict is only valid for the revisions it was found in, so a result that arrives late can be kept as an older result.",
   "type": "object",
   "additionalProperties": false,
   "required": ["clusters"],

@@ -9,8 +9,8 @@
   "required": ["answer_id", "field_key", "question", "answer_text"],
   "properties": {
     "answer_id": {
-      "type": "string",
-      "minLength": 1
+      "description": "Identifies this exact revision of the answer: the API stores one row per answer revision, so an edited answer has a new answer_id.",
+      "$ref": "uuid.json"
     },
     "field_key": {
       "$ref": "ingestion-field-key.json"

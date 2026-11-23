@@ -3,7 +3,7 @@
   "$id": "ingestion-analyse-answers-input.json",
   "x-schema-version": 1,
   "title": "IngestionAnalyseAnswersInput",
-  "description": "Input of ingestion.analyse_answers. Semantic rule: The request’s depends_on has no required entries. The supplied answers need no source_revision entry.",
+  "description": "Input of ingestion.analyse_answers. Semantic rule: The request’s depends_on must contain exactly one answer_revision entry for each answer. Each entry’s record_id must equal that answer’s answer_id. The record_type name answer_revision is provisional until the API owner confirms it.",
   "type": "object",
   "additionalProperties": false,
   "required": ["answers"],

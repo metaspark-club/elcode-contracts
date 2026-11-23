@@ -21,7 +21,9 @@
 - Operation-input fixtures embed the minimal ElCode snapshot; the full, sparse and second-brand snapshots remain `context-snapshot` fixtures.
 - Product prices come from the post brief, and `price` is no longer a fact type (D-23).
 - Facts, passages, photos and logos in the context snapshot carry a required `brand_id`, so the AI service can drop any item from another brand.
-- `operation-type` v3 includes the ten ingestion operations. `operation-request`, `operation-result` and `api-operation` move to v3, including the wire `schema_version` in AI requests and results.
+- `operation-type` v2 includes the ten ingestion operations. The envelope stays at `schema_version` 2 (version 2 was never released), so `operation-request`, `operation-result` and `api-operation` are unchanged.
+- `ingestion.analyse_answers` requires one pin per answer (`answer_revision`, provisional name) and `answer_id` is a UUID that identifies the answer revision. `ingestion.suggest_answers` and `ingestion.detect_conflicts` require `source_revision` pins for the sources behind their evidence or statements. `embed_texts` and `generate_questions` need no pins.
+- `extract_evidence` items have no `fact` type; the ledger's own types are the fact types.
 
 ## 0.2.1 - 2026-11-23
 
