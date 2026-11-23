@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "operation-request.json",
-  "x-schema-version": 3,
+  "x-schema-version": 2,
   "title": "OperationRequest",
   "description": "Body of POST /v1/operations, sent by the API worker to the AI service.",
   "type": "object",
@@ -19,7 +19,7 @@
   "properties": {
     "schema_version": {
       "description": "Version of this envelope.",
-      "const": 3
+      "const": 2
     },
     "request_id": {
       "description": "Idempotency key. Stable for one operation and reused on every retry. The same request_id with a different input_hash is rejected.",

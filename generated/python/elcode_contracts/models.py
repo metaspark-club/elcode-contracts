@@ -2256,39 +2256,11 @@ class Kind(StrEnum):
     comparison = "comparison"
 
 
-class IngestionAnalyseAnswersClaim(BaseModel):
-    """
-    A claim identified in one answer, with its evidence requirement.
-    """
-
-    model_config = ConfigDict(
-        extra="forbid",
-    )
-    answer_id: StrictStr
-    text: StrictStr = Field(..., min_length=1)
-    quote: StrictStr = Field(..., min_length=1)
-    kind: Kind
-    needs_evidence: StrictBool
-
-
 class Reason(StrEnum):
     missing_detail = "missing_detail"
     vague = "vague"
     off_topic = "off_topic"
     unverifiable = "unverifiable"
-
-
-class IngestionAnalyseAnswersStatement(BaseModel):
-    """
-    A statement grounded in one answer.
-    """
-
-    model_config = ConfigDict(
-        extra="forbid",
-    )
-    answer_id: StrictStr
-    text: StrictStr = Field(..., min_length=1)
-    quote: StrictStr = Field(..., min_length=1)
 
 
 class PageCount(RootModel[StrictInt]):
@@ -2501,7 +2473,6 @@ class Type9(StrEnum):
     testimonial = "testimonial"
     claim_of_belief = "claim_of_belief"
     date = "date"
-    fact = "fact"
     quotation = "quotation"
     slogan = "slogan"
     instruction_like = "instruction_like"
@@ -3984,10 +3955,28 @@ class IngestionAnalyseAnswersAnswer(BaseModel):
     model_config = ConfigDict(
         extra="forbid",
     )
-    answer_id: StrictStr = Field(..., min_length=1)
+    answer_id: Uuid
+    """
+    Identifies this exact revision of the answer: the API stores one row per answer revision, so an edited answer has a new answer_id.
+    """
     field_key: IngestionFieldKey
     question: StrictStr = Field(..., min_length=1)
     answer_text: StrictStr = Field(..., min_length=1)
+
+
+class IngestionAnalyseAnswersClaim(BaseModel):
+    """
+    A claim identified in one answer, with its evidence requirement.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+    answer_id: Uuid
+    text: StrictStr = Field(..., min_length=1)
+    quote: StrictStr = Field(..., min_length=1)
+    kind: Kind
+    needs_evidence: StrictBool
 
 
 class IngestionAnalyseAnswersGap(BaseModel):
@@ -3998,7 +3987,7 @@ class IngestionAnalyseAnswersGap(BaseModel):
     model_config = ConfigDict(
         extra="forbid",
     )
-    answer_id: StrictStr
+    answer_id: Uuid
     field_key: IngestionFieldKey
     reason: Reason
     detail: StrictStr = Field(..., min_length=1)
@@ -4006,7 +3995,7 @@ class IngestionAnalyseAnswersGap(BaseModel):
 
 class IngestionAnalyseAnswersInput(BaseModel):
     """
-    Input of ingestion.analyse_answers. Semantic rule: The request’s depends_on has no required entries. The supplied answers need no source_revision entry.
+    Input of ingestion.analyse_answers. Semantic rule: The request’s depends_on must contain exactly one answer_revision entry for each answer. Each entry’s record_id must equal that answer’s answer_id. The record_type name answer_revision is provisional until the API owner confirms it.
     """
 
     model_config = ConfigDict(
@@ -4017,18 +4006,17 @@ class IngestionAnalyseAnswersInput(BaseModel):
     )
 
 
-class IngestionAnalyseAnswersOutput(BaseModel):
+class IngestionAnalyseAnswersStatement(BaseModel):
     """
-    Verified statements, claims and gaps from the answers, plus the number of items dropped during verification.
+    A statement grounded in one answer.
     """
 
     model_config = ConfigDict(
         extra="forbid",
     )
-    statements: list[IngestionAnalyseAnswersStatement]
-    claims: list[IngestionAnalyseAnswersClaim]
-    gaps: list[IngestionAnalyseAnswersGap]
-    dropped_items: StrictInt = Field(..., ge=0)
+    answer_id: Uuid
+    text: StrictStr = Field(..., min_length=1)
+    quote: StrictStr = Field(..., min_length=1)
 
 
 class IngestionClassifySourceOutput(BaseModel):
@@ -4124,7 +4112,7 @@ class IngestionDetectConflictsCluster(BaseModel):
 
 class IngestionDetectConflictsInput(BaseModel):
     """
-    Input of ingestion.detect_conflicts. Semantic rule: The request’s depends_on has no required entries.
+    Input of ingestion.detect_conflicts. Semantic rule: The request’s depends_on must contain a source_revision entry for the source revision behind each statement supplied. A conflict is only valid for the revisions it was found in, so a result that arrives late can be kept as an older result.
     """
 
     model_config = ConfigDict(
@@ -4275,7 +4263,7 @@ class IngestionScreenPassagesInput(BaseModel):
 
 class IngestionSuggestAnswersInput(BaseModel):
     """
-    Input of ingestion.suggest_answers. Semantic rule: The request’s depends_on has no required entries.
+    Input of ingestion.suggest_answers. Semantic rule: The request’s depends_on must contain a source_revision entry for the source revision behind each evidence item supplied. The suggestions are only as fresh as these pins, so a result that arrives late can be kept as an older suggestion.
     """
 
     model_config = ConfigDict(
@@ -4314,7 +4302,7 @@ class OperationResult(BaseModel):
     model_config = ConfigDict(
         extra="forbid",
     )
-    schema_version: Literal[3]
+    schema_version: Literal[2]
     """
     Version of this envelope.
     """
@@ -4649,6 +4637,20 @@ class DesignDocument(BaseModel):
     layers: list[DesignLayer] = Field(..., min_length=1)
 
 
+class IngestionAnalyseAnswersOutput(BaseModel):
+    """
+    Verified statements, claims and gaps from the answers, plus the number of items dropped during verification.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+    statements: list[IngestionAnalyseAnswersStatement]
+    claims: list[IngestionAnalyseAnswersClaim]
+    gaps: list[IngestionAnalyseAnswersGap]
+    dropped_items: StrictInt = Field(..., ge=0)
+
+
 class IngestionClassifySourceInput(BaseModel):
     """
     Input of ingestion.classify_source. Semantic rule: The request’s depends_on must contain a source_revision entry for the source.
@@ -4689,7 +4691,7 @@ class OperationRequest(BaseModel):
     model_config = ConfigDict(
         extra="forbid",
     )
-    schema_version: Literal[3]
+    schema_version: Literal[2]
     """
     Version of this envelope.
     """

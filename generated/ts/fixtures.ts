@@ -16803,15 +16803,21 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
   "ingestion-analyse-answers-answer": {
     "valid": {
       "happy-path": {
-        "answer_id": "nile-answer-01",
+        "answer_id": "7b1c2f4e-3a52-4d8e-9c10-5e6f7a8b9c01",
         "field_key": "p.constraints.legal",
         "question": "How many days do customers have to return unopened soap bars?",
         "answer_text": "We accept unopened bars for 30 days after purchase."
       }
     },
     "invalid": {
-      "empty-answer-text": {
+      "answer-id-not-uuid": {
         "answer_id": "nile-answer-01",
+        "field_key": "p.constraints.legal",
+        "question": "How many days do customers have to return unopened soap bars?",
+        "answer_text": "We accept unopened bars for 30 days after purchase."
+      },
+      "empty-answer-text": {
+        "answer_id": "7b1c2f4e-3a52-4d8e-9c10-5e6f7a8b9c01",
         "field_key": "p.constraints.legal",
         "question": "How many days do customers have to return unopened soap bars?",
         "answer_text": ""
@@ -16821,7 +16827,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
   "ingestion-analyse-answers-claim": {
     "valid": {
       "happy-path": {
-        "answer_id": "nile-answer-01",
+        "answer_id": "7b1c2f4e-3a52-4d8e-9c10-5e6f7a8b9c01",
         "text": "Unopened bars can be returned within 30 days.",
         "quote": "We accept unopened bars for 30 days after purchase.",
         "kind": "number",
@@ -16830,7 +16836,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
     },
     "invalid": {
       "unknown-kind": {
-        "answer_id": "nile-answer-01",
+        "answer_id": "7b1c2f4e-3a52-4d8e-9c10-5e6f7a8b9c01",
         "text": "Unopened bars can be returned within 30 days.",
         "quote": "We accept unopened bars for 30 days after purchase.",
         "kind": "policy",
@@ -16841,7 +16847,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
   "ingestion-analyse-answers-gap": {
     "valid": {
       "happy-path": {
-        "answer_id": "nile-answer-01",
+        "answer_id": "7b1c2f4e-3a52-4d8e-9c10-5e6f7a8b9c01",
         "field_key": "p.constraints.legal",
         "reason": "missing_detail",
         "detail": "The answer leaves the condition of the original packaging unspecified."
@@ -16849,7 +16855,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
     },
     "invalid": {
       "unknown-reason": {
-        "answer_id": "nile-answer-01",
+        "answer_id": "7b1c2f4e-3a52-4d8e-9c10-5e6f7a8b9c01",
         "field_key": "p.constraints.legal",
         "reason": "skipped",
         "detail": "The answer leaves the condition of the original packaging unspecified."
@@ -16861,7 +16867,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
       "happy-path": {
         "answers": [
           {
-            "answer_id": "nile-answer-01",
+            "answer_id": "7b1c2f4e-3a52-4d8e-9c10-5e6f7a8b9c01",
             "field_key": "p.constraints.legal",
             "question": "How many days do customers have to return unopened soap bars?",
             "answer_text": "We accept unopened bars for 30 days after purchase."
@@ -16870,6 +16876,16 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
       }
     },
     "invalid": {
+      "answer-id-not-uuid": {
+        "answers": [
+          {
+            "answer_id": "nile-answer-01",
+            "field_key": "p.constraints.legal",
+            "question": "How many days do customers have to return unopened soap bars?",
+            "answer_text": "We accept unopened bars for 30 days after purchase."
+          }
+        ]
+      },
       "no-answers": {
         "answers": []
       }
@@ -16880,14 +16896,14 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
       "happy-path": {
         "statements": [
           {
-            "answer_id": "nile-answer-01",
+            "answer_id": "7b1c2f4e-3a52-4d8e-9c10-5e6f7a8b9c01",
             "text": "Unopened bars can be returned within 30 days.",
             "quote": "We accept unopened bars for 30 days after purchase."
           }
         ],
         "claims": [
           {
-            "answer_id": "nile-answer-01",
+            "answer_id": "7b1c2f4e-3a52-4d8e-9c10-5e6f7a8b9c01",
             "text": "Unopened bars can be returned within 30 days.",
             "quote": "We accept unopened bars for 30 days after purchase.",
             "kind": "number",
@@ -16896,7 +16912,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
         ],
         "gaps": [
           {
-            "answer_id": "nile-answer-01",
+            "answer_id": "7b1c2f4e-3a52-4d8e-9c10-5e6f7a8b9c01",
             "field_key": "p.constraints.legal",
             "reason": "missing_detail",
             "detail": "The answer leaves the condition of the original packaging unspecified."
@@ -16909,14 +16925,14 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
       "missing-dropped-items": {
         "statements": [
           {
-            "answer_id": "nile-answer-01",
+            "answer_id": "7b1c2f4e-3a52-4d8e-9c10-5e6f7a8b9c01",
             "text": "Unopened bars can be returned within 30 days.",
             "quote": "We accept unopened bars for 30 days after purchase."
           }
         ],
         "claims": [
           {
-            "answer_id": "nile-answer-01",
+            "answer_id": "7b1c2f4e-3a52-4d8e-9c10-5e6f7a8b9c01",
             "text": "Unopened bars can be returned within 30 days.",
             "quote": "We accept unopened bars for 30 days after purchase.",
             "kind": "number",
@@ -16925,7 +16941,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
         ],
         "gaps": [
           {
-            "answer_id": "nile-answer-01",
+            "answer_id": "7b1c2f4e-3a52-4d8e-9c10-5e6f7a8b9c01",
             "field_key": "p.constraints.legal",
             "reason": "missing_detail",
             "detail": "The answer leaves the condition of the original packaging unspecified."
@@ -16937,14 +16953,14 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
   "ingestion-analyse-answers-statement": {
     "valid": {
       "happy-path": {
-        "answer_id": "nile-answer-01",
+        "answer_id": "7b1c2f4e-3a52-4d8e-9c10-5e6f7a8b9c01",
         "text": "Unopened bars can be returned within 30 days.",
         "quote": "We accept unopened bars for 30 days after purchase."
       }
     },
     "invalid": {
       "empty-quote": {
-        "answer_id": "nile-answer-01",
+        "answer_id": "7b1c2f4e-3a52-4d8e-9c10-5e6f7a8b9c01",
         "text": "Unopened bars can be returned within 30 days.",
         "quote": ""
       }
@@ -20709,6 +20725,27 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
       }
     },
     "invalid": {
+      "fact-type": {
+        "passage": "P2",
+        "text": "Nile Soap Co. offers an extra wrapping sleeve on sampler orders in May.",
+        "quote": "Sampler orders placed in May include an extra wrapping sleeve.",
+        "type": "fact",
+        "support_level": "documented",
+        "condition": "Sampler orders only",
+        "entities": [
+          "Nile Soap Co."
+        ],
+        "field_hints": [
+          {
+            "key": "p.offer.items",
+            "confidence": 0.9
+          }
+        ],
+        "sensitivity": "public",
+        "confidence": 0.96,
+        "valid_from": "2026-05-01",
+        "valid_to": "2026-05-31"
+      },
       "invalid-valid-to": {
         "passage": "P2",
         "text": "Nile Soap Co. offers an extra wrapping sleeve on sampler orders in May.",
@@ -21501,8 +21538,33 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
   },
   "operation-request": {
     "valid": {
+      "analyse-answers": {
+        "schema_version": 2,
+        "request_id": "0d6e7f80-91a2-4b3c-8d4e-5f6a7b8c9d0e",
+        "brand_id": "5b6c7d8e-9f0a-4b1c-8d2e-3f4a5b6c7d8e",
+        "operation_type": "ingestion.analyse_answers",
+        "snapshot_id": "9c4e2a7b-1f3d-4e5a-8b6c-0d9e8f7a6b5c",
+        "input_hash": "sha256:ae318a06d3ea8278737b6209191ebed269661da5df18ed9664ef90add582f490",
+        "depends_on": [
+          {
+            "record_type": "answer_revision",
+            "record_id": "7b1c2f4e-3a52-4d8e-9c10-5e6f7a8b9c01",
+            "revision": 2
+          }
+        ],
+        "input": {
+          "answers": [
+            {
+              "answer_id": "7b1c2f4e-3a52-4d8e-9c10-5e6f7a8b9c01",
+              "field_key": "p.constraints.legal",
+              "question": "How many days do customers have to return unopened soap bars?",
+              "answer_text": "We accept unopened bars for 30 days after purchase."
+            }
+          ]
+        }
+      },
       "generate-captions": {
-        "schema_version": 3,
+        "schema_version": 2,
         "request_id": "00000000-0000-4000-8000-000000000020",
         "brand_id": "00000000-0000-4000-8000-000000000001",
         "operation_type": "content.generate_captions",
@@ -21903,7 +21965,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
         }
       },
       "no-dependencies": {
-        "schema_version": 3,
+        "schema_version": 2,
         "request_id": "3f2b8c1e-5d4a-4b6f-9a1c-2e7d8f0a1b2c",
         "brand_id": "5b6c7d8e-9f0a-4b1c-8d2e-3f4a5b6c7d8e",
         "operation_type": "system.echo",
@@ -21915,7 +21977,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
         }
       },
       "parse-document": {
-        "schema_version": 3,
+        "schema_version": 2,
         "request_id": "3f2b8c1e-5d4a-4b6f-9a1c-2e7d8f0a1b2c",
         "brand_id": "5b6c7d8e-9f0a-4b1c-8d2e-3f4a5b6c7d8e",
         "operation_type": "ingestion.parse_document",
@@ -21934,7 +21996,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
         }
       },
       "system-echo": {
-        "schema_version": 3,
+        "schema_version": 2,
         "request_id": "3f2b8c1e-5d4a-4b6f-9a1c-2e7d8f0a1b2c",
         "brand_id": "5b6c7d8e-9f0a-4b1c-8d2e-3f4a5b6c7d8e",
         "operation_type": "system.echo",
@@ -21954,7 +22016,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
     },
     "invalid": {
       "bad-input-hash": {
-        "schema_version": 3,
+        "schema_version": 2,
         "request_id": "3f2b8c1e-5d4a-4b6f-9a1c-2e7d8f0a1b2c",
         "brand_id": "5b6c7d8e-9f0a-4b1c-8d2e-3f4a5b6c7d8e",
         "operation_type": "system.echo",
@@ -21972,7 +22034,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
         }
       },
       "extra-field": {
-        "schema_version": 3,
+        "schema_version": 2,
         "request_id": "3f2b8c1e-5d4a-4b6f-9a1c-2e7d8f0a1b2c",
         "brand_id": "5b6c7d8e-9f0a-4b1c-8d2e-3f4a5b6c7d8e",
         "operation_type": "system.echo",
@@ -21991,7 +22053,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
         "brand_name": "EL-OS"
       },
       "missing-brand-id": {
-        "schema_version": 3,
+        "schema_version": 2,
         "request_id": "3f2b8c1e-5d4a-4b6f-9a1c-2e7d8f0a1b2c",
         "operation_type": "system.echo",
         "snapshot_id": "9c4e2a7b-1f3d-4e5a-8b6c-0d9e8f7a6b5c",
@@ -22008,7 +22070,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
         }
       },
       "missing-request-id": {
-        "schema_version": 3,
+        "schema_version": 2,
         "brand_id": "5b6c7d8e-9f0a-4b1c-8d2e-3f4a5b6c7d8e",
         "operation_type": "system.echo",
         "snapshot_id": "9c4e2a7b-1f3d-4e5a-8b6c-0d9e8f7a6b5c",
@@ -22025,7 +22087,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
         }
       },
       "previous-schema-version": {
-        "schema_version": 2,
+        "schema_version": 1,
         "request_id": "3f2b8c1e-5d4a-4b6f-9a1c-2e7d8f0a1b2c",
         "brand_id": "5b6c7d8e-9f0a-4b1c-8d2e-3f4a5b6c7d8e",
         "operation_type": "ingestion.parse_document",
@@ -22044,7 +22106,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
         }
       },
       "unknown-operation-type": {
-        "schema_version": 3,
+        "schema_version": 2,
         "request_id": "3f2b8c1e-5d4a-4b6f-9a1c-2e7d8f0a1b2c",
         "brand_id": "5b6c7d8e-9f0a-4b1c-8d2e-3f4a5b6c7d8e",
         "operation_type": "parse_document",
@@ -22083,7 +22145,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
   "operation-result": {
     "valid": {
       "generate-captions": {
-        "schema_version": 3,
+        "schema_version": 2,
         "request_id": "00000000-0000-4000-8000-000000000020",
         "brand_id": "00000000-0000-4000-8000-000000000001",
         "operation_type": "content.generate_captions",
@@ -22467,7 +22529,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
         }
       },
       "parse-document": {
-        "schema_version": 3,
+        "schema_version": 2,
         "operation_id": "op_01JCX8Z4K2",
         "request_id": "3f2b8c1e-5d4a-4b6f-9a1c-2e7d8f0a1b2c",
         "brand_id": "5b6c7d8e-9f0a-4b1c-8d2e-3f4a5b6c7d8e",
@@ -22497,7 +22559,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
         }
       },
       "system-echo": {
-        "schema_version": 3,
+        "schema_version": 2,
         "operation_id": "op_01JCX8Z4K2",
         "request_id": "3f2b8c1e-5d4a-4b6f-9a1c-2e7d8f0a1b2c",
         "brand_id": "5b6c7d8e-9f0a-4b1c-8d2e-3f4a5b6c7d8e",
@@ -22516,7 +22578,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
     },
     "invalid": {
       "bad-input-hash": {
-        "schema_version": 3,
+        "schema_version": 2,
         "operation_id": "op_01JCX8Z4K2",
         "request_id": "3f2b8c1e-5d4a-4b6f-9a1c-2e7d8f0a1b2c",
         "brand_id": "5b6c7d8e-9f0a-4b1c-8d2e-3f4a5b6c7d8e",
@@ -22533,7 +22595,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
         }
       },
       "missing-provenance": {
-        "schema_version": 3,
+        "schema_version": 2,
         "operation_id": "op_01JCX8Z4K2",
         "request_id": "3f2b8c1e-5d4a-4b6f-9a1c-2e7d8f0a1b2c",
         "brand_id": "5b6c7d8e-9f0a-4b1c-8d2e-3f4a5b6c7d8e",
@@ -22545,7 +22607,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
         }
       },
       "output-not-object": {
-        "schema_version": 3,
+        "schema_version": 2,
         "operation_id": "op_01JCX8Z4K2",
         "request_id": "3f2b8c1e-5d4a-4b6f-9a1c-2e7d8f0a1b2c",
         "brand_id": "5b6c7d8e-9f0a-4b1c-8d2e-3f4a5b6c7d8e",
@@ -22560,7 +22622,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
         }
       },
       "previous-schema-version": {
-        "schema_version": 2,
+        "schema_version": 1,
         "operation_id": "op_01JCX8Z4K2",
         "request_id": "3f2b8c1e-5d4a-4b6f-9a1c-2e7d8f0a1b2c",
         "brand_id": "5b6c7d8e-9f0a-4b1c-8d2e-3f4a5b6c7d8e",

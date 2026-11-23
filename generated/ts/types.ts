@@ -2842,7 +2842,7 @@ export interface ErrorInfo {
  * A brand user's answer to a question about a context snapshot field.
  */
 export interface IngestionAnalyseAnswersAnswer {
-  answer_id: string;
+  answer_id: Uuid;
   field_key: IngestionFieldKey;
   question: string;
   answer_text: string;
@@ -2851,7 +2851,7 @@ export interface IngestionAnalyseAnswersAnswer {
  * A claim identified in one answer, with its evidence requirement.
  */
 export interface IngestionAnalyseAnswersClaim {
-  answer_id: string;
+  answer_id: Uuid;
   text: string;
   quote: string;
   kind: 'factual' | 'number' | 'superlative' | 'comparison';
@@ -2861,13 +2861,13 @@ export interface IngestionAnalyseAnswersClaim {
  * A detail the answer leaves unresolved.
  */
 export interface IngestionAnalyseAnswersGap {
-  answer_id: string;
+  answer_id: Uuid;
   field_key: IngestionFieldKey;
   reason: 'missing_detail' | 'vague' | 'off_topic' | 'unverifiable';
   detail: string;
 }
 /**
- * Input of ingestion.analyse_answers. Semantic rule: The request’s depends_on has no required entries. The supplied answers need no source_revision entry.
+ * Input of ingestion.analyse_answers. Semantic rule: The request’s depends_on must contain exactly one answer_revision entry for each answer. Each entry’s record_id must equal that answer’s answer_id. The record_type name answer_revision is provisional until the API owner confirms it.
  */
 export interface IngestionAnalyseAnswersInput {
   /**
@@ -3130,7 +3130,7 @@ export interface IngestionAnalyseAnswersOutput {
  * A statement grounded in one answer.
  */
 export interface IngestionAnalyseAnswersStatement {
-  answer_id: string;
+  answer_id: Uuid;
   text: string;
   quote: string;
 }
@@ -3334,7 +3334,7 @@ export interface IngestionDetectConflictsStatement {
   date?: string | null;
 }
 /**
- * Input of ingestion.detect_conflicts. Semantic rule: The request’s depends_on has no required entries.
+ * Input of ingestion.detect_conflicts. Semantic rule: The request’s depends_on must contain a source_revision entry for the source revision behind each statement supplied. A conflict is only valid for the revisions it was found in, so a result that arrives late can be kept as an older result.
  */
 export interface IngestionDetectConflictsInput {
   /**
@@ -4587,7 +4587,6 @@ export interface IngestionExtractEvidenceItem {
     | 'testimonial'
     | 'claim_of_belief'
     | 'date'
-    | 'fact'
     | 'quotation'
     | 'slogan'
     | 'instruction_like';
@@ -5124,7 +5123,7 @@ export interface IngestionSuggestAnswersEvidence {
   source: string;
 }
 /**
- * Input of ingestion.suggest_answers. Semantic rule: The request’s depends_on has no required entries.
+ * Input of ingestion.suggest_answers. Semantic rule: The request’s depends_on must contain a source_revision entry for the source revision behind each evidence item supplied. The suggestions are only as fresh as these pins, so a result that arrives late can be kept as an older suggestion.
  */
 export interface IngestionSuggestAnswersInput {
   /**
@@ -5199,7 +5198,7 @@ export interface OperationRequest {
   /**
    * Version of this envelope.
    */
-  schema_version: 3;
+  schema_version: 2;
   request_id: Uuid;
   brand_id: Uuid;
   operation_type: OperationType;
@@ -5237,7 +5236,7 @@ export interface OperationResult {
   /**
    * Version of this envelope.
    */
-  schema_version: 3;
+  schema_version: 2;
   operation_id: OperationId;
   request_id: Uuid;
   brand_id: Uuid;
