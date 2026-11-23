@@ -8,7 +8,7 @@ Plans, decisions and task state live in the planning repository, [`ELCODE-org/el
 
 | Path                                                     | What                                                                                       |
 | -------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
-| `openapi/`                                               | Generated public HTTP API description, with relative references to `schemas/`              |
+| `openapi/`                                               | Deprecated (D-28): the former public HTTP API description, now owned by `elcode-api`       |
 | `schemas/`                                               | The JSON Schemas. One file per shape; files refer to each other by file name               |
 | `fixtures/<schema>/valid/`, `fixtures/<schema>/invalid/` | Example payloads for every schema, used by the tests here and by consumers' contract tests |
 | `generated/ts/`                                          | TypeScript types, the schemas and fixtures as modules, the operation registry. Generated   |
@@ -18,21 +18,21 @@ Plans, decisions and task state live in the planning repository, [`ELCODE-org/el
 
 ### Schemas
 
-| Name                                                        | Used for                                                                                                                                |
-| ----------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
-| `api-brand`, `api-brand-list`                               | Public API brand workspace create (201) and list responses                                                                              |
-| `api-operation-created`                                     | Public API create-operation response (202)                                                                                              |
-| `api-operation`                                             | Public API read and cancel responses, including failures and proposals                                                                  |
-| `api-error`                                                 | Public API error envelope with upper-case codes and `request_id`; readiness details only for `DEPENDENCIES_UNAVAILABLE`                 |
-| `api-health-live`, `api-health-ready`                       | Public API liveness and dependency readiness reports                                                                                    |
-| `operation-request`                                         | Body of `POST /v1/operations` (API worker → AI service)                                                                                 |
-| `operation-submission`                                      | Response to `POST /v1/operations`                                                                                                       |
-| `operation-status`                                          | Response to `GET /v1/operations/{id}` and `POST /v1/operations/{id}/cancel`: `operation-status-not-failed` or `operation-status-failed` |
-| `operation-result`                                          | Response to `GET /v1/operations/{id}/result`                                                                                            |
-| `error`                                                     | AI-service error format                                                                                                                 |
-| `provenance`                                                | Prompt, model and pipeline versions behind a result                                                                                     |
-| `operation-type`, `operation-state`, `revision-ref`, `uuid` | Shared building blocks                                                                                                                  |
-| `system-echo-input`, `system-echo-output`                   | `system.echo`, a harmless test operation that checks the whole pipeline                                                                 |
+| Name                                                        | Used for                                                                                                                                   |
+| ----------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| `api-brand`, `api-brand-list`                               | Deprecated (D-28). Public API brand workspace create (201) and list responses                                                              |
+| `api-operation-created`                                     | Deprecated (D-28). Public API create-operation response (202)                                                                              |
+| `api-operation`                                             | Deprecated (D-28). Public API read and cancel responses, including failures and proposals                                                  |
+| `api-error`                                                 | Deprecated (D-28). Public API error envelope with upper-case codes and `request_id`; readiness details only for `DEPENDENCIES_UNAVAILABLE` |
+| `api-health-live`, `api-health-ready`                       | Deprecated (D-28). Public API liveness and dependency readiness reports                                                                    |
+| `operation-request`                                         | Body of `POST /v1/operations` (API worker → AI service)                                                                                    |
+| `operation-submission`                                      | Response to `POST /v1/operations`                                                                                                          |
+| `operation-status`                                          | Response to `GET /v1/operations/{id}` and `POST /v1/operations/{id}/cancel`: `operation-status-not-failed` or `operation-status-failed`    |
+| `operation-result`                                          | Response to `GET /v1/operations/{id}/result`                                                                                               |
+| `error`                                                     | AI-service error format                                                                                                                    |
+| `provenance`                                                | Prompt, model and pipeline versions behind a result                                                                                        |
+| `operation-type`, `operation-state`, `revision-ref`, `uuid` | Shared building blocks                                                                                                                     |
+| `system-echo-input`, `system-echo-output`                   | `system.echo`, a harmless test operation that checks the whole pipeline                                                                    |
 
 Every operation type in `operation-type` has an input and an output schema named after it: `system.echo` uses `system-echo-input` and `system-echo-output`.
 
@@ -117,11 +117,11 @@ input_model, output_model = OPERATION_MODELS[request.operation_type.value]
 
 - **Semantic rules** that a schema can't express are written in the schema's `description` and checked by the API, for example: `system.echo` output must repeat the input message.
 
-## Public API description
+## Public API description (deprecated)
 
-`openapi/elcode-api.openapi.json` is generated by `elcode-api`, never edited by hand. It describes the HTTP API the web app calls; the web app generates its client from this description (D-03). Response bodies reference the JSON Schemas in `schemas/` rather than duplicating them. The `api-*` response schemas have no AI-envelope `schema_version` field.
+**Deprecated (D-28).** The HTTP API description now lives in `elcode-api`: it commits `openapi/elcode-api.openapi.json` with its own `api-*` response schemas, and the web app generates its client types from that file. This package is released only when an AI-shared definition changes.
 
-To update it, run `pnpm openapi:generate ../elcode-contracts/openapi/elcode-api.openapi.json` in the API checkout and commit the output as written (the file is excluded from Prettier). Open a contracts PR with the schemas, fixtures and regenerated models, release the new contracts version, then install that exact version in the API. API drift tests use the installed package. `pnpm lint` runs Redocly with telemetry and update notices disabled, using the same settings locally and in CI.
+`openapi/elcode-api.openapi.json`, the `api-*` schemas and their fixtures stay in this repository and in published versions up to 0.3.0, so existing installs keep working, but they are no longer updated and don't describe routes added after 0.3.0. They are removed in the next AI release. Don't read them in new code. `pnpm lint` keeps linting the file with Redocly until it is removed.
 
 ## Changing a contract
 
