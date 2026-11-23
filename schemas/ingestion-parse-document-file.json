@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "ingestion-parse-document-file.json",
-  "x-schema-version": 1,
+  "x-schema-version": 2,
   "title": "IngestionParseDocumentFile",
   "description": "A document fetched from a signed file URL.",
   "type": "object",
@@ -9,7 +9,8 @@
   "required": ["source_revision_id", "file_url", "mime_type"],
   "properties": {
     "source_revision_id": {
-      "$ref": "content-id.json"
+      "description": "UUID of the source revision; equals the record_id of the request's source_revision pin.",
+      "$ref": "uuid.json"
     },
     "file_url": {
       "$ref": "ingestion-file-url.json"

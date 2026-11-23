@@ -533,7 +533,8 @@
     "1": "sha256:7a12ab3cc50746ddc36990e71596a320edf5b23ea7b93bb34ed5ebf694e2c4e7"
   },
   "ingestion-analyse-answers-input": {
-    "1": "sha256:5aa8804ca7e50edcbf25b93e1f1b52d658b3258cb7076ebc2357b30ad335379c"
+    "1": "sha256:5aa8804ca7e50edcbf25b93e1f1b52d658b3258cb7076ebc2357b30ad335379c",
+    "2": "sha256:5b0972f7c0c8ef46b93ab4e26188001bae8b24a851f4b190c4477db1ab295081"
   },
   "ingestion-analyse-answers-output": {
     "1": "sha256:1834144f4fde38e84adbc23f84a239fe9aa2c8fcca8b65188ab0808bf0771e84"
@@ -551,7 +552,8 @@
     "1": "sha256:b99f3222ed3b576a874e4a5a086a00f16e89cf76e10850052f7a471014eaac55"
   },
   "ingestion-describe-photo-input": {
-    "1": "sha256:2cdad84ce3d7edae766663f89395bdf97d6f8ac5b7d09afcbee67040ad424ff1"
+    "1": "sha256:2cdad84ce3d7edae766663f89395bdf97d6f8ac5b7d09afcbee67040ad424ff1",
+    "2": "sha256:39ab2e413a06424e483a955e6cc2078ba76da0eece52de45a99a63c755b65201"
   },
   "ingestion-describe-photo-output": {
     "1": "sha256:657af857c5cbaaac768abd4b5fe215d05851a7b6eb71674e2d4bd3db384193c7"
@@ -644,16 +646,19 @@
     "1": "sha256:878762fad5ff4b3a338ade60756f7771111d81e9b58ae9ec5310162f98e621b9"
   },
   "ingestion-parse-document-file": {
-    "1": "sha256:a2eb49a8c904e9d1dea7afeed82664240b2a2bcf4be623b542026c6cf11564e8"
+    "1": "sha256:a2eb49a8c904e9d1dea7afeed82664240b2a2bcf4be623b542026c6cf11564e8",
+    "2": "sha256:0ffbc276b1f8478f684427c70d0fb182857e2d93a3e3f0a099535c16e4281aff"
   },
   "ingestion-parse-document-input": {
-    "1": "sha256:ba5f4a967c3b8f7b73a909537299241649bbed49f8584823515ae05eaa7acf52"
+    "1": "sha256:ba5f4a967c3b8f7b73a909537299241649bbed49f8584823515ae05eaa7acf52",
+    "2": "sha256:572530878aa7e46400fcc6bea3bafd8b66338c828a990f0742a76070e1bb358f"
   },
   "ingestion-parse-document-output": {
     "1": "sha256:25b1e708fc8ed42a797b3e242db3d69b680b3656825d322764be427a61583953"
   },
   "ingestion-parse-document-text": {
-    "1": "sha256:6fe88b4ab0a20b9d374e61c911467922d5f799cd8c771edca2bf01f4d864466d"
+    "1": "sha256:6fe88b4ab0a20b9d374e61c911467922d5f799cd8c771edca2bf01f4d864466d",
+    "2": "sha256:49c9523e10abb45f64ab363943a0651cbcfca86185e69791b55544ae14c46346"
   },
   "ingestion-passage-label": {
     "1": "sha256:3b36328701d22052dc17202272960573f4ab8fe3c7b61e06565fbda487f7b95f"
