@@ -7,6 +7,7 @@
 - Contracts and fixtures for `content.generate_captions`, `content.rewrite_caption_field`, `content.clarify`, `content.generate_visual_draft`, `content.regenerate_background` and `content.interpret_feedback`, with generated TypeScript types and Pydantic models.
 - The embedded context snapshot and provisional editable design document, plus provisional `generated_assets` records in both visual outputs.
 - The `unsupported_language` and `needs_input` error codes.
+- Non-retryable file errors `file_unreadable`, `no_text_layer`, `unsupported_file_type` and `file_too_large`, for ingestion (parsing and photos).
 - Optional `prices` in the caption brief, the `content-price` schema, and a C6 claim variant for prices supported by the brief.
 
 ### Changed

@@ -84,18 +84,22 @@ input_model, output_model = OPERATION_MODELS[request.operation_type.value]
 - **Idempotency:** `request_id` is the idempotency key. Sending the same `request_id` with the same `input_hash` returns the existing operation (`created: false`). The same `request_id` with a different `input_hash` is rejected with `409` and the code `request_conflict`.
 - **AI-service errors:** AI-service error bodies follow `error`. Public HTTP API errors follow `api-error` instead, with upper-case codes and `request_id`. Known AI-service codes:
 
-  | Code                   | Meaning                                                                                                                       | Retryable |
-  | ---------------------- | ----------------------------------------------------------------------------------------------------------------------------- | --------- |
-  | `unauthorized`         | Missing or wrong shared secret                                                                                                | no        |
-  | `invalid_request`      | The request doesn't match the contract                                                                                        | no        |
-  | `not_found`            | Unknown operation ID                                                                                                          | no        |
-  | `request_conflict`     | `request_id` reused with a different `input_hash`                                                                             | no        |
-  | `unavailable`          | The service is starting, overloaded or down                                                                                   | yes       |
-  | `timeout`              | The operation passed its deadline                                                                                             | no        |
-  | `invalid_output`       | The model's output failed validation                                                                                          | no        |
-  | `internal`             | Unexpected failure                                                                                                            | yes       |
-  | `unsupported_language` | The request's language isn't supported; detected before any model call                                                        | no        |
-  | `needs_input`          | The brand package lacks information the operation can't safely invent; `details.needs_input` lists the missing package fields | no        |
+  | Code                    | Meaning                                                                                                                       | Retryable |
+  | ----------------------- | ----------------------------------------------------------------------------------------------------------------------------- | --------- |
+  | `unauthorized`          | Missing or wrong shared secret                                                                                                | no        |
+  | `invalid_request`       | The request doesn't match the contract                                                                                        | no        |
+  | `not_found`             | Unknown operation ID                                                                                                          | no        |
+  | `request_conflict`      | `request_id` reused with a different `input_hash`                                                                             | no        |
+  | `unavailable`           | The service is starting, overloaded or down                                                                                   | yes       |
+  | `timeout`               | The operation passed its deadline                                                                                             | no        |
+  | `invalid_output`        | The model's output failed validation                                                                                          | no        |
+  | `internal`              | Unexpected failure                                                                                                            | yes       |
+  | `unsupported_language`  | The request's language isn't supported; detected before any model call                                                        | no        |
+  | `needs_input`           | The brand package lacks information the operation can't safely invent; `details.needs_input` lists the missing package fields | no        |
+  | `file_unreadable`       | The file is corrupt, encrypted or cannot be opened                                                                            | no        |
+  | `no_text_layer`         | The PDF has no text layer, as with some scanned documents                                                                     | no        |
+  | `unsupported_file_type` | The file is outside the supported formats (PDF, DOCX, TXT, Markdown, JPEG, PNG and WebP)                                      | no        |
+  | `file_too_large`        | The file exceeds the size or page limit                                                                                       | no        |
 
   New codes may be added in a minor release. A consumer that meets an unknown code acts on `retryable`.
 
