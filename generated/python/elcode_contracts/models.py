@@ -157,7 +157,7 @@ class ContentDate(RootModel[StrictStr]):
 class ContentFactId(RootModel[StrictStr]):
     root: StrictStr = Field(..., min_length=1, pattern="^\\S+$", title="ContentFactId")
     """
-    An opaque identifier for a fact in the brand�s fact ledger.
+    An opaque identifier for a fact in the brand’s fact ledger.
     """
 
 
@@ -197,7 +197,7 @@ class SuggestedRewrite(RootModel[StrictStr]):
 
 class ContentGenerateCaptionsAuditedClaimBelief(BaseModel):
     """
-    C6�s verdict and suggested action for a claim in the caption.
+    C6’s verdict and suggested action for a claim in the caption.
     """
 
     model_config = ConfigDict(
@@ -219,7 +219,7 @@ class Verdict(Enum):
 
 class ContentGenerateCaptionsAuditedClaimOther(BaseModel):
     """
-    C6�s verdict and suggested action for a claim in the caption.
+    C6’s verdict and suggested action for a claim in the caption.
     """
 
     model_config = ConfigDict(
@@ -235,7 +235,7 @@ class ContentGenerateCaptionsAuditedClaimOther(BaseModel):
 
 class ContentGenerateCaptionsAuditedClaimSupported(BaseModel):
     """
-    C6�s verdict and suggested action for a claim in the caption.
+    C6’s verdict and suggested action for a claim in the caption.
     """
 
     model_config = ConfigDict(
@@ -260,7 +260,7 @@ class ContentGenerateCaptionsAuditedClaim(
         | ContentGenerateCaptionsAuditedClaimOther
     ) = Field(..., title="ContentGenerateCaptionsAuditedClaim")
     """
-    C6�s verdict and suggested action for a claim in the caption.
+    C6’s verdict and suggested action for a claim in the caption.
     """
 
 
@@ -651,7 +651,7 @@ class RetryAdvice(RootModel[StrictStr]):
 
 class ContentGenerateVisualDraftVisionScore(BaseModel):
     """
-    V3�s visual checks and score for a draft asset. Semantic rule: When pass is true, checks must report no baked text, clear calm regions and no forbidden motif.
+    V3’s visual checks and score for a draft asset. Semantic rule: When pass is true, checks must report no baked text, clear calm regions and no forbidden motif.
     """
 
     model_config = ConfigDict(
@@ -833,7 +833,7 @@ class Polarity(Enum):
 
 class ContentInterpretFeedbackRouting(BaseModel):
     """
-    R1�s classification and routing for user feedback. Semantic rule: If confidence is below 0.5, target must be ambiguous and clarifying_question must be a non-empty string. Semantic rule: Remember must be true exactly when scope is remember, and false otherwise.
+    R1’s classification and routing for user feedback. Semantic rule: If confidence is below 0.5, target must be ambiguous and clarifying_question must be a non-empty string. Semantic rule: Remember must be true exactly when scope is remember, and false otherwise.
     """
 
     model_config = ConfigDict(
@@ -902,7 +902,7 @@ class ContentRewriteCaptionFieldLintFindingsItem(BaseModel):
 
 class ContentRewriteCaptionFieldLint(BaseModel):
     """
-    C4�s lint findings for a rewrite option.
+    C4’s lint findings for a rewrite option.
     """
 
     model_config = ConfigDict(
@@ -2060,7 +2060,7 @@ class ProposedKey(RootModel[StrictStr]):
 
 class DesignBbox(BaseModel):
     """
-    The pixel position and dimensions of a layer on a 1080 � 1350 canvas.
+    The pixel position and dimensions of a layer on a 1080 × 1350 canvas.
     """
 
     model_config = ConfigDict(
@@ -2474,7 +2474,7 @@ class ApiOperation(BaseModel):
 
 class ContentClaimUsed(BaseModel):
     """
-    A span of content backed by a fact in the brand�s fact ledger.
+    A span of content backed by a fact in the brand’s fact ledger.
     """
 
     model_config = ConfigDict(
@@ -2486,7 +2486,7 @@ class ContentClaimUsed(BaseModel):
 
 class ContentClarifyInput(BaseModel):
     """
-    PROVISIONAL � Ask one focused clarification about the supplied request or design.
+    PROVISIONAL — Ask one focused clarification about the supplied request or design.
     """
 
     model_config = ConfigDict(
@@ -2499,7 +2499,7 @@ class ContentClarifyInput(BaseModel):
 
 class ContentClarifyOutput(BaseModel):
     """
-    PROVISIONAL � C9 question and tappable options; the default must be one of the options. Semantic rule: Default must be one of the options.
+    PROVISIONAL — C9 question and tappable options; the default must be one of the options. Semantic rule: Default must be one of the options.
     """
 
     model_config = ConfigDict(
@@ -2536,7 +2536,7 @@ class ContentGenerateCaptionsAngle(BaseModel):
 
 class ContentGenerateCaptionsAudit(BaseModel):
     """
-    C6�s audit of the claims in a candidate.
+    C6’s audit of the claims in a candidate.
     """
 
     model_config = ConfigDict(
@@ -2549,7 +2549,7 @@ class ContentGenerateCaptionsAudit(BaseModel):
 
 class ContentGenerateCaptionsBrief(BaseModel):
     """
-    The strategist�s resolved brief and allowed creative angles.
+    The strategist’s resolved brief and allowed creative angles.
     """
 
     model_config = ConfigDict(
@@ -2591,7 +2591,7 @@ class ContentGenerateCaptionsCandidate(BaseModel):
 
 class ContentGenerateCaptionsClarifyingIntent(BaseModel):
     """
-    C0�s resolved or ambiguous interpretation of a caption request.
+    C0’s resolved or ambiguous interpretation of a caption request.
     """
 
     model_config = ConfigDict(
@@ -2675,7 +2675,7 @@ class ContentGenerateCaptionsInputBrief(BaseModel):
 
 class ContentGenerateCaptionsIntent(BaseModel):
     """
-    C0�s resolved or ambiguous interpretation of a caption request.
+    C0’s resolved or ambiguous interpretation of a caption request.
     """
 
     model_config = ConfigDict(
@@ -2748,7 +2748,7 @@ class ContentGenerateCaptionsPassingAudit(BaseModel):
 
 class ContentGenerateCaptionsPassingVoiceScore(BaseModel):
     """
-    C5�s brand-voice scores for a displayed caption candidate, with no hard failures.
+    C5’s brand-voice scores for a displayed caption candidate, with no hard failures.
     """
 
     model_config = ConfigDict(
@@ -2763,7 +2763,7 @@ class ContentGenerateCaptionsPassingVoiceScore(BaseModel):
 
 class ContentGenerateCaptionsProposalIntent(BaseModel):
     """
-    C0�s resolved or ambiguous interpretation of a caption request.
+    C0’s resolved or ambiguous interpretation of a caption request.
     """
 
     model_config = ConfigDict(
@@ -2790,7 +2790,7 @@ class ContentGenerateCaptionsProposalIntent(BaseModel):
 
 class ContentGenerateCaptionsVoiceScore(BaseModel):
     """
-    C5�s brand-voice scores, hard failures and suggested fixes for a caption.
+    C5’s brand-voice scores, hard failures and suggested fixes for a caption.
     """
 
     model_config = ConfigDict(
@@ -2844,7 +2844,7 @@ class ContentGenerateVisualDraftPosterCopySlots(BaseModel):
 
 class ContentGenerateVisualDraftPosterCopy(BaseModel):
     """
-    V0�s proposed copy for the editable text slots of a visual draft.
+    V0’s proposed copy for the editable text slots of a visual draft.
     """
 
     model_config = ConfigDict(
@@ -2873,7 +2873,7 @@ class ContentInterpretFeedbackInputDesignSummaryItem(BaseModel):
 
 class ContentInterpretFeedbackOutput(BaseModel):
     """
-    PROVISIONAL � R1 routing and an allowlisted property patch for the app to apply; no design mutation. Semantic rule: The property_patch must be non-null if routing.target is parameter; for any other target it must be null.
+    PROVISIONAL — R1 routing and an allowlisted property patch for the app to apply; no design mutation. Semantic rule: The property_patch must be non-null if routing.target is parameter; for any other target it must be null.
     """
 
     model_config = ConfigDict(
@@ -2904,7 +2904,7 @@ class ContentRewriteCaptionFieldOption(BaseModel):
 
 class ContentRewriteCaptionFieldOutput(BaseModel):
     """
-    PROVISIONAL � Three C8 options with C4 lint and C6 audit per option. Semantic rule: The three lint entries must have option_index values 1, 2 and 3 in that order. The three audit entries must have candidate values "1", "2" and "3" in that order.
+    PROVISIONAL — Three C8 options with C4 lint and C6 audit per option. Semantic rule: The three lint entries must have option_index values 1, 2 and 3 in that order. The three audit entries must have candidate values "1", "2" and "3" in that order.
     """
 
     model_config = ConfigDict(
@@ -2927,7 +2927,7 @@ class ContentRewriteCaptionFieldOutput(BaseModel):
 
 class ContextSnapshotFactConditional(BaseModel):
     """
-    An eligible, confirmed fact from the snapshot�s fact ledger.
+    An eligible, confirmed fact from the snapshot’s fact ledger.
     """
 
     model_config = ConfigDict(
@@ -2948,7 +2948,7 @@ class ContextSnapshotFactConditional(BaseModel):
 
 class ContextSnapshotFactPublic(BaseModel):
     """
-    An eligible, confirmed fact from the snapshot�s fact ledger.
+    An eligible, confirmed fact from the snapshot’s fact ledger.
     """
 
     model_config = ConfigDict(
@@ -2974,7 +2974,7 @@ class ContextSnapshotFact(
         ..., title="ContextSnapshotFact"
     )
     """
-    An eligible, confirmed fact from the snapshot�s fact ledger.
+    An eligible, confirmed fact from the snapshot’s fact ledger.
     """
 
 
@@ -3294,7 +3294,7 @@ class ContextSnapshotRetrievalCandidates(BaseModel):
 
 class ContextSnapshot(BaseModel):
     """
-    PROVISIONAL � Frozen content projection keyed by spec 13, with eligible facts, pre-retrieved candidates, and known gaps; not rendered prompt text. Semantic rule: Exemplars are either empty or contain two to three positive (+) and at most one negative (-) example.
+    PROVISIONAL — Frozen content projection keyed by spec 13, with eligible facts, pre-retrieved candidates, and known gaps; not rendered prompt text. Semantic rule: Exemplars are either empty or contain two to three positive (+) and at most one negative (-) example.
     """
 
     model_config = ConfigDict(
@@ -3519,7 +3519,7 @@ class RevisionRef(BaseModel):
 
 class ContentGenerateCaptionsInputOpen(BaseModel):
     """
-    PROVISIONAL � Start an English caption operation from a pinned structured brief or open request. Semantic rule: The request�s depends_on must contain package_version and brief_revision entries. Semantic rule: The embedded snapshot�s brand_id and snapshot_id must match the request envelope.
+    PROVISIONAL — Start an English caption operation from a pinned structured brief or open request. Semantic rule: The request’s depends_on must contain package_version and brief_revision entries. Semantic rule: The embedded snapshot’s brand_id and snapshot_id must match the request envelope.
     """
 
     model_config = ConfigDict(
@@ -3536,7 +3536,7 @@ class ContentGenerateCaptionsInputOpen(BaseModel):
 
 class ContentGenerateCaptionsInputStructured(BaseModel):
     """
-    PROVISIONAL � Start an English caption operation from a pinned structured brief or open request. Semantic rule: The request�s depends_on must contain package_version and brief_revision entries. Semantic rule: The embedded snapshot�s brand_id and snapshot_id must match the request envelope.
+    PROVISIONAL — Start an English caption operation from a pinned structured brief or open request. Semantic rule: The request’s depends_on must contain package_version and brief_revision entries. Semantic rule: The embedded snapshot’s brand_id and snapshot_id must match the request envelope.
     """
 
     model_config = ConfigDict(
@@ -3558,7 +3558,7 @@ class ContentGenerateCaptionsInput(
         Field(..., title="ContentGenerateCaptionsInput")
     )
     """
-    PROVISIONAL � Start an English caption operation from a pinned structured brief or open request. Semantic rule: The request�s depends_on must contain package_version and brief_revision entries. Semantic rule: The embedded snapshot�s brand_id and snapshot_id must match the request envelope.
+    PROVISIONAL — Start an English caption operation from a pinned structured brief or open request. Semantic rule: The request’s depends_on must contain package_version and brief_revision entries. Semantic rule: The embedded snapshot’s brand_id and snapshot_id must match the request envelope.
     """
 
 
@@ -3606,13 +3606,13 @@ class ContentGenerateCaptionsOutput(
         | ContentGenerateCaptionsOutputNeedsInput
     ) = Field(..., title="ContentGenerateCaptionsOutput")
     """
-    PROVISIONAL � C0 clarification or C1�C7 caption proposals. C6 prior audits may explain a removed claim; displayed candidates must pass their final audit. Semantic rule: When exactly two candidates are returned, warnings must be non-empty.
+    PROVISIONAL — C0 clarification or C1–C7 caption proposals. C6 prior audits may explain a removed claim; displayed candidates must pass their final audit. Semantic rule: When exactly two candidates are returned, warnings must be non-empty.
     """
 
 
 class ContentGenerateVisualDraftInput(BaseModel):
     """
-    PROVISIONAL � Generate a design proposal from an exact approved caption revision, pinned brief context, and eligible asset IDs. Semantic rule: The request�s depends_on must contain package_version, brief_revision and caption_revision entries. Semantic rule: The embedded snapshot�s brand_id and snapshot_id must match the request envelope.
+    PROVISIONAL — Generate a design proposal from an exact approved caption revision, pinned brief context, and eligible asset IDs. Semantic rule: The request’s depends_on must contain package_version, brief_revision and caption_revision entries. Semantic rule: The embedded snapshot’s brand_id and snapshot_id must match the request envelope.
     """
 
     model_config = ConfigDict(
@@ -3633,7 +3633,7 @@ class ContentGenerateVisualDraftInput(BaseModel):
 
 class ContentInterpretFeedbackInput(BaseModel):
     """
-    PROVISIONAL � Interpret a comment against a pinned caption or design, without applying edits. Semantic rule: The request�s depends_on must contain a caption_revision entry and, when gate is canvas, a design_revision entry. Semantic rule: The embedded snapshot�s brand_id and snapshot_id must match the request envelope.
+    PROVISIONAL — Interpret a comment against a pinned caption or design, without applying edits. Semantic rule: The request’s depends_on must contain a caption_revision entry and, when gate is canvas, a design_revision entry. Semantic rule: The embedded snapshot’s brand_id and snapshot_id must match the request envelope.
     """
 
     model_config = ConfigDict(
@@ -3651,7 +3651,7 @@ class ContentInterpretFeedbackInput(BaseModel):
 
 class ContentRewriteCaptionFieldInputCaption(BaseModel):
     """
-    PROVISIONAL � Rewrite one caption field or one poster text layer, with exact revision pins. Semantic rule: The request�s depends_on must contain package_version and caption_revision entries; it must contain a design_revision entry for a layer target and must not contain one for a caption target. Semantic rule: The embedded snapshot�s brand_id and snapshot_id must match the request envelope.
+    PROVISIONAL — Rewrite one caption field or one poster text layer, with exact revision pins. Semantic rule: The request’s depends_on must contain package_version and caption_revision entries; it must contain a design_revision entry for a layer target and must not contain one for a caption target. Semantic rule: The embedded snapshot’s brand_id and snapshot_id must match the request envelope.
     """
 
     model_config = ConfigDict(
@@ -3669,7 +3669,7 @@ class ContentRewriteCaptionFieldInputCaption(BaseModel):
 
 class ContentRewriteCaptionFieldInputLayer(BaseModel):
     """
-    PROVISIONAL � Rewrite one caption field or one poster text layer, with exact revision pins. Semantic rule: The request�s depends_on must contain package_version and caption_revision entries; it must contain a design_revision entry for a layer target and must not contain one for a caption target. Semantic rule: The embedded snapshot�s brand_id and snapshot_id must match the request envelope.
+    PROVISIONAL — Rewrite one caption field or one poster text layer, with exact revision pins. Semantic rule: The request’s depends_on must contain package_version and caption_revision entries; it must contain a design_revision entry for a layer target and must not contain one for a caption target. Semantic rule: The embedded snapshot’s brand_id and snapshot_id must match the request envelope.
     """
 
     model_config = ConfigDict(
@@ -3695,13 +3695,13 @@ class ContentRewriteCaptionFieldInput(
         ContentRewriteCaptionFieldInputCaption | ContentRewriteCaptionFieldInputLayer
     ) = Field(..., title="ContentRewriteCaptionFieldInput")
     """
-    PROVISIONAL � Rewrite one caption field or one poster text layer, with exact revision pins. Semantic rule: The request�s depends_on must contain package_version and caption_revision entries; it must contain a design_revision entry for a layer target and must not contain one for a caption target. Semantic rule: The embedded snapshot�s brand_id and snapshot_id must match the request envelope.
+    PROVISIONAL — Rewrite one caption field or one poster text layer, with exact revision pins. Semantic rule: The request’s depends_on must contain package_version and caption_revision entries; it must contain a design_revision entry for a layer target and must not contain one for a caption target. Semantic rule: The embedded snapshot’s brand_id and snapshot_id must match the request envelope.
     """
 
 
 class DesignDocument(BaseModel):
     """
-    PROVISIONAL � Editable 1080 � 1350 draft from diagram 03; layers run back to front and use asset IDs, not URLs. It mirrors the app�s design format; the app team owns its final shape. Semantic rule: There must be exactly one background layer, and it must be the first layer.
+    PROVISIONAL — Editable 1080 × 1350 draft from diagram 03; layers run back to front and use asset IDs, not URLs. It mirrors the app’s design format; the app team owns its final shape. Semantic rule: There must be exactly one background layer, and it must be the first layer.
     """
 
     model_config = ConfigDict(
@@ -3757,7 +3757,7 @@ class OperationRequest(BaseModel):
 
 class ContentGenerateVisualDraftOutput(BaseModel):
     """
-    PROVISIONAL � V0 poster copy, V1 rationale, design proposal, V3 scores and V4 alt text. Full V1 and V2 shapes are internal references only. Semantic rule: When background_fallback_used is true, warnings must be non-empty.
+    PROVISIONAL — V0 poster copy, V1 rationale, design proposal, V3 scores and V4 alt text. Full V1 and V2 shapes are internal references only. Semantic rule: When background_fallback_used is true, warnings must be non-empty.
     """
 
     model_config = ConfigDict(
@@ -3780,7 +3780,7 @@ class ContentGenerateVisualDraftOutput(BaseModel):
 
 class ContentRegenerateBackgroundInput(BaseModel):
     """
-    PROVISIONAL � Regenerate the background of a pinned design, using its approved caption revision and snapshot. Semantic rule: The request�s depends_on must contain package_version, caption_revision and design_revision entries. Semantic rule: The embedded snapshot�s brand_id and snapshot_id must match the request envelope.
+    PROVISIONAL — Regenerate the background of a pinned design, using its approved caption revision and snapshot. Semantic rule: The request’s depends_on must contain package_version, caption_revision and design_revision entries. Semantic rule: The embedded snapshot’s brand_id and snapshot_id must match the request envelope.
     """
 
     model_config = ConfigDict(
@@ -3794,7 +3794,7 @@ class ContentRegenerateBackgroundInput(BaseModel):
 
 class ContentRegenerateBackgroundOutput(BaseModel):
     """
-    PROVISIONAL � Only the background layer may differ from the input design; cross-document comparison is an app-side check. Semantic rule: When background_fallback_used is true, warnings must be non-empty.
+    PROVISIONAL — Only the background layer may differ from the input design; cross-document comparison is an app-side check. Semantic rule: When background_fallback_used is true, warnings must be non-empty.
     """
 
     model_config = ConfigDict(
