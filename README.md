@@ -36,6 +36,19 @@ Plans, decisions and task state live in the planning repository, [`ELCODE-org/el
 
 Every operation type in `operation-type` has an input and an output schema named after it: `system.echo` uses `system-echo-input` and `system-echo-output`.
 
+| Group                 | Schemas                                                                                                                                                                                                                                           | Used for                                                                                                     |
+| --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| Content operations    | `content-generate-captions-input`, `content-generate-captions-output`                                                                                                                                                                             | Generate caption proposals from a brief or an open request                                                   |
+| Content operations    | `content-rewrite-caption-field-input`, `content-rewrite-caption-field-output`                                                                                                                                                                     | Rewrite one caption field or poster text layer                                                               |
+| Content operations    | `content-clarify-input`, `content-clarify-output`                                                                                                                                                                                                 | Ask a focused question with selectable options; no snapshot                                                  |
+| Content operations    | `content-generate-visual-draft-input`, `content-generate-visual-draft-output`                                                                                                                                                                     | Propose an editable visual from an approved caption                                                          |
+| Content operations    | `content-regenerate-background-input`, `content-regenerate-background-output`                                                                                                                                                                     | Replace only the background of a pinned design                                                               |
+| Content operations    | `content-interpret-feedback-input`, `content-interpret-feedback-output`                                                                                                                                                                           | Route a comment and optionally propose a property patch without applying it                                  |
+| Content operations    | Other schemas with the operation's stem (for example, `content-generate-captions-candidate`)                                                                                                                                                      | Operation-specific building blocks and variants                                                              |
+| Context snapshot      | `context-snapshot`, `context-snapshot-*`                                                                                                                                                                                                          | Frozen brand package fields, eligible facts and assets, voice examples and known gaps; embedded in the input |
+| Design document       | `design-document`, `design-canvas`, `design-layer` and its variants, `design-bbox`, `design-layer-provenance`, `design-image-props`, `design-text-props`, `design-shape-props`                                                                    | Provisional editable design format owned by the app team                                                     |
+| Shared content blocks | `content-id`, `content-fact-id`, `content-asset-id`, `content-hash`, `content-date`, `content-hex-colour`, `content-language`, `content-platform`, `content-warning`, `content-needs-input-item`, `content-claim-used`, `content-generated-asset` | Reusable scalars, claim references, diagnostics and generated asset records                                  |
+
 ## Using it
 
 ### TypeScript (API and web app)
@@ -71,16 +84,18 @@ input_model, output_model = OPERATION_MODELS[request.operation_type.value]
 - **Idempotency:** `request_id` is the idempotency key. Sending the same `request_id` with the same `input_hash` returns the existing operation (`created: false`). The same `request_id` with a different `input_hash` is rejected with `409` and the code `request_conflict`.
 - **AI-service errors:** AI-service error bodies follow `error`. Public HTTP API errors follow `api-error` instead, with upper-case codes and `request_id`. Known AI-service codes:
 
-  | Code               | Meaning                                           | Retryable |
-  | ------------------ | ------------------------------------------------- | --------- |
-  | `unauthorized`     | Missing or wrong shared secret                    | no        |
-  | `invalid_request`  | The request doesn't match the contract            | no        |
-  | `not_found`        | Unknown operation ID                              | no        |
-  | `request_conflict` | `request_id` reused with a different `input_hash` | no        |
-  | `unavailable`      | The service is starting, overloaded or down       | yes       |
-  | `timeout`          | The operation passed its deadline                 | no        |
-  | `invalid_output`   | The model's output failed validation              | no        |
-  | `internal`         | Unexpected failure                                | yes       |
+  | Code                   | Meaning                                                                                                                       | Retryable |
+  | ---------------------- | ----------------------------------------------------------------------------------------------------------------------------- | --------- |
+  | `unauthorized`         | Missing or wrong shared secret                                                                                                | no        |
+  | `invalid_request`      | The request doesn't match the contract                                                                                        | no        |
+  | `not_found`            | Unknown operation ID                                                                                                          | no        |
+  | `request_conflict`     | `request_id` reused with a different `input_hash`                                                                             | no        |
+  | `unavailable`          | The service is starting, overloaded or down                                                                                   | yes       |
+  | `timeout`              | The operation passed its deadline                                                                                             | no        |
+  | `invalid_output`       | The model's output failed validation                                                                                          | no        |
+  | `internal`             | Unexpected failure                                                                                                            | yes       |
+  | `unsupported_language` | The request's language isn't supported; detected before any model call                                                        | no        |
+  | `needs_input`          | The brand package lacks information the operation can't safely invent; `details.needs_input` lists the missing package fields | no        |
 
   New codes may be added in a minor release. A consumer that meets an unknown code acts on `retryable`.
 
@@ -159,7 +174,7 @@ For local development, set `NODE_AUTH_TOKEN` to a personal access token (classic
 Install the exact version and commit the lockfile.
 
 ```sh
-pnpm add -E @elcode-org/contracts@0.1.0
+pnpm add -E @elcode-org/contracts@0.3.0
 ```
 
 Use `pnpm install --frozen-lockfile` in CI.
@@ -169,7 +184,7 @@ Use `pnpm install --frozen-lockfile` in CI.
 Install the models from the release tag (D-17).
 
 ```sh
-pip install "git+https://github.com/ELCODE-org/elcode-contracts@v0.1.0#subdirectory=generated/python"
+pip install "git+https://github.com/ELCODE-org/elcode-contracts@v0.3.0#subdirectory=generated/python"
 ```
 
 The AI team needs read access to `ELCODE-org/elcode-contracts`. In the AI team's CI, configure Git to authenticate the clone with a token that has `Contents: read` on that repository, such as a GitHub App installation token with that access.

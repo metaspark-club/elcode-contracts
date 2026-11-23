@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "operation-submission.json",
-  "x-schema-version": 1,
+  "x-schema-version": 2,
   "title": "OperationSubmission",
   "description": "Response of POST /v1/operations. Returned quickly; the result is fetched later. A repeated request_id with the same input_hash returns the existing operation with created set to false.",
   "type": "object",
@@ -10,7 +10,7 @@
   "properties": {
     "schema_version": {
       "description": "Version of this envelope.",
-      "const": 1
+      "const": 2
     },
     "operation_id": {
       "$ref": "operation-id.json"

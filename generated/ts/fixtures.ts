@@ -268,6 +268,16483 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
       }
     }
   },
+  "content-asset-id": {
+    "valid": {
+      "app-uuid": "asset_019a8f00-0000-7000-8000-00000000000a",
+      "generated": "asset_gen_18f3caa04771bcfbde2b",
+      "registry": "asset_elcode_logo"
+    },
+    "invalid": {
+      "uppercase": "asset_Logo",
+      "url-instead-of-id": "https://example.com/photo.png"
+    }
+  },
+  "content-claim-used": {
+    "valid": {
+      "claims-used": {
+        "fact_id": "fact_elcode_005",
+        "text_span": "We assemble and coordinate a multidisciplinary team for you."
+      }
+    },
+    "invalid": {
+      "missing-required-field": {}
+    }
+  },
+  "content-clarify-input": {
+    "valid": {
+      "happy-path": {
+        "ambiguity": "The comment could refer to text contrast or overall colour.",
+        "context": {
+          "comment": "Can you make it lighter?",
+          "design_summary": "Dark text sits above a dense network diagram."
+        },
+        "language": "en"
+      }
+    },
+    "invalid": {
+      "missing-required-field": {}
+    }
+  },
+  "content-clarify-input-context": {
+    "valid": {
+      "context": {
+        "comment": "Can you make it lighter?",
+        "design_summary": "Dark text sits above a dense network diagram."
+      }
+    },
+    "invalid": {
+      "unexpected-field": {
+        "unexpected": true
+      }
+    }
+  },
+  "content-clarify-output": {
+    "valid": {
+      "happy-path": {
+        "question": "What would you like to lighten?",
+        "options": [
+          "The background",
+          "The headline text"
+        ],
+        "default": "The background",
+        "affects": "layout",
+        "warnings": [],
+        "needs_input": [],
+        "injection_suspected": false
+      }
+    },
+    "invalid": {
+      "missing-warnings": {
+        "question": "What would you like to lighten?",
+        "options": [
+          "The background",
+          "The headline text"
+        ],
+        "default": "The background",
+        "affects": "layout",
+        "needs_input": [],
+        "injection_suspected": false
+      }
+    }
+  },
+  "content-date": {
+    "valid": {
+      "calendar-date": "2026-02-01"
+    },
+    "invalid": {
+      "wrong-date-format": "01/02/2026"
+    }
+  },
+  "content-fact-id": {
+    "valid": {
+      "fact-ids": "fact_elcode_002"
+    },
+    "invalid": {
+      "contains-whitespace": "fact 1"
+    }
+  },
+  "content-generate-captions-angle": {
+    "valid": {
+      "angles": {
+        "id": "A1",
+        "name": "One team, many skills",
+        "hook_style": "question",
+        "emotional_lever": "relief",
+        "approach": "Ask about coordination, then introduce the network.",
+        "allowed_fact_ids": [
+          "fact_elcode_005"
+        ],
+        "must_avoid": [
+          "Pricing"
+        ]
+      }
+    },
+    "invalid": {
+      "missing-required-field": {}
+    }
+  },
+  "content-generate-captions-audit": {
+    "valid": {
+      "prices": {
+        "candidate": "A1",
+        "claims": [
+          {
+            "span": "The discovery workshop costs 1500.50 EGP.",
+            "type": "price",
+            "verdict": "supported",
+            "price_index": 0,
+            "fix": "keep",
+            "suggested_rewrite": null
+          },
+          {
+            "span": "Follow-up sessions cost 500 EGP.",
+            "type": "price",
+            "verdict": "unsupported",
+            "fact_id": null,
+            "fix": "remove",
+            "suggested_rewrite": null
+          }
+        ],
+        "pass": false
+      },
+      "prior-audits": {
+        "candidate": "A1",
+        "claims": [
+          {
+            "span": "We guarantee delivery in five days.",
+            "type": "guarantee",
+            "verdict": "unsupported",
+            "fact_id": null,
+            "fix": "remove",
+            "suggested_rewrite": null
+          }
+        ],
+        "pass": false
+      }
+    },
+    "invalid": {
+      "missing-required-field": {}
+    }
+  },
+  "content-generate-captions-audited-claim": {
+    "valid": {
+      "claims": {
+        "span": "We guarantee delivery in five days.",
+        "type": "guarantee",
+        "verdict": "unsupported",
+        "fact_id": null,
+        "fix": "remove",
+        "suggested_rewrite": null
+      }
+    },
+    "invalid": {
+      "fact-backed-price": {
+        "span": "The discovery workshop costs 1500.50 EGP.",
+        "type": "price",
+        "verdict": "supported",
+        "fact_id": "fact_elcode_005",
+        "fix": "keep",
+        "suggested_rewrite": null
+      },
+      "missing-required-field": {}
+    }
+  },
+  "content-generate-captions-audited-claim-belief": {
+    "valid": {
+      "example": {
+        "span": "Example",
+        "type": "offer",
+        "verdict": "belief_ok",
+        "fact_id": "example",
+        "fix": "keep",
+        "suggested_rewrite": "example"
+      }
+    },
+    "invalid": {
+      "missing-required-field": {}
+    }
+  },
+  "content-generate-captions-audited-claim-other": {
+    "valid": {
+      "claims": {
+        "span": "We guarantee delivery in five days.",
+        "type": "guarantee",
+        "verdict": "unsupported",
+        "fact_id": null,
+        "fix": "remove",
+        "suggested_rewrite": null
+      }
+    },
+    "invalid": {
+      "missing-required-field": {}
+    }
+  },
+  "content-generate-captions-audited-claim-price": {
+    "valid": {
+      "brief-price": {
+        "span": "The discovery workshop costs 1500.50 EGP.",
+        "type": "price",
+        "verdict": "supported",
+        "price_index": 0,
+        "fix": "keep",
+        "suggested_rewrite": null
+      }
+    },
+    "invalid": {
+      "negative-price-index": {
+        "span": "The discovery workshop costs 1500.50 EGP.",
+        "type": "price",
+        "verdict": "supported",
+        "price_index": -1,
+        "fix": "keep",
+        "suggested_rewrite": null
+      }
+    }
+  },
+  "content-generate-captions-audited-claim-supported": {
+    "valid": {
+      "claims": {
+        "span": "We assemble and coordinate a multidisciplinary team for you.",
+        "type": "offer",
+        "verdict": "supported",
+        "fact_id": "fact_elcode_005",
+        "fix": "keep",
+        "suggested_rewrite": null
+      }
+    },
+    "invalid": {
+      "missing-required-field": {}
+    }
+  },
+  "content-generate-captions-brief": {
+    "valid": {
+      "brief": {
+        "pillar_id": "p3",
+        "pillar_reason": "The brief is about bringing different skills together.",
+        "segment_id": "A",
+        "objective_id": "O1",
+        "message_id": "M1",
+        "cta_id": "CTA4",
+        "central_message": "Access different skills without building a team yourself.",
+        "angles": [
+          {
+            "id": "A1",
+            "name": "One team, many skills",
+            "hook_style": "question",
+            "emotional_lever": "relief",
+            "approach": "Ask about coordination, then introduce the network.",
+            "allowed_fact_ids": [
+              "fact_elcode_005"
+            ],
+            "must_avoid": [
+              "Pricing"
+            ]
+          },
+          {
+            "id": "A2",
+            "name": "Start with the problem",
+            "hook_style": "bold_claim",
+            "emotional_lever": "curiosity",
+            "approach": "Lead with a problem rather than a job title.",
+            "allowed_fact_ids": [],
+            "must_avoid": [
+              "Claims about project outcomes"
+            ]
+          },
+          {
+            "id": "A3",
+            "name": "A different starting point",
+            "hook_style": "contrarian",
+            "emotional_lever": "belonging",
+            "approach": "Frame collaboration as an alternative to building a department.",
+            "allowed_fact_ids": [],
+            "must_avoid": [
+              "Hiring comparisons"
+            ]
+          }
+        ],
+        "avoid_repeating": [
+          "Start from the work people actually do."
+        ],
+        "warnings": [],
+        "needs_input": []
+      }
+    },
+    "invalid": {
+      "missing-required-field": {}
+    }
+  },
+  "content-generate-captions-candidate": {
+    "valid": {
+      "candidates": {
+        "angle_id": "A1",
+        "title": "One team, many skills",
+        "hook": "Need different skills for one project?",
+        "caption": "Need different skills for one project?\n\nWe assemble and coordinate a multidisciplinary team for you.\n\nTell us what you're trying to build.",
+        "cta": "Tell us what you're trying to build.",
+        "cta_id": "CTA4",
+        "hashtags": [],
+        "claims_used": [
+          {
+            "fact_id": "fact_elcode_005",
+            "text_span": "We assemble and coordinate a multidisciplinary team for you."
+          }
+        ],
+        "assumptions": [],
+        "language": "en",
+        "char_count": 138
+      }
+    },
+    "invalid": {
+      "missing-required-field": {}
+    }
+  },
+  "content-generate-captions-clarifying-intent": {
+    "valid": {
+      "intent": {
+        "platform": null,
+        "format": null,
+        "language": "en",
+        "unsupported_language_detected": false,
+        "segment_id": "A",
+        "pillar_id": null,
+        "campaign_id": null,
+        "objective_id": "O1",
+        "cta_id": "CTA4",
+        "topic": "Building with a team",
+        "explicit_facts_mentioned": [],
+        "constraints_in_request": [],
+        "tone_overrides": [],
+        "requested_claims": [],
+        "ambiguities": [
+          {
+            "field": "platform",
+            "importance": "high"
+          }
+        ],
+        "clarifying_question": "Is this for Instagram or LinkedIn?",
+        "assumptions": []
+      }
+    },
+    "invalid": {
+      "missing-required-field": {}
+    }
+  },
+  "content-generate-captions-evidence-selection": {
+    "valid": {
+      "evidence-selection": {
+        "selected": [
+          {
+            "id": "fact_elcode_005",
+            "role": "proof",
+            "reason": "Confirms the offer behind this angle."
+          }
+        ],
+        "rejected": [],
+        "gap": null
+      }
+    },
+    "invalid": {
+      "missing-required-field": {}
+    }
+  },
+  "content-generate-captions-evidence-selection-rejected-item": {
+    "valid": {
+      "example": {
+        "id": "example",
+        "reason": "Example"
+      }
+    },
+    "invalid": {
+      "missing-required-field": {}
+    }
+  },
+  "content-generate-captions-evidence-selection-selected-item": {
+    "valid": {
+      "selected": {
+        "id": "fact_elcode_005",
+        "role": "proof",
+        "reason": "Confirms the offer behind this angle."
+      }
+    },
+    "invalid": {
+      "missing-required-field": {}
+    }
+  },
+  "content-generate-captions-input": {
+    "valid": {
+      "happy-path": {
+        "language": "en",
+        "brief": {
+          "platform": "instagram",
+          "format": "instagram_static_4_5",
+          "segment_id": "A",
+          "pillar_id": "p3",
+          "campaign_id": null,
+          "objective_id": "O1",
+          "cta_id": "CTA4"
+        },
+        "snapshot": {
+          "schema_version": 1,
+          "brand_id": "00000000-0000-4000-8000-000000000001",
+          "language": "en",
+          "package_version": 2,
+          "fields": {
+            "p.name.display": "ElCode",
+            "p.name.variants": [
+              {
+                "spelling": "ELCODE",
+                "allowed": false
+              }
+            ],
+            "p.name.glossary": [
+              {
+                "name": "Elco",
+                "definition": "A spider character and the project-lead role."
+              },
+              {
+                "name": "EL-OS",
+                "definition": "Custom software designed around client needs."
+              }
+            ],
+            "p.offer.oneliner": "A collaborative network connecting people, skills and technology.",
+            "p.languages": [
+              "en"
+            ],
+            "p.constraints.legal": {
+              "forbidden_claims": [
+                "Do not promise software ownership without confirmed terms."
+              ],
+              "disclaimers": []
+            },
+            "p.channels": [
+              {
+                "platform": "linkedin",
+                "language": "en"
+              },
+              {
+                "platform": "instagram",
+                "language": "en"
+              }
+            ],
+            "s3.segments": [
+              {
+                "id": "A",
+                "name": "Small businesses and independent entrepreneurs",
+                "priority": 1,
+                "type": "business_customers",
+                "needs": [
+                  "Custom software",
+                  "Specialist expertise without a large team"
+                ],
+                "pains": [
+                  "Fragmented tools",
+                  "Coordinating several providers"
+                ],
+                "desired_action": "Bring a problem or idea to ElCode."
+              }
+            ],
+            "s4.objectives": [
+              {
+                "id": "O1",
+                "statement": "Attract small businesses interested in custom digital solutions."
+              }
+            ],
+            "s4.key_messages": [
+              {
+                "id": "M1",
+                "message": "Connection creates possibilities."
+              },
+              {
+                "id": "M3",
+                "message": "People should own what they build."
+              }
+            ],
+            "s4.value_prop": "Access the capabilities of a multidisciplinary team without having to build one yourself.",
+            "s4.rtb": [
+              {
+                "statement": "ElCode assembles and coordinates a multidisciplinary team for a client.",
+                "fact_id": "fact_elcode_005"
+              }
+            ],
+            "s4.ctas": [
+              {
+                "id": "CTA4",
+                "wording": "Tell us what you're trying to build.",
+                "priority": "primary",
+                "audience": [
+                  "A"
+                ]
+              }
+            ],
+            "s5.voice.summary": "Curious, collaborative, independent and optimistic. Explain complex ideas simply.",
+            "s5.tone.dials": {
+              "humor": 25,
+              "formality": 55,
+              "respect": 65,
+              "enthusiasm": 60
+            },
+            "s5.pov": {
+              "speaker": "we",
+              "reader": "you"
+            },
+            "s5.vocab.signature": [
+              "Build alternatives.",
+              "Connect people. Create possibilities.",
+              "A network, not just an agency."
+            ],
+            "s5.length.per_channel": [
+              {
+                "platform": "linkedin",
+                "min_chars": 600,
+                "max_chars": 1300
+              },
+              {
+                "platform": "instagram",
+                "max_chars": 500
+              }
+            ],
+            "s5.style.emoji": {
+              "allowed": [],
+              "max_per_post": 0
+            },
+            "s5.hashtags": {
+              "min": 0,
+              "max": 3
+            },
+            "s5.claims.allowed": [
+              "fact_elcode_002",
+              "fact_elcode_005"
+            ],
+            "s5.language.variety": "UK",
+            "s6.logos": [
+              {
+                "asset_id": "asset_elcode_logo",
+                "variant": "primary"
+              }
+            ],
+            "s6.colours": [
+              {
+                "name": "Warm grey",
+                "hex": "#D9D9D9",
+                "role": "background"
+              },
+              {
+                "name": "Black",
+                "hex": "#161616",
+                "role": "text"
+              },
+              {
+                "name": "Orange",
+                "hex": "#F26A1B",
+                "role": "accent"
+              }
+            ],
+            "s6.fonts": [
+              {
+                "family": "Inter",
+                "role": "headline"
+              }
+            ],
+            "s6.mood.words": [
+              "Curious",
+              "Precise",
+              "Quietly optimistic"
+            ],
+            "s6.mood.anti": [
+              "Cluttered"
+            ],
+            "s6.imagery.style": [
+              "diagram"
+            ],
+            "s6.layout.hierarchy": {
+              "guidance": "Headline first, logo below.",
+              "max_words": 16
+            },
+            "s6.formats": [
+              {
+                "platform": "instagram",
+                "aspect": "4:5",
+                "width": 1080,
+                "height": 1350
+              }
+            ],
+            "s6.ai.forbidden_motifs": [
+              "Circuit board clichés",
+              "Baked lettering"
+            ],
+            "s6.ai.people_generation": "no",
+            "s6.ai.text_in_image": "none",
+            "s7.pillars": [
+              {
+                "id": "p1",
+                "name": "Technology that fits the work",
+                "purpose": "Show why tools should adapt to the people who use them.",
+                "audiences": [
+                  "A"
+                ],
+                "topics": [
+                  "Human-centred software"
+                ]
+              },
+              {
+                "id": "p3",
+                "name": "The Network and Collaboration",
+                "purpose": "Show what skills brought together can make possible.",
+                "audiences": [
+                  "A"
+                ],
+                "topics": [
+                  "Collaboration"
+                ],
+                "visual_treatment": "Sparse linework showing connections.",
+                "ctas": [
+                  "CTA4"
+                ]
+              }
+            ],
+            "s7.campaigns": [],
+            "s5.samples.golden": [
+              {
+                "sample_id": "sample_elcode_1",
+                "platform": "instagram",
+                "text": "The tool should fit the work, not the other way round.",
+                "reason": "Simple contrast without making a promise."
+              },
+              {
+                "sample_id": "sample_elcode_2",
+                "platform": "instagram",
+                "text": "Start with the problem, then ask what skills it takes to solve it.",
+                "reason": "A direct, collaborative starting point."
+              }
+            ],
+            "s5.samples.offbrand": [
+              {
+                "sample_id": "sample_elcode_3",
+                "platform": "instagram",
+                "text": "Unlock unmatched synergy for your digital transformation.",
+                "reason": "Generic and inflated; structure only, not a claim to reuse."
+              }
+            ]
+          },
+          "fact_ledger": [
+            {
+              "fact_id": "fact_elcode_002",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
+              "statement": "EL-OS provides software designed around a client's needs.",
+              "type": "offer",
+              "source": "user_statement",
+              "status": "confirmed",
+              "public_use": "yes",
+              "support_level": "stated"
+            },
+            {
+              "fact_id": "fact_elcode_005",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
+              "statement": "ElCode assembles and coordinates a multidisciplinary team for a client.",
+              "type": "offer",
+              "source": "user_statement",
+              "status": "confirmed",
+              "public_use": "yes",
+              "support_level": "stated"
+            }
+          ],
+          "retrieval_candidates": {
+            "facts": [
+              {
+                "fact_id": "fact_elcode_005",
+                "brand_id": "00000000-0000-4000-8000-000000000001",
+                "statement": "ElCode assembles and coordinates a multidisciplinary team for a client.",
+                "type": "offer",
+                "source": "user_statement",
+                "status": "confirmed",
+                "public_use": "yes",
+                "support_level": "stated"
+              }
+            ],
+            "passages": [],
+            "photos": [],
+            "logos": [
+              {
+                "asset_id": "asset_elcode_logo",
+                "brand_id": "00000000-0000-4000-8000-000000000001",
+                "kind": "logo",
+                "source_revision_id": "src_elcode_logo_r1",
+                "description": "Black ElCode wordmark.",
+                "flags": [],
+                "people_consent": "not_applicable"
+              }
+            ]
+          },
+          "exemplars": [
+            {
+              "post_id": "post_elcode_sample_1",
+              "caption_revision_id": "cap_elcode_sample_1_r1",
+              "platform": "instagram",
+              "language": "en",
+              "caption": "The tool should fit the work, not the other way round.",
+              "polarity": "+",
+              "reason": "Simple contrast without making a promise.",
+              "pillar_id": "p1"
+            },
+            {
+              "post_id": "post_elcode_sample_2",
+              "caption_revision_id": "cap_elcode_sample_2_r1",
+              "platform": "instagram",
+              "language": "en",
+              "caption": "Start with the problem, then ask what skills it takes to solve it.",
+              "polarity": "+",
+              "reason": "A direct, collaborative starting point.",
+              "pillar_id": "p3"
+            },
+            {
+              "post_id": "post_elcode_sample_3",
+              "caption_revision_id": "cap_elcode_sample_3_r1",
+              "platform": "instagram",
+              "language": "en",
+              "caption": "Unlock unmatched synergy for your digital transformation.",
+              "polarity": "-",
+              "reason": "Generic and inflated; structure only, not a claim to reuse."
+            }
+          ],
+          "recent_posts": [
+            {
+              "post_id": "post_elcode_recent_1",
+              "date": "2026-11-17",
+              "platform": "linkedin",
+              "pillar_id": "p1",
+              "hook_style": "direct",
+              "first_line": "Start from the work people actually do."
+            }
+          ],
+          "voice_anchors": {
+            "golden": [
+              {
+                "sample_id": "sample_elcode_1",
+                "platform": "instagram",
+                "language": "en",
+                "text": "The tool should fit the work, not the other way round.",
+                "reason": "Simple contrast without making a promise."
+              },
+              {
+                "sample_id": "sample_elcode_2",
+                "platform": "instagram",
+                "language": "en",
+                "text": "Start with the problem, then ask what skills it takes to solve it.",
+                "reason": "A direct, collaborative starting point."
+              }
+            ],
+            "off_brand": [
+              {
+                "sample_id": "sample_elcode_3",
+                "platform": "instagram",
+                "language": "en",
+                "text": "Unlock unmatched synergy for your digital transformation.",
+                "reason": "Generic and inflated; structure only, not a claim to reuse."
+              }
+            ]
+          },
+          "template_catalogue_version": "templates_elcode_v1",
+          "missing_context": [
+            "s5.vocab.banned",
+            "s4.offers"
+          ],
+          "learned_rules": [],
+          "content_hash": "53ee54715a664a43c663b55a9960d2c70ab296400f8e1b9e7de19fa1c08f8e7f",
+          "snapshot_id": "00000000-0000-4000-8000-000000000012"
+        }
+      },
+      "open-request": {
+        "language": "en",
+        "user_request": "Write a network post. This could go on either channel.",
+        "snapshot": {
+          "schema_version": 1,
+          "brand_id": "00000000-0000-4000-8000-000000000001",
+          "language": "en",
+          "package_version": 2,
+          "fields": {
+            "p.name.display": "ElCode",
+            "p.name.variants": [
+              {
+                "spelling": "ELCODE",
+                "allowed": false
+              }
+            ],
+            "p.name.glossary": [
+              {
+                "name": "Elco",
+                "definition": "A spider character and the project-lead role."
+              },
+              {
+                "name": "EL-OS",
+                "definition": "Custom software designed around client needs."
+              }
+            ],
+            "p.offer.oneliner": "A collaborative network connecting people, skills and technology.",
+            "p.languages": [
+              "en"
+            ],
+            "p.constraints.legal": {
+              "forbidden_claims": [
+                "Do not promise software ownership without confirmed terms."
+              ],
+              "disclaimers": []
+            },
+            "p.channels": [
+              {
+                "platform": "linkedin",
+                "language": "en"
+              },
+              {
+                "platform": "instagram",
+                "language": "en"
+              }
+            ],
+            "s3.segments": [
+              {
+                "id": "A",
+                "name": "Small businesses and independent entrepreneurs",
+                "priority": 1,
+                "type": "business_customers",
+                "needs": [
+                  "Custom software",
+                  "Specialist expertise without a large team"
+                ],
+                "pains": [
+                  "Fragmented tools",
+                  "Coordinating several providers"
+                ],
+                "desired_action": "Bring a problem or idea to ElCode."
+              }
+            ],
+            "s4.objectives": [
+              {
+                "id": "O1",
+                "statement": "Attract small businesses interested in custom digital solutions."
+              }
+            ],
+            "s4.key_messages": [
+              {
+                "id": "M1",
+                "message": "Connection creates possibilities."
+              },
+              {
+                "id": "M3",
+                "message": "People should own what they build."
+              }
+            ],
+            "s4.value_prop": "Access the capabilities of a multidisciplinary team without having to build one yourself.",
+            "s4.rtb": [
+              {
+                "statement": "ElCode assembles and coordinates a multidisciplinary team for a client.",
+                "fact_id": "fact_elcode_005"
+              }
+            ],
+            "s4.ctas": [
+              {
+                "id": "CTA4",
+                "wording": "Tell us what you're trying to build.",
+                "priority": "primary",
+                "audience": [
+                  "A"
+                ]
+              }
+            ],
+            "s5.voice.summary": "Curious, collaborative, independent and optimistic. Explain complex ideas simply.",
+            "s5.tone.dials": {
+              "humor": 25,
+              "formality": 55,
+              "respect": 65,
+              "enthusiasm": 60
+            },
+            "s5.pov": {
+              "speaker": "we",
+              "reader": "you"
+            },
+            "s5.vocab.signature": [
+              "Build alternatives.",
+              "Connect people. Create possibilities.",
+              "A network, not just an agency."
+            ],
+            "s5.length.per_channel": [
+              {
+                "platform": "linkedin",
+                "min_chars": 600,
+                "max_chars": 1300
+              },
+              {
+                "platform": "instagram",
+                "max_chars": 500
+              }
+            ],
+            "s5.style.emoji": {
+              "allowed": [],
+              "max_per_post": 0
+            },
+            "s5.hashtags": {
+              "min": 0,
+              "max": 3
+            },
+            "s5.claims.allowed": [
+              "fact_elcode_002",
+              "fact_elcode_005"
+            ],
+            "s5.language.variety": "UK",
+            "s6.logos": [
+              {
+                "asset_id": "asset_elcode_logo",
+                "variant": "primary"
+              }
+            ],
+            "s6.colours": [
+              {
+                "name": "Warm grey",
+                "hex": "#D9D9D9",
+                "role": "background"
+              },
+              {
+                "name": "Black",
+                "hex": "#161616",
+                "role": "text"
+              },
+              {
+                "name": "Orange",
+                "hex": "#F26A1B",
+                "role": "accent"
+              }
+            ],
+            "s6.fonts": [
+              {
+                "family": "Inter",
+                "role": "headline"
+              }
+            ],
+            "s6.mood.words": [
+              "Curious",
+              "Precise",
+              "Quietly optimistic"
+            ],
+            "s6.mood.anti": [
+              "Cluttered"
+            ],
+            "s6.imagery.style": [
+              "diagram"
+            ],
+            "s6.layout.hierarchy": {
+              "guidance": "Headline first, logo below.",
+              "max_words": 16
+            },
+            "s6.formats": [
+              {
+                "platform": "instagram",
+                "aspect": "4:5",
+                "width": 1080,
+                "height": 1350
+              }
+            ],
+            "s6.ai.forbidden_motifs": [
+              "Circuit board clichés",
+              "Baked lettering"
+            ],
+            "s6.ai.people_generation": "no",
+            "s6.ai.text_in_image": "none",
+            "s7.pillars": [
+              {
+                "id": "p1",
+                "name": "Technology that fits the work",
+                "purpose": "Show why tools should adapt to the people who use them.",
+                "audiences": [
+                  "A"
+                ],
+                "topics": [
+                  "Human-centred software"
+                ]
+              },
+              {
+                "id": "p3",
+                "name": "The Network and Collaboration",
+                "purpose": "Show what skills brought together can make possible.",
+                "audiences": [
+                  "A"
+                ],
+                "topics": [
+                  "Collaboration"
+                ],
+                "visual_treatment": "Sparse linework showing connections.",
+                "ctas": [
+                  "CTA4"
+                ]
+              }
+            ],
+            "s7.campaigns": [],
+            "s5.samples.golden": [
+              {
+                "sample_id": "sample_elcode_1",
+                "platform": "instagram",
+                "text": "The tool should fit the work, not the other way round.",
+                "reason": "Simple contrast without making a promise."
+              },
+              {
+                "sample_id": "sample_elcode_2",
+                "platform": "instagram",
+                "text": "Start with the problem, then ask what skills it takes to solve it.",
+                "reason": "A direct, collaborative starting point."
+              }
+            ],
+            "s5.samples.offbrand": [
+              {
+                "sample_id": "sample_elcode_3",
+                "platform": "instagram",
+                "text": "Unlock unmatched synergy for your digital transformation.",
+                "reason": "Generic and inflated; structure only, not a claim to reuse."
+              }
+            ]
+          },
+          "fact_ledger": [
+            {
+              "fact_id": "fact_elcode_002",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
+              "statement": "EL-OS provides software designed around a client's needs.",
+              "type": "offer",
+              "source": "user_statement",
+              "status": "confirmed",
+              "public_use": "yes",
+              "support_level": "stated"
+            },
+            {
+              "fact_id": "fact_elcode_005",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
+              "statement": "ElCode assembles and coordinates a multidisciplinary team for a client.",
+              "type": "offer",
+              "source": "user_statement",
+              "status": "confirmed",
+              "public_use": "yes",
+              "support_level": "stated"
+            }
+          ],
+          "retrieval_candidates": {
+            "facts": [
+              {
+                "fact_id": "fact_elcode_005",
+                "brand_id": "00000000-0000-4000-8000-000000000001",
+                "statement": "ElCode assembles and coordinates a multidisciplinary team for a client.",
+                "type": "offer",
+                "source": "user_statement",
+                "status": "confirmed",
+                "public_use": "yes",
+                "support_level": "stated"
+              }
+            ],
+            "passages": [],
+            "photos": [],
+            "logos": [
+              {
+                "asset_id": "asset_elcode_logo",
+                "brand_id": "00000000-0000-4000-8000-000000000001",
+                "kind": "logo",
+                "source_revision_id": "src_elcode_logo_r1",
+                "description": "Black ElCode wordmark.",
+                "flags": [],
+                "people_consent": "not_applicable"
+              }
+            ]
+          },
+          "exemplars": [
+            {
+              "post_id": "post_elcode_sample_1",
+              "caption_revision_id": "cap_elcode_sample_1_r1",
+              "platform": "instagram",
+              "language": "en",
+              "caption": "The tool should fit the work, not the other way round.",
+              "polarity": "+",
+              "reason": "Simple contrast without making a promise.",
+              "pillar_id": "p1"
+            },
+            {
+              "post_id": "post_elcode_sample_2",
+              "caption_revision_id": "cap_elcode_sample_2_r1",
+              "platform": "instagram",
+              "language": "en",
+              "caption": "Start with the problem, then ask what skills it takes to solve it.",
+              "polarity": "+",
+              "reason": "A direct, collaborative starting point.",
+              "pillar_id": "p3"
+            },
+            {
+              "post_id": "post_elcode_sample_3",
+              "caption_revision_id": "cap_elcode_sample_3_r1",
+              "platform": "instagram",
+              "language": "en",
+              "caption": "Unlock unmatched synergy for your digital transformation.",
+              "polarity": "-",
+              "reason": "Generic and inflated; structure only, not a claim to reuse."
+            }
+          ],
+          "recent_posts": [
+            {
+              "post_id": "post_elcode_recent_1",
+              "date": "2026-11-17",
+              "platform": "linkedin",
+              "pillar_id": "p1",
+              "hook_style": "direct",
+              "first_line": "Start from the work people actually do."
+            }
+          ],
+          "voice_anchors": {
+            "golden": [
+              {
+                "sample_id": "sample_elcode_1",
+                "platform": "instagram",
+                "language": "en",
+                "text": "The tool should fit the work, not the other way round.",
+                "reason": "Simple contrast without making a promise."
+              },
+              {
+                "sample_id": "sample_elcode_2",
+                "platform": "instagram",
+                "language": "en",
+                "text": "Start with the problem, then ask what skills it takes to solve it.",
+                "reason": "A direct, collaborative starting point."
+              }
+            ],
+            "off_brand": [
+              {
+                "sample_id": "sample_elcode_3",
+                "platform": "instagram",
+                "language": "en",
+                "text": "Unlock unmatched synergy for your digital transformation.",
+                "reason": "Generic and inflated; structure only, not a claim to reuse."
+              }
+            ]
+          },
+          "template_catalogue_version": "templates_elcode_v1",
+          "missing_context": [
+            "s5.vocab.banned",
+            "s4.offers"
+          ],
+          "learned_rules": [],
+          "content_hash": "53ee54715a664a43c663b55a9960d2c70ab296400f8e1b9e7de19fa1c08f8e7f",
+          "snapshot_id": "00000000-0000-4000-8000-000000000012"
+        }
+      }
+    },
+    "invalid": {
+      "missing-required-field": {}
+    }
+  },
+  "content-generate-captions-input-brief": {
+    "valid": {
+      "brief": {
+        "platform": "instagram",
+        "format": "instagram_static_4_5",
+        "segment_id": "A",
+        "pillar_id": "p3",
+        "campaign_id": null,
+        "objective_id": "O1",
+        "cta_id": "CTA4"
+      },
+      "with-prices": {
+        "platform": "instagram",
+        "segment_id": "A",
+        "pillar_id": "p3",
+        "objective_id": "O1",
+        "prices": [
+          {
+            "item": "Discovery workshop",
+            "amount": 1500.5,
+            "currency": "EGP"
+          }
+        ]
+      }
+    },
+    "invalid": {
+      "lowercase-price-currency": {
+        "platform": "instagram",
+        "segment_id": "A",
+        "pillar_id": "p3",
+        "objective_id": "O1",
+        "prices": [
+          {
+            "item": "Discovery workshop",
+            "amount": 1500.5,
+            "currency": "egp"
+          }
+        ]
+      },
+      "missing-required-field": {},
+      "zero-price-amount": {
+        "platform": "instagram",
+        "segment_id": "A",
+        "pillar_id": "p3",
+        "objective_id": "O1",
+        "prices": [
+          {
+            "item": "Discovery workshop",
+            "amount": 0,
+            "currency": "EGP"
+          }
+        ]
+      }
+    }
+  },
+  "content-generate-captions-input-open": {
+    "valid": {
+      "open-request": {
+        "language": "en",
+        "user_request": "Write a network post. This could go on either channel.",
+        "snapshot": {
+          "schema_version": 1,
+          "brand_id": "00000000-0000-4000-8000-000000000001",
+          "language": "en",
+          "package_version": 2,
+          "fields": {
+            "p.name.display": "ElCode",
+            "p.name.variants": [
+              {
+                "spelling": "ELCODE",
+                "allowed": false
+              }
+            ],
+            "p.name.glossary": [
+              {
+                "name": "Elco",
+                "definition": "A spider character and the project-lead role."
+              },
+              {
+                "name": "EL-OS",
+                "definition": "Custom software designed around client needs."
+              }
+            ],
+            "p.offer.oneliner": "A collaborative network connecting people, skills and technology.",
+            "p.languages": [
+              "en"
+            ],
+            "p.constraints.legal": {
+              "forbidden_claims": [
+                "Do not promise software ownership without confirmed terms."
+              ],
+              "disclaimers": []
+            },
+            "p.channels": [
+              {
+                "platform": "linkedin",
+                "language": "en"
+              },
+              {
+                "platform": "instagram",
+                "language": "en"
+              }
+            ],
+            "s3.segments": [
+              {
+                "id": "A",
+                "name": "Small businesses and independent entrepreneurs",
+                "priority": 1,
+                "type": "business_customers",
+                "needs": [
+                  "Custom software",
+                  "Specialist expertise without a large team"
+                ],
+                "pains": [
+                  "Fragmented tools",
+                  "Coordinating several providers"
+                ],
+                "desired_action": "Bring a problem or idea to ElCode."
+              }
+            ],
+            "s4.objectives": [
+              {
+                "id": "O1",
+                "statement": "Attract small businesses interested in custom digital solutions."
+              }
+            ],
+            "s4.key_messages": [
+              {
+                "id": "M1",
+                "message": "Connection creates possibilities."
+              },
+              {
+                "id": "M3",
+                "message": "People should own what they build."
+              }
+            ],
+            "s4.value_prop": "Access the capabilities of a multidisciplinary team without having to build one yourself.",
+            "s4.rtb": [
+              {
+                "statement": "ElCode assembles and coordinates a multidisciplinary team for a client.",
+                "fact_id": "fact_elcode_005"
+              }
+            ],
+            "s4.ctas": [
+              {
+                "id": "CTA4",
+                "wording": "Tell us what you're trying to build.",
+                "priority": "primary",
+                "audience": [
+                  "A"
+                ]
+              }
+            ],
+            "s5.voice.summary": "Curious, collaborative, independent and optimistic. Explain complex ideas simply.",
+            "s5.tone.dials": {
+              "humor": 25,
+              "formality": 55,
+              "respect": 65,
+              "enthusiasm": 60
+            },
+            "s5.pov": {
+              "speaker": "we",
+              "reader": "you"
+            },
+            "s5.vocab.signature": [
+              "Build alternatives.",
+              "Connect people. Create possibilities.",
+              "A network, not just an agency."
+            ],
+            "s5.length.per_channel": [
+              {
+                "platform": "linkedin",
+                "min_chars": 600,
+                "max_chars": 1300
+              },
+              {
+                "platform": "instagram",
+                "max_chars": 500
+              }
+            ],
+            "s5.style.emoji": {
+              "allowed": [],
+              "max_per_post": 0
+            },
+            "s5.hashtags": {
+              "min": 0,
+              "max": 3
+            },
+            "s5.claims.allowed": [
+              "fact_elcode_002",
+              "fact_elcode_005"
+            ],
+            "s5.language.variety": "UK",
+            "s6.logos": [
+              {
+                "asset_id": "asset_elcode_logo",
+                "variant": "primary"
+              }
+            ],
+            "s6.colours": [
+              {
+                "name": "Warm grey",
+                "hex": "#D9D9D9",
+                "role": "background"
+              },
+              {
+                "name": "Black",
+                "hex": "#161616",
+                "role": "text"
+              },
+              {
+                "name": "Orange",
+                "hex": "#F26A1B",
+                "role": "accent"
+              }
+            ],
+            "s6.fonts": [
+              {
+                "family": "Inter",
+                "role": "headline"
+              }
+            ],
+            "s6.mood.words": [
+              "Curious",
+              "Precise",
+              "Quietly optimistic"
+            ],
+            "s6.mood.anti": [
+              "Cluttered"
+            ],
+            "s6.imagery.style": [
+              "diagram"
+            ],
+            "s6.layout.hierarchy": {
+              "guidance": "Headline first, logo below.",
+              "max_words": 16
+            },
+            "s6.formats": [
+              {
+                "platform": "instagram",
+                "aspect": "4:5",
+                "width": 1080,
+                "height": 1350
+              }
+            ],
+            "s6.ai.forbidden_motifs": [
+              "Circuit board clichés",
+              "Baked lettering"
+            ],
+            "s6.ai.people_generation": "no",
+            "s6.ai.text_in_image": "none",
+            "s7.pillars": [
+              {
+                "id": "p1",
+                "name": "Technology that fits the work",
+                "purpose": "Show why tools should adapt to the people who use them.",
+                "audiences": [
+                  "A"
+                ],
+                "topics": [
+                  "Human-centred software"
+                ]
+              },
+              {
+                "id": "p3",
+                "name": "The Network and Collaboration",
+                "purpose": "Show what skills brought together can make possible.",
+                "audiences": [
+                  "A"
+                ],
+                "topics": [
+                  "Collaboration"
+                ],
+                "visual_treatment": "Sparse linework showing connections.",
+                "ctas": [
+                  "CTA4"
+                ]
+              }
+            ],
+            "s7.campaigns": [],
+            "s5.samples.golden": [
+              {
+                "sample_id": "sample_elcode_1",
+                "platform": "instagram",
+                "text": "The tool should fit the work, not the other way round.",
+                "reason": "Simple contrast without making a promise."
+              },
+              {
+                "sample_id": "sample_elcode_2",
+                "platform": "instagram",
+                "text": "Start with the problem, then ask what skills it takes to solve it.",
+                "reason": "A direct, collaborative starting point."
+              }
+            ],
+            "s5.samples.offbrand": [
+              {
+                "sample_id": "sample_elcode_3",
+                "platform": "instagram",
+                "text": "Unlock unmatched synergy for your digital transformation.",
+                "reason": "Generic and inflated; structure only, not a claim to reuse."
+              }
+            ]
+          },
+          "fact_ledger": [
+            {
+              "fact_id": "fact_elcode_002",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
+              "statement": "EL-OS provides software designed around a client's needs.",
+              "type": "offer",
+              "source": "user_statement",
+              "status": "confirmed",
+              "public_use": "yes",
+              "support_level": "stated"
+            },
+            {
+              "fact_id": "fact_elcode_005",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
+              "statement": "ElCode assembles and coordinates a multidisciplinary team for a client.",
+              "type": "offer",
+              "source": "user_statement",
+              "status": "confirmed",
+              "public_use": "yes",
+              "support_level": "stated"
+            }
+          ],
+          "retrieval_candidates": {
+            "facts": [
+              {
+                "fact_id": "fact_elcode_005",
+                "brand_id": "00000000-0000-4000-8000-000000000001",
+                "statement": "ElCode assembles and coordinates a multidisciplinary team for a client.",
+                "type": "offer",
+                "source": "user_statement",
+                "status": "confirmed",
+                "public_use": "yes",
+                "support_level": "stated"
+              }
+            ],
+            "passages": [],
+            "photos": [],
+            "logos": [
+              {
+                "asset_id": "asset_elcode_logo",
+                "brand_id": "00000000-0000-4000-8000-000000000001",
+                "kind": "logo",
+                "source_revision_id": "src_elcode_logo_r1",
+                "description": "Black ElCode wordmark.",
+                "flags": [],
+                "people_consent": "not_applicable"
+              }
+            ]
+          },
+          "exemplars": [
+            {
+              "post_id": "post_elcode_sample_1",
+              "caption_revision_id": "cap_elcode_sample_1_r1",
+              "platform": "instagram",
+              "language": "en",
+              "caption": "The tool should fit the work, not the other way round.",
+              "polarity": "+",
+              "reason": "Simple contrast without making a promise.",
+              "pillar_id": "p1"
+            },
+            {
+              "post_id": "post_elcode_sample_2",
+              "caption_revision_id": "cap_elcode_sample_2_r1",
+              "platform": "instagram",
+              "language": "en",
+              "caption": "Start with the problem, then ask what skills it takes to solve it.",
+              "polarity": "+",
+              "reason": "A direct, collaborative starting point.",
+              "pillar_id": "p3"
+            },
+            {
+              "post_id": "post_elcode_sample_3",
+              "caption_revision_id": "cap_elcode_sample_3_r1",
+              "platform": "instagram",
+              "language": "en",
+              "caption": "Unlock unmatched synergy for your digital transformation.",
+              "polarity": "-",
+              "reason": "Generic and inflated; structure only, not a claim to reuse."
+            }
+          ],
+          "recent_posts": [
+            {
+              "post_id": "post_elcode_recent_1",
+              "date": "2026-11-17",
+              "platform": "linkedin",
+              "pillar_id": "p1",
+              "hook_style": "direct",
+              "first_line": "Start from the work people actually do."
+            }
+          ],
+          "voice_anchors": {
+            "golden": [
+              {
+                "sample_id": "sample_elcode_1",
+                "platform": "instagram",
+                "language": "en",
+                "text": "The tool should fit the work, not the other way round.",
+                "reason": "Simple contrast without making a promise."
+              },
+              {
+                "sample_id": "sample_elcode_2",
+                "platform": "instagram",
+                "language": "en",
+                "text": "Start with the problem, then ask what skills it takes to solve it.",
+                "reason": "A direct, collaborative starting point."
+              }
+            ],
+            "off_brand": [
+              {
+                "sample_id": "sample_elcode_3",
+                "platform": "instagram",
+                "language": "en",
+                "text": "Unlock unmatched synergy for your digital transformation.",
+                "reason": "Generic and inflated; structure only, not a claim to reuse."
+              }
+            ]
+          },
+          "template_catalogue_version": "templates_elcode_v1",
+          "missing_context": [
+            "s5.vocab.banned",
+            "s4.offers"
+          ],
+          "learned_rules": [],
+          "content_hash": "53ee54715a664a43c663b55a9960d2c70ab296400f8e1b9e7de19fa1c08f8e7f",
+          "snapshot_id": "00000000-0000-4000-8000-000000000012"
+        }
+      }
+    },
+    "invalid": {
+      "missing-required-field": {}
+    }
+  },
+  "content-generate-captions-input-structured": {
+    "valid": {
+      "happy-path": {
+        "language": "en",
+        "brief": {
+          "platform": "instagram",
+          "format": "instagram_static_4_5",
+          "segment_id": "A",
+          "pillar_id": "p3",
+          "campaign_id": null,
+          "objective_id": "O1",
+          "cta_id": "CTA4"
+        },
+        "snapshot": {
+          "schema_version": 1,
+          "brand_id": "00000000-0000-4000-8000-000000000001",
+          "language": "en",
+          "package_version": 2,
+          "fields": {
+            "p.name.display": "ElCode",
+            "p.name.variants": [
+              {
+                "spelling": "ELCODE",
+                "allowed": false
+              }
+            ],
+            "p.name.glossary": [
+              {
+                "name": "Elco",
+                "definition": "A spider character and the project-lead role."
+              },
+              {
+                "name": "EL-OS",
+                "definition": "Custom software designed around client needs."
+              }
+            ],
+            "p.offer.oneliner": "A collaborative network connecting people, skills and technology.",
+            "p.languages": [
+              "en"
+            ],
+            "p.constraints.legal": {
+              "forbidden_claims": [
+                "Do not promise software ownership without confirmed terms."
+              ],
+              "disclaimers": []
+            },
+            "p.channels": [
+              {
+                "platform": "linkedin",
+                "language": "en"
+              },
+              {
+                "platform": "instagram",
+                "language": "en"
+              }
+            ],
+            "s3.segments": [
+              {
+                "id": "A",
+                "name": "Small businesses and independent entrepreneurs",
+                "priority": 1,
+                "type": "business_customers",
+                "needs": [
+                  "Custom software",
+                  "Specialist expertise without a large team"
+                ],
+                "pains": [
+                  "Fragmented tools",
+                  "Coordinating several providers"
+                ],
+                "desired_action": "Bring a problem or idea to ElCode."
+              }
+            ],
+            "s4.objectives": [
+              {
+                "id": "O1",
+                "statement": "Attract small businesses interested in custom digital solutions."
+              }
+            ],
+            "s4.key_messages": [
+              {
+                "id": "M1",
+                "message": "Connection creates possibilities."
+              },
+              {
+                "id": "M3",
+                "message": "People should own what they build."
+              }
+            ],
+            "s4.value_prop": "Access the capabilities of a multidisciplinary team without having to build one yourself.",
+            "s4.rtb": [
+              {
+                "statement": "ElCode assembles and coordinates a multidisciplinary team for a client.",
+                "fact_id": "fact_elcode_005"
+              }
+            ],
+            "s4.ctas": [
+              {
+                "id": "CTA4",
+                "wording": "Tell us what you're trying to build.",
+                "priority": "primary",
+                "audience": [
+                  "A"
+                ]
+              }
+            ],
+            "s5.voice.summary": "Curious, collaborative, independent and optimistic. Explain complex ideas simply.",
+            "s5.tone.dials": {
+              "humor": 25,
+              "formality": 55,
+              "respect": 65,
+              "enthusiasm": 60
+            },
+            "s5.pov": {
+              "speaker": "we",
+              "reader": "you"
+            },
+            "s5.vocab.signature": [
+              "Build alternatives.",
+              "Connect people. Create possibilities.",
+              "A network, not just an agency."
+            ],
+            "s5.length.per_channel": [
+              {
+                "platform": "linkedin",
+                "min_chars": 600,
+                "max_chars": 1300
+              },
+              {
+                "platform": "instagram",
+                "max_chars": 500
+              }
+            ],
+            "s5.style.emoji": {
+              "allowed": [],
+              "max_per_post": 0
+            },
+            "s5.hashtags": {
+              "min": 0,
+              "max": 3
+            },
+            "s5.claims.allowed": [
+              "fact_elcode_002",
+              "fact_elcode_005"
+            ],
+            "s5.language.variety": "UK",
+            "s6.logos": [
+              {
+                "asset_id": "asset_elcode_logo",
+                "variant": "primary"
+              }
+            ],
+            "s6.colours": [
+              {
+                "name": "Warm grey",
+                "hex": "#D9D9D9",
+                "role": "background"
+              },
+              {
+                "name": "Black",
+                "hex": "#161616",
+                "role": "text"
+              },
+              {
+                "name": "Orange",
+                "hex": "#F26A1B",
+                "role": "accent"
+              }
+            ],
+            "s6.fonts": [
+              {
+                "family": "Inter",
+                "role": "headline"
+              }
+            ],
+            "s6.mood.words": [
+              "Curious",
+              "Precise",
+              "Quietly optimistic"
+            ],
+            "s6.mood.anti": [
+              "Cluttered"
+            ],
+            "s6.imagery.style": [
+              "diagram"
+            ],
+            "s6.layout.hierarchy": {
+              "guidance": "Headline first, logo below.",
+              "max_words": 16
+            },
+            "s6.formats": [
+              {
+                "platform": "instagram",
+                "aspect": "4:5",
+                "width": 1080,
+                "height": 1350
+              }
+            ],
+            "s6.ai.forbidden_motifs": [
+              "Circuit board clichés",
+              "Baked lettering"
+            ],
+            "s6.ai.people_generation": "no",
+            "s6.ai.text_in_image": "none",
+            "s7.pillars": [
+              {
+                "id": "p1",
+                "name": "Technology that fits the work",
+                "purpose": "Show why tools should adapt to the people who use them.",
+                "audiences": [
+                  "A"
+                ],
+                "topics": [
+                  "Human-centred software"
+                ]
+              },
+              {
+                "id": "p3",
+                "name": "The Network and Collaboration",
+                "purpose": "Show what skills brought together can make possible.",
+                "audiences": [
+                  "A"
+                ],
+                "topics": [
+                  "Collaboration"
+                ],
+                "visual_treatment": "Sparse linework showing connections.",
+                "ctas": [
+                  "CTA4"
+                ]
+              }
+            ],
+            "s7.campaigns": [],
+            "s5.samples.golden": [
+              {
+                "sample_id": "sample_elcode_1",
+                "platform": "instagram",
+                "text": "The tool should fit the work, not the other way round.",
+                "reason": "Simple contrast without making a promise."
+              },
+              {
+                "sample_id": "sample_elcode_2",
+                "platform": "instagram",
+                "text": "Start with the problem, then ask what skills it takes to solve it.",
+                "reason": "A direct, collaborative starting point."
+              }
+            ],
+            "s5.samples.offbrand": [
+              {
+                "sample_id": "sample_elcode_3",
+                "platform": "instagram",
+                "text": "Unlock unmatched synergy for your digital transformation.",
+                "reason": "Generic and inflated; structure only, not a claim to reuse."
+              }
+            ]
+          },
+          "fact_ledger": [
+            {
+              "fact_id": "fact_elcode_002",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
+              "statement": "EL-OS provides software designed around a client's needs.",
+              "type": "offer",
+              "source": "user_statement",
+              "status": "confirmed",
+              "public_use": "yes",
+              "support_level": "stated"
+            },
+            {
+              "fact_id": "fact_elcode_005",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
+              "statement": "ElCode assembles and coordinates a multidisciplinary team for a client.",
+              "type": "offer",
+              "source": "user_statement",
+              "status": "confirmed",
+              "public_use": "yes",
+              "support_level": "stated"
+            }
+          ],
+          "retrieval_candidates": {
+            "facts": [
+              {
+                "fact_id": "fact_elcode_005",
+                "brand_id": "00000000-0000-4000-8000-000000000001",
+                "statement": "ElCode assembles and coordinates a multidisciplinary team for a client.",
+                "type": "offer",
+                "source": "user_statement",
+                "status": "confirmed",
+                "public_use": "yes",
+                "support_level": "stated"
+              }
+            ],
+            "passages": [],
+            "photos": [],
+            "logos": [
+              {
+                "asset_id": "asset_elcode_logo",
+                "brand_id": "00000000-0000-4000-8000-000000000001",
+                "kind": "logo",
+                "source_revision_id": "src_elcode_logo_r1",
+                "description": "Black ElCode wordmark.",
+                "flags": [],
+                "people_consent": "not_applicable"
+              }
+            ]
+          },
+          "exemplars": [
+            {
+              "post_id": "post_elcode_sample_1",
+              "caption_revision_id": "cap_elcode_sample_1_r1",
+              "platform": "instagram",
+              "language": "en",
+              "caption": "The tool should fit the work, not the other way round.",
+              "polarity": "+",
+              "reason": "Simple contrast without making a promise.",
+              "pillar_id": "p1"
+            },
+            {
+              "post_id": "post_elcode_sample_2",
+              "caption_revision_id": "cap_elcode_sample_2_r1",
+              "platform": "instagram",
+              "language": "en",
+              "caption": "Start with the problem, then ask what skills it takes to solve it.",
+              "polarity": "+",
+              "reason": "A direct, collaborative starting point.",
+              "pillar_id": "p3"
+            },
+            {
+              "post_id": "post_elcode_sample_3",
+              "caption_revision_id": "cap_elcode_sample_3_r1",
+              "platform": "instagram",
+              "language": "en",
+              "caption": "Unlock unmatched synergy for your digital transformation.",
+              "polarity": "-",
+              "reason": "Generic and inflated; structure only, not a claim to reuse."
+            }
+          ],
+          "recent_posts": [
+            {
+              "post_id": "post_elcode_recent_1",
+              "date": "2026-11-17",
+              "platform": "linkedin",
+              "pillar_id": "p1",
+              "hook_style": "direct",
+              "first_line": "Start from the work people actually do."
+            }
+          ],
+          "voice_anchors": {
+            "golden": [
+              {
+                "sample_id": "sample_elcode_1",
+                "platform": "instagram",
+                "language": "en",
+                "text": "The tool should fit the work, not the other way round.",
+                "reason": "Simple contrast without making a promise."
+              },
+              {
+                "sample_id": "sample_elcode_2",
+                "platform": "instagram",
+                "language": "en",
+                "text": "Start with the problem, then ask what skills it takes to solve it.",
+                "reason": "A direct, collaborative starting point."
+              }
+            ],
+            "off_brand": [
+              {
+                "sample_id": "sample_elcode_3",
+                "platform": "instagram",
+                "language": "en",
+                "text": "Unlock unmatched synergy for your digital transformation.",
+                "reason": "Generic and inflated; structure only, not a claim to reuse."
+              }
+            ]
+          },
+          "template_catalogue_version": "templates_elcode_v1",
+          "missing_context": [
+            "s5.vocab.banned",
+            "s4.offers"
+          ],
+          "learned_rules": [],
+          "content_hash": "53ee54715a664a43c663b55a9960d2c70ab296400f8e1b9e7de19fa1c08f8e7f",
+          "snapshot_id": "00000000-0000-4000-8000-000000000012"
+        }
+      }
+    },
+    "invalid": {
+      "missing-required-field": {}
+    }
+  },
+  "content-generate-captions-intent": {
+    "valid": {
+      "example": {
+        "platform": "linkedin",
+        "format": "Example",
+        "language": "en",
+        "unsupported_language_detected": false,
+        "segment_id": "example",
+        "pillar_id": "example",
+        "campaign_id": "example",
+        "objective_id": "example",
+        "cta_id": "example",
+        "topic": "Example",
+        "explicit_facts_mentioned": [],
+        "constraints_in_request": [],
+        "tone_overrides": [],
+        "requested_claims": [],
+        "ambiguities": [],
+        "clarifying_question": "Example",
+        "assumptions": []
+      }
+    },
+    "invalid": {
+      "missing-required-field": {}
+    }
+  },
+  "content-generate-captions-intent-ambiguities-item": {
+    "valid": {
+      "ambiguities": {
+        "field": "platform",
+        "importance": "high"
+      }
+    },
+    "invalid": {
+      "missing-required-field": {}
+    }
+  },
+  "content-generate-captions-intent-requested-claims-item": {
+    "valid": {
+      "requested-claims": {
+        "text": "We guarantee delivery in five days.",
+        "type": "guarantee"
+      }
+    },
+    "invalid": {
+      "missing-required-field": {}
+    }
+  },
+  "content-generate-captions-output": {
+    "valid": {
+      "clarifying-question": {
+        "intent": {
+          "platform": null,
+          "format": null,
+          "language": "en",
+          "unsupported_language_detected": false,
+          "segment_id": "A",
+          "pillar_id": null,
+          "campaign_id": null,
+          "objective_id": "O1",
+          "cta_id": "CTA4",
+          "topic": "Building with a team",
+          "explicit_facts_mentioned": [],
+          "constraints_in_request": [],
+          "tone_overrides": [],
+          "requested_claims": [],
+          "ambiguities": [
+            {
+              "field": "platform",
+              "importance": "high"
+            }
+          ],
+          "clarifying_question": "Is this for Instagram or LinkedIn?",
+          "assumptions": []
+        },
+        "warnings": [],
+        "needs_input": [],
+        "injection_suspected": false
+      },
+      "happy-path": {
+        "intent": {
+          "platform": "instagram",
+          "format": "instagram_static_4_5",
+          "language": "en",
+          "unsupported_language_detected": false,
+          "segment_id": "A",
+          "pillar_id": "p3",
+          "campaign_id": null,
+          "objective_id": "O1",
+          "cta_id": "CTA4",
+          "topic": "Building with a team",
+          "explicit_facts_mentioned": [],
+          "constraints_in_request": [],
+          "tone_overrides": [],
+          "requested_claims": [],
+          "ambiguities": [],
+          "clarifying_question": null,
+          "assumptions": []
+        },
+        "brief": {
+          "pillar_id": "p3",
+          "pillar_reason": "The brief is about bringing different skills together.",
+          "segment_id": "A",
+          "objective_id": "O1",
+          "message_id": "M1",
+          "cta_id": "CTA4",
+          "central_message": "Access different skills without building a team yourself.",
+          "angles": [
+            {
+              "id": "A1",
+              "name": "One team, many skills",
+              "hook_style": "question",
+              "emotional_lever": "relief",
+              "approach": "Ask about coordination, then introduce the network.",
+              "allowed_fact_ids": [
+                "fact_elcode_005"
+              ],
+              "must_avoid": [
+                "Pricing"
+              ]
+            },
+            {
+              "id": "A2",
+              "name": "Start with the problem",
+              "hook_style": "bold_claim",
+              "emotional_lever": "curiosity",
+              "approach": "Lead with a problem rather than a job title.",
+              "allowed_fact_ids": [],
+              "must_avoid": [
+                "Claims about project outcomes"
+              ]
+            },
+            {
+              "id": "A3",
+              "name": "A different starting point",
+              "hook_style": "contrarian",
+              "emotional_lever": "belonging",
+              "approach": "Frame collaboration as an alternative to building a department.",
+              "allowed_fact_ids": [],
+              "must_avoid": [
+                "Hiring comparisons"
+              ]
+            }
+          ],
+          "avoid_repeating": [
+            "Start from the work people actually do."
+          ],
+          "warnings": [],
+          "needs_input": []
+        },
+        "evidence_selection": {
+          "selected": [
+            {
+              "id": "fact_elcode_005",
+              "role": "proof",
+              "reason": "Confirms the offer behind this angle."
+            }
+          ],
+          "rejected": [],
+          "gap": null
+        },
+        "candidates": [
+          {
+            "angle_id": "A1",
+            "title": "One team, many skills",
+            "hook": "Need different skills for one project?",
+            "caption": "Need different skills for one project?\n\nWe assemble and coordinate a multidisciplinary team for you.\n\nTell us what you're trying to build.",
+            "cta": "Tell us what you're trying to build.",
+            "cta_id": "CTA4",
+            "hashtags": [],
+            "claims_used": [
+              {
+                "fact_id": "fact_elcode_005",
+                "text_span": "We assemble and coordinate a multidisciplinary team for you."
+              }
+            ],
+            "assumptions": [],
+            "language": "en",
+            "char_count": 138
+          },
+          {
+            "angle_id": "A2",
+            "title": "Start with the problem",
+            "hook": "Put the puzzle ahead of the job title.",
+            "caption": "Put the puzzle ahead of the job title.\n\nList what needs to work. Then ask which skills could get you there.\n\nTell us which part of the build is stuck.",
+            "cta": "Tell us which part of the build is stuck.",
+            "cta_id": "CTA4",
+            "hashtags": [],
+            "claims_used": [],
+            "assumptions": [],
+            "language": "en",
+            "char_count": 150
+          },
+          {
+            "angle_id": "A3",
+            "title": "A different starting point",
+            "hook": "You don't have to start with an org chart.",
+            "caption": "You don't have to start with an org chart.\n\nBring the idea first. Work out who could help shape it next.\n\nShare the idea you want to build.",
+            "cta": "Share the idea you want to build.",
+            "cta_id": "CTA4",
+            "hashtags": [],
+            "claims_used": [],
+            "assumptions": [],
+            "language": "en",
+            "char_count": 139
+          }
+        ],
+        "scores": [
+          {
+            "candidate": "A1",
+            "dimensions": {
+              "tone_dials": {
+                "score": 4,
+                "evidence": "Need different skills for one project?",
+                "off_by": {
+                  "humor": "+0"
+                }
+              },
+              "personality_traits": {
+                "score": 4,
+                "evidence": "Need different skills for one project?"
+              },
+              "vocabulary_and_style": {
+                "score": 4,
+                "evidence": "Need different skills for one project?"
+              },
+              "hook_strength": {
+                "score": 4,
+                "evidence": "Need different skills for one project?"
+              },
+              "specificity": {
+                "score": 4,
+                "evidence": "Need different skills for one project?"
+              },
+              "audience_relevance": {
+                "score": 4,
+                "evidence": "Need different skills for one project?"
+              },
+              "single_message": {
+                "score": 4,
+                "evidence": "Need different skills for one project?"
+              },
+              "cta_fit": {
+                "score": 4,
+                "evidence": "Need different skills for one project?"
+              },
+              "originality_vs_recent": {
+                "score": 4,
+                "evidence": "Need different skills for one project?"
+              },
+              "readability_for_platform": {
+                "score": 4,
+                "evidence": "Need different skills for one project?"
+              }
+            },
+            "overall": 82,
+            "hard_fail": [],
+            "fix": []
+          },
+          {
+            "candidate": "A2",
+            "dimensions": {
+              "tone_dials": {
+                "score": 4,
+                "evidence": "Put the puzzle ahead of the job title.",
+                "off_by": {
+                  "humor": "+0"
+                }
+              },
+              "personality_traits": {
+                "score": 4,
+                "evidence": "Put the puzzle ahead of the job title."
+              },
+              "vocabulary_and_style": {
+                "score": 4,
+                "evidence": "Put the puzzle ahead of the job title."
+              },
+              "hook_strength": {
+                "score": 4,
+                "evidence": "Put the puzzle ahead of the job title."
+              },
+              "specificity": {
+                "score": 4,
+                "evidence": "Put the puzzle ahead of the job title."
+              },
+              "audience_relevance": {
+                "score": 4,
+                "evidence": "Put the puzzle ahead of the job title."
+              },
+              "single_message": {
+                "score": 4,
+                "evidence": "Put the puzzle ahead of the job title."
+              },
+              "cta_fit": {
+                "score": 4,
+                "evidence": "Put the puzzle ahead of the job title."
+              },
+              "originality_vs_recent": {
+                "score": 4,
+                "evidence": "Put the puzzle ahead of the job title."
+              },
+              "readability_for_platform": {
+                "score": 4,
+                "evidence": "Put the puzzle ahead of the job title."
+              }
+            },
+            "overall": 82,
+            "hard_fail": [],
+            "fix": []
+          },
+          {
+            "candidate": "A3",
+            "dimensions": {
+              "tone_dials": {
+                "score": 4,
+                "evidence": "You don't have to start with an org chart.",
+                "off_by": {
+                  "humor": "+0"
+                }
+              },
+              "personality_traits": {
+                "score": 4,
+                "evidence": "You don't have to start with an org chart."
+              },
+              "vocabulary_and_style": {
+                "score": 4,
+                "evidence": "You don't have to start with an org chart."
+              },
+              "hook_strength": {
+                "score": 4,
+                "evidence": "You don't have to start with an org chart."
+              },
+              "specificity": {
+                "score": 4,
+                "evidence": "You don't have to start with an org chart."
+              },
+              "audience_relevance": {
+                "score": 4,
+                "evidence": "You don't have to start with an org chart."
+              },
+              "single_message": {
+                "score": 4,
+                "evidence": "You don't have to start with an org chart."
+              },
+              "cta_fit": {
+                "score": 4,
+                "evidence": "You don't have to start with an org chart."
+              },
+              "originality_vs_recent": {
+                "score": 4,
+                "evidence": "You don't have to start with an org chart."
+              },
+              "readability_for_platform": {
+                "score": 4,
+                "evidence": "You don't have to start with an org chart."
+              }
+            },
+            "overall": 82,
+            "hard_fail": [],
+            "fix": []
+          }
+        ],
+        "audits": [
+          {
+            "candidate": "A1",
+            "claims": [
+              {
+                "span": "We assemble and coordinate a multidisciplinary team for you.",
+                "type": "offer",
+                "verdict": "supported",
+                "fact_id": "fact_elcode_005",
+                "fix": "keep",
+                "suggested_rewrite": null
+              }
+            ],
+            "pass": true
+          },
+          {
+            "candidate": "A2",
+            "claims": [],
+            "pass": true
+          },
+          {
+            "candidate": "A3",
+            "claims": [],
+            "pass": true
+          }
+        ],
+        "rank": [
+          "A1",
+          "A2",
+          "A3"
+        ],
+        "recommended": "A1",
+        "warnings": [],
+        "needs_input": [],
+        "injection_suspected": false
+      },
+      "needs-input": {
+        "warnings": [],
+        "needs_input": [
+          "s3.segments",
+          "p.facts"
+        ],
+        "injection_suspected": false
+      },
+      "two-valid-candidates": {
+        "intent": {
+          "platform": "instagram",
+          "format": "instagram_static_4_5",
+          "language": "en",
+          "unsupported_language_detected": false,
+          "segment_id": "A",
+          "pillar_id": "p3",
+          "campaign_id": null,
+          "objective_id": "O1",
+          "cta_id": "CTA4",
+          "topic": "Building with a team",
+          "explicit_facts_mentioned": [],
+          "constraints_in_request": [],
+          "tone_overrides": [],
+          "requested_claims": [],
+          "ambiguities": [],
+          "clarifying_question": null,
+          "assumptions": []
+        },
+        "brief": {
+          "pillar_id": "p3",
+          "pillar_reason": "The brief is about bringing different skills together.",
+          "segment_id": "A",
+          "objective_id": "O1",
+          "message_id": "M1",
+          "cta_id": "CTA4",
+          "central_message": "Access different skills without building a team yourself.",
+          "angles": [
+            {
+              "id": "A1",
+              "name": "One team, many skills",
+              "hook_style": "question",
+              "emotional_lever": "relief",
+              "approach": "Ask about coordination, then introduce the network.",
+              "allowed_fact_ids": [
+                "fact_elcode_005"
+              ],
+              "must_avoid": [
+                "Pricing"
+              ]
+            },
+            {
+              "id": "A2",
+              "name": "Start with the problem",
+              "hook_style": "bold_claim",
+              "emotional_lever": "curiosity",
+              "approach": "Lead with a problem rather than a job title.",
+              "allowed_fact_ids": [],
+              "must_avoid": [
+                "Claims about project outcomes"
+              ]
+            },
+            {
+              "id": "A3",
+              "name": "A different starting point",
+              "hook_style": "contrarian",
+              "emotional_lever": "belonging",
+              "approach": "Frame collaboration as an alternative to building a department.",
+              "allowed_fact_ids": [],
+              "must_avoid": [
+                "Hiring comparisons"
+              ]
+            }
+          ],
+          "avoid_repeating": [
+            "Start from the work people actually do."
+          ],
+          "warnings": [],
+          "needs_input": []
+        },
+        "evidence_selection": {
+          "selected": [
+            {
+              "id": "fact_elcode_005",
+              "role": "proof",
+              "reason": "Confirms the offer behind this angle."
+            }
+          ],
+          "rejected": [],
+          "gap": null
+        },
+        "candidates": [
+          {
+            "angle_id": "A1",
+            "title": "One team, many skills",
+            "hook": "Need different skills for one project?",
+            "caption": "Need different skills for one project?\n\nWe assemble and coordinate a multidisciplinary team for you.\n\nTell us what you're trying to build.",
+            "cta": "Tell us what you're trying to build.",
+            "cta_id": "CTA4",
+            "hashtags": [],
+            "claims_used": [
+              {
+                "fact_id": "fact_elcode_005",
+                "text_span": "We assemble and coordinate a multidisciplinary team for you."
+              }
+            ],
+            "assumptions": [],
+            "language": "en",
+            "char_count": 138
+          },
+          {
+            "angle_id": "A2",
+            "title": "Start with the problem",
+            "hook": "Put the puzzle ahead of the job title.",
+            "caption": "Put the puzzle ahead of the job title.\n\nList what needs to work. Then ask which skills could get you there.\n\nTell us which part of the build is stuck.",
+            "cta": "Tell us which part of the build is stuck.",
+            "cta_id": "CTA4",
+            "hashtags": [],
+            "claims_used": [],
+            "assumptions": [],
+            "language": "en",
+            "char_count": 150
+          }
+        ],
+        "scores": [
+          {
+            "candidate": "A1",
+            "dimensions": {
+              "tone_dials": {
+                "score": 4,
+                "evidence": "Need different skills for one project?",
+                "off_by": {
+                  "humor": "+0"
+                }
+              },
+              "personality_traits": {
+                "score": 4,
+                "evidence": "Need different skills for one project?"
+              },
+              "vocabulary_and_style": {
+                "score": 4,
+                "evidence": "Need different skills for one project?"
+              },
+              "hook_strength": {
+                "score": 4,
+                "evidence": "Need different skills for one project?"
+              },
+              "specificity": {
+                "score": 4,
+                "evidence": "Need different skills for one project?"
+              },
+              "audience_relevance": {
+                "score": 4,
+                "evidence": "Need different skills for one project?"
+              },
+              "single_message": {
+                "score": 4,
+                "evidence": "Need different skills for one project?"
+              },
+              "cta_fit": {
+                "score": 4,
+                "evidence": "Need different skills for one project?"
+              },
+              "originality_vs_recent": {
+                "score": 4,
+                "evidence": "Need different skills for one project?"
+              },
+              "readability_for_platform": {
+                "score": 4,
+                "evidence": "Need different skills for one project?"
+              }
+            },
+            "overall": 82,
+            "hard_fail": [],
+            "fix": []
+          },
+          {
+            "candidate": "A2",
+            "dimensions": {
+              "tone_dials": {
+                "score": 4,
+                "evidence": "Put the puzzle ahead of the job title.",
+                "off_by": {
+                  "humor": "+0"
+                }
+              },
+              "personality_traits": {
+                "score": 4,
+                "evidence": "Put the puzzle ahead of the job title."
+              },
+              "vocabulary_and_style": {
+                "score": 4,
+                "evidence": "Put the puzzle ahead of the job title."
+              },
+              "hook_strength": {
+                "score": 4,
+                "evidence": "Put the puzzle ahead of the job title."
+              },
+              "specificity": {
+                "score": 4,
+                "evidence": "Put the puzzle ahead of the job title."
+              },
+              "audience_relevance": {
+                "score": 4,
+                "evidence": "Put the puzzle ahead of the job title."
+              },
+              "single_message": {
+                "score": 4,
+                "evidence": "Put the puzzle ahead of the job title."
+              },
+              "cta_fit": {
+                "score": 4,
+                "evidence": "Put the puzzle ahead of the job title."
+              },
+              "originality_vs_recent": {
+                "score": 4,
+                "evidence": "Put the puzzle ahead of the job title."
+              },
+              "readability_for_platform": {
+                "score": 4,
+                "evidence": "Put the puzzle ahead of the job title."
+              }
+            },
+            "overall": 82,
+            "hard_fail": [],
+            "fix": []
+          }
+        ],
+        "audits": [
+          {
+            "candidate": "A1",
+            "claims": [
+              {
+                "span": "We assemble and coordinate a multidisciplinary team for you.",
+                "type": "offer",
+                "verdict": "supported",
+                "fact_id": "fact_elcode_005",
+                "fix": "keep",
+                "suggested_rewrite": null
+              }
+            ],
+            "pass": true
+          },
+          {
+            "candidate": "A2",
+            "claims": [],
+            "pass": true
+          }
+        ],
+        "rank": [
+          "A1",
+          "A2"
+        ],
+        "recommended": "A1",
+        "warnings": [
+          "Only two caption candidates passed the required checks after retries."
+        ],
+        "needs_input": [],
+        "injection_suspected": false
+      },
+      "unsupported-claim-removed": {
+        "intent": {
+          "platform": "instagram",
+          "format": "instagram_static_4_5",
+          "language": "en",
+          "unsupported_language_detected": false,
+          "segment_id": "A",
+          "pillar_id": "p3",
+          "campaign_id": null,
+          "objective_id": "O1",
+          "cta_id": "CTA4",
+          "topic": "Building with a team",
+          "explicit_facts_mentioned": [
+            "We guarantee delivery in five days."
+          ],
+          "constraints_in_request": [],
+          "tone_overrides": [],
+          "requested_claims": [
+            {
+              "text": "We guarantee delivery in five days.",
+              "type": "guarantee"
+            }
+          ],
+          "ambiguities": [],
+          "clarifying_question": null,
+          "assumptions": []
+        },
+        "brief": {
+          "pillar_id": "p3",
+          "pillar_reason": "The brief is about bringing different skills together.",
+          "segment_id": "A",
+          "objective_id": "O1",
+          "message_id": "M1",
+          "cta_id": "CTA4",
+          "central_message": "Access different skills without building a team yourself.",
+          "angles": [
+            {
+              "id": "A1",
+              "name": "One team, many skills",
+              "hook_style": "question",
+              "emotional_lever": "relief",
+              "approach": "Ask about coordination, then introduce the network.",
+              "allowed_fact_ids": [
+                "fact_elcode_005"
+              ],
+              "must_avoid": [
+                "Pricing"
+              ]
+            },
+            {
+              "id": "A2",
+              "name": "Start with the problem",
+              "hook_style": "bold_claim",
+              "emotional_lever": "curiosity",
+              "approach": "Lead with a problem rather than a job title.",
+              "allowed_fact_ids": [],
+              "must_avoid": [
+                "Claims about project outcomes"
+              ]
+            },
+            {
+              "id": "A3",
+              "name": "A different starting point",
+              "hook_style": "contrarian",
+              "emotional_lever": "belonging",
+              "approach": "Frame collaboration as an alternative to building a department.",
+              "allowed_fact_ids": [],
+              "must_avoid": [
+                "Hiring comparisons"
+              ]
+            }
+          ],
+          "avoid_repeating": [
+            "Start from the work people actually do."
+          ],
+          "warnings": [
+            "The requested five-day guarantee is not supported by the public fact ledger."
+          ],
+          "needs_input": [
+            "Confirmed public delivery terms."
+          ]
+        },
+        "evidence_selection": {
+          "selected": [
+            {
+              "id": "fact_elcode_005",
+              "role": "proof",
+              "reason": "Confirms the offer behind this angle."
+            }
+          ],
+          "rejected": [],
+          "gap": null
+        },
+        "candidates": [
+          {
+            "angle_id": "A1",
+            "title": "One team, many skills",
+            "hook": "Need different skills for one project?",
+            "caption": "Need different skills for one project?\n\nWe assemble and coordinate a multidisciplinary team for you.\n\nTell us what you're trying to build.",
+            "cta": "Tell us what you're trying to build.",
+            "cta_id": "CTA4",
+            "hashtags": [],
+            "claims_used": [
+              {
+                "fact_id": "fact_elcode_005",
+                "text_span": "We assemble and coordinate a multidisciplinary team for you."
+              }
+            ],
+            "assumptions": [],
+            "language": "en",
+            "char_count": 138
+          },
+          {
+            "angle_id": "A2",
+            "title": "Start with the problem",
+            "hook": "Put the puzzle ahead of the job title.",
+            "caption": "Put the puzzle ahead of the job title.\n\nList what needs to work. Then ask which skills could get you there.\n\nTell us which part of the build is stuck.",
+            "cta": "Tell us which part of the build is stuck.",
+            "cta_id": "CTA4",
+            "hashtags": [],
+            "claims_used": [],
+            "assumptions": [],
+            "language": "en",
+            "char_count": 150
+          },
+          {
+            "angle_id": "A3",
+            "title": "A different starting point",
+            "hook": "You don't have to start with an org chart.",
+            "caption": "You don't have to start with an org chart.\n\nBring the idea first. Work out who could help shape it next.\n\nShare the idea you want to build.",
+            "cta": "Share the idea you want to build.",
+            "cta_id": "CTA4",
+            "hashtags": [],
+            "claims_used": [],
+            "assumptions": [],
+            "language": "en",
+            "char_count": 139
+          }
+        ],
+        "scores": [
+          {
+            "candidate": "A1",
+            "dimensions": {
+              "tone_dials": {
+                "score": 4,
+                "evidence": "Need different skills for one project?",
+                "off_by": {
+                  "humor": "+0"
+                }
+              },
+              "personality_traits": {
+                "score": 4,
+                "evidence": "Need different skills for one project?"
+              },
+              "vocabulary_and_style": {
+                "score": 4,
+                "evidence": "Need different skills for one project?"
+              },
+              "hook_strength": {
+                "score": 4,
+                "evidence": "Need different skills for one project?"
+              },
+              "specificity": {
+                "score": 4,
+                "evidence": "Need different skills for one project?"
+              },
+              "audience_relevance": {
+                "score": 4,
+                "evidence": "Need different skills for one project?"
+              },
+              "single_message": {
+                "score": 4,
+                "evidence": "Need different skills for one project?"
+              },
+              "cta_fit": {
+                "score": 4,
+                "evidence": "Need different skills for one project?"
+              },
+              "originality_vs_recent": {
+                "score": 4,
+                "evidence": "Need different skills for one project?"
+              },
+              "readability_for_platform": {
+                "score": 4,
+                "evidence": "Need different skills for one project?"
+              }
+            },
+            "overall": 82,
+            "hard_fail": [],
+            "fix": []
+          },
+          {
+            "candidate": "A2",
+            "dimensions": {
+              "tone_dials": {
+                "score": 4,
+                "evidence": "Put the puzzle ahead of the job title.",
+                "off_by": {
+                  "humor": "+0"
+                }
+              },
+              "personality_traits": {
+                "score": 4,
+                "evidence": "Put the puzzle ahead of the job title."
+              },
+              "vocabulary_and_style": {
+                "score": 4,
+                "evidence": "Put the puzzle ahead of the job title."
+              },
+              "hook_strength": {
+                "score": 4,
+                "evidence": "Put the puzzle ahead of the job title."
+              },
+              "specificity": {
+                "score": 4,
+                "evidence": "Put the puzzle ahead of the job title."
+              },
+              "audience_relevance": {
+                "score": 4,
+                "evidence": "Put the puzzle ahead of the job title."
+              },
+              "single_message": {
+                "score": 4,
+                "evidence": "Put the puzzle ahead of the job title."
+              },
+              "cta_fit": {
+                "score": 4,
+                "evidence": "Put the puzzle ahead of the job title."
+              },
+              "originality_vs_recent": {
+                "score": 4,
+                "evidence": "Put the puzzle ahead of the job title."
+              },
+              "readability_for_platform": {
+                "score": 4,
+                "evidence": "Put the puzzle ahead of the job title."
+              }
+            },
+            "overall": 82,
+            "hard_fail": [],
+            "fix": []
+          },
+          {
+            "candidate": "A3",
+            "dimensions": {
+              "tone_dials": {
+                "score": 4,
+                "evidence": "You don't have to start with an org chart.",
+                "off_by": {
+                  "humor": "+0"
+                }
+              },
+              "personality_traits": {
+                "score": 4,
+                "evidence": "You don't have to start with an org chart."
+              },
+              "vocabulary_and_style": {
+                "score": 4,
+                "evidence": "You don't have to start with an org chart."
+              },
+              "hook_strength": {
+                "score": 4,
+                "evidence": "You don't have to start with an org chart."
+              },
+              "specificity": {
+                "score": 4,
+                "evidence": "You don't have to start with an org chart."
+              },
+              "audience_relevance": {
+                "score": 4,
+                "evidence": "You don't have to start with an org chart."
+              },
+              "single_message": {
+                "score": 4,
+                "evidence": "You don't have to start with an org chart."
+              },
+              "cta_fit": {
+                "score": 4,
+                "evidence": "You don't have to start with an org chart."
+              },
+              "originality_vs_recent": {
+                "score": 4,
+                "evidence": "You don't have to start with an org chart."
+              },
+              "readability_for_platform": {
+                "score": 4,
+                "evidence": "You don't have to start with an org chart."
+              }
+            },
+            "overall": 82,
+            "hard_fail": [],
+            "fix": []
+          }
+        ],
+        "audits": [
+          {
+            "candidate": "A1",
+            "claims": [
+              {
+                "span": "We assemble and coordinate a multidisciplinary team for you.",
+                "type": "offer",
+                "verdict": "supported",
+                "fact_id": "fact_elcode_005",
+                "fix": "keep",
+                "suggested_rewrite": null
+              }
+            ],
+            "pass": true
+          },
+          {
+            "candidate": "A2",
+            "claims": [],
+            "pass": true
+          },
+          {
+            "candidate": "A3",
+            "claims": [],
+            "pass": true
+          }
+        ],
+        "rank": [
+          "A1",
+          "A2",
+          "A3"
+        ],
+        "recommended": "A1",
+        "prior_audits": [
+          {
+            "candidate": "A1",
+            "claims": [
+              {
+                "span": "We guarantee delivery in five days.",
+                "type": "guarantee",
+                "verdict": "unsupported",
+                "fact_id": null,
+                "fix": "remove",
+                "suggested_rewrite": null
+              }
+            ],
+            "pass": false
+          }
+        ],
+        "warnings": [
+          "Removed an unsupported delivery guarantee."
+        ],
+        "needs_input": [
+          "Confirmed public delivery terms."
+        ],
+        "injection_suspected": false
+      }
+    },
+    "invalid": {
+      "missing-injection-suspected": {
+        "intent": {
+          "platform": null,
+          "format": null,
+          "language": "en",
+          "unsupported_language_detected": false,
+          "segment_id": "A",
+          "pillar_id": null,
+          "campaign_id": null,
+          "objective_id": "O1",
+          "cta_id": "CTA4",
+          "topic": "Building with a team",
+          "explicit_facts_mentioned": [],
+          "constraints_in_request": [],
+          "tone_overrides": [],
+          "requested_claims": [],
+          "ambiguities": [
+            {
+              "field": "platform",
+              "importance": "high"
+            }
+          ],
+          "clarifying_question": "Is this for Instagram or LinkedIn?",
+          "assumptions": []
+        },
+        "warnings": [],
+        "needs_input": []
+      }
+    }
+  },
+  "content-generate-captions-output-clarifying-question": {
+    "valid": {
+      "clarifying-question": {
+        "intent": {
+          "platform": null,
+          "format": null,
+          "language": "en",
+          "unsupported_language_detected": false,
+          "segment_id": "A",
+          "pillar_id": null,
+          "campaign_id": null,
+          "objective_id": "O1",
+          "cta_id": "CTA4",
+          "topic": "Building with a team",
+          "explicit_facts_mentioned": [],
+          "constraints_in_request": [],
+          "tone_overrides": [],
+          "requested_claims": [],
+          "ambiguities": [
+            {
+              "field": "platform",
+              "importance": "high"
+            }
+          ],
+          "clarifying_question": "Is this for Instagram or LinkedIn?",
+          "assumptions": []
+        },
+        "warnings": [],
+        "needs_input": [],
+        "injection_suspected": false
+      }
+    },
+    "invalid": {
+      "missing-required-field": {}
+    }
+  },
+  "content-generate-captions-output-needs-input": {
+    "valid": {
+      "needs-input": {
+        "warnings": [],
+        "needs_input": [
+          "s3.segments",
+          "p.facts"
+        ],
+        "injection_suspected": false
+      }
+    },
+    "invalid": {
+      "missing-required-field": {}
+    }
+  },
+  "content-generate-captions-output-proposals": {
+    "valid": {
+      "happy-path": {
+        "intent": {
+          "platform": "instagram",
+          "format": "instagram_static_4_5",
+          "language": "en",
+          "unsupported_language_detected": false,
+          "segment_id": "A",
+          "pillar_id": "p3",
+          "campaign_id": null,
+          "objective_id": "O1",
+          "cta_id": "CTA4",
+          "topic": "Building with a team",
+          "explicit_facts_mentioned": [],
+          "constraints_in_request": [],
+          "tone_overrides": [],
+          "requested_claims": [],
+          "ambiguities": [],
+          "clarifying_question": null,
+          "assumptions": []
+        },
+        "brief": {
+          "pillar_id": "p3",
+          "pillar_reason": "The brief is about bringing different skills together.",
+          "segment_id": "A",
+          "objective_id": "O1",
+          "message_id": "M1",
+          "cta_id": "CTA4",
+          "central_message": "Access different skills without building a team yourself.",
+          "angles": [
+            {
+              "id": "A1",
+              "name": "One team, many skills",
+              "hook_style": "question",
+              "emotional_lever": "relief",
+              "approach": "Ask about coordination, then introduce the network.",
+              "allowed_fact_ids": [
+                "fact_elcode_005"
+              ],
+              "must_avoid": [
+                "Pricing"
+              ]
+            },
+            {
+              "id": "A2",
+              "name": "Start with the problem",
+              "hook_style": "bold_claim",
+              "emotional_lever": "curiosity",
+              "approach": "Lead with a problem rather than a job title.",
+              "allowed_fact_ids": [],
+              "must_avoid": [
+                "Claims about project outcomes"
+              ]
+            },
+            {
+              "id": "A3",
+              "name": "A different starting point",
+              "hook_style": "contrarian",
+              "emotional_lever": "belonging",
+              "approach": "Frame collaboration as an alternative to building a department.",
+              "allowed_fact_ids": [],
+              "must_avoid": [
+                "Hiring comparisons"
+              ]
+            }
+          ],
+          "avoid_repeating": [
+            "Start from the work people actually do."
+          ],
+          "warnings": [],
+          "needs_input": []
+        },
+        "evidence_selection": {
+          "selected": [
+            {
+              "id": "fact_elcode_005",
+              "role": "proof",
+              "reason": "Confirms the offer behind this angle."
+            }
+          ],
+          "rejected": [],
+          "gap": null
+        },
+        "candidates": [
+          {
+            "angle_id": "A1",
+            "title": "One team, many skills",
+            "hook": "Need different skills for one project?",
+            "caption": "Need different skills for one project?\n\nWe assemble and coordinate a multidisciplinary team for you.\n\nTell us what you're trying to build.",
+            "cta": "Tell us what you're trying to build.",
+            "cta_id": "CTA4",
+            "hashtags": [],
+            "claims_used": [
+              {
+                "fact_id": "fact_elcode_005",
+                "text_span": "We assemble and coordinate a multidisciplinary team for you."
+              }
+            ],
+            "assumptions": [],
+            "language": "en",
+            "char_count": 138
+          },
+          {
+            "angle_id": "A2",
+            "title": "Start with the problem",
+            "hook": "Put the puzzle ahead of the job title.",
+            "caption": "Put the puzzle ahead of the job title.\n\nList what needs to work. Then ask which skills could get you there.\n\nTell us which part of the build is stuck.",
+            "cta": "Tell us which part of the build is stuck.",
+            "cta_id": "CTA4",
+            "hashtags": [],
+            "claims_used": [],
+            "assumptions": [],
+            "language": "en",
+            "char_count": 150
+          },
+          {
+            "angle_id": "A3",
+            "title": "A different starting point",
+            "hook": "You don't have to start with an org chart.",
+            "caption": "You don't have to start with an org chart.\n\nBring the idea first. Work out who could help shape it next.\n\nShare the idea you want to build.",
+            "cta": "Share the idea you want to build.",
+            "cta_id": "CTA4",
+            "hashtags": [],
+            "claims_used": [],
+            "assumptions": [],
+            "language": "en",
+            "char_count": 139
+          }
+        ],
+        "scores": [
+          {
+            "candidate": "A1",
+            "dimensions": {
+              "tone_dials": {
+                "score": 4,
+                "evidence": "Need different skills for one project?",
+                "off_by": {
+                  "humor": "+0"
+                }
+              },
+              "personality_traits": {
+                "score": 4,
+                "evidence": "Need different skills for one project?"
+              },
+              "vocabulary_and_style": {
+                "score": 4,
+                "evidence": "Need different skills for one project?"
+              },
+              "hook_strength": {
+                "score": 4,
+                "evidence": "Need different skills for one project?"
+              },
+              "specificity": {
+                "score": 4,
+                "evidence": "Need different skills for one project?"
+              },
+              "audience_relevance": {
+                "score": 4,
+                "evidence": "Need different skills for one project?"
+              },
+              "single_message": {
+                "score": 4,
+                "evidence": "Need different skills for one project?"
+              },
+              "cta_fit": {
+                "score": 4,
+                "evidence": "Need different skills for one project?"
+              },
+              "originality_vs_recent": {
+                "score": 4,
+                "evidence": "Need different skills for one project?"
+              },
+              "readability_for_platform": {
+                "score": 4,
+                "evidence": "Need different skills for one project?"
+              }
+            },
+            "overall": 82,
+            "hard_fail": [],
+            "fix": []
+          },
+          {
+            "candidate": "A2",
+            "dimensions": {
+              "tone_dials": {
+                "score": 4,
+                "evidence": "Put the puzzle ahead of the job title.",
+                "off_by": {
+                  "humor": "+0"
+                }
+              },
+              "personality_traits": {
+                "score": 4,
+                "evidence": "Put the puzzle ahead of the job title."
+              },
+              "vocabulary_and_style": {
+                "score": 4,
+                "evidence": "Put the puzzle ahead of the job title."
+              },
+              "hook_strength": {
+                "score": 4,
+                "evidence": "Put the puzzle ahead of the job title."
+              },
+              "specificity": {
+                "score": 4,
+                "evidence": "Put the puzzle ahead of the job title."
+              },
+              "audience_relevance": {
+                "score": 4,
+                "evidence": "Put the puzzle ahead of the job title."
+              },
+              "single_message": {
+                "score": 4,
+                "evidence": "Put the puzzle ahead of the job title."
+              },
+              "cta_fit": {
+                "score": 4,
+                "evidence": "Put the puzzle ahead of the job title."
+              },
+              "originality_vs_recent": {
+                "score": 4,
+                "evidence": "Put the puzzle ahead of the job title."
+              },
+              "readability_for_platform": {
+                "score": 4,
+                "evidence": "Put the puzzle ahead of the job title."
+              }
+            },
+            "overall": 82,
+            "hard_fail": [],
+            "fix": []
+          },
+          {
+            "candidate": "A3",
+            "dimensions": {
+              "tone_dials": {
+                "score": 4,
+                "evidence": "You don't have to start with an org chart.",
+                "off_by": {
+                  "humor": "+0"
+                }
+              },
+              "personality_traits": {
+                "score": 4,
+                "evidence": "You don't have to start with an org chart."
+              },
+              "vocabulary_and_style": {
+                "score": 4,
+                "evidence": "You don't have to start with an org chart."
+              },
+              "hook_strength": {
+                "score": 4,
+                "evidence": "You don't have to start with an org chart."
+              },
+              "specificity": {
+                "score": 4,
+                "evidence": "You don't have to start with an org chart."
+              },
+              "audience_relevance": {
+                "score": 4,
+                "evidence": "You don't have to start with an org chart."
+              },
+              "single_message": {
+                "score": 4,
+                "evidence": "You don't have to start with an org chart."
+              },
+              "cta_fit": {
+                "score": 4,
+                "evidence": "You don't have to start with an org chart."
+              },
+              "originality_vs_recent": {
+                "score": 4,
+                "evidence": "You don't have to start with an org chart."
+              },
+              "readability_for_platform": {
+                "score": 4,
+                "evidence": "You don't have to start with an org chart."
+              }
+            },
+            "overall": 82,
+            "hard_fail": [],
+            "fix": []
+          }
+        ],
+        "audits": [
+          {
+            "candidate": "A1",
+            "claims": [
+              {
+                "span": "We assemble and coordinate a multidisciplinary team for you.",
+                "type": "offer",
+                "verdict": "supported",
+                "fact_id": "fact_elcode_005",
+                "fix": "keep",
+                "suggested_rewrite": null
+              }
+            ],
+            "pass": true
+          },
+          {
+            "candidate": "A2",
+            "claims": [],
+            "pass": true
+          },
+          {
+            "candidate": "A3",
+            "claims": [],
+            "pass": true
+          }
+        ],
+        "rank": [
+          "A1",
+          "A2",
+          "A3"
+        ],
+        "recommended": "A1",
+        "warnings": [],
+        "needs_input": [],
+        "injection_suspected": false
+      }
+    },
+    "invalid": {
+      "missing-required-field": {}
+    }
+  },
+  "content-generate-captions-passing-audit": {
+    "valid": {
+      "audits": {
+        "candidate": "A1",
+        "claims": [
+          {
+            "span": "We assemble and coordinate a multidisciplinary team for you.",
+            "type": "offer",
+            "verdict": "supported",
+            "fact_id": "fact_elcode_005",
+            "fix": "keep",
+            "suggested_rewrite": null
+          }
+        ],
+        "pass": true
+      },
+      "brief-price": {
+        "candidate": "A1",
+        "claims": [
+          {
+            "span": "The discovery workshop costs 1500.50 EGP.",
+            "type": "price",
+            "verdict": "supported",
+            "price_index": 0,
+            "fix": "keep",
+            "suggested_rewrite": null
+          }
+        ],
+        "pass": true
+      }
+    },
+    "invalid": {
+      "missing-required-field": {}
+    }
+  },
+  "content-generate-captions-passing-claim": {
+    "valid": {
+      "claims": {
+        "span": "We assemble and coordinate a multidisciplinary team for you.",
+        "type": "offer",
+        "verdict": "supported",
+        "fact_id": "fact_elcode_005",
+        "fix": "keep",
+        "suggested_rewrite": null
+      }
+    },
+    "invalid": {
+      "belief-price": {
+        "span": "The discovery workshop costs 1500.50 EGP.",
+        "type": "price",
+        "verdict": "belief_ok",
+        "fact_id": null,
+        "fix": "keep",
+        "suggested_rewrite": null
+      },
+      "fact-backed-price": {
+        "span": "The discovery workshop costs 1500.50 EGP.",
+        "type": "price",
+        "verdict": "supported",
+        "fact_id": "fact_elcode_005",
+        "fix": "keep",
+        "suggested_rewrite": null
+      },
+      "missing-required-field": {}
+    }
+  },
+  "content-generate-captions-passing-voice-score": {
+    "valid": {
+      "scores": {
+        "candidate": "A1",
+        "dimensions": {
+          "tone_dials": {
+            "score": 4,
+            "evidence": "Need different skills for one project?",
+            "off_by": {
+              "humor": "+0"
+            }
+          },
+          "personality_traits": {
+            "score": 4,
+            "evidence": "Need different skills for one project?"
+          },
+          "vocabulary_and_style": {
+            "score": 4,
+            "evidence": "Need different skills for one project?"
+          },
+          "hook_strength": {
+            "score": 4,
+            "evidence": "Need different skills for one project?"
+          },
+          "specificity": {
+            "score": 4,
+            "evidence": "Need different skills for one project?"
+          },
+          "audience_relevance": {
+            "score": 4,
+            "evidence": "Need different skills for one project?"
+          },
+          "single_message": {
+            "score": 4,
+            "evidence": "Need different skills for one project?"
+          },
+          "cta_fit": {
+            "score": 4,
+            "evidence": "Need different skills for one project?"
+          },
+          "originality_vs_recent": {
+            "score": 4,
+            "evidence": "Need different skills for one project?"
+          },
+          "readability_for_platform": {
+            "score": 4,
+            "evidence": "Need different skills for one project?"
+          }
+        },
+        "overall": 82,
+        "hard_fail": [],
+        "fix": []
+      }
+    },
+    "invalid": {
+      "missing-required-field": {}
+    }
+  },
+  "content-generate-captions-proposal-intent": {
+    "valid": {
+      "intent": {
+        "platform": "instagram",
+        "format": "instagram_static_4_5",
+        "language": "en",
+        "unsupported_language_detected": false,
+        "segment_id": "A",
+        "pillar_id": "p3",
+        "campaign_id": null,
+        "objective_id": "O1",
+        "cta_id": "CTA4",
+        "topic": "Building with a team",
+        "explicit_facts_mentioned": [],
+        "constraints_in_request": [],
+        "tone_overrides": [],
+        "requested_claims": [],
+        "ambiguities": [],
+        "clarifying_question": null,
+        "assumptions": []
+      }
+    },
+    "invalid": {
+      "missing-required-field": {}
+    }
+  },
+  "content-generate-captions-voice-score": {
+    "valid": {
+      "example": {
+        "candidate": "example",
+        "dimensions": {
+          "tone_dials": {
+            "score": 4,
+            "evidence": "Need different skills for one project?",
+            "off_by": {
+              "humor": "+0"
+            }
+          },
+          "personality_traits": {
+            "score": 4,
+            "evidence": "Need different skills for one project?"
+          },
+          "vocabulary_and_style": {
+            "score": 4,
+            "evidence": "Need different skills for one project?"
+          },
+          "hook_strength": {
+            "score": 4,
+            "evidence": "Need different skills for one project?"
+          },
+          "specificity": {
+            "score": 4,
+            "evidence": "Need different skills for one project?"
+          },
+          "audience_relevance": {
+            "score": 4,
+            "evidence": "Need different skills for one project?"
+          },
+          "single_message": {
+            "score": 4,
+            "evidence": "Need different skills for one project?"
+          },
+          "cta_fit": {
+            "score": 4,
+            "evidence": "Need different skills for one project?"
+          },
+          "originality_vs_recent": {
+            "score": 4,
+            "evidence": "Need different skills for one project?"
+          },
+          "readability_for_platform": {
+            "score": 4,
+            "evidence": "Need different skills for one project?"
+          }
+        },
+        "overall": 0,
+        "hard_fail": [],
+        "fix": []
+      }
+    },
+    "invalid": {
+      "missing-required-field": {}
+    }
+  },
+  "content-generate-captions-voice-score-dimensions": {
+    "valid": {
+      "dimensions": {
+        "tone_dials": {
+          "score": 4,
+          "evidence": "Need different skills for one project?",
+          "off_by": {
+            "humor": "+0"
+          }
+        },
+        "personality_traits": {
+          "score": 4,
+          "evidence": "Need different skills for one project?"
+        },
+        "vocabulary_and_style": {
+          "score": 4,
+          "evidence": "Need different skills for one project?"
+        },
+        "hook_strength": {
+          "score": 4,
+          "evidence": "Need different skills for one project?"
+        },
+        "specificity": {
+          "score": 4,
+          "evidence": "Need different skills for one project?"
+        },
+        "audience_relevance": {
+          "score": 4,
+          "evidence": "Need different skills for one project?"
+        },
+        "single_message": {
+          "score": 4,
+          "evidence": "Need different skills for one project?"
+        },
+        "cta_fit": {
+          "score": 4,
+          "evidence": "Need different skills for one project?"
+        },
+        "originality_vs_recent": {
+          "score": 4,
+          "evidence": "Need different skills for one project?"
+        },
+        "readability_for_platform": {
+          "score": 4,
+          "evidence": "Need different skills for one project?"
+        }
+      }
+    },
+    "invalid": {
+      "missing-required-field": {}
+    }
+  },
+  "content-generate-captions-voice-score-dimensions-audience-relevance": {
+    "valid": {
+      "audience-relevance": {
+        "score": 4,
+        "evidence": "Need different skills for one project?"
+      }
+    },
+    "invalid": {
+      "missing-required-field": {}
+    }
+  },
+  "content-generate-captions-voice-score-dimensions-cta-fit": {
+    "valid": {
+      "cta-fit": {
+        "score": 4,
+        "evidence": "Need different skills for one project?"
+      }
+    },
+    "invalid": {
+      "missing-required-field": {}
+    }
+  },
+  "content-generate-captions-voice-score-dimensions-hook-strength": {
+    "valid": {
+      "hook-strength": {
+        "score": 4,
+        "evidence": "Need different skills for one project?"
+      }
+    },
+    "invalid": {
+      "missing-required-field": {}
+    }
+  },
+  "content-generate-captions-voice-score-dimensions-originality-vs-recent": {
+    "valid": {
+      "originality-vs-recent": {
+        "score": 4,
+        "evidence": "Need different skills for one project?"
+      }
+    },
+    "invalid": {
+      "missing-required-field": {}
+    }
+  },
+  "content-generate-captions-voice-score-dimensions-personality-traits": {
+    "valid": {
+      "personality-traits": {
+        "score": 4,
+        "evidence": "Need different skills for one project?"
+      }
+    },
+    "invalid": {
+      "missing-required-field": {}
+    }
+  },
+  "content-generate-captions-voice-score-dimensions-readability-for-platform": {
+    "valid": {
+      "readability-for-platform": {
+        "score": 4,
+        "evidence": "Need different skills for one project?"
+      }
+    },
+    "invalid": {
+      "missing-required-field": {}
+    }
+  },
+  "content-generate-captions-voice-score-dimensions-single-message": {
+    "valid": {
+      "single-message": {
+        "score": 4,
+        "evidence": "Need different skills for one project?"
+      }
+    },
+    "invalid": {
+      "missing-required-field": {}
+    }
+  },
+  "content-generate-captions-voice-score-dimensions-specificity": {
+    "valid": {
+      "specificity": {
+        "score": 4,
+        "evidence": "Need different skills for one project?"
+      }
+    },
+    "invalid": {
+      "missing-required-field": {}
+    }
+  },
+  "content-generate-captions-voice-score-dimensions-tone-dials": {
+    "valid": {
+      "tone-dials": {
+        "score": 4,
+        "evidence": "Need different skills for one project?",
+        "off_by": {
+          "humor": "+0"
+        }
+      }
+    },
+    "invalid": {
+      "missing-required-field": {}
+    }
+  },
+  "content-generate-captions-voice-score-dimensions-tone-dials-off-by": {
+    "valid": {
+      "off-by": {
+        "humor": "+0"
+      }
+    },
+    "invalid": {
+      "unexpected-field": {
+        "unexpected": true
+      }
+    }
+  },
+  "content-generate-captions-voice-score-dimensions-vocabulary-and-style": {
+    "valid": {
+      "vocabulary-and-style": {
+        "score": 4,
+        "evidence": "Need different skills for one project?"
+      }
+    },
+    "invalid": {
+      "missing-required-field": {}
+    }
+  },
+  "content-generate-visual-draft-input": {
+    "valid": {
+      "happy-path": {
+        "approved_caption": {
+          "post_id": "post_elcode_demo",
+          "caption": "Need different skills for one project?\n\nWe assemble and coordinate a multidisciplinary team for you.\n\nTell us what you're trying to build.",
+          "claims_used": [
+            {
+              "fact_id": "fact_elcode_005",
+              "text_span": "We assemble and coordinate a multidisciplinary team for you."
+            }
+          ]
+        },
+        "brief": {
+          "pillar_id": "p3",
+          "pillar_reason": "The brief is about bringing different skills together.",
+          "segment_id": "A",
+          "objective_id": "O1",
+          "message_id": "M1",
+          "cta_id": "CTA4",
+          "central_message": "Access different skills without building a team yourself.",
+          "angles": [
+            {
+              "id": "A1",
+              "name": "One team, many skills",
+              "hook_style": "question",
+              "emotional_lever": "relief",
+              "approach": "Ask about coordination, then introduce the network.",
+              "allowed_fact_ids": [
+                "fact_elcode_005"
+              ],
+              "must_avoid": [
+                "Pricing"
+              ]
+            },
+            {
+              "id": "A2",
+              "name": "Start with the problem",
+              "hook_style": "bold_claim",
+              "emotional_lever": "curiosity",
+              "approach": "Lead with a problem rather than a job title.",
+              "allowed_fact_ids": [],
+              "must_avoid": [
+                "Claims about project outcomes"
+              ]
+            },
+            {
+              "id": "A3",
+              "name": "A different starting point",
+              "hook_style": "contrarian",
+              "emotional_lever": "belonging",
+              "approach": "Frame collaboration as an alternative to building a department.",
+              "allowed_fact_ids": [],
+              "must_avoid": [
+                "Hiring comparisons"
+              ]
+            }
+          ],
+          "avoid_repeating": [
+            "Start from the work people actually do."
+          ],
+          "warnings": [],
+          "needs_input": []
+        },
+        "campaign_id": null,
+        "template_preference": "template_elcode_network_v1",
+        "background_mode": "generate",
+        "selected_asset_ids": [
+          "asset_elcode_logo"
+        ],
+        "language": "en",
+        "snapshot": {
+          "schema_version": 1,
+          "brand_id": "00000000-0000-4000-8000-000000000001",
+          "language": "en",
+          "package_version": 2,
+          "fields": {
+            "p.name.display": "ElCode",
+            "p.name.variants": [
+              {
+                "spelling": "ELCODE",
+                "allowed": false
+              }
+            ],
+            "p.name.glossary": [
+              {
+                "name": "Elco",
+                "definition": "A spider character and the project-lead role."
+              },
+              {
+                "name": "EL-OS",
+                "definition": "Custom software designed around client needs."
+              }
+            ],
+            "p.offer.oneliner": "A collaborative network connecting people, skills and technology.",
+            "p.languages": [
+              "en"
+            ],
+            "p.constraints.legal": {
+              "forbidden_claims": [
+                "Do not promise software ownership without confirmed terms."
+              ],
+              "disclaimers": []
+            },
+            "p.channels": [
+              {
+                "platform": "linkedin",
+                "language": "en"
+              },
+              {
+                "platform": "instagram",
+                "language": "en"
+              }
+            ],
+            "s3.segments": [
+              {
+                "id": "A",
+                "name": "Small businesses and independent entrepreneurs",
+                "priority": 1,
+                "type": "business_customers",
+                "needs": [
+                  "Custom software",
+                  "Specialist expertise without a large team"
+                ],
+                "pains": [
+                  "Fragmented tools",
+                  "Coordinating several providers"
+                ],
+                "desired_action": "Bring a problem or idea to ElCode."
+              }
+            ],
+            "s4.objectives": [
+              {
+                "id": "O1",
+                "statement": "Attract small businesses interested in custom digital solutions."
+              }
+            ],
+            "s4.key_messages": [
+              {
+                "id": "M1",
+                "message": "Connection creates possibilities."
+              },
+              {
+                "id": "M3",
+                "message": "People should own what they build."
+              }
+            ],
+            "s4.value_prop": "Access the capabilities of a multidisciplinary team without having to build one yourself.",
+            "s4.rtb": [
+              {
+                "statement": "ElCode assembles and coordinates a multidisciplinary team for a client.",
+                "fact_id": "fact_elcode_005"
+              }
+            ],
+            "s4.ctas": [
+              {
+                "id": "CTA4",
+                "wording": "Tell us what you're trying to build.",
+                "priority": "primary",
+                "audience": [
+                  "A"
+                ]
+              }
+            ],
+            "s5.voice.summary": "Curious, collaborative, independent and optimistic. Explain complex ideas simply.",
+            "s5.tone.dials": {
+              "humor": 25,
+              "formality": 55,
+              "respect": 65,
+              "enthusiasm": 60
+            },
+            "s5.pov": {
+              "speaker": "we",
+              "reader": "you"
+            },
+            "s5.vocab.signature": [
+              "Build alternatives.",
+              "Connect people. Create possibilities.",
+              "A network, not just an agency."
+            ],
+            "s5.length.per_channel": [
+              {
+                "platform": "linkedin",
+                "min_chars": 600,
+                "max_chars": 1300
+              },
+              {
+                "platform": "instagram",
+                "max_chars": 500
+              }
+            ],
+            "s5.style.emoji": {
+              "allowed": [],
+              "max_per_post": 0
+            },
+            "s5.hashtags": {
+              "min": 0,
+              "max": 3
+            },
+            "s5.claims.allowed": [
+              "fact_elcode_002",
+              "fact_elcode_005"
+            ],
+            "s5.language.variety": "UK",
+            "s6.logos": [
+              {
+                "asset_id": "asset_elcode_logo",
+                "variant": "primary"
+              }
+            ],
+            "s6.colours": [
+              {
+                "name": "Warm grey",
+                "hex": "#D9D9D9",
+                "role": "background"
+              },
+              {
+                "name": "Black",
+                "hex": "#161616",
+                "role": "text"
+              },
+              {
+                "name": "Orange",
+                "hex": "#F26A1B",
+                "role": "accent"
+              }
+            ],
+            "s6.fonts": [
+              {
+                "family": "Inter",
+                "role": "headline"
+              }
+            ],
+            "s6.mood.words": [
+              "Curious",
+              "Precise",
+              "Quietly optimistic"
+            ],
+            "s6.mood.anti": [
+              "Cluttered"
+            ],
+            "s6.imagery.style": [
+              "diagram"
+            ],
+            "s6.layout.hierarchy": {
+              "guidance": "Headline first, logo below.",
+              "max_words": 16
+            },
+            "s6.formats": [
+              {
+                "platform": "instagram",
+                "aspect": "4:5",
+                "width": 1080,
+                "height": 1350
+              }
+            ],
+            "s6.ai.forbidden_motifs": [
+              "Circuit board clichés",
+              "Baked lettering"
+            ],
+            "s6.ai.people_generation": "no",
+            "s6.ai.text_in_image": "none",
+            "s7.pillars": [
+              {
+                "id": "p1",
+                "name": "Technology that fits the work",
+                "purpose": "Show why tools should adapt to the people who use them.",
+                "audiences": [
+                  "A"
+                ],
+                "topics": [
+                  "Human-centred software"
+                ]
+              },
+              {
+                "id": "p3",
+                "name": "The Network and Collaboration",
+                "purpose": "Show what skills brought together can make possible.",
+                "audiences": [
+                  "A"
+                ],
+                "topics": [
+                  "Collaboration"
+                ],
+                "visual_treatment": "Sparse linework showing connections.",
+                "ctas": [
+                  "CTA4"
+                ]
+              }
+            ],
+            "s7.campaigns": [],
+            "s5.samples.golden": [
+              {
+                "sample_id": "sample_elcode_1",
+                "platform": "instagram",
+                "text": "The tool should fit the work, not the other way round.",
+                "reason": "Simple contrast without making a promise."
+              },
+              {
+                "sample_id": "sample_elcode_2",
+                "platform": "instagram",
+                "text": "Start with the problem, then ask what skills it takes to solve it.",
+                "reason": "A direct, collaborative starting point."
+              }
+            ],
+            "s5.samples.offbrand": [
+              {
+                "sample_id": "sample_elcode_3",
+                "platform": "instagram",
+                "text": "Unlock unmatched synergy for your digital transformation.",
+                "reason": "Generic and inflated; structure only, not a claim to reuse."
+              }
+            ]
+          },
+          "fact_ledger": [
+            {
+              "fact_id": "fact_elcode_002",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
+              "statement": "EL-OS provides software designed around a client's needs.",
+              "type": "offer",
+              "source": "user_statement",
+              "status": "confirmed",
+              "public_use": "yes",
+              "support_level": "stated"
+            },
+            {
+              "fact_id": "fact_elcode_005",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
+              "statement": "ElCode assembles and coordinates a multidisciplinary team for a client.",
+              "type": "offer",
+              "source": "user_statement",
+              "status": "confirmed",
+              "public_use": "yes",
+              "support_level": "stated"
+            }
+          ],
+          "retrieval_candidates": {
+            "facts": [
+              {
+                "fact_id": "fact_elcode_005",
+                "brand_id": "00000000-0000-4000-8000-000000000001",
+                "statement": "ElCode assembles and coordinates a multidisciplinary team for a client.",
+                "type": "offer",
+                "source": "user_statement",
+                "status": "confirmed",
+                "public_use": "yes",
+                "support_level": "stated"
+              }
+            ],
+            "passages": [],
+            "photos": [],
+            "logos": [
+              {
+                "asset_id": "asset_elcode_logo",
+                "brand_id": "00000000-0000-4000-8000-000000000001",
+                "kind": "logo",
+                "source_revision_id": "src_elcode_logo_r1",
+                "description": "Black ElCode wordmark.",
+                "flags": [],
+                "people_consent": "not_applicable"
+              }
+            ]
+          },
+          "exemplars": [
+            {
+              "post_id": "post_elcode_sample_1",
+              "caption_revision_id": "cap_elcode_sample_1_r1",
+              "platform": "instagram",
+              "language": "en",
+              "caption": "The tool should fit the work, not the other way round.",
+              "polarity": "+",
+              "reason": "Simple contrast without making a promise.",
+              "pillar_id": "p1"
+            },
+            {
+              "post_id": "post_elcode_sample_2",
+              "caption_revision_id": "cap_elcode_sample_2_r1",
+              "platform": "instagram",
+              "language": "en",
+              "caption": "Start with the problem, then ask what skills it takes to solve it.",
+              "polarity": "+",
+              "reason": "A direct, collaborative starting point.",
+              "pillar_id": "p3"
+            },
+            {
+              "post_id": "post_elcode_sample_3",
+              "caption_revision_id": "cap_elcode_sample_3_r1",
+              "platform": "instagram",
+              "language": "en",
+              "caption": "Unlock unmatched synergy for your digital transformation.",
+              "polarity": "-",
+              "reason": "Generic and inflated; structure only, not a claim to reuse."
+            }
+          ],
+          "recent_posts": [
+            {
+              "post_id": "post_elcode_recent_1",
+              "date": "2026-11-17",
+              "platform": "linkedin",
+              "pillar_id": "p1",
+              "hook_style": "direct",
+              "first_line": "Start from the work people actually do."
+            }
+          ],
+          "voice_anchors": {
+            "golden": [
+              {
+                "sample_id": "sample_elcode_1",
+                "platform": "instagram",
+                "language": "en",
+                "text": "The tool should fit the work, not the other way round.",
+                "reason": "Simple contrast without making a promise."
+              },
+              {
+                "sample_id": "sample_elcode_2",
+                "platform": "instagram",
+                "language": "en",
+                "text": "Start with the problem, then ask what skills it takes to solve it.",
+                "reason": "A direct, collaborative starting point."
+              }
+            ],
+            "off_brand": [
+              {
+                "sample_id": "sample_elcode_3",
+                "platform": "instagram",
+                "language": "en",
+                "text": "Unlock unmatched synergy for your digital transformation.",
+                "reason": "Generic and inflated; structure only, not a claim to reuse."
+              }
+            ]
+          },
+          "template_catalogue_version": "templates_elcode_v1",
+          "missing_context": [
+            "s5.vocab.banned",
+            "s4.offers"
+          ],
+          "learned_rules": [],
+          "content_hash": "53ee54715a664a43c663b55a9960d2c70ab296400f8e1b9e7de19fa1c08f8e7f",
+          "snapshot_id": "00000000-0000-4000-8000-000000000012"
+        }
+      }
+    },
+    "invalid": {
+      "missing-required-field": {}
+    }
+  },
+  "content-generate-visual-draft-input-approved-caption": {
+    "valid": {
+      "approved-caption": {
+        "post_id": "post_elcode_demo",
+        "caption": "Need different skills for one project?\n\nWe assemble and coordinate a multidisciplinary team for you.\n\nTell us what you're trying to build.",
+        "claims_used": [
+          {
+            "fact_id": "fact_elcode_005",
+            "text_span": "We assemble and coordinate a multidisciplinary team for you."
+          }
+        ]
+      }
+    },
+    "invalid": {
+      "missing-required-field": {}
+    }
+  },
+  "content-generate-visual-draft-output": {
+    "valid": {
+      "happy-path": {
+        "poster_copy": {
+          "slots": {
+            "headline": {
+              "text": "Need different skills for one project?",
+              "source_span": "Need different skills for one project?",
+              "modified": false,
+              "meaning_risk": "none",
+              "review_required": false
+            },
+            "subhead": null,
+            "cta": {
+              "text": "Tell us",
+              "source_span": "Tell us what you're trying to build.",
+              "modified": true,
+              "meaning_risk": "low",
+              "review_required": true
+            },
+            "tag": null
+          },
+          "total_words": 8,
+          "meaning_risk": "low",
+          "notes": "Review the shortened CTA before approval."
+        },
+        "rationale": "Keep the headline high and use a simple network diagram to illustrate collaboration.",
+        "design_document": {
+          "schema_version": 1,
+          "post_id": "post_elcode_demo",
+          "version": 1,
+          "language": "en",
+          "canvas": {
+            "w": 1080,
+            "h": 1350,
+            "format": "instagram_static_4_5",
+            "template": "template_elcode_network_v1"
+          },
+          "tokens_ref": "pkg_elcode_v2",
+          "layers": [
+            {
+              "id": "layer_bg",
+              "type": "image",
+              "role": "background",
+              "bbox": {
+                "x": 0,
+                "y": 0,
+                "w": 1080,
+                "h": 1350
+              },
+              "props": {
+                "asset_id": "asset_gen_18f3caa04771bcfbde2b",
+                "fit": "cover",
+                "opacity": 1
+              },
+              "last_changed_by": "ai",
+              "provenance": {
+                "node": "image",
+                "model": "fixture-image",
+                "seed": 41,
+                "prompt": "generate_visual_draft.v1@0.1.0",
+                "bundle_version": 2
+              }
+            },
+            {
+              "id": "layer_headline",
+              "type": "text",
+              "role": "headline",
+              "bbox": {
+                "x": 100,
+                "y": 140,
+                "w": 875,
+                "h": 190
+              },
+              "props": {
+                "text": "Need different skills for one project?",
+                "font_family": "Inter",
+                "font_weight": 600,
+                "font_size": 58,
+                "colour": "#161616",
+                "align": "left",
+                "opacity": 1
+              },
+              "last_changed_by": "ai",
+              "provenance": {
+                "node": "compose",
+                "model": "deterministic",
+                "seed": null,
+                "prompt": null,
+                "bundle_version": 2
+              }
+            },
+            {
+              "id": "layer_cta",
+              "type": "text",
+              "role": "cta",
+              "bbox": {
+                "x": 100,
+                "y": 370,
+                "w": 875,
+                "h": 190
+              },
+              "props": {
+                "text": "Tell us",
+                "font_family": "Inter",
+                "font_weight": 600,
+                "font_size": 28,
+                "colour": "#161616",
+                "align": "left",
+                "opacity": 1
+              },
+              "last_changed_by": "ai",
+              "provenance": {
+                "node": "compose",
+                "model": "deterministic",
+                "seed": null,
+                "prompt": null,
+                "bundle_version": 2
+              }
+            },
+            {
+              "id": "layer_logo",
+              "type": "image",
+              "role": "logo",
+              "bbox": {
+                "x": 100,
+                "y": 1170,
+                "w": 150,
+                "h": 62
+              },
+              "props": {
+                "asset_id": "asset_elcode_logo",
+                "fit": "contain",
+                "opacity": 1
+              },
+              "last_changed_by": "ai",
+              "provenance": {
+                "node": "compose",
+                "model": "deterministic",
+                "seed": null,
+                "prompt": null,
+                "bundle_version": 2
+              }
+            }
+          ]
+        },
+        "vision_scores": [
+          {
+            "asset_id": "asset_gen_18f3caa04771bcfbde2b",
+            "score": {
+              "checks": {
+                "baked_text": {
+                  "found": false,
+                  "where": null
+                },
+                "calm_regions_clear": {
+                  "clear": true,
+                  "issues": []
+                },
+                "palette_adherence": 5,
+                "mood_match": 4,
+                "clutter": 1,
+                "artifacts": {
+                  "found": false,
+                  "where": null
+                },
+                "forbidden_motif": {
+                  "found": false,
+                  "which": null
+                },
+                "subject_clash": {
+                  "found": false
+                }
+              },
+              "overall": 91,
+              "pass": true,
+              "retry_advice": null
+            }
+          }
+        ],
+        "alt_text": "Network diagram beneath the headline “Need different skills for one project?” and CTA “Tell us”.",
+        "background_fallback_used": false,
+        "generated_assets": [
+          {
+            "asset_id": "asset_gen_18f3caa04771bcfbde2b",
+            "s3_key": "generated/brand_elcode/op_elcode_generate_visual_draft_happy_path/seed_41_upscaled.png",
+            "seed": 41,
+            "model": "fixture-image",
+            "model_version": "fixture-image-1",
+            "width": 1080,
+            "height": 1350
+          }
+        ],
+        "warnings": [],
+        "needs_input": [],
+        "injection_suspected": false
+      }
+    },
+    "invalid": {
+      "missing-required-field": {}
+    }
+  },
+  "content-generate-visual-draft-output-vision-scores-item": {
+    "valid": {
+      "vision-scores": {
+        "asset_id": "asset_gen_18f3caa04771bcfbde2b",
+        "score": {
+          "checks": {
+            "baked_text": {
+              "found": false,
+              "where": null
+            },
+            "calm_regions_clear": {
+              "clear": true,
+              "issues": []
+            },
+            "palette_adherence": 5,
+            "mood_match": 4,
+            "clutter": 1,
+            "artifacts": {
+              "found": false,
+              "where": null
+            },
+            "forbidden_motif": {
+              "found": false,
+              "which": null
+            },
+            "subject_clash": {
+              "found": false
+            }
+          },
+          "overall": 91,
+          "pass": true,
+          "retry_advice": null
+        }
+      }
+    },
+    "invalid": {
+      "missing-required-field": {}
+    }
+  },
+  "content-generate-visual-draft-poster-copy": {
+    "valid": {
+      "poster-copy": {
+        "slots": {
+          "headline": {
+            "text": "Need different skills for one project?",
+            "source_span": "Need different skills for one project?",
+            "modified": false,
+            "meaning_risk": "none",
+            "review_required": false
+          },
+          "subhead": null,
+          "cta": {
+            "text": "Tell us",
+            "source_span": "Tell us what you're trying to build.",
+            "modified": true,
+            "meaning_risk": "low",
+            "review_required": true
+          },
+          "tag": null
+        },
+        "total_words": 8,
+        "meaning_risk": "low",
+        "notes": "Review the shortened CTA before approval."
+      }
+    },
+    "invalid": {
+      "missing-required-field": {}
+    }
+  },
+  "content-generate-visual-draft-poster-copy-slots": {
+    "valid": {
+      "slots": {
+        "headline": {
+          "text": "Need different skills for one project?",
+          "source_span": "Need different skills for one project?",
+          "modified": false,
+          "meaning_risk": "none",
+          "review_required": false
+        },
+        "subhead": null,
+        "cta": {
+          "text": "Tell us",
+          "source_span": "Tell us what you're trying to build.",
+          "modified": true,
+          "meaning_risk": "low",
+          "review_required": true
+        },
+        "tag": null
+      }
+    },
+    "invalid": {
+      "missing-required-field": {}
+    }
+  },
+  "content-generate-visual-draft-poster-slot": {
+    "valid": {
+      "headline": {
+        "text": "Need different skills for one project?",
+        "source_span": "Need different skills for one project?",
+        "modified": false,
+        "meaning_risk": "none",
+        "review_required": false
+      }
+    },
+    "invalid": {
+      "missing-required-field": {}
+    }
+  },
+  "content-generate-visual-draft-vision-score": {
+    "valid": {
+      "score": {
+        "checks": {
+          "baked_text": {
+            "found": false,
+            "where": null
+          },
+          "calm_regions_clear": {
+            "clear": true,
+            "issues": []
+          },
+          "palette_adherence": 5,
+          "mood_match": 4,
+          "clutter": 1,
+          "artifacts": {
+            "found": false,
+            "where": null
+          },
+          "forbidden_motif": {
+            "found": false,
+            "which": null
+          },
+          "subject_clash": {
+            "found": false
+          }
+        },
+        "overall": 91,
+        "pass": true,
+        "retry_advice": null
+      }
+    },
+    "invalid": {
+      "missing-required-field": {}
+    }
+  },
+  "content-generate-visual-draft-vision-score-checks": {
+    "valid": {
+      "checks": {
+        "baked_text": {
+          "found": false,
+          "where": null
+        },
+        "calm_regions_clear": {
+          "clear": true,
+          "issues": []
+        },
+        "palette_adherence": 5,
+        "mood_match": 4,
+        "clutter": 1,
+        "artifacts": {
+          "found": false,
+          "where": null
+        },
+        "forbidden_motif": {
+          "found": false,
+          "which": null
+        },
+        "subject_clash": {
+          "found": false
+        }
+      }
+    },
+    "invalid": {
+      "missing-required-field": {}
+    }
+  },
+  "content-generate-visual-draft-vision-score-checks-artifacts": {
+    "valid": {
+      "artifacts": {
+        "found": false,
+        "where": null
+      }
+    },
+    "invalid": {
+      "missing-required-field": {}
+    }
+  },
+  "content-generate-visual-draft-vision-score-checks-baked-text": {
+    "valid": {
+      "baked-text": {
+        "found": false,
+        "where": null
+      }
+    },
+    "invalid": {
+      "missing-required-field": {}
+    }
+  },
+  "content-generate-visual-draft-vision-score-checks-calm-regions-clear": {
+    "valid": {
+      "calm-regions-clear": {
+        "clear": true,
+        "issues": []
+      }
+    },
+    "invalid": {
+      "missing-required-field": {}
+    }
+  },
+  "content-generate-visual-draft-vision-score-checks-forbidden-motif": {
+    "valid": {
+      "forbidden-motif": {
+        "found": false,
+        "which": null
+      }
+    },
+    "invalid": {
+      "missing-required-field": {}
+    }
+  },
+  "content-generate-visual-draft-vision-score-checks-subject-clash": {
+    "valid": {
+      "subject-clash": {
+        "found": false
+      }
+    },
+    "invalid": {
+      "missing-required-field": {}
+    }
+  },
+  "content-generated-asset": {
+    "valid": {
+      "generated-assets": {
+        "asset_id": "asset_gen_18f3caa04771bcfbde2b",
+        "s3_key": "generated/brand_elcode/op_elcode_generate_visual_draft_happy_path/seed_41_upscaled.png",
+        "seed": 41,
+        "model": "fixture-image",
+        "model_version": "fixture-image-1",
+        "width": 1080,
+        "height": 1350
+      }
+    },
+    "invalid": {
+      "missing-s3-key": {
+        "asset_id": "asset_gen_18f3caa04771bcfbde2b",
+        "seed": 41,
+        "model": "fixture-image",
+        "model_version": "fixture-image-1",
+        "width": 1080,
+        "height": 1350
+      }
+    }
+  },
+  "content-hash": {
+    "valid": {
+      "content-hash": "f07b99b6f681ff90c25a153096a785ac0e774c5b392c33458ccfcda16c94ec0d"
+    },
+    "invalid": {
+      "short-hash": "abcdef"
+    }
+  },
+  "content-hex-colour": {
+    "valid": {
+      "hex": "#D9D9D9"
+    },
+    "invalid": {
+      "short-hex": "#fff"
+    }
+  },
+  "content-id": {
+    "valid": {
+      "id": "offer_elcode_el_os"
+    },
+    "invalid": {
+      "contains-whitespace": "fact 1"
+    }
+  },
+  "content-interpret-feedback-input": {
+    "valid": {
+      "happy-path": {
+        "comment": "Set the headline to 64 pixels. Remember that for this style.",
+        "gate": "canvas",
+        "remember_ticked": true,
+        "design_summary": [
+          {
+            "layer_id": "layer_headline",
+            "role": "headline",
+            "type": "text",
+            "bbox": {
+              "x": 100,
+              "y": 140,
+              "w": 875,
+              "h": 190
+            },
+            "props": {
+              "text": "Need different skills for one project?",
+              "font_family": "Inter",
+              "font_weight": 600,
+              "font_size": 58,
+              "colour": "#161616",
+              "align": "left",
+              "opacity": 1
+            }
+          }
+        ],
+        "recent_diff": [],
+        "caption": "Need different skills for one project?\n\nWe assemble and coordinate a multidisciplinary team for you.\n\nTell us what you're trying to build.",
+        "language": "en",
+        "snapshot": {
+          "schema_version": 1,
+          "brand_id": "00000000-0000-4000-8000-000000000001",
+          "language": "en",
+          "package_version": 2,
+          "fields": {
+            "p.name.display": "ElCode",
+            "p.name.variants": [
+              {
+                "spelling": "ELCODE",
+                "allowed": false
+              }
+            ],
+            "p.name.glossary": [
+              {
+                "name": "Elco",
+                "definition": "A spider character and the project-lead role."
+              },
+              {
+                "name": "EL-OS",
+                "definition": "Custom software designed around client needs."
+              }
+            ],
+            "p.offer.oneliner": "A collaborative network connecting people, skills and technology.",
+            "p.languages": [
+              "en"
+            ],
+            "p.constraints.legal": {
+              "forbidden_claims": [
+                "Do not promise software ownership without confirmed terms."
+              ],
+              "disclaimers": []
+            },
+            "p.channels": [
+              {
+                "platform": "linkedin",
+                "language": "en"
+              },
+              {
+                "platform": "instagram",
+                "language": "en"
+              }
+            ],
+            "s3.segments": [
+              {
+                "id": "A",
+                "name": "Small businesses and independent entrepreneurs",
+                "priority": 1,
+                "type": "business_customers",
+                "needs": [
+                  "Custom software",
+                  "Specialist expertise without a large team"
+                ],
+                "pains": [
+                  "Fragmented tools",
+                  "Coordinating several providers"
+                ],
+                "desired_action": "Bring a problem or idea to ElCode."
+              }
+            ],
+            "s4.objectives": [
+              {
+                "id": "O1",
+                "statement": "Attract small businesses interested in custom digital solutions."
+              }
+            ],
+            "s4.key_messages": [
+              {
+                "id": "M1",
+                "message": "Connection creates possibilities."
+              },
+              {
+                "id": "M3",
+                "message": "People should own what they build."
+              }
+            ],
+            "s4.value_prop": "Access the capabilities of a multidisciplinary team without having to build one yourself.",
+            "s4.rtb": [
+              {
+                "statement": "ElCode assembles and coordinates a multidisciplinary team for a client.",
+                "fact_id": "fact_elcode_005"
+              }
+            ],
+            "s4.ctas": [
+              {
+                "id": "CTA4",
+                "wording": "Tell us what you're trying to build.",
+                "priority": "primary",
+                "audience": [
+                  "A"
+                ]
+              }
+            ],
+            "s5.voice.summary": "Curious, collaborative, independent and optimistic. Explain complex ideas simply.",
+            "s5.tone.dials": {
+              "humor": 25,
+              "formality": 55,
+              "respect": 65,
+              "enthusiasm": 60
+            },
+            "s5.pov": {
+              "speaker": "we",
+              "reader": "you"
+            },
+            "s5.vocab.signature": [
+              "Build alternatives.",
+              "Connect people. Create possibilities.",
+              "A network, not just an agency."
+            ],
+            "s5.length.per_channel": [
+              {
+                "platform": "linkedin",
+                "min_chars": 600,
+                "max_chars": 1300
+              },
+              {
+                "platform": "instagram",
+                "max_chars": 500
+              }
+            ],
+            "s5.style.emoji": {
+              "allowed": [],
+              "max_per_post": 0
+            },
+            "s5.hashtags": {
+              "min": 0,
+              "max": 3
+            },
+            "s5.claims.allowed": [
+              "fact_elcode_002",
+              "fact_elcode_005"
+            ],
+            "s5.language.variety": "UK",
+            "s6.logos": [
+              {
+                "asset_id": "asset_elcode_logo",
+                "variant": "primary"
+              }
+            ],
+            "s6.colours": [
+              {
+                "name": "Warm grey",
+                "hex": "#D9D9D9",
+                "role": "background"
+              },
+              {
+                "name": "Black",
+                "hex": "#161616",
+                "role": "text"
+              },
+              {
+                "name": "Orange",
+                "hex": "#F26A1B",
+                "role": "accent"
+              }
+            ],
+            "s6.fonts": [
+              {
+                "family": "Inter",
+                "role": "headline"
+              }
+            ],
+            "s6.mood.words": [
+              "Curious",
+              "Precise",
+              "Quietly optimistic"
+            ],
+            "s6.mood.anti": [
+              "Cluttered"
+            ],
+            "s6.imagery.style": [
+              "diagram"
+            ],
+            "s6.layout.hierarchy": {
+              "guidance": "Headline first, logo below.",
+              "max_words": 16
+            },
+            "s6.formats": [
+              {
+                "platform": "instagram",
+                "aspect": "4:5",
+                "width": 1080,
+                "height": 1350
+              }
+            ],
+            "s6.ai.forbidden_motifs": [
+              "Circuit board clichés",
+              "Baked lettering"
+            ],
+            "s6.ai.people_generation": "no",
+            "s6.ai.text_in_image": "none",
+            "s7.pillars": [
+              {
+                "id": "p1",
+                "name": "Technology that fits the work",
+                "purpose": "Show why tools should adapt to the people who use them.",
+                "audiences": [
+                  "A"
+                ],
+                "topics": [
+                  "Human-centred software"
+                ]
+              },
+              {
+                "id": "p3",
+                "name": "The Network and Collaboration",
+                "purpose": "Show what skills brought together can make possible.",
+                "audiences": [
+                  "A"
+                ],
+                "topics": [
+                  "Collaboration"
+                ],
+                "visual_treatment": "Sparse linework showing connections.",
+                "ctas": [
+                  "CTA4"
+                ]
+              }
+            ],
+            "s7.campaigns": [],
+            "s5.samples.golden": [
+              {
+                "sample_id": "sample_elcode_1",
+                "platform": "instagram",
+                "text": "The tool should fit the work, not the other way round.",
+                "reason": "Simple contrast without making a promise."
+              },
+              {
+                "sample_id": "sample_elcode_2",
+                "platform": "instagram",
+                "text": "Start with the problem, then ask what skills it takes to solve it.",
+                "reason": "A direct, collaborative starting point."
+              }
+            ],
+            "s5.samples.offbrand": [
+              {
+                "sample_id": "sample_elcode_3",
+                "platform": "instagram",
+                "text": "Unlock unmatched synergy for your digital transformation.",
+                "reason": "Generic and inflated; structure only, not a claim to reuse."
+              }
+            ]
+          },
+          "fact_ledger": [
+            {
+              "fact_id": "fact_elcode_002",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
+              "statement": "EL-OS provides software designed around a client's needs.",
+              "type": "offer",
+              "source": "user_statement",
+              "status": "confirmed",
+              "public_use": "yes",
+              "support_level": "stated"
+            },
+            {
+              "fact_id": "fact_elcode_005",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
+              "statement": "ElCode assembles and coordinates a multidisciplinary team for a client.",
+              "type": "offer",
+              "source": "user_statement",
+              "status": "confirmed",
+              "public_use": "yes",
+              "support_level": "stated"
+            }
+          ],
+          "retrieval_candidates": {
+            "facts": [
+              {
+                "fact_id": "fact_elcode_005",
+                "brand_id": "00000000-0000-4000-8000-000000000001",
+                "statement": "ElCode assembles and coordinates a multidisciplinary team for a client.",
+                "type": "offer",
+                "source": "user_statement",
+                "status": "confirmed",
+                "public_use": "yes",
+                "support_level": "stated"
+              }
+            ],
+            "passages": [],
+            "photos": [],
+            "logos": [
+              {
+                "asset_id": "asset_elcode_logo",
+                "brand_id": "00000000-0000-4000-8000-000000000001",
+                "kind": "logo",
+                "source_revision_id": "src_elcode_logo_r1",
+                "description": "Black ElCode wordmark.",
+                "flags": [],
+                "people_consent": "not_applicable"
+              }
+            ]
+          },
+          "exemplars": [
+            {
+              "post_id": "post_elcode_sample_1",
+              "caption_revision_id": "cap_elcode_sample_1_r1",
+              "platform": "instagram",
+              "language": "en",
+              "caption": "The tool should fit the work, not the other way round.",
+              "polarity": "+",
+              "reason": "Simple contrast without making a promise.",
+              "pillar_id": "p1"
+            },
+            {
+              "post_id": "post_elcode_sample_2",
+              "caption_revision_id": "cap_elcode_sample_2_r1",
+              "platform": "instagram",
+              "language": "en",
+              "caption": "Start with the problem, then ask what skills it takes to solve it.",
+              "polarity": "+",
+              "reason": "A direct, collaborative starting point.",
+              "pillar_id": "p3"
+            },
+            {
+              "post_id": "post_elcode_sample_3",
+              "caption_revision_id": "cap_elcode_sample_3_r1",
+              "platform": "instagram",
+              "language": "en",
+              "caption": "Unlock unmatched synergy for your digital transformation.",
+              "polarity": "-",
+              "reason": "Generic and inflated; structure only, not a claim to reuse."
+            }
+          ],
+          "recent_posts": [
+            {
+              "post_id": "post_elcode_recent_1",
+              "date": "2026-11-17",
+              "platform": "linkedin",
+              "pillar_id": "p1",
+              "hook_style": "direct",
+              "first_line": "Start from the work people actually do."
+            }
+          ],
+          "voice_anchors": {
+            "golden": [
+              {
+                "sample_id": "sample_elcode_1",
+                "platform": "instagram",
+                "language": "en",
+                "text": "The tool should fit the work, not the other way round.",
+                "reason": "Simple contrast without making a promise."
+              },
+              {
+                "sample_id": "sample_elcode_2",
+                "platform": "instagram",
+                "language": "en",
+                "text": "Start with the problem, then ask what skills it takes to solve it.",
+                "reason": "A direct, collaborative starting point."
+              }
+            ],
+            "off_brand": [
+              {
+                "sample_id": "sample_elcode_3",
+                "platform": "instagram",
+                "language": "en",
+                "text": "Unlock unmatched synergy for your digital transformation.",
+                "reason": "Generic and inflated; structure only, not a claim to reuse."
+              }
+            ]
+          },
+          "template_catalogue_version": "templates_elcode_v1",
+          "missing_context": [
+            "s5.vocab.banned",
+            "s4.offers"
+          ],
+          "learned_rules": [],
+          "content_hash": "53ee54715a664a43c663b55a9960d2c70ab296400f8e1b9e7de19fa1c08f8e7f",
+          "snapshot_id": "00000000-0000-4000-8000-000000000012"
+        }
+      }
+    },
+    "invalid": {
+      "missing-required-field": {}
+    }
+  },
+  "content-interpret-feedback-input-design-summary-item": {
+    "valid": {
+      "design-summary": {
+        "layer_id": "layer_headline",
+        "role": "headline",
+        "type": "text",
+        "bbox": {
+          "x": 100,
+          "y": 140,
+          "w": 875,
+          "h": 190
+        },
+        "props": {
+          "text": "Need different skills for one project?",
+          "font_family": "Inter",
+          "font_weight": 600,
+          "font_size": 58,
+          "colour": "#161616",
+          "align": "left",
+          "opacity": 1
+        }
+      }
+    },
+    "invalid": {
+      "missing-required-field": {}
+    }
+  },
+  "content-interpret-feedback-input-recent-diff-item": {
+    "valid": {
+      "example": {
+        "summary": "Example"
+      }
+    },
+    "invalid": {
+      "missing-required-field": {}
+    }
+  },
+  "content-interpret-feedback-output": {
+    "valid": {
+      "happy-path": {
+        "routing": {
+          "scope": "remember",
+          "target": "parameter",
+          "layer_role": "headline",
+          "changes": [
+            {
+              "attribute": "font_size",
+              "direction": "set",
+              "value": "64"
+            }
+          ],
+          "constraint_text": "Set headline font size to 64 px.",
+          "rule_candidate": "Prefer 64 px headlines on the network template.",
+          "polarity": "prefer",
+          "confidence": 0.94,
+          "clarifying_question": null,
+          "remember": true
+        },
+        "property_patch": {
+          "layer_id": "layer_headline",
+          "set": {
+            "font_size": 64
+          }
+        },
+        "warnings": [],
+        "needs_input": [],
+        "injection_suspected": false
+      }
+    },
+    "invalid": {
+      "missing-required-field": {}
+    }
+  },
+  "content-interpret-feedback-property-patch": {
+    "valid": {
+      "property-patch": {
+        "layer_id": "layer_headline",
+        "set": {
+          "font_size": 64
+        }
+      }
+    },
+    "invalid": {
+      "missing-required-field": {}
+    }
+  },
+  "content-interpret-feedback-property-patch-set": {
+    "valid": {
+      "set": {
+        "font_size": 64
+      }
+    },
+    "invalid": {
+      "unexpected-field": {
+        "unexpected": true
+      }
+    }
+  },
+  "content-interpret-feedback-routing": {
+    "valid": {
+      "routing": {
+        "scope": "remember",
+        "target": "parameter",
+        "layer_role": "headline",
+        "changes": [
+          {
+            "attribute": "font_size",
+            "direction": "set",
+            "value": "64"
+          }
+        ],
+        "constraint_text": "Set headline font size to 64 px.",
+        "rule_candidate": "Prefer 64 px headlines on the network template.",
+        "polarity": "prefer",
+        "confidence": 0.94,
+        "clarifying_question": null,
+        "remember": true
+      }
+    },
+    "invalid": {
+      "missing-required-field": {}
+    }
+  },
+  "content-interpret-feedback-routing-changes-item": {
+    "valid": {
+      "changes": {
+        "attribute": "font_size",
+        "direction": "set",
+        "value": "64"
+      }
+    },
+    "invalid": {
+      "missing-required-field": {}
+    }
+  },
+  "content-language": {
+    "valid": {
+      "language": "en"
+    },
+    "invalid": {
+      "unknown-value": "not_supported"
+    }
+  },
+  "content-needs-input-item": {
+    "valid": {
+      "needs-input": "s3.segments"
+    },
+    "invalid": {
+      "empty-string": ""
+    }
+  },
+  "content-platform": {
+    "valid": {
+      "platform": "linkedin"
+    },
+    "invalid": {
+      "unknown-value": "not_supported"
+    }
+  },
+  "content-price": {
+    "valid": {
+      "post-price": {
+        "item": "Discovery workshop",
+        "amount": 1500.5,
+        "currency": "EGP"
+      }
+    },
+    "invalid": {
+      "zero-amount": {
+        "item": "Discovery workshop",
+        "amount": 0,
+        "currency": "EGP"
+      }
+    }
+  },
+  "content-regenerate-background-input": {
+    "valid": {
+      "happy-path": {
+        "design_document": {
+          "schema_version": 1,
+          "post_id": "post_elcode_demo",
+          "version": 1,
+          "language": "en",
+          "canvas": {
+            "w": 1080,
+            "h": 1350,
+            "format": "instagram_static_4_5",
+            "template": "template_elcode_network_v1"
+          },
+          "tokens_ref": "pkg_elcode_v2",
+          "layers": [
+            {
+              "id": "layer_bg",
+              "type": "image",
+              "role": "background",
+              "bbox": {
+                "x": 0,
+                "y": 0,
+                "w": 1080,
+                "h": 1350
+              },
+              "props": {
+                "asset_id": "asset_elcode_bg_01",
+                "fit": "cover",
+                "opacity": 1
+              },
+              "last_changed_by": "ai",
+              "provenance": {
+                "node": "image",
+                "model": "fixture-image",
+                "seed": 41,
+                "prompt": "generate_visual_draft.v1@0.1.0",
+                "bundle_version": 2
+              }
+            },
+            {
+              "id": "layer_headline",
+              "type": "text",
+              "role": "headline",
+              "bbox": {
+                "x": 100,
+                "y": 140,
+                "w": 875,
+                "h": 190
+              },
+              "props": {
+                "text": "Need different skills for one project?",
+                "font_family": "Inter",
+                "font_weight": 600,
+                "font_size": 58,
+                "colour": "#161616",
+                "align": "left",
+                "opacity": 1
+              },
+              "last_changed_by": "ai",
+              "provenance": {
+                "node": "compose",
+                "model": "deterministic",
+                "seed": null,
+                "prompt": null,
+                "bundle_version": 2
+              }
+            },
+            {
+              "id": "layer_cta",
+              "type": "text",
+              "role": "cta",
+              "bbox": {
+                "x": 100,
+                "y": 370,
+                "w": 875,
+                "h": 190
+              },
+              "props": {
+                "text": "Tell us",
+                "font_family": "Inter",
+                "font_weight": 600,
+                "font_size": 28,
+                "colour": "#161616",
+                "align": "left",
+                "opacity": 1
+              },
+              "last_changed_by": "ai",
+              "provenance": {
+                "node": "compose",
+                "model": "deterministic",
+                "seed": null,
+                "prompt": null,
+                "bundle_version": 2
+              }
+            },
+            {
+              "id": "layer_logo",
+              "type": "image",
+              "role": "logo",
+              "bbox": {
+                "x": 100,
+                "y": 1170,
+                "w": 150,
+                "h": 62
+              },
+              "props": {
+                "asset_id": "asset_elcode_logo",
+                "fit": "contain",
+                "opacity": 1
+              },
+              "last_changed_by": "ai",
+              "provenance": {
+                "node": "compose",
+                "model": "deterministic",
+                "seed": null,
+                "prompt": null,
+                "bundle_version": 2
+              }
+            }
+          ]
+        },
+        "constraint_text": "Make the network cluster sparser and keep it in the bottom third.",
+        "language": "en",
+        "snapshot": {
+          "schema_version": 1,
+          "brand_id": "00000000-0000-4000-8000-000000000001",
+          "language": "en",
+          "package_version": 2,
+          "fields": {
+            "p.name.display": "ElCode",
+            "p.name.variants": [
+              {
+                "spelling": "ELCODE",
+                "allowed": false
+              }
+            ],
+            "p.name.glossary": [
+              {
+                "name": "Elco",
+                "definition": "A spider character and the project-lead role."
+              },
+              {
+                "name": "EL-OS",
+                "definition": "Custom software designed around client needs."
+              }
+            ],
+            "p.offer.oneliner": "A collaborative network connecting people, skills and technology.",
+            "p.languages": [
+              "en"
+            ],
+            "p.constraints.legal": {
+              "forbidden_claims": [
+                "Do not promise software ownership without confirmed terms."
+              ],
+              "disclaimers": []
+            },
+            "p.channels": [
+              {
+                "platform": "linkedin",
+                "language": "en"
+              },
+              {
+                "platform": "instagram",
+                "language": "en"
+              }
+            ],
+            "s3.segments": [
+              {
+                "id": "A",
+                "name": "Small businesses and independent entrepreneurs",
+                "priority": 1,
+                "type": "business_customers",
+                "needs": [
+                  "Custom software",
+                  "Specialist expertise without a large team"
+                ],
+                "pains": [
+                  "Fragmented tools",
+                  "Coordinating several providers"
+                ],
+                "desired_action": "Bring a problem or idea to ElCode."
+              }
+            ],
+            "s4.objectives": [
+              {
+                "id": "O1",
+                "statement": "Attract small businesses interested in custom digital solutions."
+              }
+            ],
+            "s4.key_messages": [
+              {
+                "id": "M1",
+                "message": "Connection creates possibilities."
+              },
+              {
+                "id": "M3",
+                "message": "People should own what they build."
+              }
+            ],
+            "s4.value_prop": "Access the capabilities of a multidisciplinary team without having to build one yourself.",
+            "s4.rtb": [
+              {
+                "statement": "ElCode assembles and coordinates a multidisciplinary team for a client.",
+                "fact_id": "fact_elcode_005"
+              }
+            ],
+            "s4.ctas": [
+              {
+                "id": "CTA4",
+                "wording": "Tell us what you're trying to build.",
+                "priority": "primary",
+                "audience": [
+                  "A"
+                ]
+              }
+            ],
+            "s5.voice.summary": "Curious, collaborative, independent and optimistic. Explain complex ideas simply.",
+            "s5.tone.dials": {
+              "humor": 25,
+              "formality": 55,
+              "respect": 65,
+              "enthusiasm": 60
+            },
+            "s5.pov": {
+              "speaker": "we",
+              "reader": "you"
+            },
+            "s5.vocab.signature": [
+              "Build alternatives.",
+              "Connect people. Create possibilities.",
+              "A network, not just an agency."
+            ],
+            "s5.length.per_channel": [
+              {
+                "platform": "linkedin",
+                "min_chars": 600,
+                "max_chars": 1300
+              },
+              {
+                "platform": "instagram",
+                "max_chars": 500
+              }
+            ],
+            "s5.style.emoji": {
+              "allowed": [],
+              "max_per_post": 0
+            },
+            "s5.hashtags": {
+              "min": 0,
+              "max": 3
+            },
+            "s5.claims.allowed": [
+              "fact_elcode_002",
+              "fact_elcode_005"
+            ],
+            "s5.language.variety": "UK",
+            "s6.logos": [
+              {
+                "asset_id": "asset_elcode_logo",
+                "variant": "primary"
+              }
+            ],
+            "s6.colours": [
+              {
+                "name": "Warm grey",
+                "hex": "#D9D9D9",
+                "role": "background"
+              },
+              {
+                "name": "Black",
+                "hex": "#161616",
+                "role": "text"
+              },
+              {
+                "name": "Orange",
+                "hex": "#F26A1B",
+                "role": "accent"
+              }
+            ],
+            "s6.fonts": [
+              {
+                "family": "Inter",
+                "role": "headline"
+              }
+            ],
+            "s6.mood.words": [
+              "Curious",
+              "Precise",
+              "Quietly optimistic"
+            ],
+            "s6.mood.anti": [
+              "Cluttered"
+            ],
+            "s6.imagery.style": [
+              "diagram"
+            ],
+            "s6.layout.hierarchy": {
+              "guidance": "Headline first, logo below.",
+              "max_words": 16
+            },
+            "s6.formats": [
+              {
+                "platform": "instagram",
+                "aspect": "4:5",
+                "width": 1080,
+                "height": 1350
+              }
+            ],
+            "s6.ai.forbidden_motifs": [
+              "Circuit board clichés",
+              "Baked lettering"
+            ],
+            "s6.ai.people_generation": "no",
+            "s6.ai.text_in_image": "none",
+            "s7.pillars": [
+              {
+                "id": "p1",
+                "name": "Technology that fits the work",
+                "purpose": "Show why tools should adapt to the people who use them.",
+                "audiences": [
+                  "A"
+                ],
+                "topics": [
+                  "Human-centred software"
+                ]
+              },
+              {
+                "id": "p3",
+                "name": "The Network and Collaboration",
+                "purpose": "Show what skills brought together can make possible.",
+                "audiences": [
+                  "A"
+                ],
+                "topics": [
+                  "Collaboration"
+                ],
+                "visual_treatment": "Sparse linework showing connections.",
+                "ctas": [
+                  "CTA4"
+                ]
+              }
+            ],
+            "s7.campaigns": [],
+            "s5.samples.golden": [
+              {
+                "sample_id": "sample_elcode_1",
+                "platform": "instagram",
+                "text": "The tool should fit the work, not the other way round.",
+                "reason": "Simple contrast without making a promise."
+              },
+              {
+                "sample_id": "sample_elcode_2",
+                "platform": "instagram",
+                "text": "Start with the problem, then ask what skills it takes to solve it.",
+                "reason": "A direct, collaborative starting point."
+              }
+            ],
+            "s5.samples.offbrand": [
+              {
+                "sample_id": "sample_elcode_3",
+                "platform": "instagram",
+                "text": "Unlock unmatched synergy for your digital transformation.",
+                "reason": "Generic and inflated; structure only, not a claim to reuse."
+              }
+            ]
+          },
+          "fact_ledger": [
+            {
+              "fact_id": "fact_elcode_002",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
+              "statement": "EL-OS provides software designed around a client's needs.",
+              "type": "offer",
+              "source": "user_statement",
+              "status": "confirmed",
+              "public_use": "yes",
+              "support_level": "stated"
+            },
+            {
+              "fact_id": "fact_elcode_005",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
+              "statement": "ElCode assembles and coordinates a multidisciplinary team for a client.",
+              "type": "offer",
+              "source": "user_statement",
+              "status": "confirmed",
+              "public_use": "yes",
+              "support_level": "stated"
+            }
+          ],
+          "retrieval_candidates": {
+            "facts": [
+              {
+                "fact_id": "fact_elcode_005",
+                "brand_id": "00000000-0000-4000-8000-000000000001",
+                "statement": "ElCode assembles and coordinates a multidisciplinary team for a client.",
+                "type": "offer",
+                "source": "user_statement",
+                "status": "confirmed",
+                "public_use": "yes",
+                "support_level": "stated"
+              }
+            ],
+            "passages": [],
+            "photos": [],
+            "logos": [
+              {
+                "asset_id": "asset_elcode_logo",
+                "brand_id": "00000000-0000-4000-8000-000000000001",
+                "kind": "logo",
+                "source_revision_id": "src_elcode_logo_r1",
+                "description": "Black ElCode wordmark.",
+                "flags": [],
+                "people_consent": "not_applicable"
+              }
+            ]
+          },
+          "exemplars": [
+            {
+              "post_id": "post_elcode_sample_1",
+              "caption_revision_id": "cap_elcode_sample_1_r1",
+              "platform": "instagram",
+              "language": "en",
+              "caption": "The tool should fit the work, not the other way round.",
+              "polarity": "+",
+              "reason": "Simple contrast without making a promise.",
+              "pillar_id": "p1"
+            },
+            {
+              "post_id": "post_elcode_sample_2",
+              "caption_revision_id": "cap_elcode_sample_2_r1",
+              "platform": "instagram",
+              "language": "en",
+              "caption": "Start with the problem, then ask what skills it takes to solve it.",
+              "polarity": "+",
+              "reason": "A direct, collaborative starting point.",
+              "pillar_id": "p3"
+            },
+            {
+              "post_id": "post_elcode_sample_3",
+              "caption_revision_id": "cap_elcode_sample_3_r1",
+              "platform": "instagram",
+              "language": "en",
+              "caption": "Unlock unmatched synergy for your digital transformation.",
+              "polarity": "-",
+              "reason": "Generic and inflated; structure only, not a claim to reuse."
+            }
+          ],
+          "recent_posts": [
+            {
+              "post_id": "post_elcode_recent_1",
+              "date": "2026-11-17",
+              "platform": "linkedin",
+              "pillar_id": "p1",
+              "hook_style": "direct",
+              "first_line": "Start from the work people actually do."
+            }
+          ],
+          "voice_anchors": {
+            "golden": [
+              {
+                "sample_id": "sample_elcode_1",
+                "platform": "instagram",
+                "language": "en",
+                "text": "The tool should fit the work, not the other way round.",
+                "reason": "Simple contrast without making a promise."
+              },
+              {
+                "sample_id": "sample_elcode_2",
+                "platform": "instagram",
+                "language": "en",
+                "text": "Start with the problem, then ask what skills it takes to solve it.",
+                "reason": "A direct, collaborative starting point."
+              }
+            ],
+            "off_brand": [
+              {
+                "sample_id": "sample_elcode_3",
+                "platform": "instagram",
+                "language": "en",
+                "text": "Unlock unmatched synergy for your digital transformation.",
+                "reason": "Generic and inflated; structure only, not a claim to reuse."
+              }
+            ]
+          },
+          "template_catalogue_version": "templates_elcode_v1",
+          "missing_context": [
+            "s5.vocab.banned",
+            "s4.offers"
+          ],
+          "learned_rules": [],
+          "content_hash": "53ee54715a664a43c663b55a9960d2c70ab296400f8e1b9e7de19fa1c08f8e7f",
+          "snapshot_id": "00000000-0000-4000-8000-000000000012"
+        }
+      }
+    },
+    "invalid": {
+      "missing-required-field": {}
+    }
+  },
+  "content-regenerate-background-output": {
+    "valid": {
+      "happy-path": {
+        "design_document": {
+          "schema_version": 1,
+          "post_id": "post_elcode_demo",
+          "version": 1,
+          "language": "en",
+          "canvas": {
+            "w": 1080,
+            "h": 1350,
+            "format": "instagram_static_4_5",
+            "template": "template_elcode_network_v1"
+          },
+          "tokens_ref": "pkg_elcode_v2",
+          "layers": [
+            {
+              "id": "layer_bg",
+              "type": "image",
+              "role": "background",
+              "bbox": {
+                "x": 0,
+                "y": 0,
+                "w": 1080,
+                "h": 1350
+              },
+              "props": {
+                "asset_id": "asset_gen_ab1c207054a29bdfa057",
+                "fit": "cover",
+                "opacity": 1
+              },
+              "last_changed_by": "ai",
+              "provenance": {
+                "node": "image",
+                "model": "fixture-image",
+                "seed": 42,
+                "prompt": "regenerate_background.v1@0.1.0",
+                "bundle_version": 2
+              }
+            },
+            {
+              "id": "layer_headline",
+              "type": "text",
+              "role": "headline",
+              "bbox": {
+                "x": 100,
+                "y": 140,
+                "w": 875,
+                "h": 190
+              },
+              "props": {
+                "text": "Need different skills for one project?",
+                "font_family": "Inter",
+                "font_weight": 600,
+                "font_size": 58,
+                "colour": "#161616",
+                "align": "left",
+                "opacity": 1
+              },
+              "last_changed_by": "ai",
+              "provenance": {
+                "node": "compose",
+                "model": "deterministic",
+                "seed": null,
+                "prompt": null,
+                "bundle_version": 2
+              }
+            },
+            {
+              "id": "layer_cta",
+              "type": "text",
+              "role": "cta",
+              "bbox": {
+                "x": 100,
+                "y": 370,
+                "w": 875,
+                "h": 190
+              },
+              "props": {
+                "text": "Tell us",
+                "font_family": "Inter",
+                "font_weight": 600,
+                "font_size": 28,
+                "colour": "#161616",
+                "align": "left",
+                "opacity": 1
+              },
+              "last_changed_by": "ai",
+              "provenance": {
+                "node": "compose",
+                "model": "deterministic",
+                "seed": null,
+                "prompt": null,
+                "bundle_version": 2
+              }
+            },
+            {
+              "id": "layer_logo",
+              "type": "image",
+              "role": "logo",
+              "bbox": {
+                "x": 100,
+                "y": 1170,
+                "w": 150,
+                "h": 62
+              },
+              "props": {
+                "asset_id": "asset_elcode_logo",
+                "fit": "contain",
+                "opacity": 1
+              },
+              "last_changed_by": "ai",
+              "provenance": {
+                "node": "compose",
+                "model": "deterministic",
+                "seed": null,
+                "prompt": null,
+                "bundle_version": 2
+              }
+            }
+          ]
+        },
+        "background_fallback_used": false,
+        "generated_assets": [
+          {
+            "asset_id": "asset_gen_ab1c207054a29bdfa057",
+            "s3_key": "generated/brand_elcode/op_elcode_regenerate_background_happy_path/seed_42_upscaled.png",
+            "seed": 42,
+            "model": "fixture-image",
+            "model_version": "fixture-image-1",
+            "width": 1080,
+            "height": 1350
+          }
+        ],
+        "warnings": [],
+        "needs_input": [],
+        "injection_suspected": false
+      }
+    },
+    "invalid": {
+      "missing-required-field": {}
+    }
+  },
+  "content-rewrite-caption-field-input": {
+    "valid": {
+      "happy-path": {
+        "target_kind": "caption",
+        "field_role": "hook",
+        "current_text": "Need different skills for one project?",
+        "max_chars": 120,
+        "comment": "Keep it a question, but make it shorter.",
+        "caption": "Need different skills for one project?\n\nWe assemble and coordinate a multidisciplinary team for you.\n\nTell us what you're trying to build.",
+        "language": "en",
+        "snapshot": {
+          "schema_version": 1,
+          "brand_id": "00000000-0000-4000-8000-000000000001",
+          "language": "en",
+          "package_version": 2,
+          "fields": {
+            "p.name.display": "ElCode",
+            "p.name.variants": [
+              {
+                "spelling": "ELCODE",
+                "allowed": false
+              }
+            ],
+            "p.name.glossary": [
+              {
+                "name": "Elco",
+                "definition": "A spider character and the project-lead role."
+              },
+              {
+                "name": "EL-OS",
+                "definition": "Custom software designed around client needs."
+              }
+            ],
+            "p.offer.oneliner": "A collaborative network connecting people, skills and technology.",
+            "p.languages": [
+              "en"
+            ],
+            "p.constraints.legal": {
+              "forbidden_claims": [
+                "Do not promise software ownership without confirmed terms."
+              ],
+              "disclaimers": []
+            },
+            "p.channels": [
+              {
+                "platform": "linkedin",
+                "language": "en"
+              },
+              {
+                "platform": "instagram",
+                "language": "en"
+              }
+            ],
+            "s3.segments": [
+              {
+                "id": "A",
+                "name": "Small businesses and independent entrepreneurs",
+                "priority": 1,
+                "type": "business_customers",
+                "needs": [
+                  "Custom software",
+                  "Specialist expertise without a large team"
+                ],
+                "pains": [
+                  "Fragmented tools",
+                  "Coordinating several providers"
+                ],
+                "desired_action": "Bring a problem or idea to ElCode."
+              }
+            ],
+            "s4.objectives": [
+              {
+                "id": "O1",
+                "statement": "Attract small businesses interested in custom digital solutions."
+              }
+            ],
+            "s4.key_messages": [
+              {
+                "id": "M1",
+                "message": "Connection creates possibilities."
+              },
+              {
+                "id": "M3",
+                "message": "People should own what they build."
+              }
+            ],
+            "s4.value_prop": "Access the capabilities of a multidisciplinary team without having to build one yourself.",
+            "s4.rtb": [
+              {
+                "statement": "ElCode assembles and coordinates a multidisciplinary team for a client.",
+                "fact_id": "fact_elcode_005"
+              }
+            ],
+            "s4.ctas": [
+              {
+                "id": "CTA4",
+                "wording": "Tell us what you're trying to build.",
+                "priority": "primary",
+                "audience": [
+                  "A"
+                ]
+              }
+            ],
+            "s5.voice.summary": "Curious, collaborative, independent and optimistic. Explain complex ideas simply.",
+            "s5.tone.dials": {
+              "humor": 25,
+              "formality": 55,
+              "respect": 65,
+              "enthusiasm": 60
+            },
+            "s5.pov": {
+              "speaker": "we",
+              "reader": "you"
+            },
+            "s5.vocab.signature": [
+              "Build alternatives.",
+              "Connect people. Create possibilities.",
+              "A network, not just an agency."
+            ],
+            "s5.length.per_channel": [
+              {
+                "platform": "linkedin",
+                "min_chars": 600,
+                "max_chars": 1300
+              },
+              {
+                "platform": "instagram",
+                "max_chars": 500
+              }
+            ],
+            "s5.style.emoji": {
+              "allowed": [],
+              "max_per_post": 0
+            },
+            "s5.hashtags": {
+              "min": 0,
+              "max": 3
+            },
+            "s5.claims.allowed": [
+              "fact_elcode_002",
+              "fact_elcode_005"
+            ],
+            "s5.language.variety": "UK",
+            "s6.logos": [
+              {
+                "asset_id": "asset_elcode_logo",
+                "variant": "primary"
+              }
+            ],
+            "s6.colours": [
+              {
+                "name": "Warm grey",
+                "hex": "#D9D9D9",
+                "role": "background"
+              },
+              {
+                "name": "Black",
+                "hex": "#161616",
+                "role": "text"
+              },
+              {
+                "name": "Orange",
+                "hex": "#F26A1B",
+                "role": "accent"
+              }
+            ],
+            "s6.fonts": [
+              {
+                "family": "Inter",
+                "role": "headline"
+              }
+            ],
+            "s6.mood.words": [
+              "Curious",
+              "Precise",
+              "Quietly optimistic"
+            ],
+            "s6.mood.anti": [
+              "Cluttered"
+            ],
+            "s6.imagery.style": [
+              "diagram"
+            ],
+            "s6.layout.hierarchy": {
+              "guidance": "Headline first, logo below.",
+              "max_words": 16
+            },
+            "s6.formats": [
+              {
+                "platform": "instagram",
+                "aspect": "4:5",
+                "width": 1080,
+                "height": 1350
+              }
+            ],
+            "s6.ai.forbidden_motifs": [
+              "Circuit board clichés",
+              "Baked lettering"
+            ],
+            "s6.ai.people_generation": "no",
+            "s6.ai.text_in_image": "none",
+            "s7.pillars": [
+              {
+                "id": "p1",
+                "name": "Technology that fits the work",
+                "purpose": "Show why tools should adapt to the people who use them.",
+                "audiences": [
+                  "A"
+                ],
+                "topics": [
+                  "Human-centred software"
+                ]
+              },
+              {
+                "id": "p3",
+                "name": "The Network and Collaboration",
+                "purpose": "Show what skills brought together can make possible.",
+                "audiences": [
+                  "A"
+                ],
+                "topics": [
+                  "Collaboration"
+                ],
+                "visual_treatment": "Sparse linework showing connections.",
+                "ctas": [
+                  "CTA4"
+                ]
+              }
+            ],
+            "s7.campaigns": [],
+            "s5.samples.golden": [
+              {
+                "sample_id": "sample_elcode_1",
+                "platform": "instagram",
+                "text": "The tool should fit the work, not the other way round.",
+                "reason": "Simple contrast without making a promise."
+              },
+              {
+                "sample_id": "sample_elcode_2",
+                "platform": "instagram",
+                "text": "Start with the problem, then ask what skills it takes to solve it.",
+                "reason": "A direct, collaborative starting point."
+              }
+            ],
+            "s5.samples.offbrand": [
+              {
+                "sample_id": "sample_elcode_3",
+                "platform": "instagram",
+                "text": "Unlock unmatched synergy for your digital transformation.",
+                "reason": "Generic and inflated; structure only, not a claim to reuse."
+              }
+            ]
+          },
+          "fact_ledger": [
+            {
+              "fact_id": "fact_elcode_002",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
+              "statement": "EL-OS provides software designed around a client's needs.",
+              "type": "offer",
+              "source": "user_statement",
+              "status": "confirmed",
+              "public_use": "yes",
+              "support_level": "stated"
+            },
+            {
+              "fact_id": "fact_elcode_005",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
+              "statement": "ElCode assembles and coordinates a multidisciplinary team for a client.",
+              "type": "offer",
+              "source": "user_statement",
+              "status": "confirmed",
+              "public_use": "yes",
+              "support_level": "stated"
+            }
+          ],
+          "retrieval_candidates": {
+            "facts": [
+              {
+                "fact_id": "fact_elcode_005",
+                "brand_id": "00000000-0000-4000-8000-000000000001",
+                "statement": "ElCode assembles and coordinates a multidisciplinary team for a client.",
+                "type": "offer",
+                "source": "user_statement",
+                "status": "confirmed",
+                "public_use": "yes",
+                "support_level": "stated"
+              }
+            ],
+            "passages": [],
+            "photos": [],
+            "logos": [
+              {
+                "asset_id": "asset_elcode_logo",
+                "brand_id": "00000000-0000-4000-8000-000000000001",
+                "kind": "logo",
+                "source_revision_id": "src_elcode_logo_r1",
+                "description": "Black ElCode wordmark.",
+                "flags": [],
+                "people_consent": "not_applicable"
+              }
+            ]
+          },
+          "exemplars": [
+            {
+              "post_id": "post_elcode_sample_1",
+              "caption_revision_id": "cap_elcode_sample_1_r1",
+              "platform": "instagram",
+              "language": "en",
+              "caption": "The tool should fit the work, not the other way round.",
+              "polarity": "+",
+              "reason": "Simple contrast without making a promise.",
+              "pillar_id": "p1"
+            },
+            {
+              "post_id": "post_elcode_sample_2",
+              "caption_revision_id": "cap_elcode_sample_2_r1",
+              "platform": "instagram",
+              "language": "en",
+              "caption": "Start with the problem, then ask what skills it takes to solve it.",
+              "polarity": "+",
+              "reason": "A direct, collaborative starting point.",
+              "pillar_id": "p3"
+            },
+            {
+              "post_id": "post_elcode_sample_3",
+              "caption_revision_id": "cap_elcode_sample_3_r1",
+              "platform": "instagram",
+              "language": "en",
+              "caption": "Unlock unmatched synergy for your digital transformation.",
+              "polarity": "-",
+              "reason": "Generic and inflated; structure only, not a claim to reuse."
+            }
+          ],
+          "recent_posts": [
+            {
+              "post_id": "post_elcode_recent_1",
+              "date": "2026-11-17",
+              "platform": "linkedin",
+              "pillar_id": "p1",
+              "hook_style": "direct",
+              "first_line": "Start from the work people actually do."
+            }
+          ],
+          "voice_anchors": {
+            "golden": [
+              {
+                "sample_id": "sample_elcode_1",
+                "platform": "instagram",
+                "language": "en",
+                "text": "The tool should fit the work, not the other way round.",
+                "reason": "Simple contrast without making a promise."
+              },
+              {
+                "sample_id": "sample_elcode_2",
+                "platform": "instagram",
+                "language": "en",
+                "text": "Start with the problem, then ask what skills it takes to solve it.",
+                "reason": "A direct, collaborative starting point."
+              }
+            ],
+            "off_brand": [
+              {
+                "sample_id": "sample_elcode_3",
+                "platform": "instagram",
+                "language": "en",
+                "text": "Unlock unmatched synergy for your digital transformation.",
+                "reason": "Generic and inflated; structure only, not a claim to reuse."
+              }
+            ]
+          },
+          "template_catalogue_version": "templates_elcode_v1",
+          "missing_context": [
+            "s5.vocab.banned",
+            "s4.offers"
+          ],
+          "learned_rules": [],
+          "content_hash": "53ee54715a664a43c663b55a9960d2c70ab296400f8e1b9e7de19fa1c08f8e7f",
+          "snapshot_id": "00000000-0000-4000-8000-000000000012"
+        }
+      },
+      "poster-layer": {
+        "target_kind": "layer",
+        "field_role": "headline",
+        "current_text": "Need different skills for one project?",
+        "max_chars": 120,
+        "comment": "Keep it a question, but make it shorter.",
+        "caption": "Need different skills for one project?\n\nWe assemble and coordinate a multidisciplinary team for you.\n\nTell us what you're trying to build.",
+        "language": "en",
+        "snapshot": {
+          "schema_version": 1,
+          "brand_id": "00000000-0000-4000-8000-000000000001",
+          "language": "en",
+          "package_version": 2,
+          "fields": {
+            "p.name.display": "ElCode",
+            "p.name.variants": [
+              {
+                "spelling": "ELCODE",
+                "allowed": false
+              }
+            ],
+            "p.name.glossary": [
+              {
+                "name": "Elco",
+                "definition": "A spider character and the project-lead role."
+              },
+              {
+                "name": "EL-OS",
+                "definition": "Custom software designed around client needs."
+              }
+            ],
+            "p.offer.oneliner": "A collaborative network connecting people, skills and technology.",
+            "p.languages": [
+              "en"
+            ],
+            "p.constraints.legal": {
+              "forbidden_claims": [
+                "Do not promise software ownership without confirmed terms."
+              ],
+              "disclaimers": []
+            },
+            "p.channels": [
+              {
+                "platform": "linkedin",
+                "language": "en"
+              },
+              {
+                "platform": "instagram",
+                "language": "en"
+              }
+            ],
+            "s3.segments": [
+              {
+                "id": "A",
+                "name": "Small businesses and independent entrepreneurs",
+                "priority": 1,
+                "type": "business_customers",
+                "needs": [
+                  "Custom software",
+                  "Specialist expertise without a large team"
+                ],
+                "pains": [
+                  "Fragmented tools",
+                  "Coordinating several providers"
+                ],
+                "desired_action": "Bring a problem or idea to ElCode."
+              }
+            ],
+            "s4.objectives": [
+              {
+                "id": "O1",
+                "statement": "Attract small businesses interested in custom digital solutions."
+              }
+            ],
+            "s4.key_messages": [
+              {
+                "id": "M1",
+                "message": "Connection creates possibilities."
+              },
+              {
+                "id": "M3",
+                "message": "People should own what they build."
+              }
+            ],
+            "s4.value_prop": "Access the capabilities of a multidisciplinary team without having to build one yourself.",
+            "s4.rtb": [
+              {
+                "statement": "ElCode assembles and coordinates a multidisciplinary team for a client.",
+                "fact_id": "fact_elcode_005"
+              }
+            ],
+            "s4.ctas": [
+              {
+                "id": "CTA4",
+                "wording": "Tell us what you're trying to build.",
+                "priority": "primary",
+                "audience": [
+                  "A"
+                ]
+              }
+            ],
+            "s5.voice.summary": "Curious, collaborative, independent and optimistic. Explain complex ideas simply.",
+            "s5.tone.dials": {
+              "humor": 25,
+              "formality": 55,
+              "respect": 65,
+              "enthusiasm": 60
+            },
+            "s5.pov": {
+              "speaker": "we",
+              "reader": "you"
+            },
+            "s5.vocab.signature": [
+              "Build alternatives.",
+              "Connect people. Create possibilities.",
+              "A network, not just an agency."
+            ],
+            "s5.length.per_channel": [
+              {
+                "platform": "linkedin",
+                "min_chars": 600,
+                "max_chars": 1300
+              },
+              {
+                "platform": "instagram",
+                "max_chars": 500
+              }
+            ],
+            "s5.style.emoji": {
+              "allowed": [],
+              "max_per_post": 0
+            },
+            "s5.hashtags": {
+              "min": 0,
+              "max": 3
+            },
+            "s5.claims.allowed": [
+              "fact_elcode_002",
+              "fact_elcode_005"
+            ],
+            "s5.language.variety": "UK",
+            "s6.logos": [
+              {
+                "asset_id": "asset_elcode_logo",
+                "variant": "primary"
+              }
+            ],
+            "s6.colours": [
+              {
+                "name": "Warm grey",
+                "hex": "#D9D9D9",
+                "role": "background"
+              },
+              {
+                "name": "Black",
+                "hex": "#161616",
+                "role": "text"
+              },
+              {
+                "name": "Orange",
+                "hex": "#F26A1B",
+                "role": "accent"
+              }
+            ],
+            "s6.fonts": [
+              {
+                "family": "Inter",
+                "role": "headline"
+              }
+            ],
+            "s6.mood.words": [
+              "Curious",
+              "Precise",
+              "Quietly optimistic"
+            ],
+            "s6.mood.anti": [
+              "Cluttered"
+            ],
+            "s6.imagery.style": [
+              "diagram"
+            ],
+            "s6.layout.hierarchy": {
+              "guidance": "Headline first, logo below.",
+              "max_words": 16
+            },
+            "s6.formats": [
+              {
+                "platform": "instagram",
+                "aspect": "4:5",
+                "width": 1080,
+                "height": 1350
+              }
+            ],
+            "s6.ai.forbidden_motifs": [
+              "Circuit board clichés",
+              "Baked lettering"
+            ],
+            "s6.ai.people_generation": "no",
+            "s6.ai.text_in_image": "none",
+            "s7.pillars": [
+              {
+                "id": "p1",
+                "name": "Technology that fits the work",
+                "purpose": "Show why tools should adapt to the people who use them.",
+                "audiences": [
+                  "A"
+                ],
+                "topics": [
+                  "Human-centred software"
+                ]
+              },
+              {
+                "id": "p3",
+                "name": "The Network and Collaboration",
+                "purpose": "Show what skills brought together can make possible.",
+                "audiences": [
+                  "A"
+                ],
+                "topics": [
+                  "Collaboration"
+                ],
+                "visual_treatment": "Sparse linework showing connections.",
+                "ctas": [
+                  "CTA4"
+                ]
+              }
+            ],
+            "s7.campaigns": [],
+            "s5.samples.golden": [
+              {
+                "sample_id": "sample_elcode_1",
+                "platform": "instagram",
+                "text": "The tool should fit the work, not the other way round.",
+                "reason": "Simple contrast without making a promise."
+              },
+              {
+                "sample_id": "sample_elcode_2",
+                "platform": "instagram",
+                "text": "Start with the problem, then ask what skills it takes to solve it.",
+                "reason": "A direct, collaborative starting point."
+              }
+            ],
+            "s5.samples.offbrand": [
+              {
+                "sample_id": "sample_elcode_3",
+                "platform": "instagram",
+                "text": "Unlock unmatched synergy for your digital transformation.",
+                "reason": "Generic and inflated; structure only, not a claim to reuse."
+              }
+            ]
+          },
+          "fact_ledger": [
+            {
+              "fact_id": "fact_elcode_002",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
+              "statement": "EL-OS provides software designed around a client's needs.",
+              "type": "offer",
+              "source": "user_statement",
+              "status": "confirmed",
+              "public_use": "yes",
+              "support_level": "stated"
+            },
+            {
+              "fact_id": "fact_elcode_005",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
+              "statement": "ElCode assembles and coordinates a multidisciplinary team for a client.",
+              "type": "offer",
+              "source": "user_statement",
+              "status": "confirmed",
+              "public_use": "yes",
+              "support_level": "stated"
+            }
+          ],
+          "retrieval_candidates": {
+            "facts": [
+              {
+                "fact_id": "fact_elcode_005",
+                "brand_id": "00000000-0000-4000-8000-000000000001",
+                "statement": "ElCode assembles and coordinates a multidisciplinary team for a client.",
+                "type": "offer",
+                "source": "user_statement",
+                "status": "confirmed",
+                "public_use": "yes",
+                "support_level": "stated"
+              }
+            ],
+            "passages": [],
+            "photos": [],
+            "logos": [
+              {
+                "asset_id": "asset_elcode_logo",
+                "brand_id": "00000000-0000-4000-8000-000000000001",
+                "kind": "logo",
+                "source_revision_id": "src_elcode_logo_r1",
+                "description": "Black ElCode wordmark.",
+                "flags": [],
+                "people_consent": "not_applicable"
+              }
+            ]
+          },
+          "exemplars": [
+            {
+              "post_id": "post_elcode_sample_1",
+              "caption_revision_id": "cap_elcode_sample_1_r1",
+              "platform": "instagram",
+              "language": "en",
+              "caption": "The tool should fit the work, not the other way round.",
+              "polarity": "+",
+              "reason": "Simple contrast without making a promise.",
+              "pillar_id": "p1"
+            },
+            {
+              "post_id": "post_elcode_sample_2",
+              "caption_revision_id": "cap_elcode_sample_2_r1",
+              "platform": "instagram",
+              "language": "en",
+              "caption": "Start with the problem, then ask what skills it takes to solve it.",
+              "polarity": "+",
+              "reason": "A direct, collaborative starting point.",
+              "pillar_id": "p3"
+            },
+            {
+              "post_id": "post_elcode_sample_3",
+              "caption_revision_id": "cap_elcode_sample_3_r1",
+              "platform": "instagram",
+              "language": "en",
+              "caption": "Unlock unmatched synergy for your digital transformation.",
+              "polarity": "-",
+              "reason": "Generic and inflated; structure only, not a claim to reuse."
+            }
+          ],
+          "recent_posts": [
+            {
+              "post_id": "post_elcode_recent_1",
+              "date": "2026-11-17",
+              "platform": "linkedin",
+              "pillar_id": "p1",
+              "hook_style": "direct",
+              "first_line": "Start from the work people actually do."
+            }
+          ],
+          "voice_anchors": {
+            "golden": [
+              {
+                "sample_id": "sample_elcode_1",
+                "platform": "instagram",
+                "language": "en",
+                "text": "The tool should fit the work, not the other way round.",
+                "reason": "Simple contrast without making a promise."
+              },
+              {
+                "sample_id": "sample_elcode_2",
+                "platform": "instagram",
+                "language": "en",
+                "text": "Start with the problem, then ask what skills it takes to solve it.",
+                "reason": "A direct, collaborative starting point."
+              }
+            ],
+            "off_brand": [
+              {
+                "sample_id": "sample_elcode_3",
+                "platform": "instagram",
+                "language": "en",
+                "text": "Unlock unmatched synergy for your digital transformation.",
+                "reason": "Generic and inflated; structure only, not a claim to reuse."
+              }
+            ]
+          },
+          "template_catalogue_version": "templates_elcode_v1",
+          "missing_context": [
+            "s5.vocab.banned",
+            "s4.offers"
+          ],
+          "learned_rules": [],
+          "content_hash": "53ee54715a664a43c663b55a9960d2c70ab296400f8e1b9e7de19fa1c08f8e7f",
+          "snapshot_id": "00000000-0000-4000-8000-000000000012"
+        },
+        "layer_id": "layer_headline"
+      }
+    },
+    "invalid": {
+      "missing-required-field": {}
+    }
+  },
+  "content-rewrite-caption-field-input-caption": {
+    "valid": {
+      "happy-path": {
+        "target_kind": "caption",
+        "field_role": "hook",
+        "current_text": "Need different skills for one project?",
+        "max_chars": 120,
+        "comment": "Keep it a question, but make it shorter.",
+        "caption": "Need different skills for one project?\n\nWe assemble and coordinate a multidisciplinary team for you.\n\nTell us what you're trying to build.",
+        "language": "en",
+        "snapshot": {
+          "schema_version": 1,
+          "brand_id": "00000000-0000-4000-8000-000000000001",
+          "language": "en",
+          "package_version": 2,
+          "fields": {
+            "p.name.display": "ElCode",
+            "p.name.variants": [
+              {
+                "spelling": "ELCODE",
+                "allowed": false
+              }
+            ],
+            "p.name.glossary": [
+              {
+                "name": "Elco",
+                "definition": "A spider character and the project-lead role."
+              },
+              {
+                "name": "EL-OS",
+                "definition": "Custom software designed around client needs."
+              }
+            ],
+            "p.offer.oneliner": "A collaborative network connecting people, skills and technology.",
+            "p.languages": [
+              "en"
+            ],
+            "p.constraints.legal": {
+              "forbidden_claims": [
+                "Do not promise software ownership without confirmed terms."
+              ],
+              "disclaimers": []
+            },
+            "p.channels": [
+              {
+                "platform": "linkedin",
+                "language": "en"
+              },
+              {
+                "platform": "instagram",
+                "language": "en"
+              }
+            ],
+            "s3.segments": [
+              {
+                "id": "A",
+                "name": "Small businesses and independent entrepreneurs",
+                "priority": 1,
+                "type": "business_customers",
+                "needs": [
+                  "Custom software",
+                  "Specialist expertise without a large team"
+                ],
+                "pains": [
+                  "Fragmented tools",
+                  "Coordinating several providers"
+                ],
+                "desired_action": "Bring a problem or idea to ElCode."
+              }
+            ],
+            "s4.objectives": [
+              {
+                "id": "O1",
+                "statement": "Attract small businesses interested in custom digital solutions."
+              }
+            ],
+            "s4.key_messages": [
+              {
+                "id": "M1",
+                "message": "Connection creates possibilities."
+              },
+              {
+                "id": "M3",
+                "message": "People should own what they build."
+              }
+            ],
+            "s4.value_prop": "Access the capabilities of a multidisciplinary team without having to build one yourself.",
+            "s4.rtb": [
+              {
+                "statement": "ElCode assembles and coordinates a multidisciplinary team for a client.",
+                "fact_id": "fact_elcode_005"
+              }
+            ],
+            "s4.ctas": [
+              {
+                "id": "CTA4",
+                "wording": "Tell us what you're trying to build.",
+                "priority": "primary",
+                "audience": [
+                  "A"
+                ]
+              }
+            ],
+            "s5.voice.summary": "Curious, collaborative, independent and optimistic. Explain complex ideas simply.",
+            "s5.tone.dials": {
+              "humor": 25,
+              "formality": 55,
+              "respect": 65,
+              "enthusiasm": 60
+            },
+            "s5.pov": {
+              "speaker": "we",
+              "reader": "you"
+            },
+            "s5.vocab.signature": [
+              "Build alternatives.",
+              "Connect people. Create possibilities.",
+              "A network, not just an agency."
+            ],
+            "s5.length.per_channel": [
+              {
+                "platform": "linkedin",
+                "min_chars": 600,
+                "max_chars": 1300
+              },
+              {
+                "platform": "instagram",
+                "max_chars": 500
+              }
+            ],
+            "s5.style.emoji": {
+              "allowed": [],
+              "max_per_post": 0
+            },
+            "s5.hashtags": {
+              "min": 0,
+              "max": 3
+            },
+            "s5.claims.allowed": [
+              "fact_elcode_002",
+              "fact_elcode_005"
+            ],
+            "s5.language.variety": "UK",
+            "s6.logos": [
+              {
+                "asset_id": "asset_elcode_logo",
+                "variant": "primary"
+              }
+            ],
+            "s6.colours": [
+              {
+                "name": "Warm grey",
+                "hex": "#D9D9D9",
+                "role": "background"
+              },
+              {
+                "name": "Black",
+                "hex": "#161616",
+                "role": "text"
+              },
+              {
+                "name": "Orange",
+                "hex": "#F26A1B",
+                "role": "accent"
+              }
+            ],
+            "s6.fonts": [
+              {
+                "family": "Inter",
+                "role": "headline"
+              }
+            ],
+            "s6.mood.words": [
+              "Curious",
+              "Precise",
+              "Quietly optimistic"
+            ],
+            "s6.mood.anti": [
+              "Cluttered"
+            ],
+            "s6.imagery.style": [
+              "diagram"
+            ],
+            "s6.layout.hierarchy": {
+              "guidance": "Headline first, logo below.",
+              "max_words": 16
+            },
+            "s6.formats": [
+              {
+                "platform": "instagram",
+                "aspect": "4:5",
+                "width": 1080,
+                "height": 1350
+              }
+            ],
+            "s6.ai.forbidden_motifs": [
+              "Circuit board clichés",
+              "Baked lettering"
+            ],
+            "s6.ai.people_generation": "no",
+            "s6.ai.text_in_image": "none",
+            "s7.pillars": [
+              {
+                "id": "p1",
+                "name": "Technology that fits the work",
+                "purpose": "Show why tools should adapt to the people who use them.",
+                "audiences": [
+                  "A"
+                ],
+                "topics": [
+                  "Human-centred software"
+                ]
+              },
+              {
+                "id": "p3",
+                "name": "The Network and Collaboration",
+                "purpose": "Show what skills brought together can make possible.",
+                "audiences": [
+                  "A"
+                ],
+                "topics": [
+                  "Collaboration"
+                ],
+                "visual_treatment": "Sparse linework showing connections.",
+                "ctas": [
+                  "CTA4"
+                ]
+              }
+            ],
+            "s7.campaigns": [],
+            "s5.samples.golden": [
+              {
+                "sample_id": "sample_elcode_1",
+                "platform": "instagram",
+                "text": "The tool should fit the work, not the other way round.",
+                "reason": "Simple contrast without making a promise."
+              },
+              {
+                "sample_id": "sample_elcode_2",
+                "platform": "instagram",
+                "text": "Start with the problem, then ask what skills it takes to solve it.",
+                "reason": "A direct, collaborative starting point."
+              }
+            ],
+            "s5.samples.offbrand": [
+              {
+                "sample_id": "sample_elcode_3",
+                "platform": "instagram",
+                "text": "Unlock unmatched synergy for your digital transformation.",
+                "reason": "Generic and inflated; structure only, not a claim to reuse."
+              }
+            ]
+          },
+          "fact_ledger": [
+            {
+              "fact_id": "fact_elcode_002",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
+              "statement": "EL-OS provides software designed around a client's needs.",
+              "type": "offer",
+              "source": "user_statement",
+              "status": "confirmed",
+              "public_use": "yes",
+              "support_level": "stated"
+            },
+            {
+              "fact_id": "fact_elcode_005",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
+              "statement": "ElCode assembles and coordinates a multidisciplinary team for a client.",
+              "type": "offer",
+              "source": "user_statement",
+              "status": "confirmed",
+              "public_use": "yes",
+              "support_level": "stated"
+            }
+          ],
+          "retrieval_candidates": {
+            "facts": [
+              {
+                "fact_id": "fact_elcode_005",
+                "brand_id": "00000000-0000-4000-8000-000000000001",
+                "statement": "ElCode assembles and coordinates a multidisciplinary team for a client.",
+                "type": "offer",
+                "source": "user_statement",
+                "status": "confirmed",
+                "public_use": "yes",
+                "support_level": "stated"
+              }
+            ],
+            "passages": [],
+            "photos": [],
+            "logos": [
+              {
+                "asset_id": "asset_elcode_logo",
+                "brand_id": "00000000-0000-4000-8000-000000000001",
+                "kind": "logo",
+                "source_revision_id": "src_elcode_logo_r1",
+                "description": "Black ElCode wordmark.",
+                "flags": [],
+                "people_consent": "not_applicable"
+              }
+            ]
+          },
+          "exemplars": [
+            {
+              "post_id": "post_elcode_sample_1",
+              "caption_revision_id": "cap_elcode_sample_1_r1",
+              "platform": "instagram",
+              "language": "en",
+              "caption": "The tool should fit the work, not the other way round.",
+              "polarity": "+",
+              "reason": "Simple contrast without making a promise.",
+              "pillar_id": "p1"
+            },
+            {
+              "post_id": "post_elcode_sample_2",
+              "caption_revision_id": "cap_elcode_sample_2_r1",
+              "platform": "instagram",
+              "language": "en",
+              "caption": "Start with the problem, then ask what skills it takes to solve it.",
+              "polarity": "+",
+              "reason": "A direct, collaborative starting point.",
+              "pillar_id": "p3"
+            },
+            {
+              "post_id": "post_elcode_sample_3",
+              "caption_revision_id": "cap_elcode_sample_3_r1",
+              "platform": "instagram",
+              "language": "en",
+              "caption": "Unlock unmatched synergy for your digital transformation.",
+              "polarity": "-",
+              "reason": "Generic and inflated; structure only, not a claim to reuse."
+            }
+          ],
+          "recent_posts": [
+            {
+              "post_id": "post_elcode_recent_1",
+              "date": "2026-11-17",
+              "platform": "linkedin",
+              "pillar_id": "p1",
+              "hook_style": "direct",
+              "first_line": "Start from the work people actually do."
+            }
+          ],
+          "voice_anchors": {
+            "golden": [
+              {
+                "sample_id": "sample_elcode_1",
+                "platform": "instagram",
+                "language": "en",
+                "text": "The tool should fit the work, not the other way round.",
+                "reason": "Simple contrast without making a promise."
+              },
+              {
+                "sample_id": "sample_elcode_2",
+                "platform": "instagram",
+                "language": "en",
+                "text": "Start with the problem, then ask what skills it takes to solve it.",
+                "reason": "A direct, collaborative starting point."
+              }
+            ],
+            "off_brand": [
+              {
+                "sample_id": "sample_elcode_3",
+                "platform": "instagram",
+                "language": "en",
+                "text": "Unlock unmatched synergy for your digital transformation.",
+                "reason": "Generic and inflated; structure only, not a claim to reuse."
+              }
+            ]
+          },
+          "template_catalogue_version": "templates_elcode_v1",
+          "missing_context": [
+            "s5.vocab.banned",
+            "s4.offers"
+          ],
+          "learned_rules": [],
+          "content_hash": "53ee54715a664a43c663b55a9960d2c70ab296400f8e1b9e7de19fa1c08f8e7f",
+          "snapshot_id": "00000000-0000-4000-8000-000000000012"
+        }
+      }
+    },
+    "invalid": {
+      "missing-required-field": {}
+    }
+  },
+  "content-rewrite-caption-field-input-layer": {
+    "valid": {
+      "poster-layer": {
+        "target_kind": "layer",
+        "field_role": "headline",
+        "current_text": "Need different skills for one project?",
+        "max_chars": 120,
+        "comment": "Keep it a question, but make it shorter.",
+        "caption": "Need different skills for one project?\n\nWe assemble and coordinate a multidisciplinary team for you.\n\nTell us what you're trying to build.",
+        "language": "en",
+        "snapshot": {
+          "schema_version": 1,
+          "brand_id": "00000000-0000-4000-8000-000000000001",
+          "language": "en",
+          "package_version": 2,
+          "fields": {
+            "p.name.display": "ElCode",
+            "p.name.variants": [
+              {
+                "spelling": "ELCODE",
+                "allowed": false
+              }
+            ],
+            "p.name.glossary": [
+              {
+                "name": "Elco",
+                "definition": "A spider character and the project-lead role."
+              },
+              {
+                "name": "EL-OS",
+                "definition": "Custom software designed around client needs."
+              }
+            ],
+            "p.offer.oneliner": "A collaborative network connecting people, skills and technology.",
+            "p.languages": [
+              "en"
+            ],
+            "p.constraints.legal": {
+              "forbidden_claims": [
+                "Do not promise software ownership without confirmed terms."
+              ],
+              "disclaimers": []
+            },
+            "p.channels": [
+              {
+                "platform": "linkedin",
+                "language": "en"
+              },
+              {
+                "platform": "instagram",
+                "language": "en"
+              }
+            ],
+            "s3.segments": [
+              {
+                "id": "A",
+                "name": "Small businesses and independent entrepreneurs",
+                "priority": 1,
+                "type": "business_customers",
+                "needs": [
+                  "Custom software",
+                  "Specialist expertise without a large team"
+                ],
+                "pains": [
+                  "Fragmented tools",
+                  "Coordinating several providers"
+                ],
+                "desired_action": "Bring a problem or idea to ElCode."
+              }
+            ],
+            "s4.objectives": [
+              {
+                "id": "O1",
+                "statement": "Attract small businesses interested in custom digital solutions."
+              }
+            ],
+            "s4.key_messages": [
+              {
+                "id": "M1",
+                "message": "Connection creates possibilities."
+              },
+              {
+                "id": "M3",
+                "message": "People should own what they build."
+              }
+            ],
+            "s4.value_prop": "Access the capabilities of a multidisciplinary team without having to build one yourself.",
+            "s4.rtb": [
+              {
+                "statement": "ElCode assembles and coordinates a multidisciplinary team for a client.",
+                "fact_id": "fact_elcode_005"
+              }
+            ],
+            "s4.ctas": [
+              {
+                "id": "CTA4",
+                "wording": "Tell us what you're trying to build.",
+                "priority": "primary",
+                "audience": [
+                  "A"
+                ]
+              }
+            ],
+            "s5.voice.summary": "Curious, collaborative, independent and optimistic. Explain complex ideas simply.",
+            "s5.tone.dials": {
+              "humor": 25,
+              "formality": 55,
+              "respect": 65,
+              "enthusiasm": 60
+            },
+            "s5.pov": {
+              "speaker": "we",
+              "reader": "you"
+            },
+            "s5.vocab.signature": [
+              "Build alternatives.",
+              "Connect people. Create possibilities.",
+              "A network, not just an agency."
+            ],
+            "s5.length.per_channel": [
+              {
+                "platform": "linkedin",
+                "min_chars": 600,
+                "max_chars": 1300
+              },
+              {
+                "platform": "instagram",
+                "max_chars": 500
+              }
+            ],
+            "s5.style.emoji": {
+              "allowed": [],
+              "max_per_post": 0
+            },
+            "s5.hashtags": {
+              "min": 0,
+              "max": 3
+            },
+            "s5.claims.allowed": [
+              "fact_elcode_002",
+              "fact_elcode_005"
+            ],
+            "s5.language.variety": "UK",
+            "s6.logos": [
+              {
+                "asset_id": "asset_elcode_logo",
+                "variant": "primary"
+              }
+            ],
+            "s6.colours": [
+              {
+                "name": "Warm grey",
+                "hex": "#D9D9D9",
+                "role": "background"
+              },
+              {
+                "name": "Black",
+                "hex": "#161616",
+                "role": "text"
+              },
+              {
+                "name": "Orange",
+                "hex": "#F26A1B",
+                "role": "accent"
+              }
+            ],
+            "s6.fonts": [
+              {
+                "family": "Inter",
+                "role": "headline"
+              }
+            ],
+            "s6.mood.words": [
+              "Curious",
+              "Precise",
+              "Quietly optimistic"
+            ],
+            "s6.mood.anti": [
+              "Cluttered"
+            ],
+            "s6.imagery.style": [
+              "diagram"
+            ],
+            "s6.layout.hierarchy": {
+              "guidance": "Headline first, logo below.",
+              "max_words": 16
+            },
+            "s6.formats": [
+              {
+                "platform": "instagram",
+                "aspect": "4:5",
+                "width": 1080,
+                "height": 1350
+              }
+            ],
+            "s6.ai.forbidden_motifs": [
+              "Circuit board clichés",
+              "Baked lettering"
+            ],
+            "s6.ai.people_generation": "no",
+            "s6.ai.text_in_image": "none",
+            "s7.pillars": [
+              {
+                "id": "p1",
+                "name": "Technology that fits the work",
+                "purpose": "Show why tools should adapt to the people who use them.",
+                "audiences": [
+                  "A"
+                ],
+                "topics": [
+                  "Human-centred software"
+                ]
+              },
+              {
+                "id": "p3",
+                "name": "The Network and Collaboration",
+                "purpose": "Show what skills brought together can make possible.",
+                "audiences": [
+                  "A"
+                ],
+                "topics": [
+                  "Collaboration"
+                ],
+                "visual_treatment": "Sparse linework showing connections.",
+                "ctas": [
+                  "CTA4"
+                ]
+              }
+            ],
+            "s7.campaigns": [],
+            "s5.samples.golden": [
+              {
+                "sample_id": "sample_elcode_1",
+                "platform": "instagram",
+                "text": "The tool should fit the work, not the other way round.",
+                "reason": "Simple contrast without making a promise."
+              },
+              {
+                "sample_id": "sample_elcode_2",
+                "platform": "instagram",
+                "text": "Start with the problem, then ask what skills it takes to solve it.",
+                "reason": "A direct, collaborative starting point."
+              }
+            ],
+            "s5.samples.offbrand": [
+              {
+                "sample_id": "sample_elcode_3",
+                "platform": "instagram",
+                "text": "Unlock unmatched synergy for your digital transformation.",
+                "reason": "Generic and inflated; structure only, not a claim to reuse."
+              }
+            ]
+          },
+          "fact_ledger": [
+            {
+              "fact_id": "fact_elcode_002",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
+              "statement": "EL-OS provides software designed around a client's needs.",
+              "type": "offer",
+              "source": "user_statement",
+              "status": "confirmed",
+              "public_use": "yes",
+              "support_level": "stated"
+            },
+            {
+              "fact_id": "fact_elcode_005",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
+              "statement": "ElCode assembles and coordinates a multidisciplinary team for a client.",
+              "type": "offer",
+              "source": "user_statement",
+              "status": "confirmed",
+              "public_use": "yes",
+              "support_level": "stated"
+            }
+          ],
+          "retrieval_candidates": {
+            "facts": [
+              {
+                "fact_id": "fact_elcode_005",
+                "brand_id": "00000000-0000-4000-8000-000000000001",
+                "statement": "ElCode assembles and coordinates a multidisciplinary team for a client.",
+                "type": "offer",
+                "source": "user_statement",
+                "status": "confirmed",
+                "public_use": "yes",
+                "support_level": "stated"
+              }
+            ],
+            "passages": [],
+            "photos": [],
+            "logos": [
+              {
+                "asset_id": "asset_elcode_logo",
+                "brand_id": "00000000-0000-4000-8000-000000000001",
+                "kind": "logo",
+                "source_revision_id": "src_elcode_logo_r1",
+                "description": "Black ElCode wordmark.",
+                "flags": [],
+                "people_consent": "not_applicable"
+              }
+            ]
+          },
+          "exemplars": [
+            {
+              "post_id": "post_elcode_sample_1",
+              "caption_revision_id": "cap_elcode_sample_1_r1",
+              "platform": "instagram",
+              "language": "en",
+              "caption": "The tool should fit the work, not the other way round.",
+              "polarity": "+",
+              "reason": "Simple contrast without making a promise.",
+              "pillar_id": "p1"
+            },
+            {
+              "post_id": "post_elcode_sample_2",
+              "caption_revision_id": "cap_elcode_sample_2_r1",
+              "platform": "instagram",
+              "language": "en",
+              "caption": "Start with the problem, then ask what skills it takes to solve it.",
+              "polarity": "+",
+              "reason": "A direct, collaborative starting point.",
+              "pillar_id": "p3"
+            },
+            {
+              "post_id": "post_elcode_sample_3",
+              "caption_revision_id": "cap_elcode_sample_3_r1",
+              "platform": "instagram",
+              "language": "en",
+              "caption": "Unlock unmatched synergy for your digital transformation.",
+              "polarity": "-",
+              "reason": "Generic and inflated; structure only, not a claim to reuse."
+            }
+          ],
+          "recent_posts": [
+            {
+              "post_id": "post_elcode_recent_1",
+              "date": "2026-11-17",
+              "platform": "linkedin",
+              "pillar_id": "p1",
+              "hook_style": "direct",
+              "first_line": "Start from the work people actually do."
+            }
+          ],
+          "voice_anchors": {
+            "golden": [
+              {
+                "sample_id": "sample_elcode_1",
+                "platform": "instagram",
+                "language": "en",
+                "text": "The tool should fit the work, not the other way round.",
+                "reason": "Simple contrast without making a promise."
+              },
+              {
+                "sample_id": "sample_elcode_2",
+                "platform": "instagram",
+                "language": "en",
+                "text": "Start with the problem, then ask what skills it takes to solve it.",
+                "reason": "A direct, collaborative starting point."
+              }
+            ],
+            "off_brand": [
+              {
+                "sample_id": "sample_elcode_3",
+                "platform": "instagram",
+                "language": "en",
+                "text": "Unlock unmatched synergy for your digital transformation.",
+                "reason": "Generic and inflated; structure only, not a claim to reuse."
+              }
+            ]
+          },
+          "template_catalogue_version": "templates_elcode_v1",
+          "missing_context": [
+            "s5.vocab.banned",
+            "s4.offers"
+          ],
+          "learned_rules": [],
+          "content_hash": "53ee54715a664a43c663b55a9960d2c70ab296400f8e1b9e7de19fa1c08f8e7f",
+          "snapshot_id": "00000000-0000-4000-8000-000000000012"
+        },
+        "layer_id": "layer_headline"
+      }
+    },
+    "invalid": {
+      "missing-required-field": {}
+    }
+  },
+  "content-rewrite-caption-field-lint": {
+    "valid": {
+      "lint": {
+        "option_index": 1,
+        "findings": [],
+        "pass": true
+      }
+    },
+    "invalid": {
+      "missing-required-field": {}
+    }
+  },
+  "content-rewrite-caption-field-lint-findings-item": {
+    "valid": {
+      "example": {
+        "code": "example",
+        "severity": "soft",
+        "message": "Example"
+      }
+    },
+    "invalid": {
+      "missing-required-field": {}
+    }
+  },
+  "content-rewrite-caption-field-option": {
+    "valid": {
+      "options": {
+        "text": "Need more than one skill?",
+        "claims_used": [],
+        "why": "Shortens the original question."
+      }
+    },
+    "invalid": {
+      "missing-required-field": {}
+    }
+  },
+  "content-rewrite-caption-field-output": {
+    "valid": {
+      "happy-path": {
+        "options": [
+          {
+            "text": "Need more than one skill?",
+            "claims_used": [],
+            "why": "Shortens the original question."
+          },
+          {
+            "text": "Need a mix of skills?",
+            "claims_used": [],
+            "why": "Keeps the tone conversational."
+          },
+          {
+            "text": "Does this take a team?",
+            "claims_used": [],
+            "why": "Makes the question more direct."
+          }
+        ],
+        "warnings": [],
+        "lint": [
+          {
+            "option_index": 1,
+            "findings": [],
+            "pass": true
+          },
+          {
+            "option_index": 2,
+            "findings": [],
+            "pass": true
+          },
+          {
+            "option_index": 3,
+            "findings": [],
+            "pass": true
+          }
+        ],
+        "audits": [
+          {
+            "candidate": "1",
+            "claims": [],
+            "pass": true
+          },
+          {
+            "candidate": "2",
+            "claims": [],
+            "pass": true
+          },
+          {
+            "candidate": "3",
+            "claims": [],
+            "pass": true
+          }
+        ],
+        "needs_input": [],
+        "injection_suspected": false
+      }
+    },
+    "invalid": {
+      "missing-required-field": {}
+    }
+  },
+  "content-warning": {
+    "valid": {
+      "warnings": "The requested five-day guarantee is not supported by the public fact ledger."
+    },
+    "invalid": {
+      "empty-string": ""
+    }
+  },
+  "context-snapshot": {
+    "valid": {
+      "bloom-bakery-full": {
+        "schema_version": 1,
+        "brand_id": "00000000-0000-4000-8000-000000000002",
+        "language": "en",
+        "package_version": 1,
+        "fields": {
+          "p.channels": [
+            {
+              "platform": "instagram",
+              "handle": "@bloombakery_fixture",
+              "language": "en",
+              "goal": "Encourage Saturday Box enquiries and visits.",
+              "frequency": "Three posts a week"
+            }
+          ],
+          "p.constraints.competitor_policy": "No comparisons with named bakeries.",
+          "p.constraints.legal": {
+            "forbidden_claims": [
+              "Never claim an item is allergen-free or safe for an allergy.",
+              "No nutrition, health or organic certification claims."
+            ],
+            "disclaimers": []
+          },
+          "p.constraints.people_privacy": "Show identifiable adults only with recorded permission. Do not use images of children.",
+          "p.constraints.sensitive": [
+            "Allergens and cross-contact",
+            "Unapproved customer names or custom order details"
+          ],
+          "p.geo": [
+            "Bristol",
+            "St Werburghs"
+          ],
+          "p.languages": [
+            "en"
+          ],
+          "p.name.display": "Bloom Bakery",
+          "p.name.glossary": [
+            {
+              "name": "Saturday Box",
+              "definition": "A preordered box of four pastries for Saturday pickup.",
+              "write_as": "Saturday Box"
+            }
+          ],
+          "p.offer.items": [
+            {
+              "id": "offer_bloom_country_loaf",
+              "name": "Country sourdough",
+              "description": "A country sourdough loaf from the counter.",
+              "status": "live",
+              "prices_public": false,
+              "fact_ids": [
+                "fact_bloom_002"
+              ]
+            },
+            {
+              "id": "offer_bloom_saturday_box",
+              "name": "Saturday Box",
+              "description": "A preordered four-pastry box for Saturday pickup.",
+              "status": "live",
+              "prices_public": false,
+              "fact_ids": [
+                "fact_bloom_003",
+                "fact_bloom_004",
+                "fact_bloom_005",
+                "fact_bloom_010"
+              ]
+            },
+            {
+              "id": "offer_bloom_butter_croissant",
+              "name": "Butter croissant",
+              "description": "A plain croissant from the pastry counter.",
+              "status": "live",
+              "prices_public": false,
+              "fact_ids": [
+                "fact_bloom_006"
+              ]
+            },
+            {
+              "id": "offer_bloom_seeded_rye",
+              "name": "Seeded rye",
+              "description": "A seeded rye loaf.",
+              "status": "live",
+              "prices_public": false,
+              "fact_ids": [
+                "fact_bloom_007"
+              ]
+            }
+          ],
+          "p.offer.oneliner": "A neighbourhood bakery in Bristol for crusty loaves, flaky pastries and a Saturday Box to share.",
+          "p.purpose": "Make it easy to put good bread on a neighbour’s table.",
+          "p.values": [
+            {
+              "name": "Neighbourliness",
+              "meaning": "Talk like the person who hands you the loaf."
+            },
+            {
+              "name": "Care",
+              "meaning": "Give dough its time and describe food plainly."
+            },
+            {
+              "name": "Honesty",
+              "meaning": "Be clear about ingredients, stock and collection."
+            }
+          ],
+          "s3.segments": [
+            {
+              "id": "seg_bloom_regulars",
+              "name": "Neighbourhood regulars",
+              "priority": 1,
+              "type": "individual_customers",
+              "needs": [
+                "Bread within walking distance"
+              ],
+              "pains": [
+                "A grocery loaf that goes stale before it is finished"
+              ],
+              "motivations": [
+                "A reliable loaf for weekday meals"
+              ],
+              "desired_action": "Stop by for a loaf."
+            },
+            {
+              "id": "seg_bloom_hosts",
+              "name": "Weekend hosts",
+              "priority": 2,
+              "type": "individual_customers",
+              "needs": [
+                "Something easy to share at brunch"
+              ],
+              "pains": [
+                "Not enough time to bake before guests arrive"
+              ],
+              "motivations": [
+                "Pastries ready to collect on Saturday"
+              ],
+              "desired_action": "DM to preorder a Saturday Box."
+            },
+            {
+              "id": "seg_bloom_walkers",
+              "name": "Morning walkers",
+              "priority": 3,
+              "type": "individual_customers",
+              "needs": [
+                "Something small on the way through"
+              ],
+              "pains": [
+                "Little time for a long stop"
+              ],
+              "motivations": [
+                "A pastry to take on the walk"
+              ],
+              "desired_action": "Ask what is on the counter today."
+            }
+          ],
+          "s4.competitive_framing": "Talk about Bloom’s own bread and counter. Do not rank other bakeries.",
+          "s4.ctas": [
+            {
+              "id": "cta_bloom_cta1",
+              "wording": "Stop by for a loaf.",
+              "priority": "primary",
+              "destination": "Shop counter",
+              "audience": [
+                "seg_bloom_regulars"
+              ]
+            },
+            {
+              "id": "cta_bloom_cta2",
+              "wording": "DM to preorder a Saturday Box.",
+              "priority": "primary",
+              "destination": "Instagram DM",
+              "audience": [
+                "seg_bloom_hosts"
+              ]
+            },
+            {
+              "id": "cta_bloom_cta3",
+              "wording": "Ask what is on the counter today.",
+              "priority": "primary",
+              "destination": "Shop counter",
+              "audience": [
+                "seg_bloom_walkers"
+              ]
+            }
+          ],
+          "s4.differentiators": [
+            "A Saturday pickup box alongside the walk-in counter",
+            "Bread, pastries and clear ingredient information in the neighbourhood"
+          ],
+          "s4.key_messages": [
+            {
+              "id": "msg_bloom_m1",
+              "message": "A good loaf earns its place at the table."
+            },
+            {
+              "id": "msg_bloom_m2",
+              "message": "Bring the pastries; we’ll do the folding."
+            },
+            {
+              "id": "msg_bloom_m3",
+              "message": "There’s room for a question at the counter."
+            }
+          ],
+          "s4.kpi.channel": [
+            {
+              "platform": "instagram",
+              "kpi": "Saturday Box enquiries via DM"
+            }
+          ],
+          "s4.objectives": [
+            {
+              "id": "obj_bloom_loaves",
+              "statement": "Invite neighbours to visit for a loaf.",
+              "channel": [
+                "instagram"
+              ]
+            },
+            {
+              "id": "obj_bloom_box",
+              "statement": "Drive Saturday Box enquiries.",
+              "channel": [
+                "instagram"
+              ]
+            },
+            {
+              "id": "obj_bloom_counter",
+              "statement": "Help first-time visitors know what to expect at the counter.",
+              "channel": [
+                "instagram"
+              ]
+            }
+          ],
+          "s4.philosophy": "Bread belongs on the table, not on a pedestal.",
+          "s4.positioning.category": "Neighbourhood bakery",
+          "s4.positioning.statement": "For neighbours who want bread for the table or something to take to brunch, Bloom puts a small menu within reach at the counter or by preorder.",
+          "s4.pricing_policy": "Quote only prices supplied in the post brief.",
+          "s4.promise": "Offer a straightforward way to take a loaf or a pastry box home.",
+          "s4.rtb": [
+            {
+              "statement": "Bloom Bakery sells country sourdough loaves at the counter.",
+              "fact_id": "fact_bloom_002"
+            },
+            {
+              "statement": "Saturday Box pickup is at the Bloom Bakery counter on Saturdays.",
+              "fact_id": "fact_bloom_005"
+            },
+            {
+              "statement": "Ingredient and allergen information is available at the counter.",
+              "fact_id": "fact_bloom_008"
+            }
+          ],
+          "s4.value_prop": "Pick up a loaf on the way home or reserve pastries ahead when you’re feeding a table.",
+          "s5.claims.allowed": [
+            "fact_bloom_001",
+            "fact_bloom_002",
+            "fact_bloom_003",
+            "fact_bloom_004",
+            "fact_bloom_005",
+            "fact_bloom_006",
+            "fact_bloom_007",
+            "fact_bloom_008",
+            "fact_bloom_009",
+            "fact_bloom_010"
+          ],
+          "s5.claims.forbidden": [
+            "Allergen-safe labels or guaranteed absence of cross-contact",
+            "Guaranteed availability",
+            "Claims that bread improves health"
+          ],
+          "s5.cta.library": [
+            {
+              "text": "Stop by for a loaf."
+            },
+            {
+              "text": "DM to preorder a Saturday Box."
+            },
+            {
+              "text": "Ask what is on the counter today."
+            }
+          ],
+          "s5.hashtags": {
+            "min": 0,
+            "max": 2,
+            "branded": [
+              "#BloomBakeryBristol"
+            ],
+            "placement": "Last line"
+          },
+          "s5.hooks.library": [
+            {
+              "text": "Hear that little crackle?",
+              "pillar_id": "pillar_bloom_p1"
+            },
+            {
+              "text": "Who’s coming round on Saturday?",
+              "pillar_id": "pillar_bloom_p2"
+            },
+            {
+              "text": "The quiet bit before the shutters go up.",
+              "pillar_id": "pillar_bloom_p3"
+            }
+          ],
+          "s5.hooks.styles": [
+            {
+              "style": "direct",
+              "allowed": true
+            },
+            {
+              "style": "question",
+              "allowed": true
+            },
+            {
+              "style": "story",
+              "allowed": true
+            },
+            {
+              "style": "bold_claim",
+              "allowed": false
+            }
+          ],
+          "s5.language.rules": [
+            "Write Saturday Box with both words capitalised. Use UK spelling."
+          ],
+          "s5.language.variety": "UK",
+          "s5.length.per_channel": [
+            {
+              "platform": "instagram",
+              "min_chars": 40,
+              "max_chars": 420
+            }
+          ],
+          "s5.pov": {
+            "speaker": "we",
+            "reader": "you"
+          },
+          "s5.samples.golden": [
+            {
+              "sample_id": "sample_bloom_1",
+              "platform": "instagram",
+              "text": "Hear that little crackle? Tear the corner off a country loaf and you’ll see why we never mind a few crumbs on the table. Stop by for a loaf.",
+              "reason": "Sensory and friendly; the invitation is low-pressure."
+            },
+            {
+              "sample_id": "sample_bloom_2",
+              "platform": "instagram",
+              "text": "Four pastries, one box and no need to get the rolling pin out. DM us to preorder a Saturday Box, and we’ll reply with your pickup window.",
+              "reason": "Light humour followed by a grounded next step."
+            },
+            {
+              "sample_id": "sample_bloom_3",
+              "platform": "instagram",
+              "text": "There’s a moment before the shutters go up when the whole counter smells of butter. Come by and ask what’s on the tray today.",
+              "reason": "An honest observation with a neighbourly invitation."
+            }
+          ],
+          "s5.samples.offbrand": [
+            {
+              "sample_id": "sample_bloom_4",
+              "platform": "instagram",
+              "text": "Upgrade your brunch with artisan luxury and guilt-free indulgence!",
+              "reason": "Sounds like an advert and moralises about food."
+            }
+          ],
+          "s5.style.emoji": {
+            "allowed": [
+              "🍞"
+            ],
+            "max_per_post": 1
+          },
+          "s5.style.structure": [
+            "Use short paragraphs with room between them."
+          ],
+          "s5.tone.by_channel": [
+            {
+              "platform": "instagram",
+              "guidance": "A sensory opening, a short body and a gentle invitation."
+            }
+          ],
+          "s5.tone.dials": {
+            "humor": 42,
+            "formality": 81,
+            "respect": 70,
+            "enthusiasm": 73
+          },
+          "s5.topics.avoid": [
+            "Moral judgements about food",
+            "Private orders"
+          ],
+          "s5.vocab.banned": [
+            "guilt-free",
+            "clean eating",
+            "artisan luxury"
+          ],
+          "s5.vocab.signature": [
+            "See you at the counter.",
+            "Bring something to the table."
+          ],
+          "s5.voice.summary": "Warm, observant and tactile. Write like a baker passing a bag across the counter: notice the crackle of a crust, then tell the reader what to do next.",
+          "s5.voice.traits": [
+            {
+              "trait": "Neighbourly",
+              "meaning": "Speak to one person and make room at the table."
+            },
+            {
+              "trait": "Sensory",
+              "meaning": "Name an honest sound, texture or smell."
+            },
+            {
+              "trait": "Unfussy",
+              "meaning": "Use words you would say across the counter."
+            }
+          ],
+          "s6.ai.allowed_subjects": [
+            "Unmarked linen",
+            "Worn wood",
+            "Flour dust",
+            "Ceramic plates"
+          ],
+          "s6.ai.forbidden_motifs": [
+            "Plastic-looking food",
+            "Unapproved product labels",
+            "Generated menu text",
+            "Children"
+          ],
+          "s6.ai.people_generation": "no",
+          "s6.ai.text_in_image": "none",
+          "s6.colour_rules": "Use Dark Rye type on Oat Milk. Keep Blackberry Jam and Sage Leaf to labels and accents.",
+          "s6.colours": [
+            {
+              "name": "Oat Milk",
+              "hex": "#F3E5CB",
+              "role": "background"
+            },
+            {
+              "name": "Dark Rye",
+              "hex": "#422C36",
+              "role": "text"
+            },
+            {
+              "name": "Blackberry Jam",
+              "hex": "#923C60",
+              "role": "accent"
+            },
+            {
+              "name": "Sage Leaf",
+              "hex": "#657B50",
+              "role": "secondary"
+            }
+          ],
+          "s6.fonts": [
+            {
+              "family": "Fraunces",
+              "role": "headline",
+              "weights": [
+                600,
+                700
+              ],
+              "asset_id": "asset_bloom_font_fraunces"
+            },
+            {
+              "family": "Source Sans 3",
+              "role": "body",
+              "weights": [
+                400,
+                600
+              ],
+              "asset_id": "asset_bloom_font_source_sans"
+            }
+          ],
+          "s6.formats": [
+            {
+              "platform": "instagram",
+              "aspect": "4:5",
+              "width": 1080,
+              "height": 1350
+            }
+          ],
+          "s6.imagery.details": "Soft window light, open crumb, linen and working surfaces. Let food look handled, not polished.",
+          "s6.imagery.people": "Consented adult staff may appear at work. Otherwise crop to surfaces or food.",
+          "s6.imagery.style": [
+            "photography",
+            "illustration"
+          ],
+          "s6.layout.grid": {
+            "margins": {
+              "top": 90,
+              "right": 72,
+              "bottom": 90,
+              "left": 72
+            },
+            "columns": 4,
+            "text_safe_zones": [
+              "Top left for headline",
+              "Bottom right for logo"
+            ]
+          },
+          "s6.layout.hierarchy": {
+            "guidance": "Let the bread lead; put a small headline against open linen and the logo below.",
+            "max_words": 12
+          },
+          "s6.layout.logo_position": "Lower right unless it competes with the product.",
+          "s6.logo_rules": "Choose a lockup for the surface and contrast; never distort the type or the wheat sprig.",
+          "s6.logos": [
+            {
+              "asset_id": "asset_bloom_logo_wordmark_rye",
+              "variant": "primary",
+              "allowed_uses": [
+                "Dark Rye on Oat Milk for light surfaces"
+              ]
+            },
+            {
+              "asset_id": "asset_bloom_logo_stack_oat",
+              "variant": "reversed",
+              "allowed_uses": [
+                "Oat Milk for dark surfaces"
+              ]
+            },
+            {
+              "asset_id": "asset_bloom_logo_badge_jam",
+              "variant": "icon",
+              "allowed_uses": [
+                "Blackberry Jam for weekend packaging"
+              ]
+            },
+            {
+              "asset_id": "asset_bloom_logo_sprig_ink",
+              "variant": "mono",
+              "allowed_uses": [
+                "One-colour ink stamp for uncoated paper"
+              ]
+            }
+          ],
+          "s6.mood.anti": [
+            "Glossy",
+            "Sterile",
+            "Exclusive"
+          ],
+          "s6.mood.words": [
+            "Tactile",
+            "Unhurried",
+            "Neighbourly",
+            "Warm"
+          ],
+          "s6.photo_library": [
+            "asset_bloom_photo_01",
+            "asset_bloom_photo_02",
+            "asset_bloom_photo_03",
+            "asset_bloom_photo_04",
+            "asset_bloom_photo_05",
+            "asset_bloom_photo_06",
+            "asset_bloom_photo_07",
+            "asset_bloom_photo_08",
+            "asset_bloom_photo_09",
+            "asset_bloom_photo_10",
+            "asset_bloom_photo_11",
+            "asset_bloom_photo_12",
+            "asset_bloom_photo_13",
+            "asset_bloom_photo_14",
+            "asset_bloom_photo_15",
+            "asset_bloom_photo_16",
+            "asset_bloom_photo_17",
+            "asset_bloom_photo_18",
+            "asset_bloom_photo_19",
+            "asset_bloom_photo_20"
+          ],
+          "s7.campaigns": [
+            {
+              "id": "campaign_bloom_weekend_table",
+              "name": "The weekend table",
+              "objective": "obj_bloom_box",
+              "audience": [
+                "seg_bloom_hosts"
+              ],
+              "key_message": "msg_bloom_m2",
+              "pillars": [
+                "pillar_bloom_p2"
+              ],
+              "start_date": "2026-11-01",
+              "end_date": "2026-11-30",
+              "cta": "cta_bloom_cta2",
+              "channels": [
+                "instagram"
+              ],
+              "visual_theme": "An open pastry box against blackberry-coloured linen.",
+              "kpis": [
+                "Saturday Box DM enquiries"
+              ],
+              "status": "active"
+            }
+          ],
+          "s7.mix_rules": [
+            "Balance bread education with weekend preorder reminders and behind-the-counter stories."
+          ],
+          "s7.pillars": [
+            {
+              "id": "pillar_bloom_p1",
+              "name": "Bread on the table",
+              "purpose": "Make regular loaves part of everyday meals.",
+              "audiences": [
+                "seg_bloom_regulars"
+              ],
+              "topics": [
+                "Crumb",
+                "Toast",
+                "Keeping a loaf"
+              ],
+              "hooks": [
+                "Hear that little crackle?"
+              ],
+              "ctas": [
+                "cta_bloom_cta1"
+              ],
+              "tone_variant": "Tactile and quietly proud.",
+              "visual_treatment": "Torn loaf on oat linen.",
+              "weight": 40,
+              "channels": [
+                "instagram"
+              ]
+            },
+            {
+              "id": "pillar_bloom_p2",
+              "name": "Something to share",
+              "purpose": "Make weekend preorder pickup feel simple.",
+              "audiences": [
+                "seg_bloom_hosts"
+              ],
+              "topics": [
+                "Saturday Box",
+                "Weekend brunch"
+              ],
+              "hooks": [
+                "Who’s coming round on Saturday?"
+              ],
+              "ctas": [
+                "cta_bloom_cta2"
+              ],
+              "tone_variant": "Generous and practical.",
+              "visual_treatment": "Open pastry box with space above.",
+              "weight": 35,
+              "channels": [
+                "instagram"
+              ]
+            },
+            {
+              "id": "pillar_bloom_p3",
+              "name": "At the counter",
+              "purpose": "Show the routines and faces behind the bread.",
+              "audiences": [
+                "seg_bloom_walkers"
+              ],
+              "topics": [
+                "Morning trays",
+                "Folding dough"
+              ],
+              "hooks": [
+                "The quiet bit before the shutters go up."
+              ],
+              "ctas": [
+                "cta_bloom_cta3"
+              ],
+              "tone_variant": "Observant and welcoming.",
+              "visual_treatment": "Window light on a well-used bench.",
+              "weight": 25,
+              "channels": [
+                "instagram"
+              ]
+            }
+          ],
+          "s7.ugc_policy": "Ask permission before reposting customer photos. Do not repost photos of children."
+        },
+        "template_catalogue_version": "templates_bloom_v1",
+        "missing_context": [],
+        "learned_rules": [],
+        "fact_ledger": [
+          {
+            "fact_id": "fact_bloom_001",
+            "brand_id": "00000000-0000-4000-8000-000000000002",
+            "statement": "Bloom Bakery is in St Werburghs, Bristol.",
+            "type": "proof",
+            "source": "user_statement",
+            "status": "confirmed",
+            "public_use": "yes",
+            "support_level": "stated"
+          },
+          {
+            "fact_id": "fact_bloom_002",
+            "brand_id": "00000000-0000-4000-8000-000000000002",
+            "statement": "Bloom Bakery sells country sourdough loaves at the counter.",
+            "type": "offer",
+            "source": "user_statement",
+            "status": "confirmed",
+            "public_use": "yes",
+            "support_level": "stated"
+          },
+          {
+            "fact_id": "fact_bloom_003",
+            "brand_id": "00000000-0000-4000-8000-000000000002",
+            "statement": "The Saturday Box contains four pastries.",
+            "type": "offer",
+            "source": "user_statement",
+            "status": "confirmed",
+            "public_use": "yes",
+            "support_level": "stated"
+          },
+          {
+            "fact_id": "fact_bloom_004",
+            "brand_id": "00000000-0000-4000-8000-000000000002",
+            "statement": "Saturday Boxes can be preordered by Instagram direct message.",
+            "type": "policy",
+            "source": "user_statement",
+            "status": "confirmed",
+            "public_use": "yes",
+            "support_level": "stated"
+          },
+          {
+            "fact_id": "fact_bloom_005",
+            "brand_id": "00000000-0000-4000-8000-000000000002",
+            "statement": "Saturday Box pickup is at the Bloom Bakery counter on Saturdays.",
+            "type": "policy",
+            "source": "user_statement",
+            "status": "confirmed",
+            "public_use": "yes",
+            "support_level": "stated"
+          },
+          {
+            "fact_id": "fact_bloom_006",
+            "brand_id": "00000000-0000-4000-8000-000000000002",
+            "statement": "Plain butter croissants are part of the pastry range.",
+            "type": "offer",
+            "source": "user_statement",
+            "status": "confirmed",
+            "public_use": "yes",
+            "support_level": "stated"
+          },
+          {
+            "fact_id": "fact_bloom_007",
+            "brand_id": "00000000-0000-4000-8000-000000000002",
+            "statement": "Bloom bakes a seeded rye loaf.",
+            "type": "offer",
+            "source": "user_statement",
+            "status": "confirmed",
+            "public_use": "yes",
+            "support_level": "stated"
+          },
+          {
+            "fact_id": "fact_bloom_008",
+            "brand_id": "00000000-0000-4000-8000-000000000002",
+            "statement": "Ingredient and allergen information is available at the counter.",
+            "type": "policy",
+            "source": "user_statement",
+            "status": "confirmed",
+            "public_use": "yes",
+            "support_level": "stated"
+          },
+          {
+            "fact_id": "fact_bloom_009",
+            "brand_id": "00000000-0000-4000-8000-000000000002",
+            "statement": "The bakery is open Wednesday to Sunday.",
+            "type": "policy",
+            "source": "user_statement",
+            "status": "confirmed",
+            "public_use": "yes",
+            "support_level": "stated"
+          },
+          {
+            "fact_id": "fact_bloom_010",
+            "brand_id": "00000000-0000-4000-8000-000000000002",
+            "statement": "Bloom confirms a Saturday Box preorder by replying with a pickup window.",
+            "type": "policy",
+            "source": "user_statement",
+            "status": "confirmed",
+            "public_use": "yes",
+            "support_level": "stated"
+          }
+        ],
+        "retrieval_candidates": {
+          "facts": [
+            {
+              "fact_id": "fact_bloom_001",
+              "brand_id": "00000000-0000-4000-8000-000000000002",
+              "statement": "Bloom Bakery is in St Werburghs, Bristol.",
+              "type": "proof",
+              "source": "user_statement",
+              "status": "confirmed",
+              "public_use": "yes",
+              "support_level": "stated"
+            },
+            {
+              "fact_id": "fact_bloom_002",
+              "brand_id": "00000000-0000-4000-8000-000000000002",
+              "statement": "Bloom Bakery sells country sourdough loaves at the counter.",
+              "type": "offer",
+              "source": "user_statement",
+              "status": "confirmed",
+              "public_use": "yes",
+              "support_level": "stated"
+            },
+            {
+              "fact_id": "fact_bloom_003",
+              "brand_id": "00000000-0000-4000-8000-000000000002",
+              "statement": "The Saturday Box contains four pastries.",
+              "type": "offer",
+              "source": "user_statement",
+              "status": "confirmed",
+              "public_use": "yes",
+              "support_level": "stated"
+            },
+            {
+              "fact_id": "fact_bloom_004",
+              "brand_id": "00000000-0000-4000-8000-000000000002",
+              "statement": "Saturday Boxes can be preordered by Instagram direct message.",
+              "type": "policy",
+              "source": "user_statement",
+              "status": "confirmed",
+              "public_use": "yes",
+              "support_level": "stated"
+            },
+            {
+              "fact_id": "fact_bloom_005",
+              "brand_id": "00000000-0000-4000-8000-000000000002",
+              "statement": "Saturday Box pickup is at the Bloom Bakery counter on Saturdays.",
+              "type": "policy",
+              "source": "user_statement",
+              "status": "confirmed",
+              "public_use": "yes",
+              "support_level": "stated"
+            },
+            {
+              "fact_id": "fact_bloom_006",
+              "brand_id": "00000000-0000-4000-8000-000000000002",
+              "statement": "Plain butter croissants are part of the pastry range.",
+              "type": "offer",
+              "source": "user_statement",
+              "status": "confirmed",
+              "public_use": "yes",
+              "support_level": "stated"
+            },
+            {
+              "fact_id": "fact_bloom_007",
+              "brand_id": "00000000-0000-4000-8000-000000000002",
+              "statement": "Bloom bakes a seeded rye loaf.",
+              "type": "offer",
+              "source": "user_statement",
+              "status": "confirmed",
+              "public_use": "yes",
+              "support_level": "stated"
+            },
+            {
+              "fact_id": "fact_bloom_008",
+              "brand_id": "00000000-0000-4000-8000-000000000002",
+              "statement": "Ingredient and allergen information is available at the counter.",
+              "type": "policy",
+              "source": "user_statement",
+              "status": "confirmed",
+              "public_use": "yes",
+              "support_level": "stated"
+            },
+            {
+              "fact_id": "fact_bloom_009",
+              "brand_id": "00000000-0000-4000-8000-000000000002",
+              "statement": "The bakery is open Wednesday to Sunday.",
+              "type": "policy",
+              "source": "user_statement",
+              "status": "confirmed",
+              "public_use": "yes",
+              "support_level": "stated"
+            },
+            {
+              "fact_id": "fact_bloom_010",
+              "brand_id": "00000000-0000-4000-8000-000000000002",
+              "statement": "Bloom confirms a Saturday Box preorder by replying with a pickup window.",
+              "type": "policy",
+              "source": "user_statement",
+              "status": "confirmed",
+              "public_use": "yes",
+              "support_level": "stated"
+            }
+          ],
+          "passages": [
+            {
+              "passage_id": "passage_bloom_01",
+              "brand_id": "00000000-0000-4000-8000-000000000002",
+              "text": "Find our counter in St Werburghs, Bristol.",
+              "source": {
+                "source_id": "src_bloom_counter_card",
+                "source_revision_id": "src_bloom_counter_card_r1",
+                "locator": "Location"
+              },
+              "language": "en",
+              "evidence_ids": [
+                "ev_bloom_01"
+              ],
+              "instruction_like": false
+            },
+            {
+              "passage_id": "passage_bloom_02",
+              "brand_id": "00000000-0000-4000-8000-000000000002",
+              "text": "The counter opens Wednesday through Sunday.",
+              "source": {
+                "source_id": "src_bloom_counter_card",
+                "source_revision_id": "src_bloom_counter_card_r1",
+                "locator": "Opening days"
+              },
+              "language": "en",
+              "evidence_ids": [
+                "ev_bloom_02"
+              ],
+              "instruction_like": false
+            },
+            {
+              "passage_id": "passage_bloom_03",
+              "brand_id": "00000000-0000-4000-8000-000000000002",
+              "text": "Walk in for whole loaves or individual pastries.",
+              "source": {
+                "source_id": "src_bloom_counter_card",
+                "source_revision_id": "src_bloom_counter_card_r1",
+                "locator": "Ordering"
+              },
+              "language": "en",
+              "evidence_ids": [
+                "ev_bloom_03"
+              ],
+              "instruction_like": false
+            },
+            {
+              "passage_id": "passage_bloom_04",
+              "brand_id": "00000000-0000-4000-8000-000000000002",
+              "text": "Ask at the counter to see the ingredient and allergen information.",
+              "source": {
+                "source_id": "src_bloom_counter_card",
+                "source_revision_id": "src_bloom_counter_card_r1",
+                "locator": "Ingredients"
+              },
+              "language": "en",
+              "evidence_ids": [
+                "ev_bloom_04"
+              ],
+              "instruction_like": false
+            },
+            {
+              "passage_id": "passage_bloom_05",
+              "brand_id": "00000000-0000-4000-8000-000000000002",
+              "text": "What is on the counter may change over the morning.",
+              "source": {
+                "source_id": "src_bloom_counter_card",
+                "source_revision_id": "src_bloom_counter_card_r1",
+                "locator": "Availability"
+              },
+              "language": "en",
+              "evidence_ids": [
+                "ev_bloom_05"
+              ],
+              "instruction_like": false
+            },
+            {
+              "passage_id": "passage_bloom_06",
+              "brand_id": "00000000-0000-4000-8000-000000000002",
+              "text": "Country sourdough is sold as a whole loaf at the counter.",
+              "source": {
+                "source_id": "src_bloom_bread_menu",
+                "source_revision_id": "src_bloom_bread_menu_r1",
+                "locator": "Country loaf"
+              },
+              "language": "en",
+              "evidence_ids": [
+                "ev_bloom_06"
+              ],
+              "instruction_like": false
+            },
+            {
+              "passage_id": "passage_bloom_07",
+              "brand_id": "00000000-0000-4000-8000-000000000002",
+              "text": "Seeded rye also appears on our bread menu.",
+              "source": {
+                "source_id": "src_bloom_bread_menu",
+                "source_revision_id": "src_bloom_bread_menu_r1",
+                "locator": "Rye"
+              },
+              "language": "en",
+              "evidence_ids": [
+                "ev_bloom_07"
+              ],
+              "instruction_like": false
+            },
+            {
+              "passage_id": "passage_bloom_08",
+              "brand_id": "00000000-0000-4000-8000-000000000002",
+              "text": "A torn corner of the country loaf makes the crumb easier to see than a clean slice.",
+              "source": {
+                "source_id": "src_bloom_bread_menu",
+                "source_revision_id": "src_bloom_bread_menu_r1",
+                "locator": "Crumb notes"
+              },
+              "language": "en",
+              "evidence_ids": [
+                "ev_bloom_08"
+              ],
+              "instruction_like": false
+            },
+            {
+              "passage_id": "passage_bloom_09",
+              "brand_id": "00000000-0000-4000-8000-000000000002",
+              "text": "For toast, slice what you need and leave the rest of the loaf whole.",
+              "source": {
+                "source_id": "src_bloom_bread_menu",
+                "source_revision_id": "src_bloom_bread_menu_r1",
+                "locator": "Serving idea"
+              },
+              "language": "en",
+              "evidence_ids": [
+                "ev_bloom_09"
+              ],
+              "instruction_like": false
+            },
+            {
+              "passage_id": "passage_bloom_10",
+              "brand_id": "00000000-0000-4000-8000-000000000002",
+              "text": "Plain butter croissants are part of the pastry range.",
+              "source": {
+                "source_id": "src_bloom_pastry_menu",
+                "source_revision_id": "src_bloom_pastry_menu_r1",
+                "locator": "Croissants"
+              },
+              "language": "en",
+              "evidence_ids": [
+                "ev_bloom_10"
+              ],
+              "instruction_like": false
+            },
+            {
+              "passage_id": "passage_bloom_11",
+              "brand_id": "00000000-0000-4000-8000-000000000002",
+              "text": "The pastry selection can change between baking days.",
+              "source": {
+                "source_id": "src_bloom_pastry_menu",
+                "source_revision_id": "src_bloom_pastry_menu_r1",
+                "locator": "Selection"
+              },
+              "language": "en",
+              "evidence_ids": [
+                "ev_bloom_11"
+              ],
+              "instruction_like": false
+            },
+            {
+              "passage_id": "passage_bloom_12",
+              "brand_id": "00000000-0000-4000-8000-000000000002",
+              "text": "Take an individual pastry from the counter or see the separate Saturday Box preorder notes.",
+              "source": {
+                "source_id": "src_bloom_pastry_menu",
+                "source_revision_id": "src_bloom_pastry_menu_r1",
+                "locator": "At the counter"
+              },
+              "language": "en",
+              "evidence_ids": [
+                "ev_bloom_12"
+              ],
+              "instruction_like": false
+            },
+            {
+              "passage_id": "passage_bloom_13",
+              "brand_id": "00000000-0000-4000-8000-000000000002",
+              "text": "Each Saturday Box holds four pastries.",
+              "source": {
+                "source_id": "src_bloom_box_pickup",
+                "source_revision_id": "src_bloom_box_pickup_r1",
+                "locator": "Contents"
+              },
+              "language": "en",
+              "evidence_ids": [
+                "ev_bloom_13"
+              ],
+              "instruction_like": false
+            },
+            {
+              "passage_id": "passage_bloom_14",
+              "brand_id": "00000000-0000-4000-8000-000000000002",
+              "text": "Saturday Boxes are ordered by Instagram direct message, not in public comments.",
+              "source": {
+                "source_id": "src_bloom_box_pickup",
+                "source_revision_id": "src_bloom_box_pickup_r1",
+                "locator": "Order channel"
+              },
+              "language": "en",
+              "evidence_ids": [
+                "ev_bloom_14"
+              ],
+              "instruction_like": false
+            },
+            {
+              "passage_id": "passage_bloom_15",
+              "brand_id": "00000000-0000-4000-8000-000000000002",
+              "text": "The reply confirms the reservation and gives a pickup window.",
+              "source": {
+                "source_id": "src_bloom_box_pickup",
+                "source_revision_id": "src_bloom_box_pickup_r1",
+                "locator": "Confirmation"
+              },
+              "language": "en",
+              "evidence_ids": [
+                "ev_bloom_15"
+              ],
+              "instruction_like": false
+            },
+            {
+              "passage_id": "passage_bloom_16",
+              "brand_id": "00000000-0000-4000-8000-000000000002",
+              "text": "Bring your confirmation to the bakery counter on Saturday.",
+              "source": {
+                "source_id": "src_bloom_box_pickup",
+                "source_revision_id": "src_bloom_box_pickup_r1",
+                "locator": "Collection"
+              },
+              "language": "en",
+              "evidence_ids": [
+                "ev_bloom_16"
+              ],
+              "instruction_like": false
+            },
+            {
+              "passage_id": "passage_bloom_17",
+              "brand_id": "00000000-0000-4000-8000-000000000002",
+              "text": "The box is collection only.",
+              "source": {
+                "source_id": "src_bloom_box_pickup",
+                "source_revision_id": "src_bloom_box_pickup_r1",
+                "locator": "Delivery"
+              },
+              "language": "en",
+              "evidence_ids": [
+                "ev_bloom_17"
+              ],
+              "instruction_like": false
+            },
+            {
+              "passage_id": "passage_bloom_18",
+              "brand_id": "00000000-0000-4000-8000-000000000002",
+              "text": "The pastries come in a card carton.",
+              "source": {
+                "source_id": "src_bloom_box_pickup",
+                "source_revision_id": "src_bloom_box_pickup_r1",
+                "locator": "Packaging"
+              },
+              "language": "en",
+              "evidence_ids": [
+                "ev_bloom_18"
+              ],
+              "instruction_like": false
+            },
+            {
+              "passage_id": "passage_bloom_19",
+              "brand_id": "00000000-0000-4000-8000-000000000002",
+              "text": "Bread belongs on the table, not on a pedestal.",
+              "source": {
+                "source_id": "src_bloom_voice_notes",
+                "source_revision_id": "src_bloom_voice_notes_r1",
+                "locator": "Bread"
+              },
+              "language": "en",
+              "evidence_ids": [
+                "ev_bloom_19"
+              ],
+              "instruction_like": false
+            },
+            {
+              "passage_id": "passage_bloom_20",
+              "brand_id": "00000000-0000-4000-8000-000000000002",
+              "text": "Talk as if you were passing a bag to a neighbour. Start with a detail they can picture.",
+              "source": {
+                "source_id": "src_bloom_voice_notes",
+                "source_revision_id": "src_bloom_voice_notes_r1",
+                "locator": "Counter"
+              },
+              "language": "en",
+              "evidence_ids": [
+                "ev_bloom_20"
+              ],
+              "instruction_like": false
+            }
+          ],
+          "photos": [
+            {
+              "asset_id": "asset_bloom_photo_01",
+              "brand_id": "00000000-0000-4000-8000-000000000002",
+              "kind": "photo",
+              "source_revision_id": "src_bloom_photo_01_r1",
+              "description": "Torn country loaf on washed oat linen, with a loose scatter of crumbs.",
+              "mood": [
+                "tactile"
+              ],
+              "tags": [
+                "sourdough"
+              ],
+              "flags": [],
+              "people_consent": "not_applicable"
+            },
+            {
+              "asset_id": "asset_bloom_photo_02",
+              "brand_id": "00000000-0000-4000-8000-000000000002",
+              "kind": "photo",
+              "source_revision_id": "src_bloom_photo_02_r1",
+              "description": "Stack of plain croissants cooling on a dark wire rack.",
+              "mood": [
+                "warm"
+              ],
+              "tags": [
+                "croissants"
+              ],
+              "flags": [],
+              "people_consent": "not_applicable"
+            },
+            {
+              "asset_id": "asset_bloom_photo_03",
+              "brand_id": "00000000-0000-4000-8000-000000000002",
+              "kind": "photo",
+              "source_revision_id": "src_bloom_photo_03_r1",
+              "description": "Four pastries in an open card carton beside a folded napkin.",
+              "mood": [
+                "generous"
+              ],
+              "tags": [
+                "saturday box"
+              ],
+              "flags": [],
+              "people_consent": "not_applicable"
+            },
+            {
+              "asset_id": "asset_bloom_photo_04",
+              "brand_id": "00000000-0000-4000-8000-000000000002",
+              "kind": "photo",
+              "source_revision_id": "src_bloom_photo_04_r1",
+              "description": "A consenting baker dusts flour over a wooden bench.",
+              "mood": [
+                "absorbed"
+              ],
+              "tags": [
+                "baker"
+              ],
+              "flags": [
+                "people"
+              ],
+              "people_consent": "yes"
+            },
+            {
+              "asset_id": "asset_bloom_photo_05",
+              "brand_id": "00000000-0000-4000-8000-000000000002",
+              "kind": "photo",
+              "source_revision_id": "src_bloom_photo_05_r1",
+              "description": "Morning window light across an empty bread shelf.",
+              "mood": [
+                "unhurried"
+              ],
+              "tags": [
+                "shop"
+              ],
+              "flags": [],
+              "people_consent": "not_applicable"
+            },
+            {
+              "asset_id": "asset_bloom_photo_06",
+              "brand_id": "00000000-0000-4000-8000-000000000002",
+              "kind": "photo",
+              "source_revision_id": "src_bloom_photo_06_r1",
+              "description": "Seeded rye with a clean slice resting against the loaf.",
+              "mood": [
+                "earthy"
+              ],
+              "tags": [
+                "rye"
+              ],
+              "flags": [],
+              "people_consent": "not_applicable"
+            },
+            {
+              "asset_id": "asset_bloom_photo_07",
+              "brand_id": "00000000-0000-4000-8000-000000000002",
+              "kind": "photo",
+              "source_revision_id": "src_bloom_photo_07_r1",
+              "description": "Close-up of flaky layers on a plain butter croissant.",
+              "mood": [
+                "tactile"
+              ],
+              "tags": [
+                "lamination"
+              ],
+              "flags": [],
+              "people_consent": "not_applicable"
+            },
+            {
+              "asset_id": "asset_bloom_photo_08",
+              "brand_id": "00000000-0000-4000-8000-000000000002",
+              "kind": "photo",
+              "source_revision_id": "src_bloom_photo_08_r1",
+              "description": "Empty ceramic side plate on a worn pine table.",
+              "mood": [
+                "quiet"
+              ],
+              "tags": [
+                "background"
+              ],
+              "flags": [],
+              "people_consent": "not_applicable"
+            },
+            {
+              "asset_id": "asset_bloom_photo_09",
+              "brand_id": "00000000-0000-4000-8000-000000000002",
+              "kind": "photo",
+              "source_revision_id": "src_bloom_photo_09_r1",
+              "description": "Sourdough boule cooling on a brass-coloured trivet.",
+              "mood": [
+                "warm"
+              ],
+              "tags": [
+                "sourdough"
+              ],
+              "flags": [],
+              "people_consent": "not_applicable"
+            },
+            {
+              "asset_id": "asset_bloom_photo_10",
+              "brand_id": "00000000-0000-4000-8000-000000000002",
+              "kind": "photo",
+              "source_revision_id": "src_bloom_photo_10_r1",
+              "description": "Linen-lined proofing baskets stacked near the workbench.",
+              "mood": [
+                "grounded"
+              ],
+              "tags": [
+                "proofing"
+              ],
+              "flags": [],
+              "people_consent": "not_applicable"
+            },
+            {
+              "asset_id": "asset_bloom_photo_11",
+              "brand_id": "00000000-0000-4000-8000-000000000002",
+              "kind": "photo",
+              "source_revision_id": "src_bloom_photo_11_r1",
+              "description": "A bakery peel propped against a limewashed wall.",
+              "mood": [
+                "quiet"
+              ],
+              "tags": [
+                "equipment"
+              ],
+              "flags": [],
+              "people_consent": "not_applicable"
+            },
+            {
+              "asset_id": "asset_bloom_photo_12",
+              "brand_id": "00000000-0000-4000-8000-000000000002",
+              "kind": "photo",
+              "source_revision_id": "src_bloom_photo_12_r1",
+              "description": "Single croissant half on a crumpled piece of parchment.",
+              "mood": [
+                "inviting"
+              ],
+              "tags": [
+                "croissants"
+              ],
+              "flags": [],
+              "people_consent": "not_applicable"
+            },
+            {
+              "asset_id": "asset_bloom_photo_13",
+              "brand_id": "00000000-0000-4000-8000-000000000002",
+              "kind": "photo",
+              "source_revision_id": "src_bloom_photo_13_r1",
+              "description": "Closed card carton beside two empty mugs on a breakfast table.",
+              "mood": [
+                "neighbourly"
+              ],
+              "tags": [
+                "saturday box"
+              ],
+              "flags": [],
+              "people_consent": "not_applicable"
+            },
+            {
+              "asset_id": "asset_bloom_photo_14",
+              "brand_id": "00000000-0000-4000-8000-000000000002",
+              "kind": "photo",
+              "source_revision_id": "src_bloom_photo_14_r1",
+              "description": "Soft braid of light across a clean maple counter.",
+              "mood": [
+                "calm"
+              ],
+              "tags": [
+                "background"
+              ],
+              "flags": [],
+              "people_consent": "not_applicable"
+            },
+            {
+              "asset_id": "asset_bloom_photo_15",
+              "brand_id": "00000000-0000-4000-8000-000000000002",
+              "kind": "photo",
+              "source_revision_id": "src_bloom_photo_15_r1",
+              "description": "Consenting staff member sliding a tray onto the counter.",
+              "mood": [
+                "welcoming"
+              ],
+              "tags": [
+                "shop"
+              ],
+              "flags": [
+                "people"
+              ],
+              "people_consent": "yes"
+            },
+            {
+              "asset_id": "asset_bloom_photo_16",
+              "brand_id": "00000000-0000-4000-8000-000000000002",
+              "kind": "photo",
+              "source_revision_id": "src_bloom_photo_16_r1",
+              "description": "Sliced seeded rye arranged in a short fan on a chopping board.",
+              "mood": [
+                "earthy"
+              ],
+              "tags": [
+                "rye"
+              ],
+              "flags": [],
+              "people_consent": "not_applicable"
+            },
+            {
+              "asset_id": "asset_bloom_photo_17",
+              "brand_id": "00000000-0000-4000-8000-000000000002",
+              "kind": "photo",
+              "source_revision_id": "src_bloom_photo_17_r1",
+              "description": "An open loaf bag beside broad slices of toast.",
+              "mood": [
+                "everyday"
+              ],
+              "tags": [
+                "toast"
+              ],
+              "flags": [],
+              "people_consent": "not_applicable"
+            },
+            {
+              "asset_id": "asset_bloom_photo_18",
+              "brand_id": "00000000-0000-4000-8000-000000000002",
+              "kind": "photo",
+              "source_revision_id": "src_bloom_photo_18_r1",
+              "description": "Flour dust and the outline of an empty bench scraper.",
+              "mood": [
+                "tactile"
+              ],
+              "tags": [
+                "prep"
+              ],
+              "flags": [],
+              "people_consent": "not_applicable"
+            },
+            {
+              "asset_id": "asset_bloom_photo_19",
+              "brand_id": "00000000-0000-4000-8000-000000000002",
+              "kind": "photo",
+              "source_revision_id": "src_bloom_photo_19_r1",
+              "description": "A proofed loaf in its basket just before scoring.",
+              "mood": [
+                "unhurried"
+              ],
+              "tags": [
+                "process"
+              ],
+              "flags": [],
+              "people_consent": "not_applicable"
+            },
+            {
+              "asset_id": "asset_bloom_photo_20",
+              "brand_id": "00000000-0000-4000-8000-000000000002",
+              "kind": "photo",
+              "source_revision_id": "src_bloom_photo_20_r1",
+              "description": "Two unmarked paper bags on the bakery window ledge.",
+              "mood": [
+                "quiet"
+              ],
+              "tags": [
+                "takeaway"
+              ],
+              "flags": [],
+              "people_consent": "not_applicable"
+            }
+          ],
+          "logos": [
+            {
+              "asset_id": "asset_bloom_logo_wordmark_rye",
+              "brand_id": "00000000-0000-4000-8000-000000000002",
+              "kind": "logo",
+              "source_revision_id": "src_bloom_logo_wordmark_rye_r1",
+              "description": "Wide Bloom Bakery wordmark. Dark Rye on Oat Milk for light surfaces.",
+              "flags": [],
+              "people_consent": "not_applicable"
+            },
+            {
+              "asset_id": "asset_bloom_logo_stack_oat",
+              "brand_id": "00000000-0000-4000-8000-000000000002",
+              "kind": "logo",
+              "source_revision_id": "src_bloom_logo_stack_oat_r1",
+              "description": "Stacked Bloom Bakery lettering with wheat sprig. Oat Milk for dark surfaces.",
+              "flags": [],
+              "people_consent": "not_applicable"
+            },
+            {
+              "asset_id": "asset_bloom_logo_badge_jam",
+              "brand_id": "00000000-0000-4000-8000-000000000002",
+              "kind": "logo",
+              "source_revision_id": "src_bloom_logo_badge_jam_r1",
+              "description": "Round Bloom Bakery counter badge. Blackberry Jam for weekend packaging.",
+              "flags": [],
+              "people_consent": "not_applicable"
+            },
+            {
+              "asset_id": "asset_bloom_logo_sprig_ink",
+              "brand_id": "00000000-0000-4000-8000-000000000002",
+              "kind": "logo",
+              "source_revision_id": "src_bloom_logo_sprig_ink_r1",
+              "description": "Wheat sprig without lettering. One-colour ink stamp for uncoated paper.",
+              "flags": [],
+              "people_consent": "not_applicable"
+            }
+          ]
+        },
+        "exemplars": [
+          {
+            "post_id": "post_bloom_sample_1",
+            "caption_revision_id": "cap_bloom_sample_1_r1",
+            "platform": "instagram",
+            "language": "en",
+            "caption": "Hear that little crackle? Tear the corner off a country loaf and you’ll see why we never mind a few crumbs on the table. Stop by for a loaf.",
+            "polarity": "+",
+            "reason": "Sensory and friendly; the invitation is low-pressure.",
+            "pillar_id": "pillar_bloom_p1"
+          },
+          {
+            "post_id": "post_bloom_sample_2",
+            "caption_revision_id": "cap_bloom_sample_2_r1",
+            "platform": "instagram",
+            "language": "en",
+            "caption": "Four pastries, one box and no need to get the rolling pin out. DM us to preorder a Saturday Box, and we’ll reply with your pickup window.",
+            "polarity": "+",
+            "reason": "Light humour followed by a grounded next step.",
+            "pillar_id": "pillar_bloom_p2"
+          },
+          {
+            "post_id": "post_bloom_recent_3",
+            "caption_revision_id": "cap_bloom_recent_3_r1",
+            "platform": "instagram",
+            "language": "en",
+            "caption": "The first tray makes the shortest trip in the bakery.\n\nFrom the rack to the counter, still smelling of butter. Come by and ask what is on the tray today.",
+            "polarity": "+",
+            "reason": "An honest observation with a neighbourly invitation.",
+            "pillar_id": "pillar_bloom_p3"
+          },
+          {
+            "post_id": "post_bloom_sample_4",
+            "caption_revision_id": "cap_bloom_sample_4_r1",
+            "platform": "instagram",
+            "language": "en",
+            "caption": "Upgrade your brunch with artisan luxury and guilt-free indulgence!",
+            "polarity": "-",
+            "reason": "Sounds like an advert and moralises about food."
+          }
+        ],
+        "voice_anchors": {
+          "golden": [
+            {
+              "sample_id": "sample_bloom_1",
+              "platform": "instagram",
+              "text": "Hear that little crackle? Tear the corner off a country loaf and you’ll see why we never mind a few crumbs on the table. Stop by for a loaf.",
+              "reason": "Sensory and friendly; the invitation is low-pressure.",
+              "language": "en"
+            },
+            {
+              "sample_id": "sample_bloom_2",
+              "platform": "instagram",
+              "text": "Four pastries, one box and no need to get the rolling pin out. DM us to preorder a Saturday Box, and we’ll reply with your pickup window.",
+              "reason": "Light humour followed by a grounded next step.",
+              "language": "en"
+            }
+          ],
+          "off_brand": [
+            {
+              "sample_id": "sample_bloom_4",
+              "platform": "instagram",
+              "text": "Upgrade your brunch with artisan luxury and guilt-free indulgence!",
+              "reason": "Sounds like an advert and moralises about food.",
+              "language": "en"
+            }
+          ]
+        },
+        "recent_posts": [
+          {
+            "post_id": "post_bloom_recent_1",
+            "date": "2026-11-17",
+            "platform": "instagram",
+            "pillar_id": "pillar_bloom_p1",
+            "hook_style": "direct",
+            "first_line": "There’s a good pile of crumbs under this one.",
+            "visual_description": "Torn sourdough against oat linen."
+          },
+          {
+            "post_id": "post_bloom_recent_2",
+            "date": "2026-11-15",
+            "platform": "instagram",
+            "pillar_id": "pillar_bloom_p2",
+            "hook_style": "question",
+            "first_line": "Got someone coming round this weekend?",
+            "visual_description": "Open box on a pine table."
+          },
+          {
+            "post_id": "post_bloom_recent_3",
+            "date": "2026-11-13",
+            "platform": "instagram",
+            "pillar_id": "pillar_bloom_p3",
+            "hook_style": "story",
+            "first_line": "The first tray makes the shortest trip in the bakery.",
+            "visual_description": "Cooling rack next to the shop counter."
+          },
+          {
+            "post_id": "post_bloom_recent_4",
+            "date": "2026-11-11",
+            "platform": "instagram",
+            "pillar_id": "pillar_bloom_p1",
+            "hook_style": "direct",
+            "first_line": "The end slice is the one we keep for ourselves.",
+            "visual_description": "A single slice on a ceramic plate."
+          },
+          {
+            "post_id": "post_bloom_recent_5",
+            "date": "2026-11-09",
+            "platform": "instagram",
+            "pillar_id": "pillar_bloom_p3",
+            "hook_style": "story",
+            "first_line": "Quiet flour, loud crusts.",
+            "visual_description": "Flour dust on a worn bench."
+          },
+          {
+            "post_id": "post_bloom_recent_6",
+            "date": "2026-11-07",
+            "platform": "instagram",
+            "pillar_id": "pillar_bloom_p2",
+            "hook_style": "direct",
+            "first_line": "Make a little room next to the teapot.",
+            "visual_description": "Two cups next to a card carton."
+          },
+          {
+            "post_id": "post_bloom_recent_7",
+            "date": "2026-11-05",
+            "platform": "instagram",
+            "pillar_id": "pillar_bloom_p1",
+            "hook_style": "question",
+            "first_line": "Do you toast the heel or eat it straight away?",
+            "visual_description": "Cut rye on a wooden board."
+          },
+          {
+            "post_id": "post_bloom_recent_8",
+            "date": "2026-11-03",
+            "platform": "instagram",
+            "pillar_id": "pillar_bloom_p3",
+            "hook_style": "direct",
+            "first_line": "Here’s what the counter looks like before we open.",
+            "visual_description": "Window light across shelves."
+          },
+          {
+            "post_id": "post_bloom_recent_9",
+            "date": "2026-11-01",
+            "platform": "instagram",
+            "pillar_id": "pillar_bloom_p2",
+            "hook_style": "direct",
+            "first_line": "Pastries travel better in a box than in your coat pocket.",
+            "visual_description": "A pastry carton on folded cloth."
+          },
+          {
+            "post_id": "post_bloom_recent_10",
+            "date": "2026-10-30",
+            "platform": "instagram",
+            "pillar_id": "pillar_bloom_p1",
+            "hook_style": "story",
+            "first_line": "We turned a loaf over to show you the good bit.",
+            "visual_description": "Close crop of the underside of a baked loaf."
+          }
+        ],
+        "content_hash": "1ce416f2dda153da9590bbeda3fc866bf948c5a42bd09be95c1ebab24a8d7d93",
+        "snapshot_id": "00000000-0000-4000-8000-000000000013"
+      },
+      "elcode-full": {
+        "schema_version": 1,
+        "brand_id": "00000000-0000-4000-8000-000000000001",
+        "language": "en",
+        "package_version": 3,
+        "fields": {
+          "p.channels": [
+            {
+              "platform": "linkedin",
+              "language": "en"
+            },
+            {
+              "platform": "instagram",
+              "language": "en"
+            }
+          ],
+          "p.constraints.competitor_policy": "Discuss categories of alternatives, not named competitors, and avoid claims of superiority.",
+          "p.constraints.legal": {
+            "forbidden_claims": [
+              "Do not promise software ownership without confirmed terms."
+            ],
+            "disclaimers": []
+          },
+          "p.constraints.people_privacy": "Use identifiable people only in approved photos with recorded consent.",
+          "p.constraints.sensitive": [
+            "Internal compensation arrangements",
+            "Unconfirmed pricing and licensing terms"
+          ],
+          "p.languages": [
+            "en"
+          ],
+          "p.name.display": "ElCode",
+          "p.name.glossary": [
+            {
+              "name": "Elco",
+              "write_as": "Elco",
+              "definition": "The connector who brings people and resources together: both a spider character and the project-lead role."
+            },
+            {
+              "name": "EL-OS",
+              "write_as": "EL-OS",
+              "definition": "Modular, expandable custom software designed around a client’s needs."
+            }
+          ],
+          "p.name.variants": [
+            {
+              "spelling": "Elcode",
+              "allowed": false
+            },
+            {
+              "spelling": "ELCODE",
+              "allowed": false
+            }
+          ],
+          "p.offer.items": [
+            {
+              "id": "offer_elcode_el_os",
+              "name": "EL-OS",
+              "description": "Software designed around a client’s needs.",
+              "status": "live",
+              "prices_public": false,
+              "fact_ids": [
+                "fact_elcode_002"
+              ]
+            },
+            {
+              "id": "offer_elcode_network",
+              "name": "Multidisciplinary project teams",
+              "description": "ElCode assembles and coordinates a multidisciplinary team for a client.",
+              "status": "live",
+              "prices_public": false,
+              "fact_ids": [
+                "fact_elcode_005"
+              ]
+            }
+          ],
+          "p.offer.oneliner": "A collaborative network connecting people, skills and technology to build alternative digital systems and creative projects.",
+          "p.purpose": "Connect people and skills so they can build alternatives and make technology work for them.",
+          "p.values": [
+            {
+              "name": "Connection",
+              "meaning": "Different skills create possibilities together."
+            },
+            {
+              "name": "Agency",
+              "meaning": "People should be able to shape the tools they use."
+            },
+            {
+              "name": "Opportunity",
+              "meaning": "Talent deserves room to contribute."
+            }
+          ],
+          "s3.segments": [
+            {
+              "id": "seg_elcode_a",
+              "name": "Small businesses and independent entrepreneurs",
+              "priority": 1,
+              "type": "business_customers",
+              "needs": [
+                "Websites",
+                "Custom software",
+                "Automation",
+                "Marketing strategy",
+                "Specialist expertise without a large team"
+              ],
+              "pains": [
+                "Limited budget",
+                "Finding reliable developers and creatives",
+                "Fragmented tools",
+                "Dependence on generic software",
+                "Coordinating several providers"
+              ],
+              "desired_action": "Bring a problem or idea to ElCode.",
+              "motivations": [
+                "Grow the business",
+                "Save time and cost",
+                "Improve digital presence",
+                "Gain control over technology"
+              ]
+            },
+            {
+              "id": "seg_elcode_b",
+              "name": "Independent professionals",
+              "priority": 2,
+              "type": "talent_or_collaborators",
+              "needs": [
+                "A network of collaborators"
+              ],
+              "motivations": [
+                "Contribute a specialist skill to a shared project"
+              ],
+              "desired_action": "Join the network."
+            },
+            {
+              "id": "seg_elcode_c",
+              "name": "Volunteer collaborators",
+              "priority": 3,
+              "type": "talent_or_collaborators",
+              "needs": [
+                "A project to contribute to"
+              ],
+              "motivations": [
+                "Learn by building alongside others"
+              ],
+              "desired_action": "Collaborate on projects."
+            }
+          ],
+          "s4.competitive_framing": "Explain choices without named comparisons or unsupported rankings.",
+          "s4.ctas": [
+            {
+              "id": "cta_elcode_cta1",
+              "wording": "Bring us a problem.",
+              "priority": "primary",
+              "audience": [
+                "seg_elcode_a"
+              ]
+            },
+            {
+              "id": "cta_elcode_cta2",
+              "wording": "Join the network.",
+              "priority": "primary",
+              "audience": [
+                "seg_elcode_b"
+              ]
+            },
+            {
+              "id": "cta_elcode_cta3",
+              "wording": "Explore EL-OS.",
+              "priority": "secondary",
+              "audience": [
+                "seg_elcode_a"
+              ]
+            },
+            {
+              "id": "cta_elcode_cta4",
+              "wording": "Tell us what you're trying to build.",
+              "priority": "primary",
+              "audience": [
+                "seg_elcode_a"
+              ]
+            },
+            {
+              "id": "cta_elcode_cta5",
+              "wording": "Collaborate on a project.",
+              "priority": "primary",
+              "audience": [
+                "seg_elcode_c"
+              ]
+            },
+            {
+              "id": "cta_elcode_cta6",
+              "wording": "Tell us which skill you would bring.",
+              "priority": "secondary",
+              "audience": [
+                "seg_elcode_b"
+              ]
+            },
+            {
+              "id": "cta_elcode_cta7",
+              "wording": "Share a tool that gets in your way.",
+              "priority": "secondary",
+              "audience": [
+                "seg_elcode_a"
+              ]
+            }
+          ],
+          "s4.differentiators": [
+            "Multidisciplinary teams assembled and coordinated through a network",
+            "Software designed around the client’s needs"
+          ],
+          "s4.key_messages": [
+            {
+              "id": "msg_elcode_m1",
+              "message": "Connection creates possibilities."
+            },
+            {
+              "id": "msg_elcode_m2",
+              "message": "Technology should adapt to people."
+            },
+            {
+              "id": "msg_elcode_m3",
+              "message": "People should own what they build."
+            },
+            {
+              "id": "msg_elcode_m4",
+              "message": "Talent deserves opportunity."
+            },
+            {
+              "id": "msg_elcode_m5",
+              "message": "Alternatives are possible."
+            }
+          ],
+          "s4.objectives": [
+            {
+              "id": "obj_elcode_o1",
+              "statement": "Attract small businesses interested in custom digital solutions."
+            },
+            {
+              "id": "obj_elcode_o2",
+              "statement": "Introduce EL-OS to businesses working around generic software."
+            },
+            {
+              "id": "obj_elcode_o3",
+              "statement": "Invite independent professionals to join the network."
+            },
+            {
+              "id": "obj_elcode_o4",
+              "statement": "Invite volunteer collaborators onto projects."
+            },
+            {
+              "id": "obj_elcode_o5",
+              "statement": "Make the Elco role understandable."
+            },
+            {
+              "id": "obj_elcode_o6",
+              "statement": "Explain what multidisciplinary teams can do."
+            },
+            {
+              "id": "obj_elcode_o7",
+              "statement": "Start conversations about tools that get in the way of work."
+            }
+          ],
+          "s4.offers": [],
+          "s4.philosophy": "Technology should adapt to people. Connection creates possibilities.",
+          "s4.positioning.category": "Collaborative network for custom digital systems and creative projects",
+          "s4.positioning.statement": "For small businesses and independent entrepreneurs, ElCode assembles skills around the work, rather than asking a client to build a multidisciplinary team.",
+          "s4.pricing_policy": "Publish prices only when supplied in the post brief. Savings and transparent pricing claims still require approved supporting facts.",
+          "s4.promise": "Start with what people need to do, not with the tool they are expected to use.",
+          "s4.rtb": [
+            {
+              "statement": "ElCode assembles and coordinates a multidisciplinary team for a client.",
+              "fact_id": "fact_elcode_005"
+            },
+            {
+              "statement": "EL-OS gives clients software designed around their needs.",
+              "fact_id": "fact_elcode_002"
+            }
+          ],
+          "s4.value_prop": "Access the capabilities of a multidisciplinary team without having to build one yourself.",
+          "s5.claims.allowed": [
+            "fact_elcode_001",
+            "fact_elcode_002",
+            "fact_elcode_005",
+            "fact_elcode_006",
+            "fact_elcode_007",
+            "fact_elcode_008",
+            "fact_elcode_009",
+            "fact_elcode_011",
+            "fact_elcode_012",
+            "fact_elcode_013",
+            "fact_elcode_014"
+          ],
+          "s5.claims.forbidden": [
+            "Perpetual EL-OS ownership without terms",
+            "Unsupported pricing, savings or client outcomes"
+          ],
+          "s5.cta.library": [
+            {
+              "text": "Bring us a problem."
+            },
+            {
+              "text": "Join the network."
+            },
+            {
+              "text": "Explore EL-OS."
+            },
+            {
+              "text": "Tell us what you're trying to build."
+            },
+            {
+              "text": "Collaborate on a project."
+            },
+            {
+              "text": "Tell us which skill you would bring."
+            },
+            {
+              "text": "Share a tool that gets in your way."
+            }
+          ],
+          "s5.hashtags": {
+            "min": 0,
+            "max": 3
+          },
+          "s5.hooks.library": [
+            {
+              "text": "Where does your tool stop fitting the work?",
+              "pillar_id": "pillar_elcode_p1"
+            },
+            {
+              "text": "What would you keep if you could replace just one piece?",
+              "pillar_id": "pillar_elcode_p2"
+            },
+            {
+              "text": "What skills would it take to solve this together?",
+              "pillar_id": "pillar_elcode_p3"
+            },
+            {
+              "text": "What could your speciality make possible alongside another?",
+              "pillar_id": "pillar_elcode_p4"
+            },
+            {
+              "text": "What if the default were only a starting point?",
+              "pillar_id": "pillar_elcode_p5"
+            }
+          ],
+          "s5.hooks.styles": [
+            {
+              "style": "direct",
+              "allowed": true
+            },
+            {
+              "style": "question",
+              "allowed": true
+            },
+            {
+              "style": "story",
+              "allowed": true
+            },
+            {
+              "style": "contrarian",
+              "allowed": true
+            },
+            {
+              "style": "bold_claim",
+              "allowed": false
+            },
+            {
+              "style": "number",
+              "allowed": false
+            }
+          ],
+          "s5.language.rules": [
+            "Write ElCode, Elco and EL-OS exactly as shown in the brand name and glossary."
+          ],
+          "s5.language.variety": "UK",
+          "s5.length.per_channel": [
+            {
+              "platform": "linkedin",
+              "min_chars": 600,
+              "max_chars": 1300
+            },
+            {
+              "platform": "instagram",
+              "max_chars": 500
+            }
+          ],
+          "s5.pov": {
+            "speaker": "we",
+            "reader": "you"
+          },
+          "s5.samples.golden": [
+            {
+              "sample_id": "sample_elcode_full_1",
+              "platform": "instagram",
+              "text": "The tool should fit the work, not the other way round. What do you still do by hand because your tools don’t fit?",
+              "reason": "A concrete contrast without a promise."
+            },
+            {
+              "sample_id": "sample_elcode_full_2",
+              "platform": "instagram",
+              "text": "Start with the problem, then ask what skills it takes to solve it. A network, not just an agency.",
+              "reason": "Collective and practical, with an earned signature line."
+            },
+            {
+              "sample_id": "sample_elcode_full_3",
+              "platform": "instagram",
+              "text": "Picture a workflow you can change one piece at a time. What would you keep, and what would you replace?",
+              "reason": "Plain language for modular thinking, without a licence claim."
+            }
+          ],
+          "s5.samples.offbrand": [
+            {
+              "sample_id": "sample_elcode_full_4",
+              "platform": "instagram",
+              "text": "Unlock unmatched synergy for your digital transformation.",
+              "reason": "Generic and inflated; it neither names a problem nor demonstrates an idea."
+            }
+          ],
+          "s5.style.emoji": {
+            "allowed": [],
+            "max_per_post": 0
+          },
+          "s5.style.structure": [
+            "Short paragraphs"
+          ],
+          "s5.tone.by_channel": [
+            {
+              "platform": "linkedin",
+              "guidance": "Develop one practical idea in short paragraphs."
+            },
+            {
+              "platform": "instagram",
+              "guidance": "Lead with a concrete line and leave detail to the visual."
+            }
+          ],
+          "s5.tone.dials": {
+            "humor": 25,
+            "formality": 55,
+            "respect": 65,
+            "enthusiasm": 60
+          },
+          "s5.topics.avoid": [
+            "Private project compensation",
+            "Identifiable client details without permission"
+          ],
+          "s5.vocab.banned": [
+            "unmatched synergy",
+            "disrupt the space",
+            "revolutionary solution"
+          ],
+          "s5.vocab.jargon_policy": "Explain complex ideas simply; use at most one signature phrase per post.",
+          "s5.vocab.signature": [
+            "Build alternatives.",
+            "Connect people. Create possibilities.",
+            "A network, not just an agency."
+          ],
+          "s5.voice.summary": "Curious, collaborative, inventive, independent, thoughtful, optimistic and slightly unconventional. Explain complex ideas simply; demonstrate rather than exaggerate.",
+          "s5.voice.traits": [
+            {
+              "trait": "Curious",
+              "meaning": "Ask how the work is done."
+            },
+            {
+              "trait": "Collaborative",
+              "meaning": "Speak collectively and show what shared skills make possible."
+            },
+            {
+              "trait": "Inventive",
+              "meaning": "Think independently and show workable alternatives."
+            },
+            {
+              "trait": "Thoughtful",
+              "meaning": "Explain complex ideas simply."
+            },
+            {
+              "trait": "Optimistic",
+              "meaning": "Show possibilities without inflating outcomes."
+            }
+          ],
+          "s6.ai.allowed_subjects": [
+            "Abstract connectors",
+            "Workflow shapes",
+            "Empty work surfaces",
+            "Paper modules"
+          ],
+          "s6.ai.forbidden_motifs": [
+            "Circuit board clichés",
+            "Generic robots",
+            "Stock handshakes",
+            "Baked lettering"
+          ],
+          "s6.ai.palette_strictness": "Keep generated backgrounds neutral with at most a small orange accent.",
+          "s6.ai.people_generation": "no",
+          "s6.ai.text_in_image": "none",
+          "s6.characters": [
+            {
+              "name": "Elco",
+              "asset_ids": [
+                "asset_elcode_logo_elco"
+              ],
+              "allowed_uses": [
+                "Network introductions",
+                "Project-lead explainers"
+              ]
+            }
+          ],
+          "s6.colour_rules": "Use black for type on grey or white. Reserve orange for connectors and accents, not small type.",
+          "s6.colours": [
+            {
+              "name": "Grey",
+              "hex": "#D9D9D9",
+              "role": "background"
+            },
+            {
+              "name": "Black",
+              "hex": "#161616",
+              "role": "text"
+            },
+            {
+              "name": "Orange",
+              "hex": "#F26A1B",
+              "role": "accent"
+            },
+            {
+              "name": "White",
+              "hex": "#FFFFFF",
+              "role": "neutral"
+            }
+          ],
+          "s6.fonts": [
+            {
+              "family": "Inter",
+              "role": "headline",
+              "weights": [
+                600,
+                700
+              ],
+              "asset_id": "asset_elcode_font_inter"
+            },
+            {
+              "family": "IBM Plex Sans",
+              "role": "body",
+              "weights": [
+                400,
+                500
+              ],
+              "asset_id": "asset_elcode_font_plex_sans"
+            }
+          ],
+          "s6.formats": [
+            {
+              "platform": "instagram",
+              "aspect": "4:5",
+              "width": 1080,
+              "height": 1350
+            }
+          ],
+          "s6.graphic_elements": {
+            "guidance": "Simple nodes, connecting lines, grids and modular shapes."
+          },
+          "s6.imagery.details": "Use simple diagrams or side-lit work surfaces. Keep lines deliberate and leave open space for type.",
+          "s6.imagery.people": "Show identifiable people only in approved photos with consent.",
+          "s6.imagery.style": [
+            "diagram",
+            "illustration",
+            "photography"
+          ],
+          "s6.layout.grid": {
+            "margins": {
+              "top": 80,
+              "right": 80,
+              "bottom": 80,
+              "left": 80
+            },
+            "columns": 6,
+            "text_safe_zones": [
+              "Upper left for headline",
+              "Lower left for logo"
+            ]
+          },
+          "s6.layout.hierarchy": {
+            "guidance": "Headline first, logo below.",
+            "max_words": 16
+          },
+          "s6.layout.logo_position": "Lower left on an uncluttered surface.",
+          "s6.logo_rules": "Keep the three identities distinct. Do not stretch or recolour the marks.",
+          "s6.logos": [
+            {
+              "asset_id": "asset_elcode_logo",
+              "variant": "primary"
+            },
+            {
+              "asset_id": "asset_elcode_logo_reversed",
+              "variant": "reversed"
+            },
+            {
+              "asset_id": "asset_elcode_logo_elco",
+              "variant": "icon"
+            },
+            {
+              "asset_id": "asset_elcode_logo_el_os",
+              "variant": "mono"
+            }
+          ],
+          "s6.mood.anti": [
+            "Cluttered"
+          ],
+          "s6.mood.words": [
+            "Curious",
+            "Precise",
+            "Quietly optimistic"
+          ],
+          "s6.photo_library": [
+            "asset_elcode_photo_01",
+            "asset_elcode_photo_02",
+            "asset_elcode_photo_03",
+            "asset_elcode_photo_04",
+            "asset_elcode_photo_05",
+            "asset_elcode_photo_06",
+            "asset_elcode_photo_07",
+            "asset_elcode_photo_08",
+            "asset_elcode_photo_09",
+            "asset_elcode_photo_10",
+            "asset_elcode_photo_11",
+            "asset_elcode_photo_12",
+            "asset_elcode_photo_13",
+            "asset_elcode_photo_14",
+            "asset_elcode_photo_15",
+            "asset_elcode_photo_16",
+            "asset_elcode_photo_17",
+            "asset_elcode_photo_18",
+            "asset_elcode_photo_19",
+            "asset_elcode_photo_20"
+          ],
+          "s6.pillar_visuals": [
+            {
+              "pillar_id": "pillar_elcode_p1",
+              "treatment": "One workflow on an open grey field."
+            },
+            {
+              "pillar_id": "pillar_elcode_p2",
+              "treatment": "Stacked modules with one orange tab."
+            },
+            {
+              "pillar_id": "pillar_elcode_p3",
+              "treatment": "Sparse linework showing connections."
+            },
+            {
+              "pillar_id": "pillar_elcode_p4",
+              "treatment": "Two intersecting sets of shapes."
+            },
+            {
+              "pillar_id": "pillar_elcode_p5",
+              "treatment": "An orange path departing from a grid."
+            }
+          ],
+          "s7.campaigns": [
+            {
+              "id": "campaign_elcode_start_with_work",
+              "name": "Start with the work",
+              "objective": "obj_elcode_o1",
+              "key_message": "msg_elcode_m2",
+              "pillars": [
+                "pillar_elcode_p1"
+              ],
+              "audience": [
+                "seg_elcode_a"
+              ],
+              "cta": "cta_elcode_cta1",
+              "channels": [
+                "linkedin",
+                "instagram"
+              ],
+              "visual_theme": "One workflow on an open grey field.",
+              "status": "proposed"
+            },
+            {
+              "id": "campaign_elcode_one_module",
+              "name": "One module at a time",
+              "objective": "obj_elcode_o2",
+              "key_message": "msg_elcode_m5",
+              "pillars": [
+                "pillar_elcode_p2"
+              ],
+              "audience": [
+                "seg_elcode_a"
+              ],
+              "cta": "cta_elcode_cta3",
+              "channels": [
+                "linkedin",
+                "instagram"
+              ],
+              "visual_theme": "Stacked modules with one orange tab.",
+              "status": "proposed"
+            },
+            {
+              "id": "campaign_elcode_meet_elco",
+              "name": "Meet Elco",
+              "objective": "obj_elcode_o5",
+              "key_message": "msg_elcode_m1",
+              "pillars": [
+                "pillar_elcode_p3"
+              ],
+              "audience": [
+                "seg_elcode_a",
+                "seg_elcode_b",
+                "seg_elcode_c"
+              ],
+              "cta": "cta_elcode_cta4",
+              "channels": [
+                "linkedin",
+                "instagram"
+              ],
+              "visual_theme": "Sparse linework showing connections.",
+              "status": "proposed"
+            },
+            {
+              "id": "campaign_elcode_bring_a_skill",
+              "name": "Bring a skill",
+              "objective": "obj_elcode_o3",
+              "key_message": "msg_elcode_m4",
+              "pillars": [
+                "pillar_elcode_p4"
+              ],
+              "audience": [
+                "seg_elcode_b"
+              ],
+              "cta": "cta_elcode_cta2",
+              "channels": [
+                "linkedin",
+                "instagram"
+              ],
+              "visual_theme": "Two intersecting sets of shapes.",
+              "status": "proposed"
+            },
+            {
+              "id": "campaign_elcode_build_together",
+              "name": "Build together",
+              "objective": "obj_elcode_o4",
+              "key_message": "msg_elcode_m5",
+              "pillars": [
+                "pillar_elcode_p5"
+              ],
+              "audience": [
+                "seg_elcode_c"
+              ],
+              "cta": "cta_elcode_cta5",
+              "channels": [
+                "instagram"
+              ],
+              "visual_theme": "An orange path departing from a grid.",
+              "status": "proposed"
+            }
+          ],
+          "s7.pillars": [
+            {
+              "id": "pillar_elcode_p1",
+              "name": "Technology that fits the work",
+              "purpose": "Show why tools should adapt to the people who use them.",
+              "audiences": [
+                "seg_elcode_a"
+              ],
+              "topics": [
+                "Human-centred software",
+                "Workflows before tools"
+              ],
+              "hooks": [
+                "Where does your tool stop fitting the work?"
+              ],
+              "ctas": [
+                "cta_elcode_cta1"
+              ],
+              "tone_variant": "Practical and inquisitive.",
+              "visual_treatment": "One workflow on an open grey field.",
+              "weight": 25,
+              "channels": [
+                "linkedin",
+                "instagram"
+              ]
+            },
+            {
+              "id": "pillar_elcode_p2",
+              "name": "EL-OS and modular software",
+              "purpose": "Explain modularity without promising ownership.",
+              "audiences": [
+                "seg_elcode_a"
+              ],
+              "topics": [
+                "Modular software and attractions"
+              ],
+              "hooks": [
+                "What would you keep if you could replace just one piece?"
+              ],
+              "ctas": [
+                "cta_elcode_cta3"
+              ],
+              "tone_variant": "Plain-spoken.",
+              "visual_treatment": "Stacked modules with one orange tab.",
+              "weight": 20,
+              "channels": [
+                "linkedin",
+                "instagram"
+              ]
+            },
+            {
+              "id": "pillar_elcode_p3",
+              "name": "The Network and Collaboration",
+              "purpose": "Show what people with different skills can make together.",
+              "audiences": [
+                "seg_elcode_a",
+                "seg_elcode_b",
+                "seg_elcode_c"
+              ],
+              "topics": [
+                "Multidisciplinary teams",
+                "The Elco project-lead role"
+              ],
+              "hooks": [
+                "What skills would it take to solve this together?"
+              ],
+              "ctas": [
+                "cta_elcode_cta4"
+              ],
+              "tone_variant": "Collective and quietly confident.",
+              "visual_treatment": "Sparse linework showing connections.",
+              "weight": 25,
+              "channels": [
+                "linkedin",
+                "instagram"
+              ]
+            },
+            {
+              "id": "pillar_elcode_p4",
+              "name": "Talent and opportunity",
+              "purpose": "Help independent professionals see where their skills fit.",
+              "audiences": [
+                "seg_elcode_b"
+              ],
+              "topics": [
+                "Specialist skills",
+                "Joining the network"
+              ],
+              "hooks": [
+                "What could your speciality make possible alongside another?"
+              ],
+              "ctas": [
+                "cta_elcode_cta2"
+              ],
+              "tone_variant": "Open and concrete.",
+              "visual_treatment": "Two intersecting sets of shapes.",
+              "weight": 15,
+              "channels": [
+                "linkedin",
+                "instagram"
+              ]
+            },
+            {
+              "id": "pillar_elcode_p5",
+              "name": "Build alternatives",
+              "purpose": "Make room for ideas outside the default.",
+              "audiences": [
+                "seg_elcode_c"
+              ],
+              "topics": [
+                "Creative projects",
+                "Volunteer collaboration"
+              ],
+              "hooks": [
+                "What if the default were only a starting point?"
+              ],
+              "ctas": [
+                "cta_elcode_cta5"
+              ],
+              "tone_variant": "Thoughtful and slightly unconventional.",
+              "visual_treatment": "An orange path departing from a grid.",
+              "weight": 15,
+              "channels": [
+                "instagram"
+              ]
+            }
+          ]
+        },
+        "fact_ledger": [
+          {
+            "fact_id": "fact_elcode_001",
+            "brand_id": "00000000-0000-4000-8000-000000000001",
+            "statement": "ElCode is a collaborative network connecting people, skills and technology.",
+            "type": "claim_of_belief",
+            "source": "user_statement",
+            "status": "confirmed",
+            "public_use": "yes",
+            "support_level": "stated",
+            "linked_fields": [
+              "p.offer.oneliner"
+            ]
+          },
+          {
+            "fact_id": "fact_elcode_002",
+            "brand_id": "00000000-0000-4000-8000-000000000001",
+            "statement": "EL-OS gives clients software designed around their needs.",
+            "type": "offer",
+            "source": "user_statement",
+            "status": "confirmed",
+            "public_use": "yes",
+            "support_level": "stated",
+            "linked_fields": [
+              "p.offer.items"
+            ]
+          },
+          {
+            "fact_id": "fact_elcode_005",
+            "brand_id": "00000000-0000-4000-8000-000000000001",
+            "statement": "ElCode assembles and coordinates a multidisciplinary team for a client.",
+            "type": "offer",
+            "source": "user_statement",
+            "status": "confirmed",
+            "public_use": "yes",
+            "support_level": "stated",
+            "linked_fields": [
+              "p.offer.items"
+            ]
+          },
+          {
+            "fact_id": "fact_elcode_006",
+            "brand_id": "00000000-0000-4000-8000-000000000001",
+            "statement": "Elco is the spider character in the ElCode brand.",
+            "type": "proof",
+            "source": "user_statement",
+            "status": "confirmed",
+            "public_use": "yes",
+            "support_level": "stated",
+            "linked_fields": [
+              "p.name.glossary"
+            ]
+          },
+          {
+            "fact_id": "fact_elcode_007",
+            "brand_id": "00000000-0000-4000-8000-000000000001",
+            "statement": "Elco is also the project-lead role in the network.",
+            "type": "proof",
+            "source": "user_statement",
+            "status": "confirmed",
+            "public_use": "yes",
+            "support_level": "stated",
+            "linked_fields": [
+              "p.name.glossary"
+            ]
+          },
+          {
+            "fact_id": "fact_elcode_008",
+            "brand_id": "00000000-0000-4000-8000-000000000001",
+            "statement": "ElCode publishes on LinkedIn and Instagram.",
+            "type": "proof",
+            "source": "user_statement",
+            "status": "confirmed",
+            "public_use": "yes",
+            "support_level": "stated",
+            "linked_fields": [
+              "p.channels"
+            ]
+          },
+          {
+            "fact_id": "fact_elcode_009",
+            "brand_id": "00000000-0000-4000-8000-000000000001",
+            "statement": "ElCode believes technology should adapt to people.",
+            "type": "claim_of_belief",
+            "source": "user_statement",
+            "status": "confirmed",
+            "public_use": "yes",
+            "support_level": "stated",
+            "linked_fields": [
+              "s4.key_messages"
+            ]
+          },
+          {
+            "fact_id": "fact_elcode_011",
+            "brand_id": "00000000-0000-4000-8000-000000000001",
+            "statement": "ElCode believes talent deserves opportunity.",
+            "type": "claim_of_belief",
+            "source": "user_statement",
+            "status": "confirmed",
+            "public_use": "yes",
+            "support_level": "stated",
+            "linked_fields": [
+              "s4.key_messages"
+            ]
+          },
+          {
+            "fact_id": "fact_elcode_012",
+            "brand_id": "00000000-0000-4000-8000-000000000001",
+            "statement": "EL-OS is designed as modular custom software.",
+            "type": "offer",
+            "source": "user_statement",
+            "status": "confirmed",
+            "public_use": "yes",
+            "support_level": "stated",
+            "linked_fields": [
+              "p.name.glossary"
+            ]
+          },
+          {
+            "fact_id": "fact_elcode_013",
+            "brand_id": "00000000-0000-4000-8000-000000000001",
+            "statement": "Independent professionals can join the ElCode network.",
+            "type": "offer",
+            "source": "user_statement",
+            "status": "confirmed",
+            "public_use": "yes",
+            "support_level": "stated",
+            "linked_fields": [
+              "s4.ctas"
+            ]
+          },
+          {
+            "fact_id": "fact_elcode_014",
+            "brand_id": "00000000-0000-4000-8000-000000000001",
+            "statement": "Volunteers can collaborate on ElCode projects.",
+            "type": "offer",
+            "source": "user_statement",
+            "status": "confirmed",
+            "public_use": "yes",
+            "support_level": "stated",
+            "linked_fields": [
+              "s3.segments"
+            ]
+          }
+        ],
+        "retrieval_candidates": {
+          "facts": [
+            {
+              "fact_id": "fact_elcode_001",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
+              "statement": "ElCode is a collaborative network connecting people, skills and technology.",
+              "type": "claim_of_belief",
+              "source": "user_statement",
+              "status": "confirmed",
+              "public_use": "yes",
+              "support_level": "stated",
+              "linked_fields": [
+                "p.offer.oneliner"
+              ]
+            },
+            {
+              "fact_id": "fact_elcode_002",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
+              "statement": "EL-OS gives clients software designed around their needs.",
+              "type": "offer",
+              "source": "user_statement",
+              "status": "confirmed",
+              "public_use": "yes",
+              "support_level": "stated",
+              "linked_fields": [
+                "p.offer.items"
+              ]
+            },
+            {
+              "fact_id": "fact_elcode_005",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
+              "statement": "ElCode assembles and coordinates a multidisciplinary team for a client.",
+              "type": "offer",
+              "source": "user_statement",
+              "status": "confirmed",
+              "public_use": "yes",
+              "support_level": "stated",
+              "linked_fields": [
+                "p.offer.items"
+              ]
+            },
+            {
+              "fact_id": "fact_elcode_006",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
+              "statement": "Elco is the spider character in the ElCode brand.",
+              "type": "proof",
+              "source": "user_statement",
+              "status": "confirmed",
+              "public_use": "yes",
+              "support_level": "stated",
+              "linked_fields": [
+                "p.name.glossary"
+              ]
+            },
+            {
+              "fact_id": "fact_elcode_007",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
+              "statement": "Elco is also the project-lead role in the network.",
+              "type": "proof",
+              "source": "user_statement",
+              "status": "confirmed",
+              "public_use": "yes",
+              "support_level": "stated",
+              "linked_fields": [
+                "p.name.glossary"
+              ]
+            },
+            {
+              "fact_id": "fact_elcode_008",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
+              "statement": "ElCode publishes on LinkedIn and Instagram.",
+              "type": "proof",
+              "source": "user_statement",
+              "status": "confirmed",
+              "public_use": "yes",
+              "support_level": "stated",
+              "linked_fields": [
+                "p.channels"
+              ]
+            },
+            {
+              "fact_id": "fact_elcode_009",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
+              "statement": "ElCode believes technology should adapt to people.",
+              "type": "claim_of_belief",
+              "source": "user_statement",
+              "status": "confirmed",
+              "public_use": "yes",
+              "support_level": "stated",
+              "linked_fields": [
+                "s4.key_messages"
+              ]
+            },
+            {
+              "fact_id": "fact_elcode_011",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
+              "statement": "ElCode believes talent deserves opportunity.",
+              "type": "claim_of_belief",
+              "source": "user_statement",
+              "status": "confirmed",
+              "public_use": "yes",
+              "support_level": "stated",
+              "linked_fields": [
+                "s4.key_messages"
+              ]
+            },
+            {
+              "fact_id": "fact_elcode_012",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
+              "statement": "EL-OS is designed as modular custom software.",
+              "type": "offer",
+              "source": "user_statement",
+              "status": "confirmed",
+              "public_use": "yes",
+              "support_level": "stated",
+              "linked_fields": [
+                "p.name.glossary"
+              ]
+            },
+            {
+              "fact_id": "fact_elcode_013",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
+              "statement": "Independent professionals can join the ElCode network.",
+              "type": "offer",
+              "source": "user_statement",
+              "status": "confirmed",
+              "public_use": "yes",
+              "support_level": "stated",
+              "linked_fields": [
+                "s4.ctas"
+              ]
+            },
+            {
+              "fact_id": "fact_elcode_014",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
+              "statement": "Volunteers can collaborate on ElCode projects.",
+              "type": "offer",
+              "source": "user_statement",
+              "status": "confirmed",
+              "public_use": "yes",
+              "support_level": "stated",
+              "linked_fields": [
+                "s3.segments"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passage_id": "passage_elcode_01",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
+              "text": "ElCode is a collaborative network connecting people, skills and technology to build alternative digital systems and creative projects.",
+              "source": {
+                "source_id": "src_elcode_doc12",
+                "source_revision_id": "src_elcode_doc12_r1",
+                "locator": "2.8 profile"
+              },
+              "language": "en",
+              "evidence_ids": [
+                "ev_elcode_01"
+              ],
+              "instruction_like": false
+            },
+            {
+              "passage_id": "passage_elcode_02",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
+              "text": "The network assembles multidisciplinary teams for clients. EL-OS is software built around a client’s needs.",
+              "source": {
+                "source_id": "src_elcode_doc12",
+                "source_revision_id": "src_elcode_doc12_r1",
+                "locator": "2.8 offer"
+              },
+              "language": "en",
+              "evidence_ids": [
+                "ev_elcode_02"
+              ],
+              "instruction_like": false
+            },
+            {
+              "passage_id": "passage_elcode_03",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
+              "text": "Elco connects people and resources. The name refers to both the spider character and the project-lead role.",
+              "source": {
+                "source_id": "src_elcode_doc12",
+                "source_revision_id": "src_elcode_doc12_r1",
+                "locator": "2.8 glossary"
+              },
+              "language": "en",
+              "evidence_ids": [
+                "ev_elcode_03"
+              ],
+              "instruction_like": false
+            },
+            {
+              "passage_id": "passage_elcode_04",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
+              "text": "EL-OS is described as modular, expandable custom software. That description does not establish licence or ownership terms.",
+              "source": {
+                "source_id": "src_elcode_doc12",
+                "source_revision_id": "src_elcode_doc12_r1",
+                "locator": "2.8 glossary"
+              },
+              "language": "en",
+              "evidence_ids": [
+                "ev_elcode_04"
+              ],
+              "instruction_like": false
+            },
+            {
+              "passage_id": "passage_elcode_05",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
+              "text": "Small businesses and independent entrepreneurs look for websites, custom software, automation and marketing strategy without building a large team.",
+              "source": {
+                "source_id": "src_elcode_doc12",
+                "source_revision_id": "src_elcode_doc12_r1",
+                "locator": "2.8 segment A"
+              },
+              "language": "en",
+              "evidence_ids": [
+                "ev_elcode_05"
+              ],
+              "instruction_like": false
+            },
+            {
+              "passage_id": "passage_elcode_06",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
+              "text": "Fragmented tools, generic software and several providers to coordinate make it harder to get digital work done.",
+              "source": {
+                "source_id": "src_elcode_doc12",
+                "source_revision_id": "src_elcode_doc12_r1",
+                "locator": "2.8 segment A"
+              },
+              "language": "en",
+              "evidence_ids": [
+                "ev_elcode_06"
+              ],
+              "instruction_like": false
+            },
+            {
+              "passage_id": "passage_elcode_07",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
+              "text": "Owners want a better digital presence, more control over technology and less time spent working around tools.",
+              "source": {
+                "source_id": "src_elcode_doc12",
+                "source_revision_id": "src_elcode_doc12_r1",
+                "locator": "2.8 segment A"
+              },
+              "language": "en",
+              "evidence_ids": [
+                "ev_elcode_07"
+              ],
+              "instruction_like": false
+            },
+            {
+              "passage_id": "passage_elcode_08",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
+              "text": "Independent professionals are invited to join the network.",
+              "source": {
+                "source_id": "src_elcode_doc12",
+                "source_revision_id": "src_elcode_doc12_r1",
+                "locator": "2.8 segment B"
+              },
+              "language": "en",
+              "evidence_ids": [
+                "ev_elcode_08"
+              ],
+              "instruction_like": false
+            },
+            {
+              "passage_id": "passage_elcode_09",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
+              "text": "Volunteer collaborators are invited to collaborate on projects.",
+              "source": {
+                "source_id": "src_elcode_doc12",
+                "source_revision_id": "src_elcode_doc12_r1",
+                "locator": "2.8 segment C"
+              },
+              "language": "en",
+              "evidence_ids": [
+                "ev_elcode_09"
+              ],
+              "instruction_like": false
+            },
+            {
+              "passage_id": "passage_elcode_10",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
+              "text": "The brand voice is curious, collaborative, inventive, independent, thoughtful, optimistic and slightly unconventional.",
+              "source": {
+                "source_id": "src_elcode_doc12",
+                "source_revision_id": "src_elcode_doc12_r1",
+                "locator": "2.8 voice"
+              },
+              "language": "en",
+              "evidence_ids": [
+                "ev_elcode_10"
+              ],
+              "instruction_like": false
+            },
+            {
+              "passage_id": "passage_elcode_11",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
+              "text": "The collective voice makes complex ideas simple and demonstrates rather than exaggerates.",
+              "source": {
+                "source_id": "src_elcode_doc12",
+                "source_revision_id": "src_elcode_doc12_r1",
+                "locator": "2.8 voice"
+              },
+              "language": "en",
+              "evidence_ids": [
+                "ev_elcode_11"
+              ],
+              "instruction_like": false
+            },
+            {
+              "passage_id": "passage_elcode_12",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
+              "text": "“Build alternatives.” and “Connect people. Create possibilities.” are recurring phrases.",
+              "source": {
+                "source_id": "src_elcode_doc12",
+                "source_revision_id": "src_elcode_doc12_r1",
+                "locator": "2.8 voice"
+              },
+              "language": "en",
+              "evidence_ids": [
+                "ev_elcode_12"
+              ],
+              "instruction_like": false
+            },
+            {
+              "passage_id": "passage_elcode_13",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
+              "text": "A client can access the capabilities of a multidisciplinary team without having to build one themselves.",
+              "source": {
+                "source_id": "src_elcode_doc12",
+                "source_revision_id": "src_elcode_doc12_r1",
+                "locator": "2.8 positioning"
+              },
+              "language": "en",
+              "evidence_ids": [
+                "ev_elcode_13"
+              ],
+              "instruction_like": false
+            },
+            {
+              "passage_id": "passage_elcode_14",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
+              "text": "Technology should adapt to people. People should own what they build. Talent deserves opportunity.",
+              "source": {
+                "source_id": "src_elcode_doc12",
+                "source_revision_id": "src_elcode_doc12_r1",
+                "locator": "2.8 positioning"
+              },
+              "language": "en",
+              "evidence_ids": [
+                "ev_elcode_14"
+              ],
+              "instruction_like": false
+            },
+            {
+              "passage_id": "passage_elcode_15",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
+              "text": "The Network and Collaboration is a pillar that can speak to small businesses and independent entrepreneurs.",
+              "source": {
+                "source_id": "src_elcode_doc12",
+                "source_revision_id": "src_elcode_doc12_r1",
+                "locator": "Appendix A"
+              },
+              "language": "en",
+              "evidence_ids": [
+                "ev_elcode_15"
+              ],
+              "instruction_like": false
+            },
+            {
+              "passage_id": "passage_elcode_16",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
+              "text": "The supplied package describes three identities: ElCode, Elco and EL-OS. It covers Instagram and LinkedIn.",
+              "source": {
+                "source_id": "src_elcode_doc13",
+                "source_revision_id": "src_elcode_doc13_r1",
+                "locator": "15.1 profile"
+              },
+              "language": "en",
+              "evidence_ids": [
+                "ev_elcode_16"
+              ],
+              "instruction_like": false
+            },
+            {
+              "passage_id": "passage_elcode_17",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
+              "text": "The brand palette is described in words: grey, black, orange and white.",
+              "source": {
+                "source_id": "src_elcode_doc13",
+                "source_revision_id": "src_elcode_doc13_r1",
+                "locator": "15.1 palette"
+              },
+              "language": "en",
+              "evidence_ids": [
+                "ev_elcode_17"
+              ],
+              "instruction_like": false
+            },
+            {
+              "passage_id": "passage_elcode_18",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
+              "text": "ElCode is the network name. Elco is a distinct name, not an alternate spelling of ElCode.",
+              "source": {
+                "source_id": "src_elcode_doc13",
+                "source_revision_id": "src_elcode_doc13_r1",
+                "locator": "15.2 naming"
+              },
+              "language": "en",
+              "evidence_ids": [
+                "ev_elcode_18"
+              ],
+              "instruction_like": false
+            },
+            {
+              "passage_id": "passage_elcode_19",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
+              "text": "Transparent pricing is an untested hypothesis; the package supplies no pricing information.",
+              "source": {
+                "source_id": "src_elcode_doc13",
+                "source_revision_id": "src_elcode_doc13_r1",
+                "locator": "15.2 pricing"
+              },
+              "language": "en",
+              "evidence_ids": [
+                "ev_elcode_19"
+              ],
+              "instruction_like": false
+            },
+            {
+              "passage_id": "passage_elcode_20",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
+              "text": "ElCode assembles and coordinates a multidisciplinary team for a client.",
+              "source": {
+                "source_id": "src_elcode_doc13",
+                "source_revision_id": "src_elcode_doc13_r1",
+                "locator": "15.4 F-005"
+              },
+              "language": "en",
+              "evidence_ids": [
+                "ev_elcode_20"
+              ],
+              "instruction_like": false
+            }
+          ],
+          "photos": [
+            {
+              "asset_id": "asset_elcode_photo_01",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
+              "kind": "photo",
+              "source_revision_id": "src_elcode_photo_01_r1",
+              "description": "Blank cards linked by orange thread on a grey worktable.",
+              "mood": [
+                "precise"
+              ],
+              "tags": [
+                "network"
+              ],
+              "flags": [],
+              "people_consent": "not_applicable"
+            },
+            {
+              "asset_id": "asset_elcode_photo_02",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
+              "kind": "photo",
+              "source_revision_id": "src_elcode_photo_02_r1",
+              "description": "Two consenting collaborators reviewing blank-backed sketches at a white wall.",
+              "mood": [
+                "collaborative"
+              ],
+              "tags": [
+                "workshop"
+              ],
+              "flags": [
+                "people"
+              ],
+              "people_consent": "yes"
+            },
+            {
+              "asset_id": "asset_elcode_photo_03",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
+              "kind": "photo",
+              "source_revision_id": "src_elcode_photo_03_r1",
+              "description": "Three grey paper shapes joined by one orange tab.",
+              "mood": [
+                "inventive"
+              ],
+              "tags": [
+                "modularity"
+              ],
+              "flags": [],
+              "people_consent": "not_applicable"
+            },
+            {
+              "asset_id": "asset_elcode_photo_04",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
+              "kind": "photo",
+              "source_revision_id": "src_elcode_photo_04_r1",
+              "description": "Laptop turned away from the camera beside a clean sketchbook.",
+              "mood": [
+                "practical"
+              ],
+              "tags": [
+                "process"
+              ],
+              "flags": [],
+              "people_consent": "not_applicable"
+            },
+            {
+              "asset_id": "asset_elcode_photo_05",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
+              "kind": "photo",
+              "source_revision_id": "src_elcode_photo_05_r1",
+              "description": "Frosted window light across an unmarked drafting surface.",
+              "mood": [
+                "quiet"
+              ],
+              "tags": [
+                "background"
+              ],
+              "flags": [],
+              "people_consent": "not_applicable"
+            },
+            {
+              "asset_id": "asset_elcode_photo_06",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
+              "kind": "photo",
+              "source_revision_id": "src_elcode_photo_06_r1",
+              "description": "Orange clips arranged around a single white card on charcoal felt.",
+              "mood": [
+                "curious"
+              ],
+              "tags": [
+                "network"
+              ],
+              "flags": [],
+              "people_consent": "not_applicable"
+            },
+            {
+              "asset_id": "asset_elcode_photo_07",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
+              "kind": "photo",
+              "source_revision_id": "src_elcode_photo_07_r1",
+              "description": "Wood cubes in a staggered stack with one open slot.",
+              "mood": [
+                "precise"
+              ],
+              "tags": [
+                "modularity"
+              ],
+              "flags": [],
+              "people_consent": "not_applicable"
+            },
+            {
+              "asset_id": "asset_elcode_photo_08",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
+              "kind": "photo",
+              "source_revision_id": "src_elcode_photo_08_r1",
+              "description": "A consenting collaborator places a square on a tabletop workflow.",
+              "mood": [
+                "focused"
+              ],
+              "tags": [
+                "workshop"
+              ],
+              "flags": [
+                "people"
+              ],
+              "people_consent": "yes"
+            },
+            {
+              "asset_id": "asset_elcode_photo_09",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
+              "kind": "photo",
+              "source_revision_id": "src_elcode_photo_09_r1",
+              "description": "White paper folded into an accordion against a matte black surface.",
+              "mood": [
+                "inventive"
+              ],
+              "tags": [
+                "systems"
+              ],
+              "flags": [],
+              "people_consent": "not_applicable"
+            },
+            {
+              "asset_id": "asset_elcode_photo_10",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
+              "kind": "photo",
+              "source_revision_id": "src_elcode_photo_10_r1",
+              "description": "A close crop of an orange seam joining two panels of felt.",
+              "mood": [
+                "quiet"
+              ],
+              "tags": [
+                "texture"
+              ],
+              "flags": [],
+              "people_consent": "not_applicable"
+            },
+            {
+              "asset_id": "asset_elcode_photo_11",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
+              "kind": "photo",
+              "source_revision_id": "src_elcode_photo_11_r1",
+              "description": "Empty stools curved around a shared desk by a tall window.",
+              "mood": [
+                "collaborative"
+              ],
+              "tags": [
+                "workspace"
+              ],
+              "flags": [],
+              "people_consent": "not_applicable"
+            },
+            {
+              "asset_id": "asset_elcode_photo_12",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
+              "kind": "photo",
+              "source_revision_id": "src_elcode_photo_12_r1",
+              "description": "Loose orange cord crossing a blank grid of squares on a pinboard.",
+              "mood": [
+                "curious"
+              ],
+              "tags": [
+                "workflow"
+              ],
+              "flags": [],
+              "people_consent": "not_applicable"
+            },
+            {
+              "asset_id": "asset_elcode_photo_13",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
+              "kind": "photo",
+              "source_revision_id": "src_elcode_photo_13_r1",
+              "description": "Two pencils pointing at the same blank square on white paper.",
+              "mood": [
+                "focused"
+              ],
+              "tags": [
+                "collaboration"
+              ],
+              "flags": [],
+              "people_consent": "not_applicable"
+            },
+            {
+              "asset_id": "asset_elcode_photo_14",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
+              "kind": "photo",
+              "source_revision_id": "src_elcode_photo_14_r1",
+              "description": "Movable paper tiles beside a plain orange ruler.",
+              "mood": [
+                "precise"
+              ],
+              "tags": [
+                "prototype"
+              ],
+              "flags": [],
+              "people_consent": "not_applicable"
+            },
+            {
+              "asset_id": "asset_elcode_photo_15",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
+              "kind": "photo",
+              "source_revision_id": "src_elcode_photo_15_r1",
+              "description": "Soft shadows of interlocking brackets on a concrete wall.",
+              "mood": [
+                "quiet"
+              ],
+              "tags": [
+                "background"
+              ],
+              "flags": [],
+              "people_consent": "not_applicable"
+            },
+            {
+              "asset_id": "asset_elcode_photo_16",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
+              "kind": "photo",
+              "source_revision_id": "src_elcode_photo_16_r1",
+              "description": "Clean whiteboard with four unlabelled nodes in orange marker.",
+              "mood": [
+                "methodical"
+              ],
+              "tags": [
+                "network"
+              ],
+              "flags": [],
+              "people_consent": "not_applicable"
+            },
+            {
+              "asset_id": "asset_elcode_photo_17",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
+              "kind": "photo",
+              "source_revision_id": "src_elcode_photo_17_r1",
+              "description": "Empty meeting chairs by a table of scattered cards.",
+              "mood": [
+                "open"
+              ],
+              "tags": [
+                "workspace"
+              ],
+              "flags": [],
+              "people_consent": "not_applicable"
+            },
+            {
+              "asset_id": "asset_elcode_photo_18",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
+              "kind": "photo",
+              "source_revision_id": "src_elcode_photo_18_r1",
+              "description": "Orange tracing paper layered over a grey grid.",
+              "mood": [
+                "inventive"
+              ],
+              "tags": [
+                "iteration"
+              ],
+              "flags": [],
+              "people_consent": "not_applicable"
+            },
+            {
+              "asset_id": "asset_elcode_photo_19",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
+              "kind": "photo",
+              "source_revision_id": "src_elcode_photo_19_r1",
+              "description": "An unbranded grey case split into removable compartments.",
+              "mood": [
+                "practical"
+              ],
+              "tags": [
+                "modularity"
+              ],
+              "flags": [],
+              "people_consent": "not_applicable"
+            },
+            {
+              "asset_id": "asset_elcode_photo_20",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
+              "kind": "photo",
+              "source_revision_id": "src_elcode_photo_20_r1",
+              "description": "Plain dark sketchbook half-open on a sunlit studio shelf.",
+              "mood": [
+                "thoughtful"
+              ],
+              "tags": [
+                "process"
+              ],
+              "flags": [],
+              "people_consent": "not_applicable"
+            }
+          ],
+          "logos": [
+            {
+              "asset_id": "asset_elcode_logo",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
+              "kind": "logo",
+              "source_revision_id": "src_elcode_logo_r1",
+              "description": "Black ElCode wordmark with an orange connector.",
+              "flags": [],
+              "people_consent": "not_applicable"
+            },
+            {
+              "asset_id": "asset_elcode_logo_reversed",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
+              "kind": "logo",
+              "source_revision_id": "src_elcode_logo_reversed_r1",
+              "description": "White ElCode wordmark for dark backgrounds.",
+              "flags": [],
+              "people_consent": "not_applicable"
+            },
+            {
+              "asset_id": "asset_elcode_logo_elco",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
+              "kind": "logo",
+              "source_revision_id": "src_elcode_logo_elco_r1",
+              "description": "Elco spider character mark with fine line legs.",
+              "flags": [],
+              "people_consent": "not_applicable"
+            },
+            {
+              "asset_id": "asset_elcode_logo_el_os",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
+              "kind": "logo",
+              "source_revision_id": "src_elcode_logo_el_os_r1",
+              "description": "Black EL-OS wordmark with a modular symbol.",
+              "flags": [],
+              "people_consent": "not_applicable"
+            }
+          ]
+        },
+        "exemplars": [
+          {
+            "post_id": "post_elcode_full_1",
+            "caption_revision_id": "cap_elcode_full_1_r1",
+            "platform": "instagram",
+            "language": "en",
+            "caption": "The tool should fit the work, not the other way round. What do you still do by hand because your tools don’t fit?",
+            "polarity": "+",
+            "reason": "A concrete contrast without a promise.",
+            "pillar_id": "pillar_elcode_p1"
+          },
+          {
+            "post_id": "post_elcode_full_2",
+            "caption_revision_id": "cap_elcode_full_2_r1",
+            "platform": "instagram",
+            "language": "en",
+            "caption": "Start with the problem, then ask what skills it takes to solve it. A network, not just an agency.",
+            "polarity": "+",
+            "reason": "Collective and practical, with an earned signature line.",
+            "pillar_id": "pillar_elcode_p3"
+          },
+          {
+            "post_id": "post_elcode_full_3",
+            "caption_revision_id": "cap_elcode_full_3_r1",
+            "platform": "instagram",
+            "language": "en",
+            "caption": "Before replacing a tool, sketch the steps on paper. Which part would you change first, and what is already doing its job?",
+            "polarity": "+",
+            "reason": "Plain language for modular thinking, without a licence claim.",
+            "pillar_id": "pillar_elcode_p2"
+          },
+          {
+            "post_id": "post_elcode_full_4",
+            "caption_revision_id": "cap_elcode_full_4_r1",
+            "platform": "instagram",
+            "language": "en",
+            "caption": "Unlock unmatched synergy for your digital transformation.",
+            "polarity": "-",
+            "reason": "Generic and inflated; it neither names a problem nor demonstrates an idea."
+          }
+        ],
+        "recent_posts": [
+          {
+            "post_id": "post_elcode_recent_1",
+            "date": "2026-11-17",
+            "platform": "linkedin",
+            "pillar_id": "pillar_elcode_p1",
+            "hook_style": "direct",
+            "first_line": "Start from the work people actually do.",
+            "visual_description": "One workflow on a grey field."
+          },
+          {
+            "post_id": "post_elcode_recent_2",
+            "date": "2026-11-15",
+            "platform": "instagram",
+            "pillar_id": "pillar_elcode_p3",
+            "hook_style": "question",
+            "first_line": "Who needs to be in the room for this problem?",
+            "visual_description": "Three nodes feeding a shared square."
+          },
+          {
+            "post_id": "post_elcode_recent_3",
+            "date": "2026-11-13",
+            "platform": "instagram",
+            "pillar_id": "pillar_elcode_p2",
+            "hook_style": "direct",
+            "first_line": "Change a piece without starting with a blank page.",
+            "visual_description": "Three blocks and an orange tab."
+          },
+          {
+            "post_id": "post_elcode_recent_4",
+            "date": "2026-11-11",
+            "platform": "linkedin",
+            "pillar_id": "pillar_elcode_p4",
+            "hook_style": "story",
+            "first_line": "A good handover starts before the handover meeting.",
+            "visual_description": "Two weighted lines meeting."
+          },
+          {
+            "post_id": "post_elcode_recent_5",
+            "date": "2026-11-09",
+            "platform": "instagram",
+            "pillar_id": "pillar_elcode_p5",
+            "hook_style": "contrarian",
+            "first_line": "The default is not a requirement.",
+            "visual_description": "One orange route off a grid."
+          },
+          {
+            "post_id": "post_elcode_recent_6",
+            "date": "2026-11-07",
+            "platform": "linkedin",
+            "pillar_id": "pillar_elcode_p3",
+            "hook_style": "direct",
+            "first_line": "A project lead connects the work as well as the people.",
+            "visual_description": "Elco at the centre of a diagram."
+          },
+          {
+            "post_id": "post_elcode_recent_7",
+            "date": "2026-11-05",
+            "platform": "instagram",
+            "pillar_id": "pillar_elcode_p1",
+            "hook_style": "question",
+            "first_line": "Where do you step outside the tool to get the job done?",
+            "visual_description": "Blank cards beside a laptop."
+          },
+          {
+            "post_id": "post_elcode_recent_8",
+            "date": "2026-11-03",
+            "platform": "linkedin",
+            "pillar_id": "pillar_elcode_p2",
+            "hook_style": "story",
+            "first_line": "Imagine the handoff between an order and the work it starts.",
+            "visual_description": "A row of movable workflow cards."
+          },
+          {
+            "post_id": "post_elcode_recent_9",
+            "date": "2026-11-01",
+            "platform": "instagram",
+            "pillar_id": "pillar_elcode_p5",
+            "hook_style": "direct",
+            "first_line": "Leave one space on the plan for a different idea.",
+            "visual_description": "An open slot in a set of blocks."
+          },
+          {
+            "post_id": "post_elcode_recent_10",
+            "date": "2026-10-30",
+            "platform": "instagram",
+            "pillar_id": "pillar_elcode_p4",
+            "hook_style": "question",
+            "first_line": "What skill would you bring to a team that is just forming?",
+            "visual_description": "Two sketches on one worktable."
+          }
+        ],
+        "voice_anchors": {
+          "golden": [
+            {
+              "sample_id": "sample_elcode_full_1",
+              "platform": "instagram",
+              "text": "The tool should fit the work, not the other way round. What do you still do by hand because your tools don’t fit?",
+              "reason": "A concrete contrast without a promise.",
+              "language": "en"
+            },
+            {
+              "sample_id": "sample_elcode_full_2",
+              "platform": "instagram",
+              "text": "Start with the problem, then ask what skills it takes to solve it. A network, not just an agency.",
+              "reason": "Collective and practical, with an earned signature line.",
+              "language": "en"
+            }
+          ],
+          "off_brand": [
+            {
+              "sample_id": "sample_elcode_full_4",
+              "platform": "instagram",
+              "text": "Unlock unmatched synergy for your digital transformation.",
+              "reason": "Generic and inflated; it neither names a problem nor demonstrates an idea.",
+              "language": "en"
+            }
+          ]
+        },
+        "template_catalogue_version": "templates_elcode_v1",
+        "missing_context": [
+          "s3.segments[1].pains",
+          "s3.segments[2].pains",
+          "s4.offers",
+          "s7.pillars[1].topics"
+        ],
+        "proposed_keys": [
+          "exemplars",
+          "p.constraints.competitor_policy",
+          "p.constraints.people_privacy",
+          "p.offer.items[0].status",
+          "p.offer.items[1].status",
+          "recent_posts",
+          "retrieval_candidates.logos",
+          "retrieval_candidates.photos",
+          "s3.segments[1].motivations",
+          "s3.segments[1].needs",
+          "s3.segments[1].priority",
+          "s3.segments[2].motivations",
+          "s3.segments[2].needs",
+          "s3.segments[2].priority",
+          "s4.competitive_framing",
+          "s4.ctas[0].audience",
+          "s4.ctas[0].priority",
+          "s4.ctas[1].audience",
+          "s4.ctas[1].priority",
+          "s4.ctas[2].audience",
+          "s4.ctas[2].priority",
+          "s4.ctas[3].audience",
+          "s4.ctas[3].priority",
+          "s4.ctas[4]",
+          "s4.ctas[5]",
+          "s4.ctas[6]",
+          "s4.objectives[1]",
+          "s4.objectives[2]",
+          "s4.objectives[3]",
+          "s4.objectives[4]",
+          "s4.objectives[5]",
+          "s4.objectives[6]",
+          "s4.promise",
+          "s5.cta.library",
+          "s5.hashtags",
+          "s5.hooks.library",
+          "s5.hooks.styles",
+          "s5.language.variety",
+          "s5.length.per_channel",
+          "s5.samples.golden",
+          "s5.samples.offbrand",
+          "s5.style.emoji",
+          "s5.style.structure",
+          "s5.tone.by_channel",
+          "s5.tone.dials",
+          "s5.topics.avoid",
+          "s5.vocab.banned",
+          "s6.ai.allowed_subjects",
+          "s6.ai.forbidden_motifs",
+          "s6.ai.palette_strictness",
+          "s6.characters",
+          "s6.colour_rules",
+          "s6.colours[0].hex",
+          "s6.colours[0].role",
+          "s6.colours[1].hex",
+          "s6.colours[1].role",
+          "s6.colours[2].hex",
+          "s6.colours[2].role",
+          "s6.colours[3].hex",
+          "s6.colours[3].role",
+          "s6.fonts",
+          "s6.graphic_elements",
+          "s6.imagery.details",
+          "s6.imagery.people",
+          "s6.imagery.style",
+          "s6.layout.grid",
+          "s6.layout.hierarchy",
+          "s6.layout.logo_position",
+          "s6.logo_rules",
+          "s6.logos",
+          "s6.mood.anti",
+          "s6.mood.words",
+          "s6.photo_library",
+          "s6.pillar_visuals",
+          "s7.pillars[0].audiences",
+          "s7.pillars[0].channels",
+          "s7.pillars[0].ctas",
+          "s7.pillars[0].hooks",
+          "s7.pillars[0].name",
+          "s7.pillars[0].purpose",
+          "s7.pillars[0].tone_variant",
+          "s7.pillars[0].topics",
+          "s7.pillars[0].visual_treatment",
+          "s7.pillars[0].weight",
+          "s7.pillars[1].audiences",
+          "s7.pillars[1].channels",
+          "s7.pillars[1].ctas",
+          "s7.pillars[1].hooks",
+          "s7.pillars[1].name",
+          "s7.pillars[1].purpose",
+          "s7.pillars[1].tone_variant",
+          "s7.pillars[1].visual_treatment",
+          "s7.pillars[1].weight",
+          "s7.pillars[2].audiences",
+          "s7.pillars[2].channels",
+          "s7.pillars[2].ctas",
+          "s7.pillars[2].hooks",
+          "s7.pillars[2].tone_variant",
+          "s7.pillars[2].topics",
+          "s7.pillars[2].visual_treatment",
+          "s7.pillars[2].weight",
+          "s7.pillars[3]",
+          "s7.pillars[4]",
+          "voice_anchors"
+        ],
+        "learned_rules": [],
+        "content_hash": "f07b99b6f681ff90c25a153096a785ac0e774c5b392c33458ccfcda16c94ec0d",
+        "snapshot_id": "00000000-0000-4000-8000-000000000010"
+      },
+      "elcode-minimal": {
+        "schema_version": 1,
+        "brand_id": "00000000-0000-4000-8000-000000000001",
+        "language": "en",
+        "package_version": 2,
+        "fields": {
+          "p.name.display": "ElCode",
+          "p.name.variants": [
+            {
+              "spelling": "ELCODE",
+              "allowed": false
+            }
+          ],
+          "p.name.glossary": [
+            {
+              "name": "Elco",
+              "definition": "A spider character and the project-lead role."
+            },
+            {
+              "name": "EL-OS",
+              "definition": "Custom software designed around client needs."
+            }
+          ],
+          "p.offer.oneliner": "A collaborative network connecting people, skills and technology.",
+          "p.languages": [
+            "en"
+          ],
+          "p.constraints.legal": {
+            "forbidden_claims": [
+              "Do not promise software ownership without confirmed terms."
+            ],
+            "disclaimers": []
+          },
+          "p.channels": [
+            {
+              "platform": "linkedin",
+              "language": "en"
+            },
+            {
+              "platform": "instagram",
+              "language": "en"
+            }
+          ],
+          "s3.segments": [
+            {
+              "id": "A",
+              "name": "Small businesses and independent entrepreneurs",
+              "priority": 1,
+              "type": "business_customers",
+              "needs": [
+                "Custom software",
+                "Specialist expertise without a large team"
+              ],
+              "pains": [
+                "Fragmented tools",
+                "Coordinating several providers"
+              ],
+              "desired_action": "Bring a problem or idea to ElCode."
+            }
+          ],
+          "s4.objectives": [
+            {
+              "id": "O1",
+              "statement": "Attract small businesses interested in custom digital solutions."
+            }
+          ],
+          "s4.key_messages": [
+            {
+              "id": "M1",
+              "message": "Connection creates possibilities."
+            },
+            {
+              "id": "M3",
+              "message": "People should own what they build."
+            }
+          ],
+          "s4.value_prop": "Access the capabilities of a multidisciplinary team without having to build one yourself.",
+          "s4.rtb": [
+            {
+              "statement": "ElCode assembles and coordinates a multidisciplinary team for a client.",
+              "fact_id": "fact_elcode_005"
+            }
+          ],
+          "s4.ctas": [
+            {
+              "id": "CTA4",
+              "wording": "Tell us what you're trying to build.",
+              "priority": "primary",
+              "audience": [
+                "A"
+              ]
+            }
+          ],
+          "s5.voice.summary": "Curious, collaborative, independent and optimistic. Explain complex ideas simply.",
+          "s5.tone.dials": {
+            "humor": 25,
+            "formality": 55,
+            "respect": 65,
+            "enthusiasm": 60
+          },
+          "s5.pov": {
+            "speaker": "we",
+            "reader": "you"
+          },
+          "s5.vocab.signature": [
+            "Build alternatives.",
+            "Connect people. Create possibilities.",
+            "A network, not just an agency."
+          ],
+          "s5.length.per_channel": [
+            {
+              "platform": "linkedin",
+              "min_chars": 600,
+              "max_chars": 1300
+            },
+            {
+              "platform": "instagram",
+              "max_chars": 500
+            }
+          ],
+          "s5.style.emoji": {
+            "allowed": [],
+            "max_per_post": 0
+          },
+          "s5.hashtags": {
+            "min": 0,
+            "max": 3
+          },
+          "s5.claims.allowed": [
+            "fact_elcode_002",
+            "fact_elcode_005"
+          ],
+          "s5.language.variety": "UK",
+          "s6.logos": [
+            {
+              "asset_id": "asset_elcode_logo",
+              "variant": "primary"
+            }
+          ],
+          "s6.colours": [
+            {
+              "name": "Warm grey",
+              "hex": "#D9D9D9",
+              "role": "background"
+            },
+            {
+              "name": "Black",
+              "hex": "#161616",
+              "role": "text"
+            },
+            {
+              "name": "Orange",
+              "hex": "#F26A1B",
+              "role": "accent"
+            }
+          ],
+          "s6.fonts": [
+            {
+              "family": "Inter",
+              "role": "headline"
+            }
+          ],
+          "s6.mood.words": [
+            "Curious",
+            "Precise",
+            "Quietly optimistic"
+          ],
+          "s6.mood.anti": [
+            "Cluttered"
+          ],
+          "s6.imagery.style": [
+            "diagram"
+          ],
+          "s6.layout.hierarchy": {
+            "guidance": "Headline first, logo below.",
+            "max_words": 16
+          },
+          "s6.formats": [
+            {
+              "platform": "instagram",
+              "aspect": "4:5",
+              "width": 1080,
+              "height": 1350
+            }
+          ],
+          "s6.ai.forbidden_motifs": [
+            "Circuit board clichés",
+            "Baked lettering"
+          ],
+          "s6.ai.people_generation": "no",
+          "s6.ai.text_in_image": "none",
+          "s7.pillars": [
+            {
+              "id": "p1",
+              "name": "Technology that fits the work",
+              "purpose": "Show why tools should adapt to the people who use them.",
+              "audiences": [
+                "A"
+              ],
+              "topics": [
+                "Human-centred software"
+              ]
+            },
+            {
+              "id": "p3",
+              "name": "The Network and Collaboration",
+              "purpose": "Show what skills brought together can make possible.",
+              "audiences": [
+                "A"
+              ],
+              "topics": [
+                "Collaboration"
+              ],
+              "visual_treatment": "Sparse linework showing connections.",
+              "ctas": [
+                "CTA4"
+              ]
+            }
+          ],
+          "s7.campaigns": [],
+          "s5.samples.golden": [
+            {
+              "sample_id": "sample_elcode_1",
+              "platform": "instagram",
+              "text": "The tool should fit the work, not the other way round.",
+              "reason": "Simple contrast without making a promise."
+            },
+            {
+              "sample_id": "sample_elcode_2",
+              "platform": "instagram",
+              "text": "Start with the problem, then ask what skills it takes to solve it.",
+              "reason": "A direct, collaborative starting point."
+            }
+          ],
+          "s5.samples.offbrand": [
+            {
+              "sample_id": "sample_elcode_3",
+              "platform": "instagram",
+              "text": "Unlock unmatched synergy for your digital transformation.",
+              "reason": "Generic and inflated; structure only, not a claim to reuse."
+            }
+          ]
+        },
+        "fact_ledger": [
+          {
+            "fact_id": "fact_elcode_002",
+            "brand_id": "00000000-0000-4000-8000-000000000001",
+            "statement": "EL-OS provides software designed around a client's needs.",
+            "type": "offer",
+            "source": "user_statement",
+            "status": "confirmed",
+            "public_use": "yes",
+            "support_level": "stated"
+          },
+          {
+            "fact_id": "fact_elcode_005",
+            "brand_id": "00000000-0000-4000-8000-000000000001",
+            "statement": "ElCode assembles and coordinates a multidisciplinary team for a client.",
+            "type": "offer",
+            "source": "user_statement",
+            "status": "confirmed",
+            "public_use": "yes",
+            "support_level": "stated"
+          }
+        ],
+        "retrieval_candidates": {
+          "facts": [
+            {
+              "fact_id": "fact_elcode_005",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
+              "statement": "ElCode assembles and coordinates a multidisciplinary team for a client.",
+              "type": "offer",
+              "source": "user_statement",
+              "status": "confirmed",
+              "public_use": "yes",
+              "support_level": "stated"
+            }
+          ],
+          "passages": [],
+          "photos": [],
+          "logos": [
+            {
+              "asset_id": "asset_elcode_logo",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
+              "kind": "logo",
+              "source_revision_id": "src_elcode_logo_r1",
+              "description": "Black ElCode wordmark.",
+              "flags": [],
+              "people_consent": "not_applicable"
+            }
+          ]
+        },
+        "exemplars": [
+          {
+            "post_id": "post_elcode_sample_1",
+            "caption_revision_id": "cap_elcode_sample_1_r1",
+            "platform": "instagram",
+            "language": "en",
+            "caption": "The tool should fit the work, not the other way round.",
+            "polarity": "+",
+            "reason": "Simple contrast without making a promise.",
+            "pillar_id": "p1"
+          },
+          {
+            "post_id": "post_elcode_sample_2",
+            "caption_revision_id": "cap_elcode_sample_2_r1",
+            "platform": "instagram",
+            "language": "en",
+            "caption": "Start with the problem, then ask what skills it takes to solve it.",
+            "polarity": "+",
+            "reason": "A direct, collaborative starting point.",
+            "pillar_id": "p3"
+          },
+          {
+            "post_id": "post_elcode_sample_3",
+            "caption_revision_id": "cap_elcode_sample_3_r1",
+            "platform": "instagram",
+            "language": "en",
+            "caption": "Unlock unmatched synergy for your digital transformation.",
+            "polarity": "-",
+            "reason": "Generic and inflated; structure only, not a claim to reuse."
+          }
+        ],
+        "recent_posts": [
+          {
+            "post_id": "post_elcode_recent_1",
+            "date": "2026-11-17",
+            "platform": "linkedin",
+            "pillar_id": "p1",
+            "hook_style": "direct",
+            "first_line": "Start from the work people actually do."
+          }
+        ],
+        "voice_anchors": {
+          "golden": [
+            {
+              "sample_id": "sample_elcode_1",
+              "platform": "instagram",
+              "language": "en",
+              "text": "The tool should fit the work, not the other way round.",
+              "reason": "Simple contrast without making a promise."
+            },
+            {
+              "sample_id": "sample_elcode_2",
+              "platform": "instagram",
+              "language": "en",
+              "text": "Start with the problem, then ask what skills it takes to solve it.",
+              "reason": "A direct, collaborative starting point."
+            }
+          ],
+          "off_brand": [
+            {
+              "sample_id": "sample_elcode_3",
+              "platform": "instagram",
+              "language": "en",
+              "text": "Unlock unmatched synergy for your digital transformation.",
+              "reason": "Generic and inflated; structure only, not a claim to reuse."
+            }
+          ]
+        },
+        "template_catalogue_version": "templates_elcode_v1",
+        "missing_context": [
+          "s5.vocab.banned",
+          "s4.offers"
+        ],
+        "learned_rules": [],
+        "content_hash": "53ee54715a664a43c663b55a9960d2c70ab296400f8e1b9e7de19fa1c08f8e7f",
+        "snapshot_id": "00000000-0000-4000-8000-000000000012"
+      },
+      "elcode-sparse": {
+        "schema_version": 1,
+        "brand_id": "00000000-0000-4000-8000-000000000001",
+        "language": "en",
+        "package_version": 4,
+        "fields": {
+          "p.channels": [
+            {
+              "platform": "linkedin",
+              "language": "en"
+            },
+            {
+              "platform": "instagram",
+              "language": "en"
+            }
+          ],
+          "p.constraints.competitor_policy": "Discuss categories of alternatives, not named competitors, and avoid claims of superiority.",
+          "p.constraints.legal": {
+            "forbidden_claims": [
+              "Do not promise software ownership without confirmed terms."
+            ],
+            "disclaimers": []
+          },
+          "p.constraints.people_privacy": "Use identifiable people only in approved photos with recorded consent.",
+          "p.constraints.sensitive": [
+            "Internal compensation arrangements",
+            "Unconfirmed pricing and licensing terms"
+          ],
+          "p.languages": [
+            "en"
+          ],
+          "p.name.display": "ElCode",
+          "p.name.glossary": [
+            {
+              "name": "Elco",
+              "write_as": "Elco",
+              "definition": "The connector who brings people and resources together: both a spider character and the project-lead role."
+            },
+            {
+              "name": "EL-OS",
+              "write_as": "EL-OS",
+              "definition": "Modular, expandable custom software designed around a client’s needs."
+            }
+          ],
+          "p.name.variants": [
+            {
+              "spelling": "Elcode",
+              "allowed": false
+            },
+            {
+              "spelling": "ELCODE",
+              "allowed": false
+            }
+          ],
+          "p.offer.items": [
+            {
+              "id": "offer_elcode_el_os",
+              "name": "EL-OS",
+              "description": "Software designed around a client’s needs.",
+              "status": "live",
+              "prices_public": false,
+              "fact_ids": [
+                "fact_elcode_002"
+              ]
+            },
+            {
+              "id": "offer_elcode_network",
+              "name": "Multidisciplinary project teams",
+              "description": "ElCode assembles and coordinates a multidisciplinary team for a client.",
+              "status": "live",
+              "prices_public": false,
+              "fact_ids": [
+                "fact_elcode_005"
+              ]
+            }
+          ],
+          "p.offer.oneliner": "A collaborative network connecting people, skills and technology to build alternative digital systems and creative projects.",
+          "p.purpose": "Connect people and skills so they can build alternatives and make technology work for them.",
+          "p.values": [
+            {
+              "name": "Connection",
+              "meaning": "Different skills create possibilities together."
+            },
+            {
+              "name": "Agency",
+              "meaning": "People should be able to shape the tools they use."
+            },
+            {
+              "name": "Opportunity",
+              "meaning": "Talent deserves room to contribute."
+            }
+          ],
+          "s3.segments": [
+            {
+              "id": "seg_elcode_a",
+              "name": "Small businesses and independent entrepreneurs",
+              "priority": 1,
+              "type": "business_customers",
+              "needs": [
+                "Websites",
+                "Custom software",
+                "Automation",
+                "Marketing strategy",
+                "Specialist expertise without a large team"
+              ],
+              "pains": [
+                "Limited budget",
+                "Finding reliable developers and creatives",
+                "Fragmented tools",
+                "Dependence on generic software",
+                "Coordinating several providers"
+              ],
+              "desired_action": "Bring a problem or idea to ElCode.",
+              "motivations": [
+                "Grow the business",
+                "Save time and cost",
+                "Improve digital presence",
+                "Gain control over technology"
+              ]
+            },
+            {
+              "id": "seg_elcode_b",
+              "name": "Independent professionals",
+              "priority": 2,
+              "type": "talent_or_collaborators",
+              "needs": [
+                "A network of collaborators"
+              ],
+              "motivations": [
+                "Contribute a specialist skill to a shared project"
+              ],
+              "desired_action": "Join the network."
+            },
+            {
+              "id": "seg_elcode_c",
+              "name": "Volunteer collaborators",
+              "priority": 3,
+              "type": "talent_or_collaborators",
+              "needs": [
+                "A project to contribute to"
+              ],
+              "motivations": [
+                "Learn by building alongside others"
+              ],
+              "desired_action": "Collaborate on projects."
+            }
+          ],
+          "s4.competitive_framing": "Explain choices without named comparisons or unsupported rankings.",
+          "s4.ctas": [
+            {
+              "id": "cta_elcode_cta1",
+              "wording": "Bring us a problem.",
+              "priority": "primary",
+              "audience": [
+                "seg_elcode_a"
+              ]
+            },
+            {
+              "id": "cta_elcode_cta2",
+              "wording": "Join the network.",
+              "priority": "primary",
+              "audience": [
+                "seg_elcode_b"
+              ]
+            },
+            {
+              "id": "cta_elcode_cta3",
+              "wording": "Explore EL-OS.",
+              "priority": "secondary",
+              "audience": [
+                "seg_elcode_a"
+              ]
+            },
+            {
+              "id": "cta_elcode_cta4",
+              "wording": "Tell us what you're trying to build.",
+              "priority": "primary",
+              "audience": [
+                "seg_elcode_a"
+              ]
+            },
+            {
+              "id": "cta_elcode_cta5",
+              "wording": "Collaborate on a project.",
+              "priority": "primary",
+              "audience": [
+                "seg_elcode_c"
+              ]
+            },
+            {
+              "id": "cta_elcode_cta6",
+              "wording": "Tell us which skill you would bring.",
+              "priority": "secondary",
+              "audience": [
+                "seg_elcode_b"
+              ]
+            },
+            {
+              "id": "cta_elcode_cta7",
+              "wording": "Share a tool that gets in your way.",
+              "priority": "secondary",
+              "audience": [
+                "seg_elcode_a"
+              ]
+            }
+          ],
+          "s4.differentiators": [
+            "Multidisciplinary teams assembled and coordinated through a network",
+            "Software designed around the client’s needs"
+          ],
+          "s4.key_messages": [
+            {
+              "id": "msg_elcode_m1",
+              "message": "Connection creates possibilities."
+            },
+            {
+              "id": "msg_elcode_m2",
+              "message": "Technology should adapt to people."
+            },
+            {
+              "id": "msg_elcode_m3",
+              "message": "People should own what they build."
+            },
+            {
+              "id": "msg_elcode_m4",
+              "message": "Talent deserves opportunity."
+            },
+            {
+              "id": "msg_elcode_m5",
+              "message": "Alternatives are possible."
+            }
+          ],
+          "s4.objectives": [
+            {
+              "id": "obj_elcode_o1",
+              "statement": "Attract small businesses interested in custom digital solutions."
+            },
+            {
+              "id": "obj_elcode_o2",
+              "statement": "Introduce EL-OS to businesses working around generic software."
+            },
+            {
+              "id": "obj_elcode_o3",
+              "statement": "Invite independent professionals to join the network."
+            },
+            {
+              "id": "obj_elcode_o4",
+              "statement": "Invite volunteer collaborators onto projects."
+            },
+            {
+              "id": "obj_elcode_o5",
+              "statement": "Make the Elco role understandable."
+            },
+            {
+              "id": "obj_elcode_o6",
+              "statement": "Explain what multidisciplinary teams can do."
+            },
+            {
+              "id": "obj_elcode_o7",
+              "statement": "Start conversations about tools that get in the way of work."
+            }
+          ],
+          "s4.offers": [],
+          "s4.philosophy": "Technology should adapt to people. Connection creates possibilities.",
+          "s4.positioning.category": "Collaborative network for custom digital systems and creative projects",
+          "s4.positioning.statement": "For small businesses and independent entrepreneurs, ElCode assembles skills around the work, rather than asking a client to build a multidisciplinary team.",
+          "s4.pricing_policy": "Publish prices only when supplied in the post brief. Savings and transparent pricing claims still require approved supporting facts.",
+          "s4.promise": "Start with what people need to do, not with the tool they are expected to use.",
+          "s4.rtb": [
+            {
+              "statement": "ElCode assembles and coordinates a multidisciplinary team for a client.",
+              "fact_id": "fact_elcode_005"
+            },
+            {
+              "statement": "EL-OS gives clients software designed around their needs.",
+              "fact_id": "fact_elcode_002"
+            }
+          ],
+          "s4.value_prop": "Access the capabilities of a multidisciplinary team without having to build one yourself.",
+          "s5.claims.allowed": [
+            "fact_elcode_002",
+            "fact_elcode_005"
+          ],
+          "s5.claims.forbidden": [
+            "Perpetual EL-OS ownership without terms",
+            "Unsupported pricing, savings or client outcomes"
+          ],
+          "s5.cta.library": [
+            {
+              "text": "Bring us a problem."
+            },
+            {
+              "text": "Join the network."
+            },
+            {
+              "text": "Explore EL-OS."
+            },
+            {
+              "text": "Tell us what you're trying to build."
+            },
+            {
+              "text": "Collaborate on a project."
+            },
+            {
+              "text": "Tell us which skill you would bring."
+            },
+            {
+              "text": "Share a tool that gets in your way."
+            }
+          ],
+          "s5.hashtags": {
+            "min": 0,
+            "max": 3
+          },
+          "s5.hooks.library": [
+            {
+              "text": "Where does your tool stop fitting the work?",
+              "pillar_id": "pillar_elcode_p1"
+            },
+            {
+              "text": "What would you keep if you could replace just one piece?",
+              "pillar_id": "pillar_elcode_p2"
+            },
+            {
+              "text": "What skills would it take to solve this together?",
+              "pillar_id": "pillar_elcode_p3"
+            },
+            {
+              "text": "What could your speciality make possible alongside another?",
+              "pillar_id": "pillar_elcode_p4"
+            },
+            {
+              "text": "What if the default were only a starting point?",
+              "pillar_id": "pillar_elcode_p5"
+            }
+          ],
+          "s5.hooks.styles": [
+            {
+              "style": "direct",
+              "allowed": true
+            },
+            {
+              "style": "question",
+              "allowed": true
+            },
+            {
+              "style": "story",
+              "allowed": true
+            },
+            {
+              "style": "contrarian",
+              "allowed": true
+            },
+            {
+              "style": "bold_claim",
+              "allowed": false
+            },
+            {
+              "style": "number",
+              "allowed": false
+            }
+          ],
+          "s5.language.rules": [
+            "Write ElCode, Elco and EL-OS exactly as shown in the brand name and glossary."
+          ],
+          "s5.language.variety": "UK",
+          "s5.length.per_channel": [
+            {
+              "platform": "linkedin",
+              "min_chars": 600,
+              "max_chars": 1300
+            },
+            {
+              "platform": "instagram",
+              "max_chars": 500
+            }
+          ],
+          "s5.pov": {
+            "speaker": "we",
+            "reader": "you"
+          },
+          "s5.style.emoji": {
+            "allowed": [],
+            "max_per_post": 0
+          },
+          "s5.style.structure": [
+            "Short paragraphs"
+          ],
+          "s5.tone.by_channel": [
+            {
+              "platform": "linkedin",
+              "guidance": "Develop one practical idea in short paragraphs."
+            },
+            {
+              "platform": "instagram",
+              "guidance": "Lead with a concrete line and leave detail to the visual."
+            }
+          ],
+          "s5.tone.dials": {
+            "humor": 25,
+            "formality": 55,
+            "respect": 65,
+            "enthusiasm": 60
+          },
+          "s5.topics.avoid": [
+            "Private project compensation",
+            "Identifiable client details without permission"
+          ],
+          "s5.vocab.banned": [],
+          "s5.vocab.jargon_policy": "Explain complex ideas simply; use at most one signature phrase per post.",
+          "s5.vocab.signature": [
+            "Build alternatives.",
+            "Connect people. Create possibilities.",
+            "A network, not just an agency."
+          ],
+          "s5.voice.summary": "Curious, collaborative, inventive, independent, thoughtful, optimistic and slightly unconventional. Explain complex ideas simply; demonstrate rather than exaggerate.",
+          "s5.voice.traits": [
+            {
+              "trait": "Curious",
+              "meaning": "Ask how the work is done."
+            },
+            {
+              "trait": "Collaborative",
+              "meaning": "Speak collectively and show what shared skills make possible."
+            },
+            {
+              "trait": "Inventive",
+              "meaning": "Think independently and show workable alternatives."
+            },
+            {
+              "trait": "Thoughtful",
+              "meaning": "Explain complex ideas simply."
+            },
+            {
+              "trait": "Optimistic",
+              "meaning": "Show possibilities without inflating outcomes."
+            }
+          ],
+          "s6.ai.allowed_subjects": [
+            "Abstract connectors",
+            "Workflow shapes",
+            "Empty work surfaces",
+            "Paper modules"
+          ],
+          "s6.ai.forbidden_motifs": [
+            "Circuit board clichés",
+            "Generic robots",
+            "Stock handshakes",
+            "Baked lettering"
+          ],
+          "s6.ai.palette_strictness": "Keep generated backgrounds neutral with at most a small orange accent.",
+          "s6.ai.people_generation": "no",
+          "s6.ai.text_in_image": "none",
+          "s6.characters": [
+            {
+              "name": "Elco",
+              "asset_ids": [
+                "asset_elcode_logo_elco"
+              ],
+              "allowed_uses": [
+                "Network introductions",
+                "Project-lead explainers"
+              ]
+            }
+          ],
+          "s6.colour_rules": "Use black for type on grey or white. Reserve orange for connectors and accents, not small type.",
+          "s6.colours": [
+            {
+              "name": "Grey",
+              "role": "background"
+            },
+            {
+              "name": "Black",
+              "role": "text"
+            },
+            {
+              "name": "Orange",
+              "role": "accent"
+            },
+            {
+              "name": "White",
+              "role": "neutral"
+            }
+          ],
+          "s6.fonts": [
+            {
+              "family": "Inter",
+              "role": "headline",
+              "weights": [
+                600,
+                700
+              ],
+              "asset_id": "asset_elcode_font_inter"
+            },
+            {
+              "family": "IBM Plex Sans",
+              "role": "body",
+              "weights": [
+                400,
+                500
+              ],
+              "asset_id": "asset_elcode_font_plex_sans"
+            }
+          ],
+          "s6.formats": [
+            {
+              "platform": "instagram",
+              "aspect": "4:5",
+              "width": 1080,
+              "height": 1350
+            }
+          ],
+          "s6.graphic_elements": {
+            "guidance": "Simple nodes, connecting lines, grids and modular shapes."
+          },
+          "s6.imagery.details": "Use simple diagrams or side-lit work surfaces. Keep lines deliberate and leave open space for type.",
+          "s6.imagery.people": "Show identifiable people only in approved photos with consent.",
+          "s6.imagery.style": [
+            "diagram",
+            "illustration",
+            "photography"
+          ],
+          "s6.layout.grid": {
+            "margins": {
+              "top": 80,
+              "right": 80,
+              "bottom": 80,
+              "left": 80
+            },
+            "columns": 6,
+            "text_safe_zones": [
+              "Upper left for headline",
+              "Lower left for logo"
+            ]
+          },
+          "s6.layout.hierarchy": {
+            "guidance": "Headline first, logo below.",
+            "max_words": 16
+          },
+          "s6.layout.logo_position": "Lower left on an uncluttered surface.",
+          "s6.logo_rules": "Keep the three identities distinct. Do not stretch or recolour the marks.",
+          "s6.logos": [
+            {
+              "asset_id": "asset_elcode_logo",
+              "variant": "primary"
+            },
+            {
+              "asset_id": "asset_elcode_logo_reversed",
+              "variant": "reversed"
+            },
+            {
+              "asset_id": "asset_elcode_logo_elco",
+              "variant": "icon"
+            },
+            {
+              "asset_id": "asset_elcode_logo_el_os",
+              "variant": "mono"
+            }
+          ],
+          "s6.mood.anti": [
+            "Cluttered"
+          ],
+          "s6.mood.words": [
+            "Curious",
+            "Precise",
+            "Quietly optimistic"
+          ],
+          "s6.photo_library": [
+            "asset_elcode_photo_01",
+            "asset_elcode_photo_02",
+            "asset_elcode_photo_03",
+            "asset_elcode_photo_04",
+            "asset_elcode_photo_05",
+            "asset_elcode_photo_06",
+            "asset_elcode_photo_07",
+            "asset_elcode_photo_08",
+            "asset_elcode_photo_09",
+            "asset_elcode_photo_10",
+            "asset_elcode_photo_11",
+            "asset_elcode_photo_12",
+            "asset_elcode_photo_13",
+            "asset_elcode_photo_14",
+            "asset_elcode_photo_15",
+            "asset_elcode_photo_16",
+            "asset_elcode_photo_17",
+            "asset_elcode_photo_18",
+            "asset_elcode_photo_19",
+            "asset_elcode_photo_20"
+          ],
+          "s6.pillar_visuals": [
+            {
+              "pillar_id": "pillar_elcode_p1",
+              "treatment": "One workflow on an open grey field."
+            },
+            {
+              "pillar_id": "pillar_elcode_p2",
+              "treatment": "Stacked modules with one orange tab."
+            },
+            {
+              "pillar_id": "pillar_elcode_p3",
+              "treatment": "Sparse linework showing connections."
+            },
+            {
+              "pillar_id": "pillar_elcode_p4",
+              "treatment": "Two intersecting sets of shapes."
+            },
+            {
+              "pillar_id": "pillar_elcode_p5",
+              "treatment": "An orange path departing from a grid."
+            }
+          ],
+          "s7.campaigns": [
+            {
+              "id": "campaign_elcode_start_with_work",
+              "name": "Start with the work",
+              "objective": "obj_elcode_o1",
+              "key_message": "msg_elcode_m2",
+              "pillars": [
+                "pillar_elcode_p1"
+              ],
+              "audience": [
+                "seg_elcode_a"
+              ],
+              "cta": "cta_elcode_cta1",
+              "channels": [
+                "linkedin",
+                "instagram"
+              ],
+              "visual_theme": "One workflow on an open grey field.",
+              "status": "proposed"
+            },
+            {
+              "id": "campaign_elcode_one_module",
+              "name": "One module at a time",
+              "objective": "obj_elcode_o2",
+              "key_message": "msg_elcode_m5",
+              "pillars": [
+                "pillar_elcode_p2"
+              ],
+              "audience": [
+                "seg_elcode_a"
+              ],
+              "cta": "cta_elcode_cta3",
+              "channels": [
+                "linkedin",
+                "instagram"
+              ],
+              "visual_theme": "Stacked modules with one orange tab.",
+              "status": "proposed"
+            },
+            {
+              "id": "campaign_elcode_meet_elco",
+              "name": "Meet Elco",
+              "objective": "obj_elcode_o5",
+              "key_message": "msg_elcode_m1",
+              "pillars": [
+                "pillar_elcode_p3"
+              ],
+              "audience": [
+                "seg_elcode_a",
+                "seg_elcode_b",
+                "seg_elcode_c"
+              ],
+              "cta": "cta_elcode_cta4",
+              "channels": [
+                "linkedin",
+                "instagram"
+              ],
+              "visual_theme": "Sparse linework showing connections.",
+              "status": "proposed"
+            },
+            {
+              "id": "campaign_elcode_bring_a_skill",
+              "name": "Bring a skill",
+              "objective": "obj_elcode_o3",
+              "key_message": "msg_elcode_m4",
+              "pillars": [
+                "pillar_elcode_p4"
+              ],
+              "audience": [
+                "seg_elcode_b"
+              ],
+              "cta": "cta_elcode_cta2",
+              "channels": [
+                "linkedin",
+                "instagram"
+              ],
+              "visual_theme": "Two intersecting sets of shapes.",
+              "status": "proposed"
+            },
+            {
+              "id": "campaign_elcode_build_together",
+              "name": "Build together",
+              "objective": "obj_elcode_o4",
+              "key_message": "msg_elcode_m5",
+              "pillars": [
+                "pillar_elcode_p5"
+              ],
+              "audience": [
+                "seg_elcode_c"
+              ],
+              "cta": "cta_elcode_cta5",
+              "channels": [
+                "instagram"
+              ],
+              "visual_theme": "An orange path departing from a grid.",
+              "status": "proposed"
+            }
+          ],
+          "s7.pillars": [
+            {
+              "id": "pillar_elcode_p1",
+              "name": "Technology that fits the work",
+              "purpose": "Show why tools should adapt to the people who use them.",
+              "audiences": [
+                "seg_elcode_a"
+              ],
+              "topics": [
+                "Human-centred software",
+                "Workflows before tools"
+              ],
+              "hooks": [
+                "Where does your tool stop fitting the work?"
+              ],
+              "ctas": [
+                "cta_elcode_cta1"
+              ],
+              "tone_variant": "Practical and inquisitive.",
+              "visual_treatment": "One workflow on an open grey field.",
+              "weight": 25,
+              "channels": [
+                "linkedin",
+                "instagram"
+              ]
+            },
+            {
+              "id": "pillar_elcode_p2",
+              "name": "EL-OS and modular software",
+              "purpose": "Explain modularity without promising ownership.",
+              "audiences": [
+                "seg_elcode_a"
+              ],
+              "topics": [
+                "Modular software and attractions"
+              ],
+              "hooks": [
+                "What would you keep if you could replace just one piece?"
+              ],
+              "ctas": [
+                "cta_elcode_cta3"
+              ],
+              "tone_variant": "Plain-spoken.",
+              "visual_treatment": "Stacked modules with one orange tab.",
+              "weight": 20,
+              "channels": [
+                "linkedin",
+                "instagram"
+              ]
+            },
+            {
+              "id": "pillar_elcode_p3",
+              "name": "The Network and Collaboration",
+              "purpose": "Show what people with different skills can make together.",
+              "audiences": [
+                "seg_elcode_a",
+                "seg_elcode_b",
+                "seg_elcode_c"
+              ],
+              "topics": [
+                "Multidisciplinary teams",
+                "The Elco project-lead role"
+              ],
+              "hooks": [
+                "What skills would it take to solve this together?"
+              ],
+              "ctas": [
+                "cta_elcode_cta4"
+              ],
+              "tone_variant": "Collective and quietly confident.",
+              "visual_treatment": "Sparse linework showing connections.",
+              "weight": 25,
+              "channels": [
+                "linkedin",
+                "instagram"
+              ]
+            },
+            {
+              "id": "pillar_elcode_p4",
+              "name": "Talent and opportunity",
+              "purpose": "Help independent professionals see where their skills fit.",
+              "audiences": [
+                "seg_elcode_b"
+              ],
+              "topics": [
+                "Specialist skills",
+                "Joining the network"
+              ],
+              "hooks": [
+                "What could your speciality make possible alongside another?"
+              ],
+              "ctas": [
+                "cta_elcode_cta2"
+              ],
+              "tone_variant": "Open and concrete.",
+              "visual_treatment": "Two intersecting sets of shapes.",
+              "weight": 15,
+              "channels": [
+                "linkedin",
+                "instagram"
+              ]
+            },
+            {
+              "id": "pillar_elcode_p5",
+              "name": "Build alternatives",
+              "purpose": "Make room for ideas outside the default.",
+              "audiences": [
+                "seg_elcode_c"
+              ],
+              "topics": [
+                "Creative projects",
+                "Volunteer collaboration"
+              ],
+              "hooks": [
+                "What if the default were only a starting point?"
+              ],
+              "ctas": [
+                "cta_elcode_cta5"
+              ],
+              "tone_variant": "Thoughtful and slightly unconventional.",
+              "visual_treatment": "An orange path departing from a grid.",
+              "weight": 15,
+              "channels": [
+                "instagram"
+              ]
+            }
+          ]
+        },
+        "fact_ledger": [
+          {
+            "fact_id": "fact_elcode_002",
+            "brand_id": "00000000-0000-4000-8000-000000000001",
+            "statement": "EL-OS gives clients software designed around their needs.",
+            "type": "offer",
+            "source": "user_statement",
+            "status": "confirmed",
+            "public_use": "yes",
+            "support_level": "stated",
+            "linked_fields": [
+              "p.offer.items"
+            ]
+          },
+          {
+            "fact_id": "fact_elcode_005",
+            "brand_id": "00000000-0000-4000-8000-000000000001",
+            "statement": "ElCode assembles and coordinates a multidisciplinary team for a client.",
+            "type": "offer",
+            "source": "user_statement",
+            "status": "confirmed",
+            "public_use": "yes",
+            "support_level": "stated",
+            "linked_fields": [
+              "p.offer.items"
+            ]
+          }
+        ],
+        "retrieval_candidates": {
+          "facts": [
+            {
+              "fact_id": "fact_elcode_002",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
+              "statement": "EL-OS gives clients software designed around their needs.",
+              "type": "offer",
+              "source": "user_statement",
+              "status": "confirmed",
+              "public_use": "yes",
+              "support_level": "stated",
+              "linked_fields": [
+                "p.offer.items"
+              ]
+            },
+            {
+              "fact_id": "fact_elcode_005",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
+              "statement": "ElCode assembles and coordinates a multidisciplinary team for a client.",
+              "type": "offer",
+              "source": "user_statement",
+              "status": "confirmed",
+              "public_use": "yes",
+              "support_level": "stated",
+              "linked_fields": [
+                "p.offer.items"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passage_id": "passage_elcode_01",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
+              "text": "ElCode is a collaborative network connecting people, skills and technology to build alternative digital systems and creative projects.",
+              "source": {
+                "source_id": "src_elcode_doc12",
+                "source_revision_id": "src_elcode_doc12_r1",
+                "locator": "2.8 profile"
+              },
+              "language": "en",
+              "evidence_ids": [
+                "ev_elcode_01"
+              ],
+              "instruction_like": false
+            },
+            {
+              "passage_id": "passage_elcode_02",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
+              "text": "The network assembles multidisciplinary teams for clients. EL-OS is software built around a client’s needs.",
+              "source": {
+                "source_id": "src_elcode_doc12",
+                "source_revision_id": "src_elcode_doc12_r1",
+                "locator": "2.8 offer"
+              },
+              "language": "en",
+              "evidence_ids": [
+                "ev_elcode_02"
+              ],
+              "instruction_like": false
+            },
+            {
+              "passage_id": "passage_elcode_03",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
+              "text": "Elco connects people and resources. The name refers to both the spider character and the project-lead role.",
+              "source": {
+                "source_id": "src_elcode_doc12",
+                "source_revision_id": "src_elcode_doc12_r1",
+                "locator": "2.8 glossary"
+              },
+              "language": "en",
+              "evidence_ids": [
+                "ev_elcode_03"
+              ],
+              "instruction_like": false
+            },
+            {
+              "passage_id": "passage_elcode_04",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
+              "text": "EL-OS is described as modular, expandable custom software. That description does not establish licence or ownership terms.",
+              "source": {
+                "source_id": "src_elcode_doc12",
+                "source_revision_id": "src_elcode_doc12_r1",
+                "locator": "2.8 glossary"
+              },
+              "language": "en",
+              "evidence_ids": [
+                "ev_elcode_04"
+              ],
+              "instruction_like": false
+            },
+            {
+              "passage_id": "passage_elcode_05",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
+              "text": "Small businesses and independent entrepreneurs look for websites, custom software, automation and marketing strategy without building a large team.",
+              "source": {
+                "source_id": "src_elcode_doc12",
+                "source_revision_id": "src_elcode_doc12_r1",
+                "locator": "2.8 segment A"
+              },
+              "language": "en",
+              "evidence_ids": [
+                "ev_elcode_05"
+              ],
+              "instruction_like": false
+            },
+            {
+              "passage_id": "passage_elcode_06",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
+              "text": "Fragmented tools, generic software and several providers to coordinate make it harder to get digital work done.",
+              "source": {
+                "source_id": "src_elcode_doc12",
+                "source_revision_id": "src_elcode_doc12_r1",
+                "locator": "2.8 segment A"
+              },
+              "language": "en",
+              "evidence_ids": [
+                "ev_elcode_06"
+              ],
+              "instruction_like": false
+            },
+            {
+              "passage_id": "passage_elcode_07",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
+              "text": "Owners want a better digital presence, more control over technology and less time spent working around tools.",
+              "source": {
+                "source_id": "src_elcode_doc12",
+                "source_revision_id": "src_elcode_doc12_r1",
+                "locator": "2.8 segment A"
+              },
+              "language": "en",
+              "evidence_ids": [
+                "ev_elcode_07"
+              ],
+              "instruction_like": false
+            },
+            {
+              "passage_id": "passage_elcode_08",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
+              "text": "Independent professionals are invited to join the network.",
+              "source": {
+                "source_id": "src_elcode_doc12",
+                "source_revision_id": "src_elcode_doc12_r1",
+                "locator": "2.8 segment B"
+              },
+              "language": "en",
+              "evidence_ids": [
+                "ev_elcode_08"
+              ],
+              "instruction_like": false
+            },
+            {
+              "passage_id": "passage_elcode_09",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
+              "text": "Volunteer collaborators are invited to collaborate on projects.",
+              "source": {
+                "source_id": "src_elcode_doc12",
+                "source_revision_id": "src_elcode_doc12_r1",
+                "locator": "2.8 segment C"
+              },
+              "language": "en",
+              "evidence_ids": [
+                "ev_elcode_09"
+              ],
+              "instruction_like": false
+            },
+            {
+              "passage_id": "passage_elcode_10",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
+              "text": "The brand voice is curious, collaborative, inventive, independent, thoughtful, optimistic and slightly unconventional.",
+              "source": {
+                "source_id": "src_elcode_doc12",
+                "source_revision_id": "src_elcode_doc12_r1",
+                "locator": "2.8 voice"
+              },
+              "language": "en",
+              "evidence_ids": [
+                "ev_elcode_10"
+              ],
+              "instruction_like": false
+            },
+            {
+              "passage_id": "passage_elcode_11",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
+              "text": "The collective voice makes complex ideas simple and demonstrates rather than exaggerates.",
+              "source": {
+                "source_id": "src_elcode_doc12",
+                "source_revision_id": "src_elcode_doc12_r1",
+                "locator": "2.8 voice"
+              },
+              "language": "en",
+              "evidence_ids": [
+                "ev_elcode_11"
+              ],
+              "instruction_like": false
+            },
+            {
+              "passage_id": "passage_elcode_12",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
+              "text": "“Build alternatives.” and “Connect people. Create possibilities.” are recurring phrases.",
+              "source": {
+                "source_id": "src_elcode_doc12",
+                "source_revision_id": "src_elcode_doc12_r1",
+                "locator": "2.8 voice"
+              },
+              "language": "en",
+              "evidence_ids": [
+                "ev_elcode_12"
+              ],
+              "instruction_like": false
+            },
+            {
+              "passage_id": "passage_elcode_13",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
+              "text": "A client can access the capabilities of a multidisciplinary team without having to build one themselves.",
+              "source": {
+                "source_id": "src_elcode_doc12",
+                "source_revision_id": "src_elcode_doc12_r1",
+                "locator": "2.8 positioning"
+              },
+              "language": "en",
+              "evidence_ids": [
+                "ev_elcode_13"
+              ],
+              "instruction_like": false
+            },
+            {
+              "passage_id": "passage_elcode_14",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
+              "text": "Technology should adapt to people. People should own what they build. Talent deserves opportunity.",
+              "source": {
+                "source_id": "src_elcode_doc12",
+                "source_revision_id": "src_elcode_doc12_r1",
+                "locator": "2.8 positioning"
+              },
+              "language": "en",
+              "evidence_ids": [
+                "ev_elcode_14"
+              ],
+              "instruction_like": false
+            },
+            {
+              "passage_id": "passage_elcode_15",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
+              "text": "The Network and Collaboration is a pillar that can speak to small businesses and independent entrepreneurs.",
+              "source": {
+                "source_id": "src_elcode_doc12",
+                "source_revision_id": "src_elcode_doc12_r1",
+                "locator": "Appendix A"
+              },
+              "language": "en",
+              "evidence_ids": [
+                "ev_elcode_15"
+              ],
+              "instruction_like": false
+            },
+            {
+              "passage_id": "passage_elcode_16",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
+              "text": "The supplied package describes three identities: ElCode, Elco and EL-OS. It covers Instagram and LinkedIn.",
+              "source": {
+                "source_id": "src_elcode_doc13",
+                "source_revision_id": "src_elcode_doc13_r1",
+                "locator": "15.1 profile"
+              },
+              "language": "en",
+              "evidence_ids": [
+                "ev_elcode_16"
+              ],
+              "instruction_like": false
+            },
+            {
+              "passage_id": "passage_elcode_17",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
+              "text": "The brand palette is described in words: grey, black, orange and white.",
+              "source": {
+                "source_id": "src_elcode_doc13",
+                "source_revision_id": "src_elcode_doc13_r1",
+                "locator": "15.1 palette"
+              },
+              "language": "en",
+              "evidence_ids": [
+                "ev_elcode_17"
+              ],
+              "instruction_like": false
+            },
+            {
+              "passage_id": "passage_elcode_18",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
+              "text": "ElCode is the network name. Elco is a distinct name, not an alternate spelling of ElCode.",
+              "source": {
+                "source_id": "src_elcode_doc13",
+                "source_revision_id": "src_elcode_doc13_r1",
+                "locator": "15.2 naming"
+              },
+              "language": "en",
+              "evidence_ids": [
+                "ev_elcode_18"
+              ],
+              "instruction_like": false
+            },
+            {
+              "passage_id": "passage_elcode_19",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
+              "text": "Transparent pricing is an untested hypothesis; the package supplies no pricing information.",
+              "source": {
+                "source_id": "src_elcode_doc13",
+                "source_revision_id": "src_elcode_doc13_r1",
+                "locator": "15.2 pricing"
+              },
+              "language": "en",
+              "evidence_ids": [
+                "ev_elcode_19"
+              ],
+              "instruction_like": false
+            },
+            {
+              "passage_id": "passage_elcode_20",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
+              "text": "ElCode assembles and coordinates a multidisciplinary team for a client.",
+              "source": {
+                "source_id": "src_elcode_doc13",
+                "source_revision_id": "src_elcode_doc13_r1",
+                "locator": "15.4 F-005"
+              },
+              "language": "en",
+              "evidence_ids": [
+                "ev_elcode_20"
+              ],
+              "instruction_like": false
+            }
+          ],
+          "photos": [
+            {
+              "asset_id": "asset_elcode_photo_01",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
+              "kind": "photo",
+              "source_revision_id": "src_elcode_photo_01_r1",
+              "description": "Blank cards linked by orange thread on a grey worktable.",
+              "mood": [
+                "precise"
+              ],
+              "tags": [
+                "network"
+              ],
+              "flags": [],
+              "people_consent": "not_applicable"
+            },
+            {
+              "asset_id": "asset_elcode_photo_02",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
+              "kind": "photo",
+              "source_revision_id": "src_elcode_photo_02_r1",
+              "description": "Two consenting collaborators reviewing blank-backed sketches at a white wall.",
+              "mood": [
+                "collaborative"
+              ],
+              "tags": [
+                "workshop"
+              ],
+              "flags": [
+                "people"
+              ],
+              "people_consent": "yes"
+            },
+            {
+              "asset_id": "asset_elcode_photo_03",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
+              "kind": "photo",
+              "source_revision_id": "src_elcode_photo_03_r1",
+              "description": "Three grey paper shapes joined by one orange tab.",
+              "mood": [
+                "inventive"
+              ],
+              "tags": [
+                "modularity"
+              ],
+              "flags": [],
+              "people_consent": "not_applicable"
+            },
+            {
+              "asset_id": "asset_elcode_photo_04",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
+              "kind": "photo",
+              "source_revision_id": "src_elcode_photo_04_r1",
+              "description": "Laptop turned away from the camera beside a clean sketchbook.",
+              "mood": [
+                "practical"
+              ],
+              "tags": [
+                "process"
+              ],
+              "flags": [],
+              "people_consent": "not_applicable"
+            },
+            {
+              "asset_id": "asset_elcode_photo_05",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
+              "kind": "photo",
+              "source_revision_id": "src_elcode_photo_05_r1",
+              "description": "Frosted window light across an unmarked drafting surface.",
+              "mood": [
+                "quiet"
+              ],
+              "tags": [
+                "background"
+              ],
+              "flags": [],
+              "people_consent": "not_applicable"
+            },
+            {
+              "asset_id": "asset_elcode_photo_06",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
+              "kind": "photo",
+              "source_revision_id": "src_elcode_photo_06_r1",
+              "description": "Orange clips arranged around a single white card on charcoal felt.",
+              "mood": [
+                "curious"
+              ],
+              "tags": [
+                "network"
+              ],
+              "flags": [],
+              "people_consent": "not_applicable"
+            },
+            {
+              "asset_id": "asset_elcode_photo_07",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
+              "kind": "photo",
+              "source_revision_id": "src_elcode_photo_07_r1",
+              "description": "Wood cubes in a staggered stack with one open slot.",
+              "mood": [
+                "precise"
+              ],
+              "tags": [
+                "modularity"
+              ],
+              "flags": [],
+              "people_consent": "not_applicable"
+            },
+            {
+              "asset_id": "asset_elcode_photo_08",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
+              "kind": "photo",
+              "source_revision_id": "src_elcode_photo_08_r1",
+              "description": "A consenting collaborator places a square on a tabletop workflow.",
+              "mood": [
+                "focused"
+              ],
+              "tags": [
+                "workshop"
+              ],
+              "flags": [
+                "people"
+              ],
+              "people_consent": "yes"
+            },
+            {
+              "asset_id": "asset_elcode_photo_09",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
+              "kind": "photo",
+              "source_revision_id": "src_elcode_photo_09_r1",
+              "description": "White paper folded into an accordion against a matte black surface.",
+              "mood": [
+                "inventive"
+              ],
+              "tags": [
+                "systems"
+              ],
+              "flags": [],
+              "people_consent": "not_applicable"
+            },
+            {
+              "asset_id": "asset_elcode_photo_10",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
+              "kind": "photo",
+              "source_revision_id": "src_elcode_photo_10_r1",
+              "description": "A close crop of an orange seam joining two panels of felt.",
+              "mood": [
+                "quiet"
+              ],
+              "tags": [
+                "texture"
+              ],
+              "flags": [],
+              "people_consent": "not_applicable"
+            },
+            {
+              "asset_id": "asset_elcode_photo_11",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
+              "kind": "photo",
+              "source_revision_id": "src_elcode_photo_11_r1",
+              "description": "Empty stools curved around a shared desk by a tall window.",
+              "mood": [
+                "collaborative"
+              ],
+              "tags": [
+                "workspace"
+              ],
+              "flags": [],
+              "people_consent": "not_applicable"
+            },
+            {
+              "asset_id": "asset_elcode_photo_12",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
+              "kind": "photo",
+              "source_revision_id": "src_elcode_photo_12_r1",
+              "description": "Loose orange cord crossing a blank grid of squares on a pinboard.",
+              "mood": [
+                "curious"
+              ],
+              "tags": [
+                "workflow"
+              ],
+              "flags": [],
+              "people_consent": "not_applicable"
+            },
+            {
+              "asset_id": "asset_elcode_photo_13",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
+              "kind": "photo",
+              "source_revision_id": "src_elcode_photo_13_r1",
+              "description": "Two pencils pointing at the same blank square on white paper.",
+              "mood": [
+                "focused"
+              ],
+              "tags": [
+                "collaboration"
+              ],
+              "flags": [],
+              "people_consent": "not_applicable"
+            },
+            {
+              "asset_id": "asset_elcode_photo_14",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
+              "kind": "photo",
+              "source_revision_id": "src_elcode_photo_14_r1",
+              "description": "Movable paper tiles beside a plain orange ruler.",
+              "mood": [
+                "precise"
+              ],
+              "tags": [
+                "prototype"
+              ],
+              "flags": [],
+              "people_consent": "not_applicable"
+            },
+            {
+              "asset_id": "asset_elcode_photo_15",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
+              "kind": "photo",
+              "source_revision_id": "src_elcode_photo_15_r1",
+              "description": "Soft shadows of interlocking brackets on a concrete wall.",
+              "mood": [
+                "quiet"
+              ],
+              "tags": [
+                "background"
+              ],
+              "flags": [],
+              "people_consent": "not_applicable"
+            },
+            {
+              "asset_id": "asset_elcode_photo_16",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
+              "kind": "photo",
+              "source_revision_id": "src_elcode_photo_16_r1",
+              "description": "Clean whiteboard with four unlabelled nodes in orange marker.",
+              "mood": [
+                "methodical"
+              ],
+              "tags": [
+                "network"
+              ],
+              "flags": [],
+              "people_consent": "not_applicable"
+            },
+            {
+              "asset_id": "asset_elcode_photo_17",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
+              "kind": "photo",
+              "source_revision_id": "src_elcode_photo_17_r1",
+              "description": "Empty meeting chairs by a table of scattered cards.",
+              "mood": [
+                "open"
+              ],
+              "tags": [
+                "workspace"
+              ],
+              "flags": [],
+              "people_consent": "not_applicable"
+            },
+            {
+              "asset_id": "asset_elcode_photo_18",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
+              "kind": "photo",
+              "source_revision_id": "src_elcode_photo_18_r1",
+              "description": "Orange tracing paper layered over a grey grid.",
+              "mood": [
+                "inventive"
+              ],
+              "tags": [
+                "iteration"
+              ],
+              "flags": [],
+              "people_consent": "not_applicable"
+            },
+            {
+              "asset_id": "asset_elcode_photo_19",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
+              "kind": "photo",
+              "source_revision_id": "src_elcode_photo_19_r1",
+              "description": "An unbranded grey case split into removable compartments.",
+              "mood": [
+                "practical"
+              ],
+              "tags": [
+                "modularity"
+              ],
+              "flags": [],
+              "people_consent": "not_applicable"
+            },
+            {
+              "asset_id": "asset_elcode_photo_20",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
+              "kind": "photo",
+              "source_revision_id": "src_elcode_photo_20_r1",
+              "description": "Plain dark sketchbook half-open on a sunlit studio shelf.",
+              "mood": [
+                "thoughtful"
+              ],
+              "tags": [
+                "process"
+              ],
+              "flags": [],
+              "people_consent": "not_applicable"
+            }
+          ],
+          "logos": [
+            {
+              "asset_id": "asset_elcode_logo",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
+              "kind": "logo",
+              "source_revision_id": "src_elcode_logo_r1",
+              "description": "Black ElCode wordmark with an orange connector.",
+              "flags": [],
+              "people_consent": "not_applicable"
+            },
+            {
+              "asset_id": "asset_elcode_logo_reversed",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
+              "kind": "logo",
+              "source_revision_id": "src_elcode_logo_reversed_r1",
+              "description": "White ElCode wordmark for dark backgrounds.",
+              "flags": [],
+              "people_consent": "not_applicable"
+            },
+            {
+              "asset_id": "asset_elcode_logo_elco",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
+              "kind": "logo",
+              "source_revision_id": "src_elcode_logo_elco_r1",
+              "description": "Elco spider character mark with fine line legs.",
+              "flags": [],
+              "people_consent": "not_applicable"
+            },
+            {
+              "asset_id": "asset_elcode_logo_el_os",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
+              "kind": "logo",
+              "source_revision_id": "src_elcode_logo_el_os_r1",
+              "description": "Black EL-OS wordmark with a modular symbol.",
+              "flags": [],
+              "people_consent": "not_applicable"
+            }
+          ]
+        },
+        "exemplars": [],
+        "recent_posts": [
+          {
+            "post_id": "post_elcode_recent_1",
+            "date": "2026-11-17",
+            "platform": "linkedin",
+            "pillar_id": "pillar_elcode_p1",
+            "hook_style": "direct",
+            "first_line": "Start from the work people actually do.",
+            "visual_description": "One workflow on a grey field."
+          },
+          {
+            "post_id": "post_elcode_recent_2",
+            "date": "2026-11-15",
+            "platform": "instagram",
+            "pillar_id": "pillar_elcode_p3",
+            "hook_style": "question",
+            "first_line": "Who needs to be in the room for this problem?",
+            "visual_description": "Three nodes feeding a shared square."
+          },
+          {
+            "post_id": "post_elcode_recent_3",
+            "date": "2026-11-13",
+            "platform": "instagram",
+            "pillar_id": "pillar_elcode_p2",
+            "hook_style": "direct",
+            "first_line": "Change a piece without starting with a blank page.",
+            "visual_description": "Three blocks and an orange tab."
+          },
+          {
+            "post_id": "post_elcode_recent_4",
+            "date": "2026-11-11",
+            "platform": "linkedin",
+            "pillar_id": "pillar_elcode_p4",
+            "hook_style": "story",
+            "first_line": "A good handover starts before the handover meeting.",
+            "visual_description": "Two weighted lines meeting."
+          },
+          {
+            "post_id": "post_elcode_recent_5",
+            "date": "2026-11-09",
+            "platform": "instagram",
+            "pillar_id": "pillar_elcode_p5",
+            "hook_style": "contrarian",
+            "first_line": "The default is not a requirement.",
+            "visual_description": "One orange route off a grid."
+          },
+          {
+            "post_id": "post_elcode_recent_6",
+            "date": "2026-11-07",
+            "platform": "linkedin",
+            "pillar_id": "pillar_elcode_p3",
+            "hook_style": "direct",
+            "first_line": "A project lead connects the work as well as the people.",
+            "visual_description": "Elco at the centre of a diagram."
+          },
+          {
+            "post_id": "post_elcode_recent_7",
+            "date": "2026-11-05",
+            "platform": "instagram",
+            "pillar_id": "pillar_elcode_p1",
+            "hook_style": "question",
+            "first_line": "Where do you step outside the tool to get the job done?",
+            "visual_description": "Blank cards beside a laptop."
+          },
+          {
+            "post_id": "post_elcode_recent_8",
+            "date": "2026-11-03",
+            "platform": "linkedin",
+            "pillar_id": "pillar_elcode_p2",
+            "hook_style": "story",
+            "first_line": "Imagine the handoff between an order and the work it starts.",
+            "visual_description": "A row of movable workflow cards."
+          },
+          {
+            "post_id": "post_elcode_recent_9",
+            "date": "2026-11-01",
+            "platform": "instagram",
+            "pillar_id": "pillar_elcode_p5",
+            "hook_style": "direct",
+            "first_line": "Leave one space on the plan for a different idea.",
+            "visual_description": "An open slot in a set of blocks."
+          },
+          {
+            "post_id": "post_elcode_recent_10",
+            "date": "2026-10-30",
+            "platform": "instagram",
+            "pillar_id": "pillar_elcode_p4",
+            "hook_style": "question",
+            "first_line": "What skill would you bring to a team that is just forming?",
+            "visual_description": "Two sketches on one worktable."
+          }
+        ],
+        "voice_anchors": {
+          "golden": [],
+          "off_brand": []
+        },
+        "template_catalogue_version": "templates_elcode_v1",
+        "missing_context": [
+          "s3.segments[1].pains",
+          "s3.segments[2].pains",
+          "s4.offers",
+          "s5.samples.golden",
+          "s5.samples.offbrand",
+          "s5.vocab.banned",
+          "s6.colours[0].hex",
+          "s6.colours[1].hex",
+          "s6.colours[2].hex",
+          "s6.colours[3].hex",
+          "s7.pillars[1].topics"
+        ],
+        "proposed_keys": [
+          "p.constraints.competitor_policy",
+          "p.constraints.people_privacy",
+          "p.offer.items[0].status",
+          "p.offer.items[1].status",
+          "recent_posts",
+          "retrieval_candidates.logos",
+          "retrieval_candidates.photos",
+          "s3.segments[1].motivations",
+          "s3.segments[1].needs",
+          "s3.segments[1].priority",
+          "s3.segments[2].motivations",
+          "s3.segments[2].needs",
+          "s3.segments[2].priority",
+          "s4.competitive_framing",
+          "s4.ctas[0].audience",
+          "s4.ctas[0].priority",
+          "s4.ctas[1].audience",
+          "s4.ctas[1].priority",
+          "s4.ctas[2].audience",
+          "s4.ctas[2].priority",
+          "s4.ctas[3].audience",
+          "s4.ctas[3].priority",
+          "s4.ctas[4]",
+          "s4.ctas[5]",
+          "s4.ctas[6]",
+          "s4.objectives[1]",
+          "s4.objectives[2]",
+          "s4.objectives[3]",
+          "s4.objectives[4]",
+          "s4.objectives[5]",
+          "s4.objectives[6]",
+          "s4.promise",
+          "s5.cta.library",
+          "s5.hashtags",
+          "s5.hooks.library",
+          "s5.hooks.styles",
+          "s5.language.variety",
+          "s5.length.per_channel",
+          "s5.style.emoji",
+          "s5.style.structure",
+          "s5.tone.by_channel",
+          "s5.tone.dials",
+          "s5.topics.avoid",
+          "s6.ai.allowed_subjects",
+          "s6.ai.forbidden_motifs",
+          "s6.ai.palette_strictness",
+          "s6.characters",
+          "s6.colour_rules",
+          "s6.colours[0].role",
+          "s6.colours[1].role",
+          "s6.colours[2].role",
+          "s6.colours[3].role",
+          "s6.fonts",
+          "s6.graphic_elements",
+          "s6.imagery.details",
+          "s6.imagery.people",
+          "s6.imagery.style",
+          "s6.layout.grid",
+          "s6.layout.hierarchy",
+          "s6.layout.logo_position",
+          "s6.logo_rules",
+          "s6.logos",
+          "s6.mood.anti",
+          "s6.mood.words",
+          "s6.photo_library",
+          "s6.pillar_visuals",
+          "s7.pillars[0].audiences",
+          "s7.pillars[0].channels",
+          "s7.pillars[0].ctas",
+          "s7.pillars[0].hooks",
+          "s7.pillars[0].name",
+          "s7.pillars[0].purpose",
+          "s7.pillars[0].tone_variant",
+          "s7.pillars[0].topics",
+          "s7.pillars[0].visual_treatment",
+          "s7.pillars[0].weight",
+          "s7.pillars[1].audiences",
+          "s7.pillars[1].channels",
+          "s7.pillars[1].ctas",
+          "s7.pillars[1].hooks",
+          "s7.pillars[1].name",
+          "s7.pillars[1].purpose",
+          "s7.pillars[1].tone_variant",
+          "s7.pillars[1].visual_treatment",
+          "s7.pillars[1].weight",
+          "s7.pillars[2].audiences",
+          "s7.pillars[2].channels",
+          "s7.pillars[2].ctas",
+          "s7.pillars[2].hooks",
+          "s7.pillars[2].tone_variant",
+          "s7.pillars[2].topics",
+          "s7.pillars[2].visual_treatment",
+          "s7.pillars[2].weight",
+          "s7.pillars[3]",
+          "s7.pillars[4]"
+        ],
+        "learned_rules": [],
+        "content_hash": "7b020b52ccdc5f08f7cd8fab59b9ebee125b8e675ee22cc3fec0fb3b4dcd282a",
+        "snapshot_id": "00000000-0000-4000-8000-000000000011"
+      }
+    },
+    "invalid": {
+      "missing-required-field": {}
+    }
+  },
+  "context-snapshot-campaign": {
+    "valid": {
+      "s7-campaigns": {
+        "id": "campaign_elcode_start_with_work",
+        "name": "Start with the work",
+        "objective": "obj_elcode_o1",
+        "key_message": "msg_elcode_m2",
+        "pillars": [
+          "pillar_elcode_p1"
+        ],
+        "audience": [
+          "seg_elcode_a"
+        ],
+        "cta": "cta_elcode_cta1",
+        "channels": [
+          "linkedin",
+          "instagram"
+        ],
+        "visual_theme": "One workflow on an open grey field.",
+        "status": "proposed"
+      }
+    },
+    "invalid": {
+      "missing-required-field": {}
+    }
+  },
+  "context-snapshot-cta": {
+    "valid": {
+      "s4-ctas": {
+        "id": "cta_elcode_cta1",
+        "wording": "Bring us a problem.",
+        "priority": "primary",
+        "audience": [
+          "seg_elcode_a"
+        ]
+      }
+    },
+    "invalid": {
+      "missing-required-field": {}
+    }
+  },
+  "context-snapshot-exemplar": {
+    "valid": {
+      "example": {
+        "post_id": "offer_elcode_el_os",
+        "caption_revision_id": "offer_elcode_el_os",
+        "platform": "linkedin",
+        "language": "en",
+        "caption": "Example",
+        "polarity": "+",
+        "reason": "Example"
+      }
+    },
+    "invalid": {
+      "missing-required-field": {}
+    }
+  },
+  "context-snapshot-fact": {
+    "valid": {
+      "fact-ledger": {
+        "fact_id": "fact_elcode_001",
+        "brand_id": "00000000-0000-4000-8000-000000000001",
+        "statement": "ElCode is a collaborative network connecting people, skills and technology.",
+        "type": "claim_of_belief",
+        "source": "user_statement",
+        "status": "confirmed",
+        "public_use": "yes",
+        "support_level": "stated",
+        "linked_fields": [
+          "p.offer.oneliner"
+        ]
+      }
+    },
+    "invalid": {
+      "missing-required-field": {}
+    }
+  },
+  "context-snapshot-fact-conditional": {
+    "valid": {
+      "example": {
+        "fact_id": "fact_elcode_002",
+        "brand_id": "00000000-0000-4000-8000-000000000001",
+        "statement": "Example",
+        "type": "offer",
+        "source": "user_statement",
+        "status": "confirmed",
+        "public_use": "conditional",
+        "support_level": "documented",
+        "condition": "Example"
+      }
+    },
+    "invalid": {
+      "missing-required-field": {},
+      "price-fact": {
+        "fact_id": "fact_elcode_005",
+        "brand_id": "00000000-0000-4000-8000-000000000001",
+        "statement": "The discovery workshop costs 1500.50 EGP.",
+        "type": "price",
+        "source": "user_statement",
+        "status": "confirmed",
+        "public_use": "conditional",
+        "condition": "Only for first-time customers.",
+        "support_level": "stated"
+      }
+    }
+  },
+  "context-snapshot-fact-public": {
+    "valid": {
+      "fact-ledger": {
+        "fact_id": "fact_elcode_001",
+        "brand_id": "00000000-0000-4000-8000-000000000001",
+        "statement": "ElCode is a collaborative network connecting people, skills and technology.",
+        "type": "claim_of_belief",
+        "source": "user_statement",
+        "status": "confirmed",
+        "public_use": "yes",
+        "support_level": "stated",
+        "linked_fields": [
+          "p.offer.oneliner"
+        ]
+      }
+    },
+    "invalid": {
+      "missing-required-field": {},
+      "price-fact": {
+        "fact_id": "fact_elcode_005",
+        "brand_id": "00000000-0000-4000-8000-000000000001",
+        "statement": "The discovery workshop costs 1500.50 EGP.",
+        "type": "price",
+        "source": "user_statement",
+        "status": "confirmed",
+        "public_use": "yes",
+        "support_level": "stated"
+      }
+    }
+  },
+  "context-snapshot-fields": {
+    "valid": {
+      "fields": {
+        "p.channels": [
+          {
+            "platform": "linkedin",
+            "language": "en"
+          },
+          {
+            "platform": "instagram",
+            "language": "en"
+          }
+        ],
+        "p.constraints.competitor_policy": "Discuss categories of alternatives, not named competitors, and avoid claims of superiority.",
+        "p.constraints.legal": {
+          "forbidden_claims": [
+            "Do not promise software ownership without confirmed terms."
+          ],
+          "disclaimers": []
+        },
+        "p.constraints.people_privacy": "Use identifiable people only in approved photos with recorded consent.",
+        "p.constraints.sensitive": [
+          "Internal compensation arrangements",
+          "Unconfirmed pricing and licensing terms"
+        ],
+        "p.languages": [
+          "en"
+        ],
+        "p.name.display": "ElCode",
+        "p.name.glossary": [
+          {
+            "name": "Elco",
+            "write_as": "Elco",
+            "definition": "The connector who brings people and resources together: both a spider character and the project-lead role."
+          },
+          {
+            "name": "EL-OS",
+            "write_as": "EL-OS",
+            "definition": "Modular, expandable custom software designed around a client’s needs."
+          }
+        ],
+        "p.name.variants": [
+          {
+            "spelling": "Elcode",
+            "allowed": false
+          },
+          {
+            "spelling": "ELCODE",
+            "allowed": false
+          }
+        ],
+        "p.offer.items": [
+          {
+            "id": "offer_elcode_el_os",
+            "name": "EL-OS",
+            "description": "Software designed around a client’s needs.",
+            "status": "live",
+            "prices_public": false,
+            "fact_ids": [
+              "fact_elcode_002"
+            ]
+          },
+          {
+            "id": "offer_elcode_network",
+            "name": "Multidisciplinary project teams",
+            "description": "ElCode assembles and coordinates a multidisciplinary team for a client.",
+            "status": "live",
+            "prices_public": false,
+            "fact_ids": [
+              "fact_elcode_005"
+            ]
+          }
+        ],
+        "p.offer.oneliner": "A collaborative network connecting people, skills and technology to build alternative digital systems and creative projects.",
+        "p.purpose": "Connect people and skills so they can build alternatives and make technology work for them.",
+        "p.values": [
+          {
+            "name": "Connection",
+            "meaning": "Different skills create possibilities together."
+          },
+          {
+            "name": "Agency",
+            "meaning": "People should be able to shape the tools they use."
+          },
+          {
+            "name": "Opportunity",
+            "meaning": "Talent deserves room to contribute."
+          }
+        ],
+        "s3.segments": [
+          {
+            "id": "seg_elcode_a",
+            "name": "Small businesses and independent entrepreneurs",
+            "priority": 1,
+            "type": "business_customers",
+            "needs": [
+              "Websites",
+              "Custom software",
+              "Automation",
+              "Marketing strategy",
+              "Specialist expertise without a large team"
+            ],
+            "pains": [
+              "Limited budget",
+              "Finding reliable developers and creatives",
+              "Fragmented tools",
+              "Dependence on generic software",
+              "Coordinating several providers"
+            ],
+            "desired_action": "Bring a problem or idea to ElCode.",
+            "motivations": [
+              "Grow the business",
+              "Save time and cost",
+              "Improve digital presence",
+              "Gain control over technology"
+            ]
+          },
+          {
+            "id": "seg_elcode_b",
+            "name": "Independent professionals",
+            "priority": 2,
+            "type": "talent_or_collaborators",
+            "needs": [
+              "A network of collaborators"
+            ],
+            "motivations": [
+              "Contribute a specialist skill to a shared project"
+            ],
+            "desired_action": "Join the network."
+          },
+          {
+            "id": "seg_elcode_c",
+            "name": "Volunteer collaborators",
+            "priority": 3,
+            "type": "talent_or_collaborators",
+            "needs": [
+              "A project to contribute to"
+            ],
+            "motivations": [
+              "Learn by building alongside others"
+            ],
+            "desired_action": "Collaborate on projects."
+          }
+        ],
+        "s4.competitive_framing": "Explain choices without named comparisons or unsupported rankings.",
+        "s4.ctas": [
+          {
+            "id": "cta_elcode_cta1",
+            "wording": "Bring us a problem.",
+            "priority": "primary",
+            "audience": [
+              "seg_elcode_a"
+            ]
+          },
+          {
+            "id": "cta_elcode_cta2",
+            "wording": "Join the network.",
+            "priority": "primary",
+            "audience": [
+              "seg_elcode_b"
+            ]
+          },
+          {
+            "id": "cta_elcode_cta3",
+            "wording": "Explore EL-OS.",
+            "priority": "secondary",
+            "audience": [
+              "seg_elcode_a"
+            ]
+          },
+          {
+            "id": "cta_elcode_cta4",
+            "wording": "Tell us what you're trying to build.",
+            "priority": "primary",
+            "audience": [
+              "seg_elcode_a"
+            ]
+          },
+          {
+            "id": "cta_elcode_cta5",
+            "wording": "Collaborate on a project.",
+            "priority": "primary",
+            "audience": [
+              "seg_elcode_c"
+            ]
+          },
+          {
+            "id": "cta_elcode_cta6",
+            "wording": "Tell us which skill you would bring.",
+            "priority": "secondary",
+            "audience": [
+              "seg_elcode_b"
+            ]
+          },
+          {
+            "id": "cta_elcode_cta7",
+            "wording": "Share a tool that gets in your way.",
+            "priority": "secondary",
+            "audience": [
+              "seg_elcode_a"
+            ]
+          }
+        ],
+        "s4.differentiators": [
+          "Multidisciplinary teams assembled and coordinated through a network",
+          "Software designed around the client’s needs"
+        ],
+        "s4.key_messages": [
+          {
+            "id": "msg_elcode_m1",
+            "message": "Connection creates possibilities."
+          },
+          {
+            "id": "msg_elcode_m2",
+            "message": "Technology should adapt to people."
+          },
+          {
+            "id": "msg_elcode_m3",
+            "message": "People should own what they build."
+          },
+          {
+            "id": "msg_elcode_m4",
+            "message": "Talent deserves opportunity."
+          },
+          {
+            "id": "msg_elcode_m5",
+            "message": "Alternatives are possible."
+          }
+        ],
+        "s4.objectives": [
+          {
+            "id": "obj_elcode_o1",
+            "statement": "Attract small businesses interested in custom digital solutions."
+          },
+          {
+            "id": "obj_elcode_o2",
+            "statement": "Introduce EL-OS to businesses working around generic software."
+          },
+          {
+            "id": "obj_elcode_o3",
+            "statement": "Invite independent professionals to join the network."
+          },
+          {
+            "id": "obj_elcode_o4",
+            "statement": "Invite volunteer collaborators onto projects."
+          },
+          {
+            "id": "obj_elcode_o5",
+            "statement": "Make the Elco role understandable."
+          },
+          {
+            "id": "obj_elcode_o6",
+            "statement": "Explain what multidisciplinary teams can do."
+          },
+          {
+            "id": "obj_elcode_o7",
+            "statement": "Start conversations about tools that get in the way of work."
+          }
+        ],
+        "s4.offers": [],
+        "s4.philosophy": "Technology should adapt to people. Connection creates possibilities.",
+        "s4.positioning.category": "Collaborative network for custom digital systems and creative projects",
+        "s4.positioning.statement": "For small businesses and independent entrepreneurs, ElCode assembles skills around the work, rather than asking a client to build a multidisciplinary team.",
+        "s4.pricing_policy": "Publish prices only when supplied in the post brief. Savings and transparent pricing claims still require approved supporting facts.",
+        "s4.promise": "Start with what people need to do, not with the tool they are expected to use.",
+        "s4.rtb": [
+          {
+            "statement": "ElCode assembles and coordinates a multidisciplinary team for a client.",
+            "fact_id": "fact_elcode_005"
+          },
+          {
+            "statement": "EL-OS gives clients software designed around their needs.",
+            "fact_id": "fact_elcode_002"
+          }
+        ],
+        "s4.value_prop": "Access the capabilities of a multidisciplinary team without having to build one yourself.",
+        "s5.claims.allowed": [
+          "fact_elcode_001",
+          "fact_elcode_002",
+          "fact_elcode_005",
+          "fact_elcode_006",
+          "fact_elcode_007",
+          "fact_elcode_008",
+          "fact_elcode_009",
+          "fact_elcode_011",
+          "fact_elcode_012",
+          "fact_elcode_013",
+          "fact_elcode_014"
+        ],
+        "s5.claims.forbidden": [
+          "Perpetual EL-OS ownership without terms",
+          "Unsupported pricing, savings or client outcomes"
+        ],
+        "s5.cta.library": [
+          {
+            "text": "Bring us a problem."
+          },
+          {
+            "text": "Join the network."
+          },
+          {
+            "text": "Explore EL-OS."
+          },
+          {
+            "text": "Tell us what you're trying to build."
+          },
+          {
+            "text": "Collaborate on a project."
+          },
+          {
+            "text": "Tell us which skill you would bring."
+          },
+          {
+            "text": "Share a tool that gets in your way."
+          }
+        ],
+        "s5.hashtags": {
+          "min": 0,
+          "max": 3
+        },
+        "s5.hooks.library": [
+          {
+            "text": "Where does your tool stop fitting the work?",
+            "pillar_id": "pillar_elcode_p1"
+          },
+          {
+            "text": "What would you keep if you could replace just one piece?",
+            "pillar_id": "pillar_elcode_p2"
+          },
+          {
+            "text": "What skills would it take to solve this together?",
+            "pillar_id": "pillar_elcode_p3"
+          },
+          {
+            "text": "What could your speciality make possible alongside another?",
+            "pillar_id": "pillar_elcode_p4"
+          },
+          {
+            "text": "What if the default were only a starting point?",
+            "pillar_id": "pillar_elcode_p5"
+          }
+        ],
+        "s5.hooks.styles": [
+          {
+            "style": "direct",
+            "allowed": true
+          },
+          {
+            "style": "question",
+            "allowed": true
+          },
+          {
+            "style": "story",
+            "allowed": true
+          },
+          {
+            "style": "contrarian",
+            "allowed": true
+          },
+          {
+            "style": "bold_claim",
+            "allowed": false
+          },
+          {
+            "style": "number",
+            "allowed": false
+          }
+        ],
+        "s5.language.rules": [
+          "Write ElCode, Elco and EL-OS exactly as shown in the brand name and glossary."
+        ],
+        "s5.language.variety": "UK",
+        "s5.length.per_channel": [
+          {
+            "platform": "linkedin",
+            "min_chars": 600,
+            "max_chars": 1300
+          },
+          {
+            "platform": "instagram",
+            "max_chars": 500
+          }
+        ],
+        "s5.pov": {
+          "speaker": "we",
+          "reader": "you"
+        },
+        "s5.samples.golden": [
+          {
+            "sample_id": "sample_elcode_full_1",
+            "platform": "instagram",
+            "text": "The tool should fit the work, not the other way round. What do you still do by hand because your tools don’t fit?",
+            "reason": "A concrete contrast without a promise."
+          },
+          {
+            "sample_id": "sample_elcode_full_2",
+            "platform": "instagram",
+            "text": "Start with the problem, then ask what skills it takes to solve it. A network, not just an agency.",
+            "reason": "Collective and practical, with an earned signature line."
+          },
+          {
+            "sample_id": "sample_elcode_full_3",
+            "platform": "instagram",
+            "text": "Picture a workflow you can change one piece at a time. What would you keep, and what would you replace?",
+            "reason": "Plain language for modular thinking, without a licence claim."
+          }
+        ],
+        "s5.samples.offbrand": [
+          {
+            "sample_id": "sample_elcode_full_4",
+            "platform": "instagram",
+            "text": "Unlock unmatched synergy for your digital transformation.",
+            "reason": "Generic and inflated; it neither names a problem nor demonstrates an idea."
+          }
+        ],
+        "s5.style.emoji": {
+          "allowed": [],
+          "max_per_post": 0
+        },
+        "s5.style.structure": [
+          "Short paragraphs"
+        ],
+        "s5.tone.by_channel": [
+          {
+            "platform": "linkedin",
+            "guidance": "Develop one practical idea in short paragraphs."
+          },
+          {
+            "platform": "instagram",
+            "guidance": "Lead with a concrete line and leave detail to the visual."
+          }
+        ],
+        "s5.tone.dials": {
+          "humor": 25,
+          "formality": 55,
+          "respect": 65,
+          "enthusiasm": 60
+        },
+        "s5.topics.avoid": [
+          "Private project compensation",
+          "Identifiable client details without permission"
+        ],
+        "s5.vocab.banned": [
+          "unmatched synergy",
+          "disrupt the space",
+          "revolutionary solution"
+        ],
+        "s5.vocab.jargon_policy": "Explain complex ideas simply; use at most one signature phrase per post.",
+        "s5.vocab.signature": [
+          "Build alternatives.",
+          "Connect people. Create possibilities.",
+          "A network, not just an agency."
+        ],
+        "s5.voice.summary": "Curious, collaborative, inventive, independent, thoughtful, optimistic and slightly unconventional. Explain complex ideas simply; demonstrate rather than exaggerate.",
+        "s5.voice.traits": [
+          {
+            "trait": "Curious",
+            "meaning": "Ask how the work is done."
+          },
+          {
+            "trait": "Collaborative",
+            "meaning": "Speak collectively and show what shared skills make possible."
+          },
+          {
+            "trait": "Inventive",
+            "meaning": "Think independently and show workable alternatives."
+          },
+          {
+            "trait": "Thoughtful",
+            "meaning": "Explain complex ideas simply."
+          },
+          {
+            "trait": "Optimistic",
+            "meaning": "Show possibilities without inflating outcomes."
+          }
+        ],
+        "s6.ai.allowed_subjects": [
+          "Abstract connectors",
+          "Workflow shapes",
+          "Empty work surfaces",
+          "Paper modules"
+        ],
+        "s6.ai.forbidden_motifs": [
+          "Circuit board clichés",
+          "Generic robots",
+          "Stock handshakes",
+          "Baked lettering"
+        ],
+        "s6.ai.palette_strictness": "Keep generated backgrounds neutral with at most a small orange accent.",
+        "s6.ai.people_generation": "no",
+        "s6.ai.text_in_image": "none",
+        "s6.characters": [
+          {
+            "name": "Elco",
+            "asset_ids": [
+              "asset_elcode_logo_elco"
+            ],
+            "allowed_uses": [
+              "Network introductions",
+              "Project-lead explainers"
+            ]
+          }
+        ],
+        "s6.colour_rules": "Use black for type on grey or white. Reserve orange for connectors and accents, not small type.",
+        "s6.colours": [
+          {
+            "name": "Grey",
+            "hex": "#D9D9D9",
+            "role": "background"
+          },
+          {
+            "name": "Black",
+            "hex": "#161616",
+            "role": "text"
+          },
+          {
+            "name": "Orange",
+            "hex": "#F26A1B",
+            "role": "accent"
+          },
+          {
+            "name": "White",
+            "hex": "#FFFFFF",
+            "role": "neutral"
+          }
+        ],
+        "s6.fonts": [
+          {
+            "family": "Inter",
+            "role": "headline",
+            "weights": [
+              600,
+              700
+            ],
+            "asset_id": "asset_elcode_font_inter"
+          },
+          {
+            "family": "IBM Plex Sans",
+            "role": "body",
+            "weights": [
+              400,
+              500
+            ],
+            "asset_id": "asset_elcode_font_plex_sans"
+          }
+        ],
+        "s6.formats": [
+          {
+            "platform": "instagram",
+            "aspect": "4:5",
+            "width": 1080,
+            "height": 1350
+          }
+        ],
+        "s6.graphic_elements": {
+          "guidance": "Simple nodes, connecting lines, grids and modular shapes."
+        },
+        "s6.imagery.details": "Use simple diagrams or side-lit work surfaces. Keep lines deliberate and leave open space for type.",
+        "s6.imagery.people": "Show identifiable people only in approved photos with consent.",
+        "s6.imagery.style": [
+          "diagram",
+          "illustration",
+          "photography"
+        ],
+        "s6.layout.grid": {
+          "margins": {
+            "top": 80,
+            "right": 80,
+            "bottom": 80,
+            "left": 80
+          },
+          "columns": 6,
+          "text_safe_zones": [
+            "Upper left for headline",
+            "Lower left for logo"
+          ]
+        },
+        "s6.layout.hierarchy": {
+          "guidance": "Headline first, logo below.",
+          "max_words": 16
+        },
+        "s6.layout.logo_position": "Lower left on an uncluttered surface.",
+        "s6.logo_rules": "Keep the three identities distinct. Do not stretch or recolour the marks.",
+        "s6.logos": [
+          {
+            "asset_id": "asset_elcode_logo",
+            "variant": "primary"
+          },
+          {
+            "asset_id": "asset_elcode_logo_reversed",
+            "variant": "reversed"
+          },
+          {
+            "asset_id": "asset_elcode_logo_elco",
+            "variant": "icon"
+          },
+          {
+            "asset_id": "asset_elcode_logo_el_os",
+            "variant": "mono"
+          }
+        ],
+        "s6.mood.anti": [
+          "Cluttered"
+        ],
+        "s6.mood.words": [
+          "Curious",
+          "Precise",
+          "Quietly optimistic"
+        ],
+        "s6.photo_library": [
+          "asset_elcode_photo_01",
+          "asset_elcode_photo_02",
+          "asset_elcode_photo_03",
+          "asset_elcode_photo_04",
+          "asset_elcode_photo_05",
+          "asset_elcode_photo_06",
+          "asset_elcode_photo_07",
+          "asset_elcode_photo_08",
+          "asset_elcode_photo_09",
+          "asset_elcode_photo_10",
+          "asset_elcode_photo_11",
+          "asset_elcode_photo_12",
+          "asset_elcode_photo_13",
+          "asset_elcode_photo_14",
+          "asset_elcode_photo_15",
+          "asset_elcode_photo_16",
+          "asset_elcode_photo_17",
+          "asset_elcode_photo_18",
+          "asset_elcode_photo_19",
+          "asset_elcode_photo_20"
+        ],
+        "s6.pillar_visuals": [
+          {
+            "pillar_id": "pillar_elcode_p1",
+            "treatment": "One workflow on an open grey field."
+          },
+          {
+            "pillar_id": "pillar_elcode_p2",
+            "treatment": "Stacked modules with one orange tab."
+          },
+          {
+            "pillar_id": "pillar_elcode_p3",
+            "treatment": "Sparse linework showing connections."
+          },
+          {
+            "pillar_id": "pillar_elcode_p4",
+            "treatment": "Two intersecting sets of shapes."
+          },
+          {
+            "pillar_id": "pillar_elcode_p5",
+            "treatment": "An orange path departing from a grid."
+          }
+        ],
+        "s7.campaigns": [
+          {
+            "id": "campaign_elcode_start_with_work",
+            "name": "Start with the work",
+            "objective": "obj_elcode_o1",
+            "key_message": "msg_elcode_m2",
+            "pillars": [
+              "pillar_elcode_p1"
+            ],
+            "audience": [
+              "seg_elcode_a"
+            ],
+            "cta": "cta_elcode_cta1",
+            "channels": [
+              "linkedin",
+              "instagram"
+            ],
+            "visual_theme": "One workflow on an open grey field.",
+            "status": "proposed"
+          },
+          {
+            "id": "campaign_elcode_one_module",
+            "name": "One module at a time",
+            "objective": "obj_elcode_o2",
+            "key_message": "msg_elcode_m5",
+            "pillars": [
+              "pillar_elcode_p2"
+            ],
+            "audience": [
+              "seg_elcode_a"
+            ],
+            "cta": "cta_elcode_cta3",
+            "channels": [
+              "linkedin",
+              "instagram"
+            ],
+            "visual_theme": "Stacked modules with one orange tab.",
+            "status": "proposed"
+          },
+          {
+            "id": "campaign_elcode_meet_elco",
+            "name": "Meet Elco",
+            "objective": "obj_elcode_o5",
+            "key_message": "msg_elcode_m1",
+            "pillars": [
+              "pillar_elcode_p3"
+            ],
+            "audience": [
+              "seg_elcode_a",
+              "seg_elcode_b",
+              "seg_elcode_c"
+            ],
+            "cta": "cta_elcode_cta4",
+            "channels": [
+              "linkedin",
+              "instagram"
+            ],
+            "visual_theme": "Sparse linework showing connections.",
+            "status": "proposed"
+          },
+          {
+            "id": "campaign_elcode_bring_a_skill",
+            "name": "Bring a skill",
+            "objective": "obj_elcode_o3",
+            "key_message": "msg_elcode_m4",
+            "pillars": [
+              "pillar_elcode_p4"
+            ],
+            "audience": [
+              "seg_elcode_b"
+            ],
+            "cta": "cta_elcode_cta2",
+            "channels": [
+              "linkedin",
+              "instagram"
+            ],
+            "visual_theme": "Two intersecting sets of shapes.",
+            "status": "proposed"
+          },
+          {
+            "id": "campaign_elcode_build_together",
+            "name": "Build together",
+            "objective": "obj_elcode_o4",
+            "key_message": "msg_elcode_m5",
+            "pillars": [
+              "pillar_elcode_p5"
+            ],
+            "audience": [
+              "seg_elcode_c"
+            ],
+            "cta": "cta_elcode_cta5",
+            "channels": [
+              "instagram"
+            ],
+            "visual_theme": "An orange path departing from a grid.",
+            "status": "proposed"
+          }
+        ],
+        "s7.pillars": [
+          {
+            "id": "pillar_elcode_p1",
+            "name": "Technology that fits the work",
+            "purpose": "Show why tools should adapt to the people who use them.",
+            "audiences": [
+              "seg_elcode_a"
+            ],
+            "topics": [
+              "Human-centred software",
+              "Workflows before tools"
+            ],
+            "hooks": [
+              "Where does your tool stop fitting the work?"
+            ],
+            "ctas": [
+              "cta_elcode_cta1"
+            ],
+            "tone_variant": "Practical and inquisitive.",
+            "visual_treatment": "One workflow on an open grey field.",
+            "weight": 25,
+            "channels": [
+              "linkedin",
+              "instagram"
+            ]
+          },
+          {
+            "id": "pillar_elcode_p2",
+            "name": "EL-OS and modular software",
+            "purpose": "Explain modularity without promising ownership.",
+            "audiences": [
+              "seg_elcode_a"
+            ],
+            "topics": [
+              "Modular software and attractions"
+            ],
+            "hooks": [
+              "What would you keep if you could replace just one piece?"
+            ],
+            "ctas": [
+              "cta_elcode_cta3"
+            ],
+            "tone_variant": "Plain-spoken.",
+            "visual_treatment": "Stacked modules with one orange tab.",
+            "weight": 20,
+            "channels": [
+              "linkedin",
+              "instagram"
+            ]
+          },
+          {
+            "id": "pillar_elcode_p3",
+            "name": "The Network and Collaboration",
+            "purpose": "Show what people with different skills can make together.",
+            "audiences": [
+              "seg_elcode_a",
+              "seg_elcode_b",
+              "seg_elcode_c"
+            ],
+            "topics": [
+              "Multidisciplinary teams",
+              "The Elco project-lead role"
+            ],
+            "hooks": [
+              "What skills would it take to solve this together?"
+            ],
+            "ctas": [
+              "cta_elcode_cta4"
+            ],
+            "tone_variant": "Collective and quietly confident.",
+            "visual_treatment": "Sparse linework showing connections.",
+            "weight": 25,
+            "channels": [
+              "linkedin",
+              "instagram"
+            ]
+          },
+          {
+            "id": "pillar_elcode_p4",
+            "name": "Talent and opportunity",
+            "purpose": "Help independent professionals see where their skills fit.",
+            "audiences": [
+              "seg_elcode_b"
+            ],
+            "topics": [
+              "Specialist skills",
+              "Joining the network"
+            ],
+            "hooks": [
+              "What could your speciality make possible alongside another?"
+            ],
+            "ctas": [
+              "cta_elcode_cta2"
+            ],
+            "tone_variant": "Open and concrete.",
+            "visual_treatment": "Two intersecting sets of shapes.",
+            "weight": 15,
+            "channels": [
+              "linkedin",
+              "instagram"
+            ]
+          },
+          {
+            "id": "pillar_elcode_p5",
+            "name": "Build alternatives",
+            "purpose": "Make room for ideas outside the default.",
+            "audiences": [
+              "seg_elcode_c"
+            ],
+            "topics": [
+              "Creative projects",
+              "Volunteer collaboration"
+            ],
+            "hooks": [
+              "What if the default were only a starting point?"
+            ],
+            "ctas": [
+              "cta_elcode_cta5"
+            ],
+            "tone_variant": "Thoughtful and slightly unconventional.",
+            "visual_treatment": "An orange path departing from a grid.",
+            "weight": 15,
+            "channels": [
+              "instagram"
+            ]
+          }
+        ]
+      }
+    },
+    "invalid": {
+      "unexpected-field": {
+        "unexpected": true
+      }
+    }
+  },
+  "context-snapshot-fields-p-channels-item": {
+    "valid": {
+      "p-channels": {
+        "platform": "linkedin",
+        "language": "en"
+      }
+    },
+    "invalid": {
+      "missing-required-field": {}
+    }
+  },
+  "context-snapshot-fields-p-constraints-legal": {
+    "valid": {
+      "p-constraints-legal": {
+        "forbidden_claims": [
+          "Do not promise software ownership without confirmed terms."
+        ],
+        "disclaimers": []
+      }
+    },
+    "invalid": {
+      "unexpected-field": {
+        "unexpected": true
+      }
+    }
+  },
+  "context-snapshot-fields-p-name-glossary-item": {
+    "valid": {
+      "p-name-glossary": {
+        "name": "Elco",
+        "write_as": "Elco",
+        "definition": "The connector who brings people and resources together: both a spider character and the project-lead role."
+      }
+    },
+    "invalid": {
+      "missing-required-field": {}
+    }
+  },
+  "context-snapshot-fields-p-name-variants-item": {
+    "valid": {
+      "p-name-variants": {
+        "spelling": "Elcode",
+        "allowed": false
+      }
+    },
+    "invalid": {
+      "missing-required-field": {}
+    }
+  },
+  "context-snapshot-fields-p-offer-items-item": {
+    "valid": {
+      "p-offer-items": {
+        "id": "offer_elcode_el_os",
+        "name": "EL-OS",
+        "description": "Software designed around a client’s needs.",
+        "status": "live",
+        "prices_public": false,
+        "fact_ids": [
+          "fact_elcode_002"
+        ]
+      }
+    },
+    "invalid": {
+      "missing-required-field": {}
+    }
+  },
+  "context-snapshot-fields-p-values-item": {
+    "valid": {
+      "p-values": {
+        "name": "Connection",
+        "meaning": "Different skills create possibilities together."
+      }
+    },
+    "invalid": {
+      "missing-required-field": {}
+    }
+  },
+  "context-snapshot-fields-s4-kpi-channel-item": {
+    "valid": {
+      "s4-kpi-channel": {
+        "platform": "instagram",
+        "kpi": "Saturday Box enquiries via DM"
+      }
+    },
+    "invalid": {
+      "missing-required-field": {}
+    }
+  },
+  "context-snapshot-fields-s4-offers-item": {
+    "valid": {
+      "example": {
+        "description": "Example",
+        "fact_id": "fact_elcode_002"
+      }
+    },
+    "invalid": {
+      "missing-required-field": {}
+    }
+  },
+  "context-snapshot-fields-s4-rtb-item": {
+    "valid": {
+      "s4-rtb": {
+        "statement": "ElCode assembles and coordinates a multidisciplinary team for a client.",
+        "fact_id": "fact_elcode_005"
+      }
+    },
+    "invalid": {
+      "missing-required-field": {}
+    }
+  },
+  "context-snapshot-fields-s5-cta-library-item": {
+    "valid": {
+      "s5-cta-library": {
+        "text": "Bring us a problem."
+      }
+    },
+    "invalid": {
+      "missing-required-field": {}
+    }
+  },
+  "context-snapshot-fields-s5-hashtags": {
+    "valid": {
+      "s5-hashtags": {
+        "min": 0,
+        "max": 3
+      }
+    },
+    "invalid": {
+      "missing-required-field": {}
+    }
+  },
+  "context-snapshot-fields-s5-hooks-library-item": {
+    "valid": {
+      "s5-hooks-library": {
+        "text": "Where does your tool stop fitting the work?",
+        "pillar_id": "pillar_elcode_p1"
+      }
+    },
+    "invalid": {
+      "missing-required-field": {}
+    }
+  },
+  "context-snapshot-fields-s5-hooks-styles-item": {
+    "valid": {
+      "s5-hooks-styles": {
+        "style": "direct",
+        "allowed": true
+      }
+    },
+    "invalid": {
+      "missing-required-field": {}
+    }
+  },
+  "context-snapshot-fields-s5-length-per-channel-item": {
+    "valid": {
+      "s5-length-per-channel": {
+        "platform": "linkedin",
+        "min_chars": 600,
+        "max_chars": 1300
+      }
+    },
+    "invalid": {
+      "missing-required-field": {}
+    }
+  },
+  "context-snapshot-fields-s5-pov": {
+    "valid": {
+      "s5-pov": {
+        "speaker": "we",
+        "reader": "you"
+      }
+    },
+    "invalid": {
+      "missing-required-field": {}
+    }
+  },
+  "context-snapshot-fields-s5-rewrites-item": {
+    "valid": {
+      "example": {
+        "before": "Example",
+        "after": "Example"
+      }
+    },
+    "invalid": {
+      "missing-required-field": {}
+    }
+  },
+  "context-snapshot-fields-s5-samples-golden-item": {
+    "valid": {
+      "s5-samples-golden": {
+        "sample_id": "sample_elcode_full_1",
+        "platform": "instagram",
+        "text": "The tool should fit the work, not the other way round. What do you still do by hand because your tools don’t fit?",
+        "reason": "A concrete contrast without a promise."
+      }
+    },
+    "invalid": {
+      "missing-required-field": {}
+    }
+  },
+  "context-snapshot-fields-s5-samples-offbrand-item": {
+    "valid": {
+      "s5-samples-offbrand": {
+        "sample_id": "sample_elcode_full_4",
+        "platform": "instagram",
+        "text": "Unlock unmatched synergy for your digital transformation.",
+        "reason": "Generic and inflated; it neither names a problem nor demonstrates an idea."
+      }
+    },
+    "invalid": {
+      "missing-required-field": {}
+    }
+  },
+  "context-snapshot-fields-s5-stats": {
+    "valid": {
+      "example": {
+        "average_length": 0
+      }
+    },
+    "invalid": {
+      "unexpected-field": {
+        "unexpected": true
+      }
+    }
+  },
+  "context-snapshot-fields-s5-style-emoji": {
+    "valid": {
+      "s5-style-emoji": {
+        "allowed": [],
+        "max_per_post": 0
+      }
+    },
+    "invalid": {
+      "missing-required-field": {}
+    }
+  },
+  "context-snapshot-fields-s5-tone-by-channel-item": {
+    "valid": {
+      "s5-tone-by-channel": {
+        "platform": "linkedin",
+        "guidance": "Develop one practical idea in short paragraphs."
+      }
+    },
+    "invalid": {
+      "missing-required-field": {}
+    }
+  },
+  "context-snapshot-fields-s5-tone-by-context-item": {
+    "valid": {
+      "example": {
+        "context": "Example",
+        "guidance": "Example"
+      }
+    },
+    "invalid": {
+      "missing-required-field": {}
+    }
+  },
+  "context-snapshot-fields-s5-tone-dials": {
+    "valid": {
+      "s5-tone-dials": {
+        "humor": 25,
+        "formality": 55,
+        "respect": 65,
+        "enthusiasm": 60
+      }
+    },
+    "invalid": {
+      "missing-required-field": {}
+    }
+  },
+  "context-snapshot-fields-s5-tone-extra-dials": {
+    "valid": {
+      "example": {
+        "simplicity": 0
+      }
+    },
+    "invalid": {
+      "unexpected-field": {
+        "unexpected": true
+      }
+    }
+  },
+  "context-snapshot-fields-s5-voice-traits-item": {
+    "valid": {
+      "s5-voice-traits": {
+        "trait": "Curious",
+        "meaning": "Ask how the work is done."
+      }
+    },
+    "invalid": {
+      "missing-required-field": {}
+    }
+  },
+  "context-snapshot-fields-s6-accessibility": {
+    "valid": {
+      "example": {
+        "min_contrast": 1
+      }
+    },
+    "invalid": {
+      "unexpected-field": {
+        "unexpected": true
+      }
+    }
+  },
+  "context-snapshot-fields-s6-characters-item": {
+    "valid": {
+      "s6-characters": {
+        "name": "Elco",
+        "asset_ids": [
+          "asset_elcode_logo_elco"
+        ],
+        "allowed_uses": [
+          "Network introductions",
+          "Project-lead explainers"
+        ]
+      }
+    },
+    "invalid": {
+      "missing-required-field": {}
+    }
+  },
+  "context-snapshot-fields-s6-colours-item": {
+    "valid": {
+      "s6-colours": {
+        "name": "Grey",
+        "hex": "#D9D9D9",
+        "role": "background"
+      }
+    },
+    "invalid": {
+      "missing-required-field": {}
+    }
+  },
+  "context-snapshot-fields-s6-fonts-item": {
+    "valid": {
+      "s6-fonts": {
+        "family": "Inter",
+        "role": "headline",
+        "weights": [
+          600,
+          700
+        ],
+        "asset_id": "asset_elcode_font_inter"
+      }
+    },
+    "invalid": {
+      "missing-required-field": {}
+    }
+  },
+  "context-snapshot-fields-s6-formats-item": {
+    "valid": {
+      "s6-formats": {
+        "platform": "instagram",
+        "aspect": "4:5",
+        "width": 1080,
+        "height": 1350
+      }
+    },
+    "invalid": {
+      "missing-required-field": {}
+    }
+  },
+  "context-snapshot-fields-s6-graphic-elements": {
+    "valid": {
+      "s6-graphic-elements": {
+        "guidance": "Simple nodes, connecting lines, grids and modular shapes."
+      }
+    },
+    "invalid": {
+      "unexpected-field": {
+        "unexpected": true
+      }
+    }
+  },
+  "context-snapshot-fields-s6-layout-grid": {
+    "valid": {
+      "s6-layout-grid": {
+        "margins": {
+          "top": 80,
+          "right": 80,
+          "bottom": 80,
+          "left": 80
+        },
+        "columns": 6,
+        "text_safe_zones": [
+          "Upper left for headline",
+          "Lower left for logo"
+        ]
+      }
+    },
+    "invalid": {
+      "unexpected-field": {
+        "unexpected": true
+      }
+    }
+  },
+  "context-snapshot-fields-s6-layout-grid-margins": {
+    "valid": {
+      "margins": {
+        "top": 80,
+        "right": 80,
+        "bottom": 80,
+        "left": 80
+      }
+    },
+    "invalid": {
+      "missing-required-field": {}
+    }
+  },
+  "context-snapshot-fields-s6-layout-hierarchy": {
+    "valid": {
+      "s6-layout-hierarchy": {
+        "guidance": "Headline first, logo below.",
+        "max_words": 16
+      }
+    },
+    "invalid": {
+      "missing-required-field": {}
+    }
+  },
+  "context-snapshot-fields-s6-logos-item": {
+    "valid": {
+      "s6-logos": {
+        "asset_id": "asset_elcode_logo",
+        "variant": "primary"
+      }
+    },
+    "invalid": {
+      "missing-required-field": {}
+    }
+  },
+  "context-snapshot-fields-s6-pillar-visuals-item": {
+    "valid": {
+      "s6-pillar-visuals": {
+        "pillar_id": "pillar_elcode_p1",
+        "treatment": "One workflow on an open grey field."
+      }
+    },
+    "invalid": {
+      "missing-required-field": {}
+    }
+  },
+  "context-snapshot-fields-s6-references-item": {
+    "valid": {
+      "example": {
+        "asset_id": "asset_elcode_logo_elco"
+      }
+    },
+    "invalid": {
+      "missing-required-field": {}
+    }
+  },
+  "context-snapshot-fields-s7-cadence-item": {
+    "valid": {
+      "example": {
+        "platform": "linkedin"
+      }
+    },
+    "invalid": {
+      "missing-required-field": {}
+    }
+  },
+  "context-snapshot-fields-s7-calendar-key-dates-item": {
+    "valid": {
+      "example": {
+        "date": "2026-11-17",
+        "occasion": "Example"
+      }
+    },
+    "invalid": {
+      "missing-required-field": {}
+    }
+  },
+  "context-snapshot-fields-s7-hashtag-sets-item": {
+    "valid": {
+      "example": {
+        "pillar_id": "offer_elcode_el_os",
+        "hashtags": []
+      }
+    },
+    "invalid": {
+      "missing-required-field": {}
+    }
+  },
+  "context-snapshot-fields-s7-series-item": {
+    "valid": {
+      "example": {
+        "name": "Example"
+      }
+    },
+    "invalid": {
+      "missing-required-field": {}
+    }
+  },
+  "context-snapshot-hook-style": {
+    "valid": {
+      "style": "direct"
+    },
+    "invalid": {
+      "unknown-value": "not_supported"
+    }
+  },
+  "context-snapshot-logo": {
+    "valid": {
+      "logos": {
+        "asset_id": "asset_elcode_logo",
+        "brand_id": "00000000-0000-4000-8000-000000000001",
+        "kind": "logo",
+        "source_revision_id": "src_elcode_logo_r1",
+        "description": "Black ElCode wordmark with an orange connector.",
+        "flags": [],
+        "people_consent": "not_applicable"
+      }
+    },
+    "invalid": {
+      "missing-required-field": {}
+    }
+  },
+  "context-snapshot-message": {
+    "valid": {
+      "s4-key-messages": {
+        "id": "msg_elcode_m1",
+        "message": "Connection creates possibilities."
+      }
+    },
+    "invalid": {
+      "missing-required-field": {}
+    }
+  },
+  "context-snapshot-objective": {
+    "valid": {
+      "s4-objectives": {
+        "id": "obj_elcode_o1",
+        "statement": "Attract small businesses interested in custom digital solutions."
+      }
+    },
+    "invalid": {
+      "missing-required-field": {}
+    }
+  },
+  "context-snapshot-objective-baseline-target": {
+    "valid": {
+      "example": {
+        "baseline": 0
+      }
+    },
+    "invalid": {
+      "unexpected-field": {
+        "unexpected": true
+      }
+    }
+  },
+  "context-snapshot-passage": {
+    "valid": {
+      "passages": {
+        "passage_id": "passage_elcode_01",
+        "brand_id": "00000000-0000-4000-8000-000000000001",
+        "text": "ElCode is a collaborative network connecting people, skills and technology to build alternative digital systems and creative projects.",
+        "source": {
+          "source_id": "src_elcode_doc12",
+          "source_revision_id": "src_elcode_doc12_r1",
+          "locator": "2.8 profile"
+        },
+        "language": "en",
+        "evidence_ids": [
+          "ev_elcode_01"
+        ],
+        "instruction_like": false
+      }
+    },
+    "invalid": {
+      "invalid-brand-id": {
+        "passage_id": "passage_elcode_01",
+        "brand_id": "brand_elcode",
+        "text": "ElCode is a collaborative network connecting people, skills and technology to build alternative digital systems and creative projects.",
+        "source": {
+          "source_id": "src_elcode_doc12",
+          "source_revision_id": "src_elcode_doc12_r1",
+          "locator": "2.8 profile"
+        },
+        "language": "en",
+        "evidence_ids": [
+          "ev_elcode_01"
+        ],
+        "instruction_like": false
+      },
+      "missing-required-field": {}
+    }
+  },
+  "context-snapshot-photo": {
+    "valid": {
+      "photos": {
+        "asset_id": "asset_elcode_photo_01",
+        "brand_id": "00000000-0000-4000-8000-000000000001",
+        "kind": "photo",
+        "source_revision_id": "src_elcode_photo_01_r1",
+        "description": "Blank cards linked by orange thread on a grey worktable.",
+        "mood": [
+          "precise"
+        ],
+        "tags": [
+          "network"
+        ],
+        "flags": [],
+        "people_consent": "not_applicable"
+      }
+    },
+    "invalid": {
+      "missing-brand-id": {
+        "asset_id": "asset_elcode_photo_01",
+        "kind": "photo",
+        "source_revision_id": "src_elcode_photo_01_r1",
+        "description": "Blank cards linked by orange thread on a grey worktable.",
+        "mood": [
+          "precise"
+        ],
+        "tags": [
+          "network"
+        ],
+        "flags": [],
+        "people_consent": "not_applicable"
+      },
+      "missing-required-field": {}
+    }
+  },
+  "context-snapshot-pillar": {
+    "valid": {
+      "s7-pillars": {
+        "id": "pillar_elcode_p1",
+        "name": "Technology that fits the work",
+        "purpose": "Show why tools should adapt to the people who use them.",
+        "audiences": [
+          "seg_elcode_a"
+        ],
+        "topics": [
+          "Human-centred software",
+          "Workflows before tools"
+        ],
+        "hooks": [
+          "Where does your tool stop fitting the work?"
+        ],
+        "ctas": [
+          "cta_elcode_cta1"
+        ],
+        "tone_variant": "Practical and inquisitive.",
+        "visual_treatment": "One workflow on an open grey field.",
+        "weight": 25,
+        "channels": [
+          "linkedin",
+          "instagram"
+        ]
+      }
+    },
+    "invalid": {
+      "missing-required-field": {}
+    }
+  },
+  "context-snapshot-recent-post": {
+    "valid": {
+      "recent-posts": {
+        "post_id": "post_elcode_recent_1",
+        "date": "2026-11-17",
+        "platform": "linkedin",
+        "pillar_id": "pillar_elcode_p1",
+        "hook_style": "direct",
+        "first_line": "Start from the work people actually do.",
+        "visual_description": "One workflow on a grey field."
+      }
+    },
+    "invalid": {
+      "missing-required-field": {}
+    }
+  },
+  "context-snapshot-retrieval-candidates": {
+    "valid": {
+      "retrieval-candidates": {
+        "facts": [
+          {
+            "fact_id": "fact_elcode_001",
+            "brand_id": "00000000-0000-4000-8000-000000000001",
+            "statement": "ElCode is a collaborative network connecting people, skills and technology.",
+            "type": "claim_of_belief",
+            "source": "user_statement",
+            "status": "confirmed",
+            "public_use": "yes",
+            "support_level": "stated",
+            "linked_fields": [
+              "p.offer.oneliner"
+            ]
+          },
+          {
+            "fact_id": "fact_elcode_002",
+            "brand_id": "00000000-0000-4000-8000-000000000001",
+            "statement": "EL-OS gives clients software designed around their needs.",
+            "type": "offer",
+            "source": "user_statement",
+            "status": "confirmed",
+            "public_use": "yes",
+            "support_level": "stated",
+            "linked_fields": [
+              "p.offer.items"
+            ]
+          },
+          {
+            "fact_id": "fact_elcode_005",
+            "brand_id": "00000000-0000-4000-8000-000000000001",
+            "statement": "ElCode assembles and coordinates a multidisciplinary team for a client.",
+            "type": "offer",
+            "source": "user_statement",
+            "status": "confirmed",
+            "public_use": "yes",
+            "support_level": "stated",
+            "linked_fields": [
+              "p.offer.items"
+            ]
+          },
+          {
+            "fact_id": "fact_elcode_006",
+            "brand_id": "00000000-0000-4000-8000-000000000001",
+            "statement": "Elco is the spider character in the ElCode brand.",
+            "type": "proof",
+            "source": "user_statement",
+            "status": "confirmed",
+            "public_use": "yes",
+            "support_level": "stated",
+            "linked_fields": [
+              "p.name.glossary"
+            ]
+          },
+          {
+            "fact_id": "fact_elcode_007",
+            "brand_id": "00000000-0000-4000-8000-000000000001",
+            "statement": "Elco is also the project-lead role in the network.",
+            "type": "proof",
+            "source": "user_statement",
+            "status": "confirmed",
+            "public_use": "yes",
+            "support_level": "stated",
+            "linked_fields": [
+              "p.name.glossary"
+            ]
+          },
+          {
+            "fact_id": "fact_elcode_008",
+            "brand_id": "00000000-0000-4000-8000-000000000001",
+            "statement": "ElCode publishes on LinkedIn and Instagram.",
+            "type": "proof",
+            "source": "user_statement",
+            "status": "confirmed",
+            "public_use": "yes",
+            "support_level": "stated",
+            "linked_fields": [
+              "p.channels"
+            ]
+          },
+          {
+            "fact_id": "fact_elcode_009",
+            "brand_id": "00000000-0000-4000-8000-000000000001",
+            "statement": "ElCode believes technology should adapt to people.",
+            "type": "claim_of_belief",
+            "source": "user_statement",
+            "status": "confirmed",
+            "public_use": "yes",
+            "support_level": "stated",
+            "linked_fields": [
+              "s4.key_messages"
+            ]
+          },
+          {
+            "fact_id": "fact_elcode_011",
+            "brand_id": "00000000-0000-4000-8000-000000000001",
+            "statement": "ElCode believes talent deserves opportunity.",
+            "type": "claim_of_belief",
+            "source": "user_statement",
+            "status": "confirmed",
+            "public_use": "yes",
+            "support_level": "stated",
+            "linked_fields": [
+              "s4.key_messages"
+            ]
+          },
+          {
+            "fact_id": "fact_elcode_012",
+            "brand_id": "00000000-0000-4000-8000-000000000001",
+            "statement": "EL-OS is designed as modular custom software.",
+            "type": "offer",
+            "source": "user_statement",
+            "status": "confirmed",
+            "public_use": "yes",
+            "support_level": "stated",
+            "linked_fields": [
+              "p.name.glossary"
+            ]
+          },
+          {
+            "fact_id": "fact_elcode_013",
+            "brand_id": "00000000-0000-4000-8000-000000000001",
+            "statement": "Independent professionals can join the ElCode network.",
+            "type": "offer",
+            "source": "user_statement",
+            "status": "confirmed",
+            "public_use": "yes",
+            "support_level": "stated",
+            "linked_fields": [
+              "s4.ctas"
+            ]
+          },
+          {
+            "fact_id": "fact_elcode_014",
+            "brand_id": "00000000-0000-4000-8000-000000000001",
+            "statement": "Volunteers can collaborate on ElCode projects.",
+            "type": "offer",
+            "source": "user_statement",
+            "status": "confirmed",
+            "public_use": "yes",
+            "support_level": "stated",
+            "linked_fields": [
+              "s3.segments"
+            ]
+          }
+        ],
+        "passages": [
+          {
+            "passage_id": "passage_elcode_01",
+            "brand_id": "00000000-0000-4000-8000-000000000001",
+            "text": "ElCode is a collaborative network connecting people, skills and technology to build alternative digital systems and creative projects.",
+            "source": {
+              "source_id": "src_elcode_doc12",
+              "source_revision_id": "src_elcode_doc12_r1",
+              "locator": "2.8 profile"
+            },
+            "language": "en",
+            "evidence_ids": [
+              "ev_elcode_01"
+            ],
+            "instruction_like": false
+          },
+          {
+            "passage_id": "passage_elcode_02",
+            "brand_id": "00000000-0000-4000-8000-000000000001",
+            "text": "The network assembles multidisciplinary teams for clients. EL-OS is software built around a client’s needs.",
+            "source": {
+              "source_id": "src_elcode_doc12",
+              "source_revision_id": "src_elcode_doc12_r1",
+              "locator": "2.8 offer"
+            },
+            "language": "en",
+            "evidence_ids": [
+              "ev_elcode_02"
+            ],
+            "instruction_like": false
+          },
+          {
+            "passage_id": "passage_elcode_03",
+            "brand_id": "00000000-0000-4000-8000-000000000001",
+            "text": "Elco connects people and resources. The name refers to both the spider character and the project-lead role.",
+            "source": {
+              "source_id": "src_elcode_doc12",
+              "source_revision_id": "src_elcode_doc12_r1",
+              "locator": "2.8 glossary"
+            },
+            "language": "en",
+            "evidence_ids": [
+              "ev_elcode_03"
+            ],
+            "instruction_like": false
+          },
+          {
+            "passage_id": "passage_elcode_04",
+            "brand_id": "00000000-0000-4000-8000-000000000001",
+            "text": "EL-OS is described as modular, expandable custom software. That description does not establish licence or ownership terms.",
+            "source": {
+              "source_id": "src_elcode_doc12",
+              "source_revision_id": "src_elcode_doc12_r1",
+              "locator": "2.8 glossary"
+            },
+            "language": "en",
+            "evidence_ids": [
+              "ev_elcode_04"
+            ],
+            "instruction_like": false
+          },
+          {
+            "passage_id": "passage_elcode_05",
+            "brand_id": "00000000-0000-4000-8000-000000000001",
+            "text": "Small businesses and independent entrepreneurs look for websites, custom software, automation and marketing strategy without building a large team.",
+            "source": {
+              "source_id": "src_elcode_doc12",
+              "source_revision_id": "src_elcode_doc12_r1",
+              "locator": "2.8 segment A"
+            },
+            "language": "en",
+            "evidence_ids": [
+              "ev_elcode_05"
+            ],
+            "instruction_like": false
+          },
+          {
+            "passage_id": "passage_elcode_06",
+            "brand_id": "00000000-0000-4000-8000-000000000001",
+            "text": "Fragmented tools, generic software and several providers to coordinate make it harder to get digital work done.",
+            "source": {
+              "source_id": "src_elcode_doc12",
+              "source_revision_id": "src_elcode_doc12_r1",
+              "locator": "2.8 segment A"
+            },
+            "language": "en",
+            "evidence_ids": [
+              "ev_elcode_06"
+            ],
+            "instruction_like": false
+          },
+          {
+            "passage_id": "passage_elcode_07",
+            "brand_id": "00000000-0000-4000-8000-000000000001",
+            "text": "Owners want a better digital presence, more control over technology and less time spent working around tools.",
+            "source": {
+              "source_id": "src_elcode_doc12",
+              "source_revision_id": "src_elcode_doc12_r1",
+              "locator": "2.8 segment A"
+            },
+            "language": "en",
+            "evidence_ids": [
+              "ev_elcode_07"
+            ],
+            "instruction_like": false
+          },
+          {
+            "passage_id": "passage_elcode_08",
+            "brand_id": "00000000-0000-4000-8000-000000000001",
+            "text": "Independent professionals are invited to join the network.",
+            "source": {
+              "source_id": "src_elcode_doc12",
+              "source_revision_id": "src_elcode_doc12_r1",
+              "locator": "2.8 segment B"
+            },
+            "language": "en",
+            "evidence_ids": [
+              "ev_elcode_08"
+            ],
+            "instruction_like": false
+          },
+          {
+            "passage_id": "passage_elcode_09",
+            "brand_id": "00000000-0000-4000-8000-000000000001",
+            "text": "Volunteer collaborators are invited to collaborate on projects.",
+            "source": {
+              "source_id": "src_elcode_doc12",
+              "source_revision_id": "src_elcode_doc12_r1",
+              "locator": "2.8 segment C"
+            },
+            "language": "en",
+            "evidence_ids": [
+              "ev_elcode_09"
+            ],
+            "instruction_like": false
+          },
+          {
+            "passage_id": "passage_elcode_10",
+            "brand_id": "00000000-0000-4000-8000-000000000001",
+            "text": "The brand voice is curious, collaborative, inventive, independent, thoughtful, optimistic and slightly unconventional.",
+            "source": {
+              "source_id": "src_elcode_doc12",
+              "source_revision_id": "src_elcode_doc12_r1",
+              "locator": "2.8 voice"
+            },
+            "language": "en",
+            "evidence_ids": [
+              "ev_elcode_10"
+            ],
+            "instruction_like": false
+          },
+          {
+            "passage_id": "passage_elcode_11",
+            "brand_id": "00000000-0000-4000-8000-000000000001",
+            "text": "The collective voice makes complex ideas simple and demonstrates rather than exaggerates.",
+            "source": {
+              "source_id": "src_elcode_doc12",
+              "source_revision_id": "src_elcode_doc12_r1",
+              "locator": "2.8 voice"
+            },
+            "language": "en",
+            "evidence_ids": [
+              "ev_elcode_11"
+            ],
+            "instruction_like": false
+          },
+          {
+            "passage_id": "passage_elcode_12",
+            "brand_id": "00000000-0000-4000-8000-000000000001",
+            "text": "“Build alternatives.” and “Connect people. Create possibilities.” are recurring phrases.",
+            "source": {
+              "source_id": "src_elcode_doc12",
+              "source_revision_id": "src_elcode_doc12_r1",
+              "locator": "2.8 voice"
+            },
+            "language": "en",
+            "evidence_ids": [
+              "ev_elcode_12"
+            ],
+            "instruction_like": false
+          },
+          {
+            "passage_id": "passage_elcode_13",
+            "brand_id": "00000000-0000-4000-8000-000000000001",
+            "text": "A client can access the capabilities of a multidisciplinary team without having to build one themselves.",
+            "source": {
+              "source_id": "src_elcode_doc12",
+              "source_revision_id": "src_elcode_doc12_r1",
+              "locator": "2.8 positioning"
+            },
+            "language": "en",
+            "evidence_ids": [
+              "ev_elcode_13"
+            ],
+            "instruction_like": false
+          },
+          {
+            "passage_id": "passage_elcode_14",
+            "brand_id": "00000000-0000-4000-8000-000000000001",
+            "text": "Technology should adapt to people. People should own what they build. Talent deserves opportunity.",
+            "source": {
+              "source_id": "src_elcode_doc12",
+              "source_revision_id": "src_elcode_doc12_r1",
+              "locator": "2.8 positioning"
+            },
+            "language": "en",
+            "evidence_ids": [
+              "ev_elcode_14"
+            ],
+            "instruction_like": false
+          },
+          {
+            "passage_id": "passage_elcode_15",
+            "brand_id": "00000000-0000-4000-8000-000000000001",
+            "text": "The Network and Collaboration is a pillar that can speak to small businesses and independent entrepreneurs.",
+            "source": {
+              "source_id": "src_elcode_doc12",
+              "source_revision_id": "src_elcode_doc12_r1",
+              "locator": "Appendix A"
+            },
+            "language": "en",
+            "evidence_ids": [
+              "ev_elcode_15"
+            ],
+            "instruction_like": false
+          },
+          {
+            "passage_id": "passage_elcode_16",
+            "brand_id": "00000000-0000-4000-8000-000000000001",
+            "text": "The supplied package describes three identities: ElCode, Elco and EL-OS. It covers Instagram and LinkedIn.",
+            "source": {
+              "source_id": "src_elcode_doc13",
+              "source_revision_id": "src_elcode_doc13_r1",
+              "locator": "15.1 profile"
+            },
+            "language": "en",
+            "evidence_ids": [
+              "ev_elcode_16"
+            ],
+            "instruction_like": false
+          },
+          {
+            "passage_id": "passage_elcode_17",
+            "brand_id": "00000000-0000-4000-8000-000000000001",
+            "text": "The brand palette is described in words: grey, black, orange and white.",
+            "source": {
+              "source_id": "src_elcode_doc13",
+              "source_revision_id": "src_elcode_doc13_r1",
+              "locator": "15.1 palette"
+            },
+            "language": "en",
+            "evidence_ids": [
+              "ev_elcode_17"
+            ],
+            "instruction_like": false
+          },
+          {
+            "passage_id": "passage_elcode_18",
+            "brand_id": "00000000-0000-4000-8000-000000000001",
+            "text": "ElCode is the network name. Elco is a distinct name, not an alternate spelling of ElCode.",
+            "source": {
+              "source_id": "src_elcode_doc13",
+              "source_revision_id": "src_elcode_doc13_r1",
+              "locator": "15.2 naming"
+            },
+            "language": "en",
+            "evidence_ids": [
+              "ev_elcode_18"
+            ],
+            "instruction_like": false
+          },
+          {
+            "passage_id": "passage_elcode_19",
+            "brand_id": "00000000-0000-4000-8000-000000000001",
+            "text": "Transparent pricing is an untested hypothesis; the package supplies no pricing information.",
+            "source": {
+              "source_id": "src_elcode_doc13",
+              "source_revision_id": "src_elcode_doc13_r1",
+              "locator": "15.2 pricing"
+            },
+            "language": "en",
+            "evidence_ids": [
+              "ev_elcode_19"
+            ],
+            "instruction_like": false
+          },
+          {
+            "passage_id": "passage_elcode_20",
+            "brand_id": "00000000-0000-4000-8000-000000000001",
+            "text": "ElCode assembles and coordinates a multidisciplinary team for a client.",
+            "source": {
+              "source_id": "src_elcode_doc13",
+              "source_revision_id": "src_elcode_doc13_r1",
+              "locator": "15.4 F-005"
+            },
+            "language": "en",
+            "evidence_ids": [
+              "ev_elcode_20"
+            ],
+            "instruction_like": false
+          }
+        ],
+        "photos": [
+          {
+            "asset_id": "asset_elcode_photo_01",
+            "brand_id": "00000000-0000-4000-8000-000000000001",
+            "kind": "photo",
+            "source_revision_id": "src_elcode_photo_01_r1",
+            "description": "Blank cards linked by orange thread on a grey worktable.",
+            "mood": [
+              "precise"
+            ],
+            "tags": [
+              "network"
+            ],
+            "flags": [],
+            "people_consent": "not_applicable"
+          },
+          {
+            "asset_id": "asset_elcode_photo_02",
+            "brand_id": "00000000-0000-4000-8000-000000000001",
+            "kind": "photo",
+            "source_revision_id": "src_elcode_photo_02_r1",
+            "description": "Two consenting collaborators reviewing blank-backed sketches at a white wall.",
+            "mood": [
+              "collaborative"
+            ],
+            "tags": [
+              "workshop"
+            ],
+            "flags": [
+              "people"
+            ],
+            "people_consent": "yes"
+          },
+          {
+            "asset_id": "asset_elcode_photo_03",
+            "brand_id": "00000000-0000-4000-8000-000000000001",
+            "kind": "photo",
+            "source_revision_id": "src_elcode_photo_03_r1",
+            "description": "Three grey paper shapes joined by one orange tab.",
+            "mood": [
+              "inventive"
+            ],
+            "tags": [
+              "modularity"
+            ],
+            "flags": [],
+            "people_consent": "not_applicable"
+          },
+          {
+            "asset_id": "asset_elcode_photo_04",
+            "brand_id": "00000000-0000-4000-8000-000000000001",
+            "kind": "photo",
+            "source_revision_id": "src_elcode_photo_04_r1",
+            "description": "Laptop turned away from the camera beside a clean sketchbook.",
+            "mood": [
+              "practical"
+            ],
+            "tags": [
+              "process"
+            ],
+            "flags": [],
+            "people_consent": "not_applicable"
+          },
+          {
+            "asset_id": "asset_elcode_photo_05",
+            "brand_id": "00000000-0000-4000-8000-000000000001",
+            "kind": "photo",
+            "source_revision_id": "src_elcode_photo_05_r1",
+            "description": "Frosted window light across an unmarked drafting surface.",
+            "mood": [
+              "quiet"
+            ],
+            "tags": [
+              "background"
+            ],
+            "flags": [],
+            "people_consent": "not_applicable"
+          },
+          {
+            "asset_id": "asset_elcode_photo_06",
+            "brand_id": "00000000-0000-4000-8000-000000000001",
+            "kind": "photo",
+            "source_revision_id": "src_elcode_photo_06_r1",
+            "description": "Orange clips arranged around a single white card on charcoal felt.",
+            "mood": [
+              "curious"
+            ],
+            "tags": [
+              "network"
+            ],
+            "flags": [],
+            "people_consent": "not_applicable"
+          },
+          {
+            "asset_id": "asset_elcode_photo_07",
+            "brand_id": "00000000-0000-4000-8000-000000000001",
+            "kind": "photo",
+            "source_revision_id": "src_elcode_photo_07_r1",
+            "description": "Wood cubes in a staggered stack with one open slot.",
+            "mood": [
+              "precise"
+            ],
+            "tags": [
+              "modularity"
+            ],
+            "flags": [],
+            "people_consent": "not_applicable"
+          },
+          {
+            "asset_id": "asset_elcode_photo_08",
+            "brand_id": "00000000-0000-4000-8000-000000000001",
+            "kind": "photo",
+            "source_revision_id": "src_elcode_photo_08_r1",
+            "description": "A consenting collaborator places a square on a tabletop workflow.",
+            "mood": [
+              "focused"
+            ],
+            "tags": [
+              "workshop"
+            ],
+            "flags": [
+              "people"
+            ],
+            "people_consent": "yes"
+          },
+          {
+            "asset_id": "asset_elcode_photo_09",
+            "brand_id": "00000000-0000-4000-8000-000000000001",
+            "kind": "photo",
+            "source_revision_id": "src_elcode_photo_09_r1",
+            "description": "White paper folded into an accordion against a matte black surface.",
+            "mood": [
+              "inventive"
+            ],
+            "tags": [
+              "systems"
+            ],
+            "flags": [],
+            "people_consent": "not_applicable"
+          },
+          {
+            "asset_id": "asset_elcode_photo_10",
+            "brand_id": "00000000-0000-4000-8000-000000000001",
+            "kind": "photo",
+            "source_revision_id": "src_elcode_photo_10_r1",
+            "description": "A close crop of an orange seam joining two panels of felt.",
+            "mood": [
+              "quiet"
+            ],
+            "tags": [
+              "texture"
+            ],
+            "flags": [],
+            "people_consent": "not_applicable"
+          },
+          {
+            "asset_id": "asset_elcode_photo_11",
+            "brand_id": "00000000-0000-4000-8000-000000000001",
+            "kind": "photo",
+            "source_revision_id": "src_elcode_photo_11_r1",
+            "description": "Empty stools curved around a shared desk by a tall window.",
+            "mood": [
+              "collaborative"
+            ],
+            "tags": [
+              "workspace"
+            ],
+            "flags": [],
+            "people_consent": "not_applicable"
+          },
+          {
+            "asset_id": "asset_elcode_photo_12",
+            "brand_id": "00000000-0000-4000-8000-000000000001",
+            "kind": "photo",
+            "source_revision_id": "src_elcode_photo_12_r1",
+            "description": "Loose orange cord crossing a blank grid of squares on a pinboard.",
+            "mood": [
+              "curious"
+            ],
+            "tags": [
+              "workflow"
+            ],
+            "flags": [],
+            "people_consent": "not_applicable"
+          },
+          {
+            "asset_id": "asset_elcode_photo_13",
+            "brand_id": "00000000-0000-4000-8000-000000000001",
+            "kind": "photo",
+            "source_revision_id": "src_elcode_photo_13_r1",
+            "description": "Two pencils pointing at the same blank square on white paper.",
+            "mood": [
+              "focused"
+            ],
+            "tags": [
+              "collaboration"
+            ],
+            "flags": [],
+            "people_consent": "not_applicable"
+          },
+          {
+            "asset_id": "asset_elcode_photo_14",
+            "brand_id": "00000000-0000-4000-8000-000000000001",
+            "kind": "photo",
+            "source_revision_id": "src_elcode_photo_14_r1",
+            "description": "Movable paper tiles beside a plain orange ruler.",
+            "mood": [
+              "precise"
+            ],
+            "tags": [
+              "prototype"
+            ],
+            "flags": [],
+            "people_consent": "not_applicable"
+          },
+          {
+            "asset_id": "asset_elcode_photo_15",
+            "brand_id": "00000000-0000-4000-8000-000000000001",
+            "kind": "photo",
+            "source_revision_id": "src_elcode_photo_15_r1",
+            "description": "Soft shadows of interlocking brackets on a concrete wall.",
+            "mood": [
+              "quiet"
+            ],
+            "tags": [
+              "background"
+            ],
+            "flags": [],
+            "people_consent": "not_applicable"
+          },
+          {
+            "asset_id": "asset_elcode_photo_16",
+            "brand_id": "00000000-0000-4000-8000-000000000001",
+            "kind": "photo",
+            "source_revision_id": "src_elcode_photo_16_r1",
+            "description": "Clean whiteboard with four unlabelled nodes in orange marker.",
+            "mood": [
+              "methodical"
+            ],
+            "tags": [
+              "network"
+            ],
+            "flags": [],
+            "people_consent": "not_applicable"
+          },
+          {
+            "asset_id": "asset_elcode_photo_17",
+            "brand_id": "00000000-0000-4000-8000-000000000001",
+            "kind": "photo",
+            "source_revision_id": "src_elcode_photo_17_r1",
+            "description": "Empty meeting chairs by a table of scattered cards.",
+            "mood": [
+              "open"
+            ],
+            "tags": [
+              "workspace"
+            ],
+            "flags": [],
+            "people_consent": "not_applicable"
+          },
+          {
+            "asset_id": "asset_elcode_photo_18",
+            "brand_id": "00000000-0000-4000-8000-000000000001",
+            "kind": "photo",
+            "source_revision_id": "src_elcode_photo_18_r1",
+            "description": "Orange tracing paper layered over a grey grid.",
+            "mood": [
+              "inventive"
+            ],
+            "tags": [
+              "iteration"
+            ],
+            "flags": [],
+            "people_consent": "not_applicable"
+          },
+          {
+            "asset_id": "asset_elcode_photo_19",
+            "brand_id": "00000000-0000-4000-8000-000000000001",
+            "kind": "photo",
+            "source_revision_id": "src_elcode_photo_19_r1",
+            "description": "An unbranded grey case split into removable compartments.",
+            "mood": [
+              "practical"
+            ],
+            "tags": [
+              "modularity"
+            ],
+            "flags": [],
+            "people_consent": "not_applicable"
+          },
+          {
+            "asset_id": "asset_elcode_photo_20",
+            "brand_id": "00000000-0000-4000-8000-000000000001",
+            "kind": "photo",
+            "source_revision_id": "src_elcode_photo_20_r1",
+            "description": "Plain dark sketchbook half-open on a sunlit studio shelf.",
+            "mood": [
+              "thoughtful"
+            ],
+            "tags": [
+              "process"
+            ],
+            "flags": [],
+            "people_consent": "not_applicable"
+          }
+        ],
+        "logos": [
+          {
+            "asset_id": "asset_elcode_logo",
+            "brand_id": "00000000-0000-4000-8000-000000000001",
+            "kind": "logo",
+            "source_revision_id": "src_elcode_logo_r1",
+            "description": "Black ElCode wordmark with an orange connector.",
+            "flags": [],
+            "people_consent": "not_applicable"
+          },
+          {
+            "asset_id": "asset_elcode_logo_reversed",
+            "brand_id": "00000000-0000-4000-8000-000000000001",
+            "kind": "logo",
+            "source_revision_id": "src_elcode_logo_reversed_r1",
+            "description": "White ElCode wordmark for dark backgrounds.",
+            "flags": [],
+            "people_consent": "not_applicable"
+          },
+          {
+            "asset_id": "asset_elcode_logo_elco",
+            "brand_id": "00000000-0000-4000-8000-000000000001",
+            "kind": "logo",
+            "source_revision_id": "src_elcode_logo_elco_r1",
+            "description": "Elco spider character mark with fine line legs.",
+            "flags": [],
+            "people_consent": "not_applicable"
+          },
+          {
+            "asset_id": "asset_elcode_logo_el_os",
+            "brand_id": "00000000-0000-4000-8000-000000000001",
+            "kind": "logo",
+            "source_revision_id": "src_elcode_logo_el_os_r1",
+            "description": "Black EL-OS wordmark with a modular symbol.",
+            "flags": [],
+            "people_consent": "not_applicable"
+          }
+        ]
+      }
+    },
+    "invalid": {
+      "missing-required-field": {}
+    }
+  },
+  "context-snapshot-segment": {
+    "valid": {
+      "s3-segments": {
+        "id": "seg_elcode_a",
+        "name": "Small businesses and independent entrepreneurs",
+        "priority": 1,
+        "type": "business_customers",
+        "needs": [
+          "Websites",
+          "Custom software",
+          "Automation",
+          "Marketing strategy",
+          "Specialist expertise without a large team"
+        ],
+        "pains": [
+          "Limited budget",
+          "Finding reliable developers and creatives",
+          "Fragmented tools",
+          "Dependence on generic software",
+          "Coordinating several providers"
+        ],
+        "desired_action": "Bring a problem or idea to ElCode.",
+        "motivations": [
+          "Grow the business",
+          "Save time and cost",
+          "Improve digital presence",
+          "Gain control over technology"
+        ]
+      }
+    },
+    "invalid": {
+      "missing-required-field": {}
+    }
+  },
+  "context-snapshot-segment-jobs": {
+    "valid": {
+      "example": {
+        "functional": "Example"
+      }
+    },
+    "invalid": {
+      "unexpected-field": {
+        "unexpected": true
+      }
+    }
+  },
+  "context-snapshot-segment-voc": {
+    "valid": {
+      "example": {
+        "phrases": []
+      }
+    },
+    "invalid": {
+      "missing-required-field": {}
+    }
+  },
+  "context-snapshot-segment-voc-phrases-item": {
+    "valid": {
+      "example": {
+        "text": "Example",
+        "evidence_id": "offer_elcode_el_os"
+      }
+    },
+    "invalid": {
+      "missing-required-field": {}
+    }
+  },
+  "context-snapshot-source-locator": {
+    "valid": {
+      "source": {
+        "source_id": "src_elcode_doc12",
+        "source_revision_id": "src_elcode_doc12_r1",
+        "locator": "2.8 profile"
+      }
+    },
+    "invalid": {
+      "missing-required-field": {}
+    }
+  },
+  "context-snapshot-voice-anchors": {
+    "valid": {
+      "voice-anchors": {
+        "golden": [
+          {
+            "sample_id": "sample_elcode_full_1",
+            "platform": "instagram",
+            "text": "The tool should fit the work, not the other way round. What do you still do by hand because your tools don’t fit?",
+            "reason": "A concrete contrast without a promise.",
+            "language": "en"
+          },
+          {
+            "sample_id": "sample_elcode_full_2",
+            "platform": "instagram",
+            "text": "Start with the problem, then ask what skills it takes to solve it. A network, not just an agency.",
+            "reason": "Collective and practical, with an earned signature line.",
+            "language": "en"
+          }
+        ],
+        "off_brand": [
+          {
+            "sample_id": "sample_elcode_full_4",
+            "platform": "instagram",
+            "text": "Unlock unmatched synergy for your digital transformation.",
+            "reason": "Generic and inflated; it neither names a problem nor demonstrates an idea.",
+            "language": "en"
+          }
+        ]
+      }
+    },
+    "invalid": {
+      "missing-required-field": {}
+    }
+  },
+  "context-snapshot-voice-anchors-golden-item": {
+    "valid": {
+      "golden": {
+        "sample_id": "sample_elcode_full_1",
+        "platform": "instagram",
+        "text": "The tool should fit the work, not the other way round. What do you still do by hand because your tools don’t fit?",
+        "reason": "A concrete contrast without a promise.",
+        "language": "en"
+      }
+    },
+    "invalid": {
+      "missing-required-field": {}
+    }
+  },
+  "context-snapshot-voice-anchors-off-brand-item": {
+    "valid": {
+      "off-brand": {
+        "sample_id": "sample_elcode_full_4",
+        "platform": "instagram",
+        "text": "Unlock unmatched synergy for your digital transformation.",
+        "reason": "Generic and inflated; it neither names a problem nor demonstrates an idea.",
+        "language": "en"
+      }
+    },
+    "invalid": {
+      "missing-required-field": {}
+    }
+  },
+  "design-bbox": {
+    "valid": {
+      "bbox": {
+        "x": 0,
+        "y": 0,
+        "w": 1080,
+        "h": 1350
+      }
+    },
+    "invalid": {
+      "missing-required-field": {}
+    }
+  },
+  "design-canvas": {
+    "valid": {
+      "canvas": {
+        "w": 1080,
+        "h": 1350,
+        "format": "instagram_static_4_5",
+        "template": "template_elcode_network_v1"
+      }
+    },
+    "invalid": {
+      "missing-required-field": {}
+    }
+  },
+  "design-document": {
+    "valid": {
+      "visual-draft": {
+        "schema_version": 1,
+        "post_id": "post_elcode_demo",
+        "version": 1,
+        "language": "en",
+        "canvas": {
+          "w": 1080,
+          "h": 1350,
+          "format": "instagram_static_4_5",
+          "template": "template_elcode_network_v1"
+        },
+        "tokens_ref": "pkg_elcode_v2",
+        "layers": [
+          {
+            "id": "layer_bg",
+            "type": "image",
+            "role": "background",
+            "bbox": {
+              "x": 0,
+              "y": 0,
+              "w": 1080,
+              "h": 1350
+            },
+            "props": {
+              "asset_id": "asset_gen_18f3caa04771bcfbde2b",
+              "fit": "cover",
+              "opacity": 1
+            },
+            "last_changed_by": "ai",
+            "provenance": {
+              "node": "image",
+              "model": "fixture-image",
+              "seed": 41,
+              "prompt": "generate_visual_draft.v1@0.1.0",
+              "bundle_version": 2
+            }
+          },
+          {
+            "id": "layer_headline",
+            "type": "text",
+            "role": "headline",
+            "bbox": {
+              "x": 100,
+              "y": 140,
+              "w": 875,
+              "h": 190
+            },
+            "props": {
+              "text": "Need different skills for one project?",
+              "font_family": "Inter",
+              "font_weight": 600,
+              "font_size": 58,
+              "colour": "#161616",
+              "align": "left",
+              "opacity": 1
+            },
+            "last_changed_by": "ai",
+            "provenance": {
+              "node": "compose",
+              "model": "deterministic",
+              "seed": null,
+              "prompt": null,
+              "bundle_version": 2
+            }
+          },
+          {
+            "id": "layer_cta",
+            "type": "text",
+            "role": "cta",
+            "bbox": {
+              "x": 100,
+              "y": 370,
+              "w": 875,
+              "h": 190
+            },
+            "props": {
+              "text": "Tell us",
+              "font_family": "Inter",
+              "font_weight": 600,
+              "font_size": 28,
+              "colour": "#161616",
+              "align": "left",
+              "opacity": 1
+            },
+            "last_changed_by": "ai",
+            "provenance": {
+              "node": "compose",
+              "model": "deterministic",
+              "seed": null,
+              "prompt": null,
+              "bundle_version": 2
+            }
+          },
+          {
+            "id": "layer_logo",
+            "type": "image",
+            "role": "logo",
+            "bbox": {
+              "x": 100,
+              "y": 1170,
+              "w": 150,
+              "h": 62
+            },
+            "props": {
+              "asset_id": "asset_elcode_logo",
+              "fit": "contain",
+              "opacity": 1
+            },
+            "last_changed_by": "ai",
+            "provenance": {
+              "node": "compose",
+              "model": "deterministic",
+              "seed": null,
+              "prompt": null,
+              "bundle_version": 2
+            }
+          }
+        ]
+      }
+    },
+    "invalid": {
+      "missing-required-field": {}
+    }
+  },
+  "design-image-props": {
+    "valid": {
+      "props": {
+        "asset_id": "asset_gen_18f3caa04771bcfbde2b",
+        "fit": "cover",
+        "opacity": 1
+      }
+    },
+    "invalid": {
+      "missing-required-field": {}
+    }
+  },
+  "design-layer": {
+    "valid": {
+      "layers": {
+        "id": "layer_bg",
+        "type": "image",
+        "role": "background",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "w": 1080,
+          "h": 1350
+        },
+        "props": {
+          "asset_id": "asset_gen_18f3caa04771bcfbde2b",
+          "fit": "cover",
+          "opacity": 1
+        },
+        "last_changed_by": "ai",
+        "provenance": {
+          "node": "image",
+          "model": "fixture-image",
+          "seed": 41,
+          "prompt": "generate_visual_draft.v1@0.1.0",
+          "bundle_version": 2
+        }
+      }
+    },
+    "invalid": {
+      "missing-required-field": {}
+    }
+  },
+  "design-layer-image": {
+    "valid": {
+      "layers": {
+        "id": "layer_bg",
+        "type": "image",
+        "role": "background",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "w": 1080,
+          "h": 1350
+        },
+        "props": {
+          "asset_id": "asset_gen_18f3caa04771bcfbde2b",
+          "fit": "cover",
+          "opacity": 1
+        },
+        "last_changed_by": "ai",
+        "provenance": {
+          "node": "image",
+          "model": "fixture-image",
+          "seed": 41,
+          "prompt": "generate_visual_draft.v1@0.1.0",
+          "bundle_version": 2
+        }
+      }
+    },
+    "invalid": {
+      "missing-required-field": {}
+    }
+  },
+  "design-layer-provenance": {
+    "valid": {
+      "provenance": {
+        "node": "image",
+        "model": "fixture-image",
+        "seed": 41,
+        "prompt": "generate_visual_draft.v1@0.1.0",
+        "bundle_version": 2
+      }
+    },
+    "invalid": {
+      "missing-required-field": {}
+    }
+  },
+  "design-layer-shape": {
+    "valid": {
+      "example": {
+        "id": "offer_elcode_el_os",
+        "type": "shape",
+        "role": "background",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "w": 1080,
+          "h": 1350
+        },
+        "props": {
+          "fill": "#D9D9D9",
+          "opacity": 0
+        },
+        "last_changed_by": "ai",
+        "provenance": {
+          "node": "image",
+          "model": "fixture-image",
+          "seed": 41,
+          "prompt": "generate_visual_draft.v1@0.1.0",
+          "bundle_version": 2
+        }
+      }
+    },
+    "invalid": {
+      "missing-required-field": {}
+    }
+  },
+  "design-layer-text": {
+    "valid": {
+      "layers": {
+        "id": "layer_headline",
+        "type": "text",
+        "role": "headline",
+        "bbox": {
+          "x": 100,
+          "y": 140,
+          "w": 875,
+          "h": 190
+        },
+        "props": {
+          "text": "Need different skills for one project?",
+          "font_family": "Inter",
+          "font_weight": 600,
+          "font_size": 58,
+          "colour": "#161616",
+          "align": "left",
+          "opacity": 1
+        },
+        "last_changed_by": "ai",
+        "provenance": {
+          "node": "compose",
+          "model": "deterministic",
+          "seed": null,
+          "prompt": null,
+          "bundle_version": 2
+        }
+      }
+    },
+    "invalid": {
+      "missing-required-field": {}
+    }
+  },
+  "design-shape-props": {
+    "valid": {
+      "example": {
+        "fill": "#D9D9D9",
+        "opacity": 0
+      }
+    },
+    "invalid": {
+      "missing-required-field": {}
+    }
+  },
+  "design-text-props": {
+    "valid": {
+      "props": {
+        "text": "Need different skills for one project?",
+        "font_family": "Inter",
+        "font_weight": 600,
+        "font_size": 58,
+        "colour": "#161616",
+        "align": "left",
+        "opacity": 1
+      }
+    },
+    "invalid": {
+      "missing-required-field": {}
+    }
+  },
   "error": {
     "valid": {
       "unavailable": {
@@ -323,9 +16800,411 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
   },
   "operation-request": {
     "valid": {
+      "generate-captions": {
+        "schema_version": 2,
+        "request_id": "00000000-0000-4000-8000-000000000020",
+        "brand_id": "00000000-0000-4000-8000-000000000001",
+        "operation_type": "content.generate_captions",
+        "snapshot_id": "00000000-0000-4000-8000-000000000012",
+        "input_hash": "sha256:1643650b982373fd88ffd2c8f854cd73f7bfe3c096e996185fa46b9a808b1fe7",
+        "depends_on": [
+          {
+            "record_type": "package_version",
+            "record_id": "00000000-0000-4000-8000-000000000021",
+            "revision": 2
+          },
+          {
+            "record_type": "brief_revision",
+            "record_id": "00000000-0000-4000-8000-000000000022",
+            "revision": 7
+          }
+        ],
+        "input": {
+          "language": "en",
+          "brief": {
+            "platform": "instagram",
+            "format": "instagram_static_4_5",
+            "segment_id": "A",
+            "pillar_id": "p3",
+            "campaign_id": null,
+            "objective_id": "O1",
+            "cta_id": "CTA4"
+          },
+          "snapshot": {
+            "schema_version": 1,
+            "brand_id": "00000000-0000-4000-8000-000000000001",
+            "language": "en",
+            "package_version": 2,
+            "fields": {
+              "p.name.display": "ElCode",
+              "p.name.variants": [
+                {
+                  "spelling": "ELCODE",
+                  "allowed": false
+                }
+              ],
+              "p.name.glossary": [
+                {
+                  "name": "Elco",
+                  "definition": "A spider character and the project-lead role."
+                },
+                {
+                  "name": "EL-OS",
+                  "definition": "Custom software designed around client needs."
+                }
+              ],
+              "p.offer.oneliner": "A collaborative network connecting people, skills and technology.",
+              "p.languages": [
+                "en"
+              ],
+              "p.constraints.legal": {
+                "forbidden_claims": [
+                  "Do not promise software ownership without confirmed terms."
+                ],
+                "disclaimers": []
+              },
+              "p.channels": [
+                {
+                  "platform": "linkedin",
+                  "language": "en"
+                },
+                {
+                  "platform": "instagram",
+                  "language": "en"
+                }
+              ],
+              "s3.segments": [
+                {
+                  "id": "A",
+                  "name": "Small businesses and independent entrepreneurs",
+                  "priority": 1,
+                  "type": "business_customers",
+                  "needs": [
+                    "Custom software",
+                    "Specialist expertise without a large team"
+                  ],
+                  "pains": [
+                    "Fragmented tools",
+                    "Coordinating several providers"
+                  ],
+                  "desired_action": "Bring a problem or idea to ElCode."
+                }
+              ],
+              "s4.objectives": [
+                {
+                  "id": "O1",
+                  "statement": "Attract small businesses interested in custom digital solutions."
+                }
+              ],
+              "s4.key_messages": [
+                {
+                  "id": "M1",
+                  "message": "Connection creates possibilities."
+                },
+                {
+                  "id": "M3",
+                  "message": "People should own what they build."
+                }
+              ],
+              "s4.value_prop": "Access the capabilities of a multidisciplinary team without having to build one yourself.",
+              "s4.rtb": [
+                {
+                  "statement": "ElCode assembles and coordinates a multidisciplinary team for a client.",
+                  "fact_id": "fact_elcode_005"
+                }
+              ],
+              "s4.ctas": [
+                {
+                  "id": "CTA4",
+                  "wording": "Tell us what you're trying to build.",
+                  "priority": "primary",
+                  "audience": [
+                    "A"
+                  ]
+                }
+              ],
+              "s5.voice.summary": "Curious, collaborative, independent and optimistic. Explain complex ideas simply.",
+              "s5.tone.dials": {
+                "humor": 25,
+                "formality": 55,
+                "respect": 65,
+                "enthusiasm": 60
+              },
+              "s5.pov": {
+                "speaker": "we",
+                "reader": "you"
+              },
+              "s5.vocab.signature": [
+                "Build alternatives.",
+                "Connect people. Create possibilities.",
+                "A network, not just an agency."
+              ],
+              "s5.length.per_channel": [
+                {
+                  "platform": "linkedin",
+                  "min_chars": 600,
+                  "max_chars": 1300
+                },
+                {
+                  "platform": "instagram",
+                  "max_chars": 500
+                }
+              ],
+              "s5.style.emoji": {
+                "allowed": [],
+                "max_per_post": 0
+              },
+              "s5.hashtags": {
+                "min": 0,
+                "max": 3
+              },
+              "s5.claims.allowed": [
+                "fact_elcode_002",
+                "fact_elcode_005"
+              ],
+              "s5.language.variety": "UK",
+              "s6.logos": [
+                {
+                  "asset_id": "asset_elcode_logo",
+                  "variant": "primary"
+                }
+              ],
+              "s6.colours": [
+                {
+                  "name": "Warm grey",
+                  "hex": "#D9D9D9",
+                  "role": "background"
+                },
+                {
+                  "name": "Black",
+                  "hex": "#161616",
+                  "role": "text"
+                },
+                {
+                  "name": "Orange",
+                  "hex": "#F26A1B",
+                  "role": "accent"
+                }
+              ],
+              "s6.fonts": [
+                {
+                  "family": "Inter",
+                  "role": "headline"
+                }
+              ],
+              "s6.mood.words": [
+                "Curious",
+                "Precise",
+                "Quietly optimistic"
+              ],
+              "s6.mood.anti": [
+                "Cluttered"
+              ],
+              "s6.imagery.style": [
+                "diagram"
+              ],
+              "s6.layout.hierarchy": {
+                "guidance": "Headline first, logo below.",
+                "max_words": 16
+              },
+              "s6.formats": [
+                {
+                  "platform": "instagram",
+                  "aspect": "4:5",
+                  "width": 1080,
+                  "height": 1350
+                }
+              ],
+              "s6.ai.forbidden_motifs": [
+                "Circuit board clichés",
+                "Baked lettering"
+              ],
+              "s6.ai.people_generation": "no",
+              "s6.ai.text_in_image": "none",
+              "s7.pillars": [
+                {
+                  "id": "p1",
+                  "name": "Technology that fits the work",
+                  "purpose": "Show why tools should adapt to the people who use them.",
+                  "audiences": [
+                    "A"
+                  ],
+                  "topics": [
+                    "Human-centred software"
+                  ]
+                },
+                {
+                  "id": "p3",
+                  "name": "The Network and Collaboration",
+                  "purpose": "Show what skills brought together can make possible.",
+                  "audiences": [
+                    "A"
+                  ],
+                  "topics": [
+                    "Collaboration"
+                  ],
+                  "visual_treatment": "Sparse linework showing connections.",
+                  "ctas": [
+                    "CTA4"
+                  ]
+                }
+              ],
+              "s7.campaigns": [],
+              "s5.samples.golden": [
+                {
+                  "sample_id": "sample_elcode_1",
+                  "platform": "instagram",
+                  "text": "The tool should fit the work, not the other way round.",
+                  "reason": "Simple contrast without making a promise."
+                },
+                {
+                  "sample_id": "sample_elcode_2",
+                  "platform": "instagram",
+                  "text": "Start with the problem, then ask what skills it takes to solve it.",
+                  "reason": "A direct, collaborative starting point."
+                }
+              ],
+              "s5.samples.offbrand": [
+                {
+                  "sample_id": "sample_elcode_3",
+                  "platform": "instagram",
+                  "text": "Unlock unmatched synergy for your digital transformation.",
+                  "reason": "Generic and inflated; structure only, not a claim to reuse."
+                }
+              ]
+            },
+            "fact_ledger": [
+              {
+                "fact_id": "fact_elcode_002",
+                "brand_id": "00000000-0000-4000-8000-000000000001",
+                "statement": "EL-OS provides software designed around a client's needs.",
+                "type": "offer",
+                "source": "user_statement",
+                "status": "confirmed",
+                "public_use": "yes",
+                "support_level": "stated"
+              },
+              {
+                "fact_id": "fact_elcode_005",
+                "brand_id": "00000000-0000-4000-8000-000000000001",
+                "statement": "ElCode assembles and coordinates a multidisciplinary team for a client.",
+                "type": "offer",
+                "source": "user_statement",
+                "status": "confirmed",
+                "public_use": "yes",
+                "support_level": "stated"
+              }
+            ],
+            "retrieval_candidates": {
+              "facts": [
+                {
+                  "fact_id": "fact_elcode_005",
+                  "brand_id": "00000000-0000-4000-8000-000000000001",
+                  "statement": "ElCode assembles and coordinates a multidisciplinary team for a client.",
+                  "type": "offer",
+                  "source": "user_statement",
+                  "status": "confirmed",
+                  "public_use": "yes",
+                  "support_level": "stated"
+                }
+              ],
+              "passages": [],
+              "photos": [],
+              "logos": [
+                {
+                  "asset_id": "asset_elcode_logo",
+                  "brand_id": "00000000-0000-4000-8000-000000000001",
+                  "kind": "logo",
+                  "source_revision_id": "src_elcode_logo_r1",
+                  "description": "Black ElCode wordmark.",
+                  "flags": [],
+                  "people_consent": "not_applicable"
+                }
+              ]
+            },
+            "exemplars": [
+              {
+                "post_id": "post_elcode_sample_1",
+                "caption_revision_id": "cap_elcode_sample_1_r1",
+                "platform": "instagram",
+                "language": "en",
+                "caption": "The tool should fit the work, not the other way round.",
+                "polarity": "+",
+                "reason": "Simple contrast without making a promise.",
+                "pillar_id": "p1"
+              },
+              {
+                "post_id": "post_elcode_sample_2",
+                "caption_revision_id": "cap_elcode_sample_2_r1",
+                "platform": "instagram",
+                "language": "en",
+                "caption": "Start with the problem, then ask what skills it takes to solve it.",
+                "polarity": "+",
+                "reason": "A direct, collaborative starting point.",
+                "pillar_id": "p3"
+              },
+              {
+                "post_id": "post_elcode_sample_3",
+                "caption_revision_id": "cap_elcode_sample_3_r1",
+                "platform": "instagram",
+                "language": "en",
+                "caption": "Unlock unmatched synergy for your digital transformation.",
+                "polarity": "-",
+                "reason": "Generic and inflated; structure only, not a claim to reuse."
+              }
+            ],
+            "recent_posts": [
+              {
+                "post_id": "post_elcode_recent_1",
+                "date": "2026-11-17",
+                "platform": "linkedin",
+                "pillar_id": "p1",
+                "hook_style": "direct",
+                "first_line": "Start from the work people actually do."
+              }
+            ],
+            "voice_anchors": {
+              "golden": [
+                {
+                  "sample_id": "sample_elcode_1",
+                  "platform": "instagram",
+                  "language": "en",
+                  "text": "The tool should fit the work, not the other way round.",
+                  "reason": "Simple contrast without making a promise."
+                },
+                {
+                  "sample_id": "sample_elcode_2",
+                  "platform": "instagram",
+                  "language": "en",
+                  "text": "Start with the problem, then ask what skills it takes to solve it.",
+                  "reason": "A direct, collaborative starting point."
+                }
+              ],
+              "off_brand": [
+                {
+                  "sample_id": "sample_elcode_3",
+                  "platform": "instagram",
+                  "language": "en",
+                  "text": "Unlock unmatched synergy for your digital transformation.",
+                  "reason": "Generic and inflated; structure only, not a claim to reuse."
+                }
+              ]
+            },
+            "template_catalogue_version": "templates_elcode_v1",
+            "missing_context": [
+              "s5.vocab.banned",
+              "s4.offers"
+            ],
+            "learned_rules": [],
+            "content_hash": "53ee54715a664a43c663b55a9960d2c70ab296400f8e1b9e7de19fa1c08f8e7f",
+            "snapshot_id": "00000000-0000-4000-8000-000000000012"
+          }
+        }
+      },
       "no-dependencies": {
-        "schema_version": 1,
+        "schema_version": 2,
         "request_id": "3f2b8c1e-5d4a-4b6f-9a1c-2e7d8f0a1b2c",
+        "brand_id": "5b6c7d8e-9f0a-4b1c-8d2e-3f4a5b6c7d8e",
         "operation_type": "system.echo",
         "snapshot_id": "9c4e2a7b-1f3d-4e5a-8b6c-0d9e8f7a6b5c",
         "input_hash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
@@ -335,8 +17214,9 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
         }
       },
       "system-echo": {
-        "schema_version": 1,
+        "schema_version": 2,
         "request_id": "3f2b8c1e-5d4a-4b6f-9a1c-2e7d8f0a1b2c",
+        "brand_id": "5b6c7d8e-9f0a-4b1c-8d2e-3f4a5b6c7d8e",
         "operation_type": "system.echo",
         "snapshot_id": "9c4e2a7b-1f3d-4e5a-8b6c-0d9e8f7a6b5c",
         "input_hash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
@@ -354,8 +17234,9 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
     },
     "invalid": {
       "bad-input-hash": {
-        "schema_version": 1,
+        "schema_version": 2,
         "request_id": "3f2b8c1e-5d4a-4b6f-9a1c-2e7d8f0a1b2c",
+        "brand_id": "5b6c7d8e-9f0a-4b1c-8d2e-3f4a5b6c7d8e",
         "operation_type": "system.echo",
         "snapshot_id": "9c4e2a7b-1f3d-4e5a-8b6c-0d9e8f7a6b5c",
         "input_hash": "md5:abc",
@@ -371,8 +17252,9 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
         }
       },
       "extra-field": {
-        "schema_version": 1,
+        "schema_version": 2,
         "request_id": "3f2b8c1e-5d4a-4b6f-9a1c-2e7d8f0a1b2c",
+        "brand_id": "5b6c7d8e-9f0a-4b1c-8d2e-3f4a5b6c7d8e",
         "operation_type": "system.echo",
         "snapshot_id": "9c4e2a7b-1f3d-4e5a-8b6c-0d9e8f7a6b5c",
         "input_hash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
@@ -388,8 +17270,26 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
         },
         "brand_name": "EL-OS"
       },
+      "missing-brand-id": {
+        "schema_version": 2,
+        "request_id": "3f2b8c1e-5d4a-4b6f-9a1c-2e7d8f0a1b2c",
+        "operation_type": "system.echo",
+        "snapshot_id": "9c4e2a7b-1f3d-4e5a-8b6c-0d9e8f7a6b5c",
+        "input_hash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "depends_on": [
+          {
+            "record_type": "source_revision",
+            "record_id": "7a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d",
+            "revision": 3
+          }
+        ],
+        "input": {
+          "message": "hello"
+        }
+      },
       "missing-request-id": {
-        "schema_version": 1,
+        "schema_version": 2,
+        "brand_id": "5b6c7d8e-9f0a-4b1c-8d2e-3f4a5b6c7d8e",
         "operation_type": "system.echo",
         "snapshot_id": "9c4e2a7b-1f3d-4e5a-8b6c-0d9e8f7a6b5c",
         "input_hash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
@@ -405,8 +17305,9 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
         }
       },
       "unknown-operation-type": {
-        "schema_version": 1,
+        "schema_version": 2,
         "request_id": "3f2b8c1e-5d4a-4b6f-9a1c-2e7d8f0a1b2c",
+        "brand_id": "5b6c7d8e-9f0a-4b1c-8d2e-3f4a5b6c7d8e",
         "operation_type": "parse_document",
         "snapshot_id": "9c4e2a7b-1f3d-4e5a-8b6c-0d9e8f7a6b5c",
         "input_hash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
@@ -422,7 +17323,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
         }
       },
       "wrong-schema-version": {
-        "schema_version": 2,
+        "schema_version": 1,
         "request_id": "3f2b8c1e-5d4a-4b6f-9a1c-2e7d8f0a1b2c",
         "operation_type": "system.echo",
         "snapshot_id": "9c4e2a7b-1f3d-4e5a-8b6c-0d9e8f7a6b5c",
@@ -442,10 +17343,395 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
   },
   "operation-result": {
     "valid": {
+      "generate-captions": {
+        "schema_version": 2,
+        "request_id": "00000000-0000-4000-8000-000000000020",
+        "brand_id": "00000000-0000-4000-8000-000000000001",
+        "operation_type": "content.generate_captions",
+        "snapshot_id": "00000000-0000-4000-8000-000000000010",
+        "input_hash": "sha256:1643650b982373fd88ffd2c8f854cd73f7bfe3c096e996185fa46b9a808b1fe7",
+        "operation_id": "op_elcode_generate_captions_happy_path",
+        "output": {
+          "intent": {
+            "platform": "instagram",
+            "format": "instagram_static_4_5",
+            "language": "en",
+            "unsupported_language_detected": false,
+            "segment_id": "A",
+            "pillar_id": "p3",
+            "campaign_id": null,
+            "objective_id": "O1",
+            "cta_id": "CTA4",
+            "topic": "Building with a team",
+            "explicit_facts_mentioned": [],
+            "constraints_in_request": [],
+            "tone_overrides": [],
+            "requested_claims": [],
+            "ambiguities": [],
+            "clarifying_question": null,
+            "assumptions": []
+          },
+          "brief": {
+            "pillar_id": "p3",
+            "pillar_reason": "The brief is about bringing different skills together.",
+            "segment_id": "A",
+            "objective_id": "O1",
+            "message_id": "M1",
+            "cta_id": "CTA4",
+            "central_message": "Access different skills without building a team yourself.",
+            "angles": [
+              {
+                "id": "A1",
+                "name": "One team, many skills",
+                "hook_style": "question",
+                "emotional_lever": "relief",
+                "approach": "Ask about coordination, then introduce the network.",
+                "allowed_fact_ids": [
+                  "fact_elcode_005"
+                ],
+                "must_avoid": [
+                  "Pricing"
+                ]
+              },
+              {
+                "id": "A2",
+                "name": "Start with the problem",
+                "hook_style": "bold_claim",
+                "emotional_lever": "curiosity",
+                "approach": "Lead with a problem rather than a job title.",
+                "allowed_fact_ids": [],
+                "must_avoid": [
+                  "Claims about project outcomes"
+                ]
+              },
+              {
+                "id": "A3",
+                "name": "A different starting point",
+                "hook_style": "contrarian",
+                "emotional_lever": "belonging",
+                "approach": "Frame collaboration as an alternative to building a department.",
+                "allowed_fact_ids": [],
+                "must_avoid": [
+                  "Hiring comparisons"
+                ]
+              }
+            ],
+            "avoid_repeating": [
+              "Start from the work people actually do."
+            ],
+            "warnings": [],
+            "needs_input": []
+          },
+          "evidence_selection": {
+            "selected": [
+              {
+                "id": "fact_elcode_005",
+                "role": "proof",
+                "reason": "Confirms the offer behind this angle."
+              }
+            ],
+            "rejected": [],
+            "gap": null
+          },
+          "candidates": [
+            {
+              "angle_id": "A1",
+              "title": "One team, many skills",
+              "hook": "Need different skills for one project?",
+              "caption": "Need different skills for one project?\n\nWe assemble and coordinate a multidisciplinary team for you.\n\nTell us what you're trying to build.",
+              "cta": "Tell us what you're trying to build.",
+              "cta_id": "CTA4",
+              "hashtags": [],
+              "claims_used": [
+                {
+                  "fact_id": "fact_elcode_005",
+                  "text_span": "We assemble and coordinate a multidisciplinary team for you."
+                }
+              ],
+              "assumptions": [],
+              "language": "en",
+              "char_count": 138
+            },
+            {
+              "angle_id": "A2",
+              "title": "Start with the problem",
+              "hook": "Put the puzzle ahead of the job title.",
+              "caption": "Put the puzzle ahead of the job title.\n\nList what needs to work. Then ask which skills could get you there.\n\nTell us which part of the build is stuck.",
+              "cta": "Tell us which part of the build is stuck.",
+              "cta_id": "CTA4",
+              "hashtags": [],
+              "claims_used": [],
+              "assumptions": [],
+              "language": "en",
+              "char_count": 150
+            },
+            {
+              "angle_id": "A3",
+              "title": "A different starting point",
+              "hook": "You don't have to start with an org chart.",
+              "caption": "You don't have to start with an org chart.\n\nBring the idea first. Work out who could help shape it next.\n\nShare the idea you want to build.",
+              "cta": "Share the idea you want to build.",
+              "cta_id": "CTA4",
+              "hashtags": [],
+              "claims_used": [],
+              "assumptions": [],
+              "language": "en",
+              "char_count": 139
+            }
+          ],
+          "scores": [
+            {
+              "candidate": "A1",
+              "dimensions": {
+                "tone_dials": {
+                  "score": 4,
+                  "evidence": "Need different skills for one project?",
+                  "off_by": {
+                    "humor": "+0"
+                  }
+                },
+                "personality_traits": {
+                  "score": 4,
+                  "evidence": "Need different skills for one project?"
+                },
+                "vocabulary_and_style": {
+                  "score": 4,
+                  "evidence": "Need different skills for one project?"
+                },
+                "hook_strength": {
+                  "score": 4,
+                  "evidence": "Need different skills for one project?"
+                },
+                "specificity": {
+                  "score": 4,
+                  "evidence": "Need different skills for one project?"
+                },
+                "audience_relevance": {
+                  "score": 4,
+                  "evidence": "Need different skills for one project?"
+                },
+                "single_message": {
+                  "score": 4,
+                  "evidence": "Need different skills for one project?"
+                },
+                "cta_fit": {
+                  "score": 4,
+                  "evidence": "Need different skills for one project?"
+                },
+                "originality_vs_recent": {
+                  "score": 4,
+                  "evidence": "Need different skills for one project?"
+                },
+                "readability_for_platform": {
+                  "score": 4,
+                  "evidence": "Need different skills for one project?"
+                }
+              },
+              "overall": 82,
+              "hard_fail": [],
+              "fix": []
+            },
+            {
+              "candidate": "A2",
+              "dimensions": {
+                "tone_dials": {
+                  "score": 4,
+                  "evidence": "Put the puzzle ahead of the job title.",
+                  "off_by": {
+                    "humor": "+0"
+                  }
+                },
+                "personality_traits": {
+                  "score": 4,
+                  "evidence": "Put the puzzle ahead of the job title."
+                },
+                "vocabulary_and_style": {
+                  "score": 4,
+                  "evidence": "Put the puzzle ahead of the job title."
+                },
+                "hook_strength": {
+                  "score": 4,
+                  "evidence": "Put the puzzle ahead of the job title."
+                },
+                "specificity": {
+                  "score": 4,
+                  "evidence": "Put the puzzle ahead of the job title."
+                },
+                "audience_relevance": {
+                  "score": 4,
+                  "evidence": "Put the puzzle ahead of the job title."
+                },
+                "single_message": {
+                  "score": 4,
+                  "evidence": "Put the puzzle ahead of the job title."
+                },
+                "cta_fit": {
+                  "score": 4,
+                  "evidence": "Put the puzzle ahead of the job title."
+                },
+                "originality_vs_recent": {
+                  "score": 4,
+                  "evidence": "Put the puzzle ahead of the job title."
+                },
+                "readability_for_platform": {
+                  "score": 4,
+                  "evidence": "Put the puzzle ahead of the job title."
+                }
+              },
+              "overall": 82,
+              "hard_fail": [],
+              "fix": []
+            },
+            {
+              "candidate": "A3",
+              "dimensions": {
+                "tone_dials": {
+                  "score": 4,
+                  "evidence": "You don't have to start with an org chart.",
+                  "off_by": {
+                    "humor": "+0"
+                  }
+                },
+                "personality_traits": {
+                  "score": 4,
+                  "evidence": "You don't have to start with an org chart."
+                },
+                "vocabulary_and_style": {
+                  "score": 4,
+                  "evidence": "You don't have to start with an org chart."
+                },
+                "hook_strength": {
+                  "score": 4,
+                  "evidence": "You don't have to start with an org chart."
+                },
+                "specificity": {
+                  "score": 4,
+                  "evidence": "You don't have to start with an org chart."
+                },
+                "audience_relevance": {
+                  "score": 4,
+                  "evidence": "You don't have to start with an org chart."
+                },
+                "single_message": {
+                  "score": 4,
+                  "evidence": "You don't have to start with an org chart."
+                },
+                "cta_fit": {
+                  "score": 4,
+                  "evidence": "You don't have to start with an org chart."
+                },
+                "originality_vs_recent": {
+                  "score": 4,
+                  "evidence": "You don't have to start with an org chart."
+                },
+                "readability_for_platform": {
+                  "score": 4,
+                  "evidence": "You don't have to start with an org chart."
+                }
+              },
+              "overall": 82,
+              "hard_fail": [],
+              "fix": []
+            }
+          ],
+          "audits": [
+            {
+              "candidate": "A1",
+              "claims": [
+                {
+                  "span": "We assemble and coordinate a multidisciplinary team for you.",
+                  "type": "offer",
+                  "verdict": "supported",
+                  "fact_id": "fact_elcode_005",
+                  "fix": "keep",
+                  "suggested_rewrite": null
+                }
+              ],
+              "pass": true
+            },
+            {
+              "candidate": "A2",
+              "claims": [],
+              "pass": true
+            },
+            {
+              "candidate": "A3",
+              "claims": [],
+              "pass": true
+            }
+          ],
+          "rank": [
+            "A1",
+            "A2",
+            "A3"
+          ],
+          "recommended": "A1",
+          "warnings": [],
+          "needs_input": [],
+          "injection_suspected": false
+        },
+        "provenance": {
+          "prompt_version": "caption.c3@0.1.0",
+          "model": "fixture-text",
+          "pipeline_version": "0.1.0",
+          "calls": [
+            {
+              "node": "intent_parser",
+              "prompt": "caption.c0@0.1.0",
+              "model": "fixture-text",
+              "output_schema": "0.1.0",
+              "attempts": 1
+            },
+            {
+              "node": "strategist",
+              "prompt": "caption.c1@0.1.0",
+              "model": "fixture-text",
+              "output_schema": "0.1.0",
+              "attempts": 1
+            },
+            {
+              "node": "evidence_selector",
+              "prompt": "caption.c2@0.1.0",
+              "model": "fixture-text",
+              "output_schema": "0.1.0",
+              "attempts": 1
+            },
+            {
+              "node": "copywriter",
+              "prompt": "caption.c3@0.1.0",
+              "model": "fixture-text",
+              "output_schema": "0.1.0",
+              "attempts": 1
+            },
+            {
+              "node": "voice_critic",
+              "prompt": "caption.c5@0.1.0",
+              "model": "fixture-text",
+              "output_schema": "0.1.0",
+              "attempts": 1
+            },
+            {
+              "node": "claim_auditor",
+              "prompt": "caption.c6@0.1.0",
+              "model": "fixture-text",
+              "output_schema": "0.1.0",
+              "attempts": 1
+            }
+          ],
+          "snapshot": {
+            "package_version": 3,
+            "content_hash": "sha256:f07b99b6f681ff90c25a153096a785ac0e774c5b392c33458ccfcda16c94ec0d"
+          },
+          "seeds": [
+            17
+          ]
+        }
+      },
       "system-echo": {
-        "schema_version": 1,
+        "schema_version": 2,
         "operation_id": "op_01JCX8Z4K2",
         "request_id": "3f2b8c1e-5d4a-4b6f-9a1c-2e7d8f0a1b2c",
+        "brand_id": "5b6c7d8e-9f0a-4b1c-8d2e-3f4a5b6c7d8e",
         "operation_type": "system.echo",
         "snapshot_id": "9c4e2a7b-1f3d-4e5a-8b6c-0d9e8f7a6b5c",
         "input_hash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
@@ -461,9 +17747,10 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
     },
     "invalid": {
       "bad-input-hash": {
-        "schema_version": 1,
+        "schema_version": 2,
         "operation_id": "op_01JCX8Z4K2",
         "request_id": "3f2b8c1e-5d4a-4b6f-9a1c-2e7d8f0a1b2c",
+        "brand_id": "5b6c7d8e-9f0a-4b1c-8d2e-3f4a5b6c7d8e",
         "operation_type": "system.echo",
         "snapshot_id": "9c4e2a7b-1f3d-4e5a-8b6c-0d9e8f7a6b5c",
         "input_hash": "sha256:XYZ",
@@ -477,9 +17764,10 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
         }
       },
       "missing-provenance": {
-        "schema_version": 1,
+        "schema_version": 2,
         "operation_id": "op_01JCX8Z4K2",
         "request_id": "3f2b8c1e-5d4a-4b6f-9a1c-2e7d8f0a1b2c",
+        "brand_id": "5b6c7d8e-9f0a-4b1c-8d2e-3f4a5b6c7d8e",
         "operation_type": "system.echo",
         "snapshot_id": "9c4e2a7b-1f3d-4e5a-8b6c-0d9e8f7a6b5c",
         "input_hash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
@@ -488,9 +17776,10 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
         }
       },
       "output-not-object": {
-        "schema_version": 1,
+        "schema_version": 2,
         "operation_id": "op_01JCX8Z4K2",
         "request_id": "3f2b8c1e-5d4a-4b6f-9a1c-2e7d8f0a1b2c",
+        "brand_id": "5b6c7d8e-9f0a-4b1c-8d2e-3f4a5b6c7d8e",
         "operation_type": "system.echo",
         "snapshot_id": "9c4e2a7b-1f3d-4e5a-8b6c-0d9e8f7a6b5c",
         "input_hash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
@@ -515,7 +17804,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
   "operation-status": {
     "valid": {
       "failed": {
-        "schema_version": 1,
+        "schema_version": 2,
         "operation_id": "op_01JCX8Z4K2",
         "request_id": "3f2b8c1e-5d4a-4b6f-9a1c-2e7d8f0a1b2c",
         "state": "failed",
@@ -525,15 +17814,23 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
           "retryable": false
         }
       },
+      "running-with-stage": {
+        "schema_version": 2,
+        "operation_id": "op_01JCX8Z4K2",
+        "request_id": "3f2b8c1e-5d4a-4b6f-9a1c-2e7d8f0a1b2c",
+        "state": "running",
+        "progress_percent": 40,
+        "stage": "checking_claims"
+      },
       "running": {
-        "schema_version": 1,
+        "schema_version": 2,
         "operation_id": "op_01JCX8Z4K2",
         "request_id": "3f2b8c1e-5d4a-4b6f-9a1c-2e7d8f0a1b2c",
         "state": "running",
         "progress_percent": 40
       },
       "succeeded": {
-        "schema_version": 1,
+        "schema_version": 2,
         "operation_id": "op_01JCX8Z4K2",
         "request_id": "3f2b8c1e-5d4a-4b6f-9a1c-2e7d8f0a1b2c",
         "state": "succeeded"
@@ -541,20 +17838,20 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
     },
     "invalid": {
       "failed-without-error": {
-        "schema_version": 1,
+        "schema_version": 2,
         "operation_id": "op_01JCX8Z4K2",
         "request_id": "3f2b8c1e-5d4a-4b6f-9a1c-2e7d8f0a1b2c",
         "state": "failed"
       },
       "progress-over-100": {
-        "schema_version": 1,
+        "schema_version": 2,
         "operation_id": "op_01JCX8Z4K2",
         "request_id": "3f2b8c1e-5d4a-4b6f-9a1c-2e7d8f0a1b2c",
         "state": "running",
         "progress_percent": 101
       },
       "running-with-error": {
-        "schema_version": 1,
+        "schema_version": 2,
         "operation_id": "op_01JCX8Z4K2",
         "request_id": "3f2b8c1e-5d4a-4b6f-9a1c-2e7d8f0a1b2c",
         "state": "running",
@@ -570,7 +17867,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
   "operation-status-failed": {
     "valid": {
       "invalid-output": {
-        "schema_version": 1,
+        "schema_version": 2,
         "operation_id": "op_01JCX8Z4K2",
         "request_id": "3f2b8c1e-5d4a-4b6f-9a1c-2e7d8f0a1b2c",
         "state": "failed",
@@ -583,7 +17880,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
     },
     "invalid": {
       "missing-error": {
-        "schema_version": 1,
+        "schema_version": 2,
         "operation_id": "op_01JCX8Z4K2",
         "request_id": "3f2b8c1e-5d4a-4b6f-9a1c-2e7d8f0a1b2c",
         "state": "failed"
@@ -593,7 +17890,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
   "operation-status-not-failed": {
     "valid": {
       "queued": {
-        "schema_version": 1,
+        "schema_version": 2,
         "operation_id": "op_01JCX8Z4K2",
         "request_id": "3f2b8c1e-5d4a-4b6f-9a1c-2e7d8f0a1b2c",
         "state": "queued"
@@ -601,24 +17898,32 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
     },
     "invalid": {
       "failed-state": {
-        "schema_version": 1,
+        "schema_version": 2,
         "operation_id": "op_01JCX8Z4K2",
         "request_id": "3f2b8c1e-5d4a-4b6f-9a1c-2e7d8f0a1b2c",
         "state": "failed"
+      },
+      "stage-not-snake-case": {
+        "schema_version": 2,
+        "operation_id": "op_01JCX8Z4K2",
+        "request_id": "3f2b8c1e-5d4a-4b6f-9a1c-2e7d8f0a1b2c",
+        "state": "running",
+        "progress_percent": 40,
+        "stage": "Checking claims"
       }
     }
   },
   "operation-submission": {
     "valid": {
       "created": {
-        "schema_version": 1,
+        "schema_version": 2,
         "operation_id": "op_01JCX8Z4K2",
         "request_id": "3f2b8c1e-5d4a-4b6f-9a1c-2e7d8f0a1b2c",
         "state": "queued",
         "created": true
       },
       "existing": {
-        "schema_version": 1,
+        "schema_version": 2,
         "operation_id": "op_01JCX8Z4K2",
         "request_id": "3f2b8c1e-5d4a-4b6f-9a1c-2e7d8f0a1b2c",
         "state": "running",
@@ -627,14 +17932,14 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
     },
     "invalid": {
       "bad-operation-id": {
-        "schema_version": 1,
+        "schema_version": 2,
         "operation_id": "has spaces",
         "request_id": "3f2b8c1e-5d4a-4b6f-9a1c-2e7d8f0a1b2c",
         "state": "queued",
         "created": true
       },
       "missing-created": {
-        "schema_version": 1,
+        "schema_version": 2,
         "operation_id": "op_01JCX8Z4K2",
         "request_id": "3f2b8c1e-5d4a-4b6f-9a1c-2e7d8f0a1b2c",
         "state": "queued"
@@ -643,6 +17948,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
   },
   "operation-type": {
     "valid": {
+      "generate-captions": "content.generate_captions",
       "system-echo": "system.echo"
     },
     "invalid": {
@@ -656,6 +17962,35 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
         "model": null,
         "pipeline_version": "mock-0.1.0"
       },
+      "with-calls": {
+        "prompt_version": "caption.copywriter@1.0.0",
+        "model": "text-main-2026-11",
+        "pipeline_version": "0.1.0",
+        "calls": [
+          {
+            "node": "copywriter",
+            "prompt": "caption.copywriter@1.0.0",
+            "model": "text-main-2026-11",
+            "output_schema": "0.1.0",
+            "attempts": 1
+          },
+          {
+            "node": "claim_auditor",
+            "prompt": "caption.claim_auditor@1.0.0",
+            "model": "text-main-2026-11",
+            "output_schema": "0.1.0",
+            "attempts": 2
+          }
+        ],
+        "snapshot": {
+          "package_version": 3,
+          "content_hash": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+        },
+        "seeds": [
+          41,
+          42
+        ]
+      },
       "with-model": {
         "prompt_version": "captions-v3",
         "model": "example-model-2026-10",
@@ -663,6 +17998,19 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
       }
     },
     "invalid": {
+      "call-missing-node": {
+        "prompt_version": null,
+        "model": null,
+        "pipeline_version": "0.1.0",
+        "calls": [
+          {
+            "prompt": "caption.copywriter@1.0.0",
+            "model": "text-main-2026-11",
+            "output_schema": "0.1.0",
+            "attempts": 1
+          }
+        ]
+      },
       "empty-model": {
         "prompt_version": null,
         "model": "",
@@ -671,6 +18019,54 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
       "missing-pipeline-version": {
         "prompt_version": null,
         "model": null
+      }
+    }
+  },
+  "provenance-call": {
+    "valid": {
+      "copywriter": {
+        "node": "copywriter",
+        "prompt": "caption.copywriter@1.0.0",
+        "model": "text-main-2026-11",
+        "output_schema": "0.1.0",
+        "attempts": 1
+      },
+      "image-model": {
+        "node": "image_generation",
+        "prompt": null,
+        "model": "image-main-2026-11",
+        "output_schema": null,
+        "attempts": 1
+      }
+    },
+    "invalid": {
+      "prompt-without-version": {
+        "node": "copywriter",
+        "prompt": "caption.copywriter",
+        "model": "text-main-2026-11",
+        "output_schema": "0.1.0",
+        "attempts": 1
+      },
+      "zero-attempts": {
+        "node": "copywriter",
+        "prompt": "caption.copywriter@1.0.0",
+        "model": "text-main-2026-11",
+        "output_schema": "0.1.0",
+        "attempts": 0
+      }
+    }
+  },
+  "provenance-snapshot": {
+    "valid": {
+      "elcode": {
+        "package_version": 3,
+        "content_hash": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+      }
+    },
+    "invalid": {
+      "bare-hash": {
+        "package_version": 3,
+        "content_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
       }
     }
   },

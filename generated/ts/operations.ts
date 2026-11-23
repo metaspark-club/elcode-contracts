@@ -8,4 +8,10 @@ export const operationSchemas: Readonly<
   Record<OperationType, { readonly input: SchemaName; readonly output: SchemaName }>
 > = {
   "system.echo": { input: 'system-echo-input', output: 'system-echo-output' },
+  "content.generate_captions": { input: 'content-generate-captions-input', output: 'content-generate-captions-output' },
+  "content.rewrite_caption_field": { input: 'content-rewrite-caption-field-input', output: 'content-rewrite-caption-field-output' },
+  "content.clarify": { input: 'content-clarify-input', output: 'content-clarify-output' },
+  "content.generate_visual_draft": { input: 'content-generate-visual-draft-input', output: 'content-generate-visual-draft-output' },
+  "content.regenerate_background": { input: 'content-regenerate-background-input', output: 'content-regenerate-background-output' },
+  "content.interpret_feedback": { input: 'content-interpret-feedback-input', output: 'content-interpret-feedback-output' },
 };

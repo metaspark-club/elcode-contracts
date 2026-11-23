@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "operation-status-failed.json",
-  "x-schema-version": 1,
+  "x-schema-version": 2,
   "title": "OperationStatusFailed",
   "description": "Operation status when the operation has failed. Always carries the error.",
   "type": "object",
@@ -10,7 +10,7 @@
   "properties": {
     "schema_version": {
       "description": "Version of this envelope.",
-      "const": 1
+      "const": 2
     },
     "operation_id": {
       "$ref": "operation-id.json"
@@ -24,6 +24,11 @@
     },
     "error": {
       "$ref": "error.json"
+    },
+    "stage": {
+      "description": "Optional name of the pipeline step, in snake_case, for example strategist, checking_claims or generating_background. Content pipelines loop, so a stage is more honest than a percentage alone. Consumers may ignore it.",
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]{0,63}$"
     }
   }
 }
