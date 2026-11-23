@@ -16780,6 +16780,156 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
       }
     }
   },
+  "ingestion-analyse-answers-answer": {
+    "valid": {
+      "happy-path": {
+        "answer_id": "nile-answer-01",
+        "field_key": "p.constraints.legal",
+        "question": "How many days do customers have to return unopened soap bars?",
+        "answer_text": "We accept unopened bars for 30 days after purchase."
+      }
+    },
+    "invalid": {
+      "empty-answer-text": {
+        "answer_id": "nile-answer-01",
+        "field_key": "p.constraints.legal",
+        "question": "How many days do customers have to return unopened soap bars?",
+        "answer_text": ""
+      }
+    }
+  },
+  "ingestion-analyse-answers-claim": {
+    "valid": {
+      "happy-path": {
+        "answer_id": "nile-answer-01",
+        "text": "Unopened bars can be returned within 30 days.",
+        "quote": "We accept unopened bars for 30 days after purchase.",
+        "kind": "number",
+        "needs_evidence": false
+      }
+    },
+    "invalid": {
+      "unknown-kind": {
+        "answer_id": "nile-answer-01",
+        "text": "Unopened bars can be returned within 30 days.",
+        "quote": "We accept unopened bars for 30 days after purchase.",
+        "kind": "policy",
+        "needs_evidence": false
+      }
+    }
+  },
+  "ingestion-analyse-answers-gap": {
+    "valid": {
+      "happy-path": {
+        "answer_id": "nile-answer-01",
+        "field_key": "p.constraints.legal",
+        "reason": "missing_detail",
+        "detail": "The answer leaves the condition of the original packaging unspecified."
+      }
+    },
+    "invalid": {
+      "unknown-reason": {
+        "answer_id": "nile-answer-01",
+        "field_key": "p.constraints.legal",
+        "reason": "skipped",
+        "detail": "The answer leaves the condition of the original packaging unspecified."
+      }
+    }
+  },
+  "ingestion-analyse-answers-input": {
+    "valid": {
+      "happy-path": {
+        "answers": [
+          {
+            "answer_id": "nile-answer-01",
+            "field_key": "p.constraints.legal",
+            "question": "How many days do customers have to return unopened soap bars?",
+            "answer_text": "We accept unopened bars for 30 days after purchase."
+          }
+        ]
+      }
+    },
+    "invalid": {
+      "no-answers": {
+        "answers": []
+      }
+    }
+  },
+  "ingestion-analyse-answers-output": {
+    "valid": {
+      "happy-path": {
+        "statements": [
+          {
+            "answer_id": "nile-answer-01",
+            "text": "Unopened bars can be returned within 30 days.",
+            "quote": "We accept unopened bars for 30 days after purchase."
+          }
+        ],
+        "claims": [
+          {
+            "answer_id": "nile-answer-01",
+            "text": "Unopened bars can be returned within 30 days.",
+            "quote": "We accept unopened bars for 30 days after purchase.",
+            "kind": "number",
+            "needs_evidence": false
+          }
+        ],
+        "gaps": [
+          {
+            "answer_id": "nile-answer-01",
+            "field_key": "p.constraints.legal",
+            "reason": "missing_detail",
+            "detail": "The answer leaves the condition of the original packaging unspecified."
+          }
+        ],
+        "dropped_items": 0
+      }
+    },
+    "invalid": {
+      "missing-dropped-items": {
+        "statements": [
+          {
+            "answer_id": "nile-answer-01",
+            "text": "Unopened bars can be returned within 30 days.",
+            "quote": "We accept unopened bars for 30 days after purchase."
+          }
+        ],
+        "claims": [
+          {
+            "answer_id": "nile-answer-01",
+            "text": "Unopened bars can be returned within 30 days.",
+            "quote": "We accept unopened bars for 30 days after purchase.",
+            "kind": "number",
+            "needs_evidence": false
+          }
+        ],
+        "gaps": [
+          {
+            "answer_id": "nile-answer-01",
+            "field_key": "p.constraints.legal",
+            "reason": "missing_detail",
+            "detail": "The answer leaves the condition of the original packaging unspecified."
+          }
+        ]
+      }
+    }
+  },
+  "ingestion-analyse-answers-statement": {
+    "valid": {
+      "happy-path": {
+        "answer_id": "nile-answer-01",
+        "text": "Unopened bars can be returned within 30 days.",
+        "quote": "We accept unopened bars for 30 days after purchase."
+      }
+    },
+    "invalid": {
+      "empty-quote": {
+        "answer_id": "nile-answer-01",
+        "text": "Unopened bars can be returned within 30 days.",
+        "quote": ""
+      }
+    }
+  },
   "ingestion-classify-source-input": {
     "valid": {
       "happy-path": {
@@ -17030,6 +17180,166 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
         "pillar": "Everyday routines",
         "use": "avatar",
         "reason": "The top-down composition shows the full collection."
+      }
+    }
+  },
+  "ingestion-detect-conflicts-cluster": {
+    "valid": {
+      "happy-path": {
+        "cluster_id": "returns",
+        "statements": [
+          {
+            "id": "returns-01",
+            "text": "Unopened bars can be returned within 30 days.",
+            "source": "Nile Soap Co. returns policy",
+            "date": "2026-04-12"
+          },
+          {
+            "id": "returns-02",
+            "text": "Unopened bars can be returned within 14 days.",
+            "source": "Nile Soap Co. draft FAQ",
+            "date": null
+          }
+        ]
+      }
+    },
+    "invalid": {
+      "single-statement": {
+        "cluster_id": "returns",
+        "statements": [
+          {
+            "id": "returns-01",
+            "text": "Unopened bars can be returned within 30 days.",
+            "source": "Nile Soap Co. returns policy",
+            "date": "2026-04-12"
+          }
+        ]
+      }
+    }
+  },
+  "ingestion-detect-conflicts-cluster-result": {
+    "valid": {
+      "happy-path": {
+        "cluster_id": "returns",
+        "conflicts": [
+          {
+            "ids": [
+              "returns-01",
+              "returns-02"
+            ],
+            "topic": "Return window",
+            "explanation": "The sources give different deadlines for unopened-bar returns.",
+            "severity": "material",
+            "suggested_question": "How many days do customers have to return unopened bars?"
+          }
+        ],
+        "consistent": []
+      }
+    },
+    "invalid": {
+      "missing-consistent": {
+        "cluster_id": "returns",
+        "conflicts": []
+      }
+    }
+  },
+  "ingestion-detect-conflicts-conflict": {
+    "valid": {
+      "happy-path": {
+        "ids": [
+          "returns-01",
+          "returns-02"
+        ],
+        "topic": "Return window",
+        "explanation": "The sources give different deadlines for unopened-bar returns.",
+        "severity": "material",
+        "suggested_question": "How many days do customers have to return unopened bars?"
+      }
+    },
+    "invalid": {
+      "single-id": {
+        "ids": [
+          "returns-01"
+        ],
+        "topic": "Return window",
+        "explanation": "The sources give different deadlines for unopened-bar returns.",
+        "severity": "material",
+        "suggested_question": "How many days do customers have to return unopened bars?"
+      }
+    }
+  },
+  "ingestion-detect-conflicts-input": {
+    "valid": {
+      "happy-path": {
+        "clusters": [
+          {
+            "cluster_id": "returns",
+            "statements": [
+              {
+                "id": "returns-01",
+                "text": "Unopened bars can be returned within 30 days.",
+                "source": "Nile Soap Co. returns policy",
+                "date": "2026-04-12"
+              },
+              {
+                "id": "returns-02",
+                "text": "Unopened bars can be returned within 14 days.",
+                "source": "Nile Soap Co. draft FAQ",
+                "date": null
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "invalid": {
+      "no-clusters": {
+        "clusters": []
+      }
+    }
+  },
+  "ingestion-detect-conflicts-output": {
+    "valid": {
+      "happy-path": {
+        "results": [
+          {
+            "cluster_id": "returns",
+            "conflicts": [
+              {
+                "ids": [
+                  "returns-01",
+                  "returns-02"
+                ],
+                "topic": "Return window",
+                "explanation": "The sources give different deadlines for unopened-bar returns.",
+                "severity": "material",
+                "suggested_question": "How many days do customers have to return unopened bars?"
+              }
+            ],
+            "consistent": []
+          }
+        ]
+      }
+    },
+    "invalid": {
+      "missing-results": {}
+    }
+  },
+  "ingestion-detect-conflicts-statement": {
+    "valid": {
+      "happy-path": {
+        "id": "returns-01",
+        "text": "Unopened bars can be returned within 30 days.",
+        "source": "Nile Soap Co. returns policy",
+        "date": "2026-04-12"
+      }
+    },
+    "invalid": {
+      "empty-source": {
+        "id": "returns-01",
+        "text": "Unopened bars can be returned within 30 days.",
+        "source": "",
+        "date": "2026-04-12"
       }
     }
   },
@@ -20575,6 +20885,203 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
       "missing-host": "https:///return-policy.pdf"
     }
   },
+  "ingestion-generate-questions-conflict": {
+    "valid": {
+      "happy-path": {
+        "ids": [
+          "returns-01",
+          "returns-02"
+        ],
+        "topic": "Return window",
+        "explanation": "The sources give different deadlines for unopened-bar returns.",
+        "suggested_question": "How many days do customers have to return unopened bars?"
+      }
+    },
+    "invalid": {
+      "single-id": {
+        "ids": [
+          "returns-01"
+        ],
+        "topic": "Return window",
+        "explanation": "The sources give different deadlines for unopened-bar returns.",
+        "suggested_question": "How many days do customers have to return unopened bars?"
+      }
+    }
+  },
+  "ingestion-generate-questions-gap": {
+    "valid": {
+      "happy-path": {
+        "rank": 1,
+        "field_key": "p.constraints.legal",
+        "why_it_matters": "Customers need a clear deadline for returns.",
+        "known_context": "The policy and draft FAQ disagree."
+      }
+    },
+    "invalid": {
+      "zero-rank": {
+        "rank": 0,
+        "field_key": "p.constraints.legal",
+        "why_it_matters": "Customers need a clear deadline for returns.",
+        "known_context": "The policy and draft FAQ disagree."
+      }
+    }
+  },
+  "ingestion-generate-questions-input": {
+    "valid": {
+      "happy-path": {
+        "brand_summary": "Nile Soap Co. sells small-batch soap bars.",
+        "gaps": [
+          {
+            "rank": 1,
+            "field_key": "p.constraints.legal",
+            "why_it_matters": "Customers need a clear deadline for returns.",
+            "known_context": "The policy and draft FAQ disagree."
+          }
+        ],
+        "conflicts": [
+          {
+            "ids": [
+              "returns-01",
+              "returns-02"
+            ],
+            "topic": "Return window",
+            "explanation": "The sources give different deadlines for unopened-bar returns.",
+            "suggested_question": "How many days do customers have to return unopened bars?"
+          }
+        ],
+        "already_asked": []
+      }
+    },
+    "invalid": {
+      "no-gaps": {
+        "brand_summary": "Nile Soap Co. sells small-batch soap bars.",
+        "gaps": [],
+        "conflicts": [
+          {
+            "ids": [
+              "returns-01",
+              "returns-02"
+            ],
+            "topic": "Return window",
+            "explanation": "The sources give different deadlines for unopened-bar returns.",
+            "suggested_question": "How many days do customers have to return unopened bars?"
+          }
+        ],
+        "already_asked": []
+      }
+    }
+  },
+  "ingestion-generate-questions-output": {
+    "valid": {
+      "happy-path": {
+        "questions": [
+          {
+            "field_keys": [
+              "p.constraints.legal"
+            ],
+            "text": "How many days do customers have to return unopened bars?",
+            "answer_type": "choice",
+            "options": [
+              "14 days",
+              "30 days"
+            ],
+            "needed_for": "A consistent returns policy",
+            "skippable": true
+          }
+        ]
+      }
+    },
+    "invalid": {
+      "too-many-questions": {
+        "questions": [
+          {
+            "field_keys": [
+              "p.constraints.legal"
+            ],
+            "text": "How many days do customers have to return unopened bars?",
+            "answer_type": "choice",
+            "options": [
+              "14 days",
+              "30 days"
+            ],
+            "needed_for": "A consistent returns policy",
+            "skippable": true
+          },
+          {
+            "field_keys": [
+              "p.constraints.legal"
+            ],
+            "text": "How many days do customers have to return unopened bars?",
+            "answer_type": "choice",
+            "options": [
+              "14 days",
+              "30 days"
+            ],
+            "needed_for": "A consistent returns policy",
+            "skippable": true
+          },
+          {
+            "field_keys": [
+              "p.constraints.legal"
+            ],
+            "text": "How many days do customers have to return unopened bars?",
+            "answer_type": "choice",
+            "options": [
+              "14 days",
+              "30 days"
+            ],
+            "needed_for": "A consistent returns policy",
+            "skippable": true
+          },
+          {
+            "field_keys": [
+              "p.constraints.legal"
+            ],
+            "text": "How many days do customers have to return unopened bars?",
+            "answer_type": "choice",
+            "options": [
+              "14 days",
+              "30 days"
+            ],
+            "needed_for": "A consistent returns policy",
+            "skippable": true
+          }
+        ]
+      }
+    }
+  },
+  "ingestion-generate-questions-question": {
+    "valid": {
+      "happy-path": {
+        "field_keys": [
+          "p.constraints.legal"
+        ],
+        "text": "How many days do customers have to return unopened bars?",
+        "answer_type": "choice",
+        "options": [
+          "14 days",
+          "30 days"
+        ],
+        "needed_for": "A consistent returns policy",
+        "skippable": true
+      }
+    },
+    "invalid": {
+      "undotted-field-key": {
+        "field_keys": [
+          "returns"
+        ],
+        "text": "How many days do customers have to return unopened bars?",
+        "answer_type": "choice",
+        "options": [
+          "14 days",
+          "30 days"
+        ],
+        "needed_for": "A consistent returns policy",
+        "skippable": true
+      }
+    }
+  },
   "ingestion-labelled-passage": {
     "valid": {
       "happy-path": {
@@ -20765,6 +21272,193 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
     },
     "invalid": {
       "missing-results": {}
+    }
+  },
+  "ingestion-suggest-answers-evidence": {
+    "valid": {
+      "happy-path": {
+        "id": "nile-returns-01",
+        "text": "Unopened bars can be returned within 30 days.",
+        "quote": "We accept unopened bars for 30 days after purchase.",
+        "source": "Nile Soap Co. return policy"
+      }
+    },
+    "invalid": {
+      "empty-source": {
+        "id": "nile-returns-01",
+        "text": "Unopened bars can be returned within 30 days.",
+        "quote": "We accept unopened bars for 30 days after purchase.",
+        "source": ""
+      }
+    }
+  },
+  "ingestion-suggest-answers-input": {
+    "valid": {
+      "happy-path": {
+        "questions": [
+          {
+            "field_key": "p.constraints.legal",
+            "question": "How many days do customers have to return unopened soap bars?",
+            "answer_type": "choice",
+            "options": [
+              "14 days",
+              "30 days"
+            ]
+          },
+          {
+            "field_key": "p.values",
+            "question": "Which values should guide Nile Soap Co.'s packaging?",
+            "answer_type": "long"
+          }
+        ],
+        "evidence": [
+          {
+            "id": "nile-returns-01",
+            "text": "Unopened bars can be returned within 30 days.",
+            "quote": "We accept unopened bars for 30 days after purchase.",
+            "source": "Nile Soap Co. return policy"
+          }
+        ],
+        "known_gaps": [
+          "p.values"
+        ]
+      },
+      "without-known-gaps": {
+        "questions": [
+          {
+            "field_key": "p.constraints.legal",
+            "question": "How many days do customers have to return unopened soap bars?",
+            "answer_type": "choice",
+            "options": [
+              "14 days",
+              "30 days"
+            ]
+          },
+          {
+            "field_key": "p.values",
+            "question": "Which values should guide Nile Soap Co.'s packaging?",
+            "answer_type": "long"
+          }
+        ],
+        "evidence": [
+          {
+            "id": "nile-returns-01",
+            "text": "Unopened bars can be returned within 30 days.",
+            "quote": "We accept unopened bars for 30 days after purchase.",
+            "source": "Nile Soap Co. return policy"
+          }
+        ]
+      }
+    },
+    "invalid": {
+      "no-evidence": {
+        "questions": [
+          {
+            "field_key": "p.constraints.legal",
+            "question": "How many days do customers have to return unopened soap bars?",
+            "answer_type": "choice",
+            "options": [
+              "14 days",
+              "30 days"
+            ]
+          },
+          {
+            "field_key": "p.values",
+            "question": "Which values should guide Nile Soap Co.'s packaging?",
+            "answer_type": "long"
+          }
+        ],
+        "evidence": [],
+        "known_gaps": [
+          "p.values"
+        ]
+      }
+    }
+  },
+  "ingestion-suggest-answers-output": {
+    "valid": {
+      "happy-path": {
+        "suggestions": [
+          {
+            "field_key": "p.constraints.legal",
+            "answer": "30 days",
+            "confidence": 0.96,
+            "supporting_ids": [
+              "nile-returns-01"
+            ],
+            "rationale": "The published policy gives a 30-day window for unopened bars."
+          }
+        ],
+        "unanswerable": [
+          "p.values"
+        ],
+        "dropped_suggestions": 0
+      }
+    },
+    "invalid": {
+      "negative-dropped-suggestions": {
+        "suggestions": [
+          {
+            "field_key": "p.constraints.legal",
+            "answer": "30 days",
+            "confidence": 0.96,
+            "supporting_ids": [
+              "nile-returns-01"
+            ],
+            "rationale": "The published policy gives a 30-day window for unopened bars."
+          }
+        ],
+        "unanswerable": [
+          "p.values"
+        ],
+        "dropped_suggestions": -1
+      }
+    }
+  },
+  "ingestion-suggest-answers-question": {
+    "valid": {
+      "happy-path": {
+        "field_key": "p.constraints.legal",
+        "question": "How many days do customers have to return unopened soap bars?",
+        "answer_type": "choice",
+        "options": [
+          "14 days",
+          "30 days"
+        ]
+      }
+    },
+    "invalid": {
+      "upload-answer-type": {
+        "field_key": "p.constraints.legal",
+        "question": "How many days do customers have to return unopened soap bars?",
+        "answer_type": "upload",
+        "options": [
+          "14 days",
+          "30 days"
+        ]
+      }
+    }
+  },
+  "ingestion-suggest-answers-suggestion": {
+    "valid": {
+      "happy-path": {
+        "field_key": "p.constraints.legal",
+        "answer": "30 days",
+        "confidence": 0.96,
+        "supporting_ids": [
+          "nile-returns-01"
+        ],
+        "rationale": "The published policy gives a 30-day window for unopened bars."
+      }
+    },
+    "invalid": {
+      "no-supporting-ids": {
+        "field_key": "p.constraints.legal",
+        "answer": "30 days",
+        "confidence": 0.96,
+        "supporting_ids": [],
+        "rationale": "The published policy gives a 30-day window for unopened bars."
+      }
     }
   },
   "input-hash": {

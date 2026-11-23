@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "ingestion-analyse-answers-input.json",
+  "x-schema-version": 1,
+  "title": "IngestionAnalyseAnswersInput",
+  "description": "Input of ingestion.analyse_answers. Semantic rule: The request’s depends_on has no required entries. The supplied answers need no source_revision entry.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["answers"],
+  "properties": {
+    "answers": {
+      "type": "array",
+      "items": {
+        "$ref": "ingestion-analyse-answers-answer.json"
+      },
+      "minItems": 1,
+      "maxItems": 20
+    }
+  }
+}

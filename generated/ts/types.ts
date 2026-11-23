@@ -179,6 +179,12 @@ export type AnyContract =
   | DesignShapeProps
   | DesignTextProps
   | ErrorInfo
+  | IngestionAnalyseAnswersAnswer
+  | IngestionAnalyseAnswersClaim
+  | IngestionAnalyseAnswersGap
+  | IngestionAnalyseAnswersInput
+  | IngestionAnalyseAnswersOutput
+  | IngestionAnalyseAnswersStatement
   | IngestionClassifySourceInput
   | IngestionClassifySourceOutput
   | IngestionClassifySourceSectionHint
@@ -187,6 +193,12 @@ export type AnyContract =
   | IngestionDescribePhotoPeople
   | IngestionDescribePhotoQuality
   | IngestionDescribePhotoSuggestedUse
+  | IngestionDetectConflictsClusterResult
+  | IngestionDetectConflictsCluster
+  | IngestionDetectConflictsConflict
+  | IngestionDetectConflictsInput
+  | IngestionDetectConflictsOutput
+  | IngestionDetectConflictsStatement
   | IngestionDocumentLocator
   | IngestionDocumentPassage
   | IngestionEmbedTextsFields
@@ -201,6 +213,11 @@ export type AnyContract =
   | IngestionExtractEvidencePassage
   | IngestionFieldKey
   | IngestionFileUrl
+  | IngestionGenerateQuestionsConflict
+  | IngestionGenerateQuestionsGap
+  | IngestionGenerateQuestionsInput
+  | IngestionGenerateQuestionsOutput
+  | IngestionGenerateQuestionsQuestion
   | IngestionLabelledPassage
   | IngestionParseDocumentFile
   | IngestionParseDocumentInput
@@ -210,6 +227,11 @@ export type AnyContract =
   | IngestionScreenPassagesInput
   | IngestionScreenPassagesItem
   | IngestionScreenPassagesOutput
+  | IngestionSuggestAnswersEvidence
+  | IngestionSuggestAnswersInput
+  | IngestionSuggestAnswersOutput
+  | IngestionSuggestAnswersQuestion
+  | IngestionSuggestAnswersSuggestion
   | InputHash
   | OperationId
   | OperationRequest
@@ -335,6 +357,10 @@ export type DesignLayer = DesignLayerImage | DesignLayerText | DesignLayerShape;
 export type ContentRewriteCaptionFieldInput =
   ContentRewriteCaptionFieldInputCaption | ContentRewriteCaptionFieldInputLayer;
 /**
+ * A dotted context snapshot field key.
+ */
+export type IngestionFieldKey = string;
+/**
  * A label assigned to a passage in the request.
  */
 export type IngestionPassageLabel = string;
@@ -342,10 +368,6 @@ export type IngestionPassageLabel = string;
  * An absolute HTTPS URL signed by the app for short-lived access to a source file. Semantic rule: The URL must be signed, unexpired and point to the pinned source revision.
  */
 export type IngestionFileUrl = string;
-/**
- * A dotted context snapshot field key.
- */
-export type IngestionFieldKey = string;
 /**
  * Input of ingestion.parse_document. A source revision supplies either a signed document URL with its MIME type or replacement text. Semantic rule: The request’s depends_on must contain a source_revision entry for the source. The entry must identify the revision named by source_revision_id.
  */
@@ -2807,6 +2829,302 @@ export interface ErrorInfo {
   details?: {};
 }
 /**
+ * A brand user's answer to a question about a context snapshot field.
+ */
+export interface IngestionAnalyseAnswersAnswer {
+  answer_id: string;
+  field_key: IngestionFieldKey;
+  question: string;
+  answer_text: string;
+}
+/**
+ * A claim identified in one answer, with its evidence requirement.
+ */
+export interface IngestionAnalyseAnswersClaim {
+  answer_id: string;
+  text: string;
+  quote: string;
+  kind: 'factual' | 'number' | 'superlative' | 'comparison';
+  needs_evidence: boolean;
+}
+/**
+ * A detail the answer leaves unresolved.
+ */
+export interface IngestionAnalyseAnswersGap {
+  answer_id: string;
+  field_key: IngestionFieldKey;
+  reason: 'missing_detail' | 'vague' | 'off_topic' | 'unverifiable';
+  detail: string;
+}
+/**
+ * Input of ingestion.analyse_answers. Semantic rule: The request’s depends_on has no required entries. The supplied answers need no source_revision entry.
+ */
+export interface IngestionAnalyseAnswersInput {
+  /**
+   * @minItems 1
+   * @maxItems 20
+   */
+  answers:
+    | [IngestionAnalyseAnswersAnswer]
+    | [IngestionAnalyseAnswersAnswer, IngestionAnalyseAnswersAnswer]
+    | [IngestionAnalyseAnswersAnswer, IngestionAnalyseAnswersAnswer, IngestionAnalyseAnswersAnswer]
+    | [
+        IngestionAnalyseAnswersAnswer,
+        IngestionAnalyseAnswersAnswer,
+        IngestionAnalyseAnswersAnswer,
+        IngestionAnalyseAnswersAnswer
+      ]
+    | [
+        IngestionAnalyseAnswersAnswer,
+        IngestionAnalyseAnswersAnswer,
+        IngestionAnalyseAnswersAnswer,
+        IngestionAnalyseAnswersAnswer,
+        IngestionAnalyseAnswersAnswer
+      ]
+    | [
+        IngestionAnalyseAnswersAnswer,
+        IngestionAnalyseAnswersAnswer,
+        IngestionAnalyseAnswersAnswer,
+        IngestionAnalyseAnswersAnswer,
+        IngestionAnalyseAnswersAnswer,
+        IngestionAnalyseAnswersAnswer
+      ]
+    | [
+        IngestionAnalyseAnswersAnswer,
+        IngestionAnalyseAnswersAnswer,
+        IngestionAnalyseAnswersAnswer,
+        IngestionAnalyseAnswersAnswer,
+        IngestionAnalyseAnswersAnswer,
+        IngestionAnalyseAnswersAnswer,
+        IngestionAnalyseAnswersAnswer
+      ]
+    | [
+        IngestionAnalyseAnswersAnswer,
+        IngestionAnalyseAnswersAnswer,
+        IngestionAnalyseAnswersAnswer,
+        IngestionAnalyseAnswersAnswer,
+        IngestionAnalyseAnswersAnswer,
+        IngestionAnalyseAnswersAnswer,
+        IngestionAnalyseAnswersAnswer,
+        IngestionAnalyseAnswersAnswer
+      ]
+    | [
+        IngestionAnalyseAnswersAnswer,
+        IngestionAnalyseAnswersAnswer,
+        IngestionAnalyseAnswersAnswer,
+        IngestionAnalyseAnswersAnswer,
+        IngestionAnalyseAnswersAnswer,
+        IngestionAnalyseAnswersAnswer,
+        IngestionAnalyseAnswersAnswer,
+        IngestionAnalyseAnswersAnswer,
+        IngestionAnalyseAnswersAnswer
+      ]
+    | [
+        IngestionAnalyseAnswersAnswer,
+        IngestionAnalyseAnswersAnswer,
+        IngestionAnalyseAnswersAnswer,
+        IngestionAnalyseAnswersAnswer,
+        IngestionAnalyseAnswersAnswer,
+        IngestionAnalyseAnswersAnswer,
+        IngestionAnalyseAnswersAnswer,
+        IngestionAnalyseAnswersAnswer,
+        IngestionAnalyseAnswersAnswer,
+        IngestionAnalyseAnswersAnswer
+      ]
+    | [
+        IngestionAnalyseAnswersAnswer,
+        IngestionAnalyseAnswersAnswer,
+        IngestionAnalyseAnswersAnswer,
+        IngestionAnalyseAnswersAnswer,
+        IngestionAnalyseAnswersAnswer,
+        IngestionAnalyseAnswersAnswer,
+        IngestionAnalyseAnswersAnswer,
+        IngestionAnalyseAnswersAnswer,
+        IngestionAnalyseAnswersAnswer,
+        IngestionAnalyseAnswersAnswer,
+        IngestionAnalyseAnswersAnswer
+      ]
+    | [
+        IngestionAnalyseAnswersAnswer,
+        IngestionAnalyseAnswersAnswer,
+        IngestionAnalyseAnswersAnswer,
+        IngestionAnalyseAnswersAnswer,
+        IngestionAnalyseAnswersAnswer,
+        IngestionAnalyseAnswersAnswer,
+        IngestionAnalyseAnswersAnswer,
+        IngestionAnalyseAnswersAnswer,
+        IngestionAnalyseAnswersAnswer,
+        IngestionAnalyseAnswersAnswer,
+        IngestionAnalyseAnswersAnswer,
+        IngestionAnalyseAnswersAnswer
+      ]
+    | [
+        IngestionAnalyseAnswersAnswer,
+        IngestionAnalyseAnswersAnswer,
+        IngestionAnalyseAnswersAnswer,
+        IngestionAnalyseAnswersAnswer,
+        IngestionAnalyseAnswersAnswer,
+        IngestionAnalyseAnswersAnswer,
+        IngestionAnalyseAnswersAnswer,
+        IngestionAnalyseAnswersAnswer,
+        IngestionAnalyseAnswersAnswer,
+        IngestionAnalyseAnswersAnswer,
+        IngestionAnalyseAnswersAnswer,
+        IngestionAnalyseAnswersAnswer,
+        IngestionAnalyseAnswersAnswer
+      ]
+    | [
+        IngestionAnalyseAnswersAnswer,
+        IngestionAnalyseAnswersAnswer,
+        IngestionAnalyseAnswersAnswer,
+        IngestionAnalyseAnswersAnswer,
+        IngestionAnalyseAnswersAnswer,
+        IngestionAnalyseAnswersAnswer,
+        IngestionAnalyseAnswersAnswer,
+        IngestionAnalyseAnswersAnswer,
+        IngestionAnalyseAnswersAnswer,
+        IngestionAnalyseAnswersAnswer,
+        IngestionAnalyseAnswersAnswer,
+        IngestionAnalyseAnswersAnswer,
+        IngestionAnalyseAnswersAnswer,
+        IngestionAnalyseAnswersAnswer
+      ]
+    | [
+        IngestionAnalyseAnswersAnswer,
+        IngestionAnalyseAnswersAnswer,
+        IngestionAnalyseAnswersAnswer,
+        IngestionAnalyseAnswersAnswer,
+        IngestionAnalyseAnswersAnswer,
+        IngestionAnalyseAnswersAnswer,
+        IngestionAnalyseAnswersAnswer,
+        IngestionAnalyseAnswersAnswer,
+        IngestionAnalyseAnswersAnswer,
+        IngestionAnalyseAnswersAnswer,
+        IngestionAnalyseAnswersAnswer,
+        IngestionAnalyseAnswersAnswer,
+        IngestionAnalyseAnswersAnswer,
+        IngestionAnalyseAnswersAnswer,
+        IngestionAnalyseAnswersAnswer
+      ]
+    | [
+        IngestionAnalyseAnswersAnswer,
+        IngestionAnalyseAnswersAnswer,
+        IngestionAnalyseAnswersAnswer,
+        IngestionAnalyseAnswersAnswer,
+        IngestionAnalyseAnswersAnswer,
+        IngestionAnalyseAnswersAnswer,
+        IngestionAnalyseAnswersAnswer,
+        IngestionAnalyseAnswersAnswer,
+        IngestionAnalyseAnswersAnswer,
+        IngestionAnalyseAnswersAnswer,
+        IngestionAnalyseAnswersAnswer,
+        IngestionAnalyseAnswersAnswer,
+        IngestionAnalyseAnswersAnswer,
+        IngestionAnalyseAnswersAnswer,
+        IngestionAnalyseAnswersAnswer,
+        IngestionAnalyseAnswersAnswer
+      ]
+    | [
+        IngestionAnalyseAnswersAnswer,
+        IngestionAnalyseAnswersAnswer,
+        IngestionAnalyseAnswersAnswer,
+        IngestionAnalyseAnswersAnswer,
+        IngestionAnalyseAnswersAnswer,
+        IngestionAnalyseAnswersAnswer,
+        IngestionAnalyseAnswersAnswer,
+        IngestionAnalyseAnswersAnswer,
+        IngestionAnalyseAnswersAnswer,
+        IngestionAnalyseAnswersAnswer,
+        IngestionAnalyseAnswersAnswer,
+        IngestionAnalyseAnswersAnswer,
+        IngestionAnalyseAnswersAnswer,
+        IngestionAnalyseAnswersAnswer,
+        IngestionAnalyseAnswersAnswer,
+        IngestionAnalyseAnswersAnswer,
+        IngestionAnalyseAnswersAnswer
+      ]
+    | [
+        IngestionAnalyseAnswersAnswer,
+        IngestionAnalyseAnswersAnswer,
+        IngestionAnalyseAnswersAnswer,
+        IngestionAnalyseAnswersAnswer,
+        IngestionAnalyseAnswersAnswer,
+        IngestionAnalyseAnswersAnswer,
+        IngestionAnalyseAnswersAnswer,
+        IngestionAnalyseAnswersAnswer,
+        IngestionAnalyseAnswersAnswer,
+        IngestionAnalyseAnswersAnswer,
+        IngestionAnalyseAnswersAnswer,
+        IngestionAnalyseAnswersAnswer,
+        IngestionAnalyseAnswersAnswer,
+        IngestionAnalyseAnswersAnswer,
+        IngestionAnalyseAnswersAnswer,
+        IngestionAnalyseAnswersAnswer,
+        IngestionAnalyseAnswersAnswer,
+        IngestionAnalyseAnswersAnswer
+      ]
+    | [
+        IngestionAnalyseAnswersAnswer,
+        IngestionAnalyseAnswersAnswer,
+        IngestionAnalyseAnswersAnswer,
+        IngestionAnalyseAnswersAnswer,
+        IngestionAnalyseAnswersAnswer,
+        IngestionAnalyseAnswersAnswer,
+        IngestionAnalyseAnswersAnswer,
+        IngestionAnalyseAnswersAnswer,
+        IngestionAnalyseAnswersAnswer,
+        IngestionAnalyseAnswersAnswer,
+        IngestionAnalyseAnswersAnswer,
+        IngestionAnalyseAnswersAnswer,
+        IngestionAnalyseAnswersAnswer,
+        IngestionAnalyseAnswersAnswer,
+        IngestionAnalyseAnswersAnswer,
+        IngestionAnalyseAnswersAnswer,
+        IngestionAnalyseAnswersAnswer,
+        IngestionAnalyseAnswersAnswer,
+        IngestionAnalyseAnswersAnswer
+      ]
+    | [
+        IngestionAnalyseAnswersAnswer,
+        IngestionAnalyseAnswersAnswer,
+        IngestionAnalyseAnswersAnswer,
+        IngestionAnalyseAnswersAnswer,
+        IngestionAnalyseAnswersAnswer,
+        IngestionAnalyseAnswersAnswer,
+        IngestionAnalyseAnswersAnswer,
+        IngestionAnalyseAnswersAnswer,
+        IngestionAnalyseAnswersAnswer,
+        IngestionAnalyseAnswersAnswer,
+        IngestionAnalyseAnswersAnswer,
+        IngestionAnalyseAnswersAnswer,
+        IngestionAnalyseAnswersAnswer,
+        IngestionAnalyseAnswersAnswer,
+        IngestionAnalyseAnswersAnswer,
+        IngestionAnalyseAnswersAnswer,
+        IngestionAnalyseAnswersAnswer,
+        IngestionAnalyseAnswersAnswer,
+        IngestionAnalyseAnswersAnswer,
+        IngestionAnalyseAnswersAnswer
+      ];
+}
+/**
+ * Verified statements, claims and gaps from the answers, plus the number of items dropped during verification.
+ */
+export interface IngestionAnalyseAnswersOutput {
+  statements: IngestionAnalyseAnswersStatement[];
+  claims: IngestionAnalyseAnswersClaim[];
+  gaps: IngestionAnalyseAnswersGap[];
+  dropped_items: number;
+}
+/**
+ * A statement grounded in one answer.
+ */
+export interface IngestionAnalyseAnswersStatement {
+  answer_id: string;
+  text: string;
+  quote: string;
+}
+/**
  * Input of ingestion.classify_source. Semantic rule: The request’s depends_on must contain a source_revision entry for the source.
  */
 export interface IngestionClassifySourceInput {
@@ -2917,6 +3235,179 @@ export interface IngestionDescribePhotoSuggestedUse {
   pillar: string;
   use: 'background' | 'cutout' | 'proof' | 'gallery';
   reason: string;
+}
+/**
+ * The detected conflicts and consistent statement IDs for one cluster.
+ */
+export interface IngestionDetectConflictsClusterResult {
+  cluster_id: string;
+  conflicts: IngestionDetectConflictsConflict[];
+  consistent: string[];
+}
+/**
+ * An inconsistency between two or more source statements.
+ */
+export interface IngestionDetectConflictsConflict {
+  /**
+   * @minItems 2
+   */
+  ids: [string, string, ...string[]];
+  topic: string;
+  explanation: string;
+  severity: 'material' | 'minor';
+  suggested_question: string;
+}
+/**
+ * A group of statements on a shared topic.
+ */
+export interface IngestionDetectConflictsCluster {
+  cluster_id: string;
+  /**
+   * @minItems 2
+   * @maxItems 8
+   */
+  statements:
+    | [IngestionDetectConflictsStatement, IngestionDetectConflictsStatement]
+    | [
+        IngestionDetectConflictsStatement,
+        IngestionDetectConflictsStatement,
+        IngestionDetectConflictsStatement
+      ]
+    | [
+        IngestionDetectConflictsStatement,
+        IngestionDetectConflictsStatement,
+        IngestionDetectConflictsStatement,
+        IngestionDetectConflictsStatement
+      ]
+    | [
+        IngestionDetectConflictsStatement,
+        IngestionDetectConflictsStatement,
+        IngestionDetectConflictsStatement,
+        IngestionDetectConflictsStatement,
+        IngestionDetectConflictsStatement
+      ]
+    | [
+        IngestionDetectConflictsStatement,
+        IngestionDetectConflictsStatement,
+        IngestionDetectConflictsStatement,
+        IngestionDetectConflictsStatement,
+        IngestionDetectConflictsStatement,
+        IngestionDetectConflictsStatement
+      ]
+    | [
+        IngestionDetectConflictsStatement,
+        IngestionDetectConflictsStatement,
+        IngestionDetectConflictsStatement,
+        IngestionDetectConflictsStatement,
+        IngestionDetectConflictsStatement,
+        IngestionDetectConflictsStatement,
+        IngestionDetectConflictsStatement
+      ]
+    | [
+        IngestionDetectConflictsStatement,
+        IngestionDetectConflictsStatement,
+        IngestionDetectConflictsStatement,
+        IngestionDetectConflictsStatement,
+        IngestionDetectConflictsStatement,
+        IngestionDetectConflictsStatement,
+        IngestionDetectConflictsStatement,
+        IngestionDetectConflictsStatement
+      ];
+}
+/**
+ * A source statement to compare with related statements.
+ */
+export interface IngestionDetectConflictsStatement {
+  id: string;
+  text: string;
+  source: string;
+  date?: string | null;
+}
+/**
+ * Input of ingestion.detect_conflicts. Semantic rule: The request’s depends_on has no required entries.
+ */
+export interface IngestionDetectConflictsInput {
+  /**
+   * @minItems 1
+   * @maxItems 10
+   */
+  clusters:
+    | [IngestionDetectConflictsCluster]
+    | [IngestionDetectConflictsCluster, IngestionDetectConflictsCluster]
+    | [
+        IngestionDetectConflictsCluster,
+        IngestionDetectConflictsCluster,
+        IngestionDetectConflictsCluster
+      ]
+    | [
+        IngestionDetectConflictsCluster,
+        IngestionDetectConflictsCluster,
+        IngestionDetectConflictsCluster,
+        IngestionDetectConflictsCluster
+      ]
+    | [
+        IngestionDetectConflictsCluster,
+        IngestionDetectConflictsCluster,
+        IngestionDetectConflictsCluster,
+        IngestionDetectConflictsCluster,
+        IngestionDetectConflictsCluster
+      ]
+    | [
+        IngestionDetectConflictsCluster,
+        IngestionDetectConflictsCluster,
+        IngestionDetectConflictsCluster,
+        IngestionDetectConflictsCluster,
+        IngestionDetectConflictsCluster,
+        IngestionDetectConflictsCluster
+      ]
+    | [
+        IngestionDetectConflictsCluster,
+        IngestionDetectConflictsCluster,
+        IngestionDetectConflictsCluster,
+        IngestionDetectConflictsCluster,
+        IngestionDetectConflictsCluster,
+        IngestionDetectConflictsCluster,
+        IngestionDetectConflictsCluster
+      ]
+    | [
+        IngestionDetectConflictsCluster,
+        IngestionDetectConflictsCluster,
+        IngestionDetectConflictsCluster,
+        IngestionDetectConflictsCluster,
+        IngestionDetectConflictsCluster,
+        IngestionDetectConflictsCluster,
+        IngestionDetectConflictsCluster,
+        IngestionDetectConflictsCluster
+      ]
+    | [
+        IngestionDetectConflictsCluster,
+        IngestionDetectConflictsCluster,
+        IngestionDetectConflictsCluster,
+        IngestionDetectConflictsCluster,
+        IngestionDetectConflictsCluster,
+        IngestionDetectConflictsCluster,
+        IngestionDetectConflictsCluster,
+        IngestionDetectConflictsCluster,
+        IngestionDetectConflictsCluster
+      ]
+    | [
+        IngestionDetectConflictsCluster,
+        IngestionDetectConflictsCluster,
+        IngestionDetectConflictsCluster,
+        IngestionDetectConflictsCluster,
+        IngestionDetectConflictsCluster,
+        IngestionDetectConflictsCluster,
+        IngestionDetectConflictsCluster,
+        IngestionDetectConflictsCluster,
+        IngestionDetectConflictsCluster,
+        IngestionDetectConflictsCluster
+      ];
+}
+/**
+ * Conflict detection results by statement cluster.
+ */
+export interface IngestionDetectConflictsOutput {
+  results: IngestionDetectConflictsClusterResult[];
 }
 /**
  * Where a passage appears in the parsed document.
@@ -4107,6 +4598,220 @@ export interface IngestionExtractEvidenceOutput {
   dropped_items: number;
 }
 /**
+ * A source conflict that may need a follow-up question.
+ */
+export interface IngestionGenerateQuestionsConflict {
+  /**
+   * @minItems 2
+   */
+  ids: [string, string, ...string[]];
+  topic: string;
+  explanation: string;
+  suggested_question?: string;
+}
+/**
+ * A ranked gap or unresolved field in the draft brand package.
+ */
+export interface IngestionGenerateQuestionsGap {
+  rank: number;
+  field_key: IngestionFieldKey;
+  why_it_matters: string;
+  known_context?: string;
+}
+/**
+ * Input of ingestion.generate_questions. Semantic rule: The request’s depends_on has no required entries. Pin to be settled with the API owner; follow-up questions are asked while the package is still a draft.
+ */
+export interface IngestionGenerateQuestionsInput {
+  brand_summary: string;
+  /**
+   * @minItems 1
+   * @maxItems 10
+   */
+  gaps:
+    | [IngestionGenerateQuestionsGap]
+    | [IngestionGenerateQuestionsGap, IngestionGenerateQuestionsGap]
+    | [IngestionGenerateQuestionsGap, IngestionGenerateQuestionsGap, IngestionGenerateQuestionsGap]
+    | [
+        IngestionGenerateQuestionsGap,
+        IngestionGenerateQuestionsGap,
+        IngestionGenerateQuestionsGap,
+        IngestionGenerateQuestionsGap
+      ]
+    | [
+        IngestionGenerateQuestionsGap,
+        IngestionGenerateQuestionsGap,
+        IngestionGenerateQuestionsGap,
+        IngestionGenerateQuestionsGap,
+        IngestionGenerateQuestionsGap
+      ]
+    | [
+        IngestionGenerateQuestionsGap,
+        IngestionGenerateQuestionsGap,
+        IngestionGenerateQuestionsGap,
+        IngestionGenerateQuestionsGap,
+        IngestionGenerateQuestionsGap,
+        IngestionGenerateQuestionsGap
+      ]
+    | [
+        IngestionGenerateQuestionsGap,
+        IngestionGenerateQuestionsGap,
+        IngestionGenerateQuestionsGap,
+        IngestionGenerateQuestionsGap,
+        IngestionGenerateQuestionsGap,
+        IngestionGenerateQuestionsGap,
+        IngestionGenerateQuestionsGap
+      ]
+    | [
+        IngestionGenerateQuestionsGap,
+        IngestionGenerateQuestionsGap,
+        IngestionGenerateQuestionsGap,
+        IngestionGenerateQuestionsGap,
+        IngestionGenerateQuestionsGap,
+        IngestionGenerateQuestionsGap,
+        IngestionGenerateQuestionsGap,
+        IngestionGenerateQuestionsGap
+      ]
+    | [
+        IngestionGenerateQuestionsGap,
+        IngestionGenerateQuestionsGap,
+        IngestionGenerateQuestionsGap,
+        IngestionGenerateQuestionsGap,
+        IngestionGenerateQuestionsGap,
+        IngestionGenerateQuestionsGap,
+        IngestionGenerateQuestionsGap,
+        IngestionGenerateQuestionsGap,
+        IngestionGenerateQuestionsGap
+      ]
+    | [
+        IngestionGenerateQuestionsGap,
+        IngestionGenerateQuestionsGap,
+        IngestionGenerateQuestionsGap,
+        IngestionGenerateQuestionsGap,
+        IngestionGenerateQuestionsGap,
+        IngestionGenerateQuestionsGap,
+        IngestionGenerateQuestionsGap,
+        IngestionGenerateQuestionsGap,
+        IngestionGenerateQuestionsGap,
+        IngestionGenerateQuestionsGap
+      ];
+  /**
+   * @maxItems 10
+   */
+  conflicts?:
+    | []
+    | [IngestionGenerateQuestionsConflict]
+    | [IngestionGenerateQuestionsConflict, IngestionGenerateQuestionsConflict]
+    | [
+        IngestionGenerateQuestionsConflict,
+        IngestionGenerateQuestionsConflict,
+        IngestionGenerateQuestionsConflict
+      ]
+    | [
+        IngestionGenerateQuestionsConflict,
+        IngestionGenerateQuestionsConflict,
+        IngestionGenerateQuestionsConflict,
+        IngestionGenerateQuestionsConflict
+      ]
+    | [
+        IngestionGenerateQuestionsConflict,
+        IngestionGenerateQuestionsConflict,
+        IngestionGenerateQuestionsConflict,
+        IngestionGenerateQuestionsConflict,
+        IngestionGenerateQuestionsConflict
+      ]
+    | [
+        IngestionGenerateQuestionsConflict,
+        IngestionGenerateQuestionsConflict,
+        IngestionGenerateQuestionsConflict,
+        IngestionGenerateQuestionsConflict,
+        IngestionGenerateQuestionsConflict,
+        IngestionGenerateQuestionsConflict
+      ]
+    | [
+        IngestionGenerateQuestionsConflict,
+        IngestionGenerateQuestionsConflict,
+        IngestionGenerateQuestionsConflict,
+        IngestionGenerateQuestionsConflict,
+        IngestionGenerateQuestionsConflict,
+        IngestionGenerateQuestionsConflict,
+        IngestionGenerateQuestionsConflict
+      ]
+    | [
+        IngestionGenerateQuestionsConflict,
+        IngestionGenerateQuestionsConflict,
+        IngestionGenerateQuestionsConflict,
+        IngestionGenerateQuestionsConflict,
+        IngestionGenerateQuestionsConflict,
+        IngestionGenerateQuestionsConflict,
+        IngestionGenerateQuestionsConflict,
+        IngestionGenerateQuestionsConflict
+      ]
+    | [
+        IngestionGenerateQuestionsConflict,
+        IngestionGenerateQuestionsConflict,
+        IngestionGenerateQuestionsConflict,
+        IngestionGenerateQuestionsConflict,
+        IngestionGenerateQuestionsConflict,
+        IngestionGenerateQuestionsConflict,
+        IngestionGenerateQuestionsConflict,
+        IngestionGenerateQuestionsConflict,
+        IngestionGenerateQuestionsConflict
+      ]
+    | [
+        IngestionGenerateQuestionsConflict,
+        IngestionGenerateQuestionsConflict,
+        IngestionGenerateQuestionsConflict,
+        IngestionGenerateQuestionsConflict,
+        IngestionGenerateQuestionsConflict,
+        IngestionGenerateQuestionsConflict,
+        IngestionGenerateQuestionsConflict,
+        IngestionGenerateQuestionsConflict,
+        IngestionGenerateQuestionsConflict,
+        IngestionGenerateQuestionsConflict
+      ];
+  /**
+   * @maxItems 5
+   */
+  already_asked?:
+    | []
+    | [string]
+    | [string, string]
+    | [string, string, string]
+    | [string, string, string, string]
+    | [string, string, string, string, string];
+}
+/**
+ * Up to three follow-up questions for the draft brand package.
+ */
+export interface IngestionGenerateQuestionsOutput {
+  /**
+   * @maxItems 3
+   */
+  questions:
+    | []
+    | [IngestionGenerateQuestionsQuestion]
+    | [IngestionGenerateQuestionsQuestion, IngestionGenerateQuestionsQuestion]
+    | [
+        IngestionGenerateQuestionsQuestion,
+        IngestionGenerateQuestionsQuestion,
+        IngestionGenerateQuestionsQuestion
+      ];
+}
+/**
+ * A follow-up question about one or more draft brand package fields.
+ */
+export interface IngestionGenerateQuestionsQuestion {
+  /**
+   * @minItems 1
+   */
+  field_keys: [IngestionFieldKey, ...IngestionFieldKey[]];
+  text: string;
+  answer_type: 'short' | 'long' | 'choice' | 'upload';
+  options: string[];
+  needed_for: string;
+  skippable: boolean;
+}
+/**
  * A document fetched from a signed file URL.
  */
 export interface IngestionParseDocumentFile {
@@ -4398,6 +5103,84 @@ export interface IngestionScreenPassagesItem {
  */
 export interface IngestionScreenPassagesOutput {
   results: IngestionScreenPassagesItem[];
+}
+/**
+ * A supporting source excerpt supplied to the answer suggester.
+ */
+export interface IngestionSuggestAnswersEvidence {
+  id: string;
+  text: string;
+  quote: string;
+  source: string;
+}
+/**
+ * Input of ingestion.suggest_answers. Semantic rule: The request’s depends_on has no required entries.
+ */
+export interface IngestionSuggestAnswersInput {
+  /**
+   * @minItems 1
+   * @maxItems 5
+   */
+  questions:
+    | [IngestionSuggestAnswersQuestion]
+    | [IngestionSuggestAnswersQuestion, IngestionSuggestAnswersQuestion]
+    | [
+        IngestionSuggestAnswersQuestion,
+        IngestionSuggestAnswersQuestion,
+        IngestionSuggestAnswersQuestion
+      ]
+    | [
+        IngestionSuggestAnswersQuestion,
+        IngestionSuggestAnswersQuestion,
+        IngestionSuggestAnswersQuestion,
+        IngestionSuggestAnswersQuestion
+      ]
+    | [
+        IngestionSuggestAnswersQuestion,
+        IngestionSuggestAnswersQuestion,
+        IngestionSuggestAnswersQuestion,
+        IngestionSuggestAnswersQuestion,
+        IngestionSuggestAnswersQuestion
+      ];
+  /**
+   * @minItems 1
+   * @maxItems 40
+   */
+  evidence: [IngestionSuggestAnswersEvidence, ...IngestionSuggestAnswersEvidence[]];
+  /**
+   * Field keys the user marked Decide later.
+   */
+  known_gaps?: IngestionFieldKey[];
+}
+/**
+ * An existing question the service can try to answer from evidence.
+ */
+export interface IngestionSuggestAnswersQuestion {
+  field_key: IngestionFieldKey;
+  question: string;
+  answer_type: 'short' | 'long' | 'choice';
+  options?: string[];
+}
+/**
+ * Verified suggestions, unanswered field keys and the count of dropped suggestions. Semantic rule: Include every input known_gaps key in unanswerable and leave it out of suggestions.
+ */
+export interface IngestionSuggestAnswersOutput {
+  suggestions: IngestionSuggestAnswersSuggestion[];
+  unanswerable: IngestionFieldKey[];
+  dropped_suggestions: number;
+}
+/**
+ * A proposed answer with supporting evidence IDs.
+ */
+export interface IngestionSuggestAnswersSuggestion {
+  field_key: IngestionFieldKey;
+  answer: string;
+  confidence: number;
+  /**
+   * @minItems 1
+   */
+  supporting_ids: [string, ...string[]];
+  rationale: string;
 }
 /**
  * Body of POST /v1/operations, sent by the API worker to the AI service.
