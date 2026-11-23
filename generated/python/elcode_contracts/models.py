@@ -2782,6 +2782,16 @@ class OperationType(StrEnum):
     content_generate_visual_draft = "content.generate_visual_draft"
     content_regenerate_background = "content.regenerate_background"
     content_interpret_feedback = "content.interpret_feedback"
+    ingestion_parse_document = "ingestion.parse_document"
+    ingestion_screen_passages = "ingestion.screen_passages"
+    ingestion_classify_source = "ingestion.classify_source"
+    ingestion_extract_evidence = "ingestion.extract_evidence"
+    ingestion_describe_photo = "ingestion.describe_photo"
+    ingestion_embed_texts = "ingestion.embed_texts"
+    ingestion_detect_conflicts = "ingestion.detect_conflicts"
+    ingestion_generate_questions = "ingestion.generate_questions"
+    ingestion_analyse_answers = "ingestion.analyse_answers"
+    ingestion_suggest_answers = "ingestion.suggest_answers"
 
 
 class ProvenanceCall(BaseModel):
@@ -4304,7 +4314,7 @@ class OperationResult(BaseModel):
     model_config = ConfigDict(
         extra="forbid",
     )
-    schema_version: Literal[2]
+    schema_version: Literal[3]
     """
     Version of this envelope.
     """
@@ -4679,7 +4689,7 @@ class OperationRequest(BaseModel):
     model_config = ConfigDict(
         extra="forbid",
     )
-    schema_version: Literal[2]
+    schema_version: Literal[3]
     """
     Version of this envelope.
     """

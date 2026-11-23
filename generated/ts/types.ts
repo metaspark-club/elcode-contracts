@@ -263,7 +263,17 @@ export type OperationType =
   | 'content.clarify'
   | 'content.generate_visual_draft'
   | 'content.regenerate_background'
-  | 'content.interpret_feedback';
+  | 'content.interpret_feedback'
+  | 'ingestion.parse_document'
+  | 'ingestion.screen_passages'
+  | 'ingestion.classify_source'
+  | 'ingestion.extract_evidence'
+  | 'ingestion.describe_photo'
+  | 'ingestion.embed_texts'
+  | 'ingestion.detect_conflicts'
+  | 'ingestion.generate_questions'
+  | 'ingestion.analyse_answers'
+  | 'ingestion.suggest_answers';
 /**
  * State of an operation in the AI service: queued, then running, then succeeded, failed or cancelled.
  */
@@ -5189,7 +5199,7 @@ export interface OperationRequest {
   /**
    * Version of this envelope.
    */
-  schema_version: 2;
+  schema_version: 3;
   request_id: Uuid;
   brand_id: Uuid;
   operation_type: OperationType;
@@ -5227,7 +5237,7 @@ export interface OperationResult {
   /**
    * Version of this envelope.
    */
-  schema_version: 2;
+  schema_version: 3;
   operation_id: OperationId;
   request_id: Uuid;
   brand_id: Uuid;

@@ -1,5 +1,5 @@
 {
-  "schema_version": 2,
+  "schema_version": 3,
   "request_id": "3f2b8c1e-5d4a-4b6f-9a1c-2e7d8f0a1b2c",
   "operation_type": "system.echo",
   "snapshot_id": "9c4e2a7b-1f3d-4e5a-8b6c-0d9e8f7a6b5c",

@@ -17,7 +17,8 @@
   },
   "api-operation": {
     "1": "sha256:8cddf796ae09ca6d8adc4be04f0c05afcbf8c129f628412781c9ca986eea72ff",
-    "2": "sha256:b7c382281744d7661003b5adcec16c6602b54c92e0533e3fd86e9c71225d2cd3"
+    "2": "sha256:b7c382281744d7661003b5adcec16c6602b54c92e0533e3fd86e9c71225d2cd3",
+    "3": "sha256:22676a82d261c9f9a517cded9eb0626998014a1d7be524b06aeff677c7853a1e"
   },
   "api-operation-created": {
     "1": "sha256:153c691598618bd88f8088567e4bdffac7ed70ece3406637d215e08dce1566ba"
@@ -690,11 +691,13 @@
   },
   "operation-request": {
     "1": "sha256:de8bcf578ecc1de5e345718ec8cab563380076242fa0f6104e5bd1d74edf0696",
-    "2": "sha256:eb6e83237f1bd0e07f1b6d5e0a78a9ac35137bbb4dec7b484193d3a2e7a62054"
+    "2": "sha256:eb6e83237f1bd0e07f1b6d5e0a78a9ac35137bbb4dec7b484193d3a2e7a62054",
+    "3": "sha256:b5cdd478c50cbf83026475ea7aeed3af4f19bb7f4ec9261ceeafd139cc2173ba"
   },
   "operation-result": {
     "1": "sha256:76ab07223fda4ee06565d9b9cf6e24ca5108cdd8e18862618ec3ee7b85e01548",
-    "2": "sha256:a3a58ff2dc650530ffe5aad06eb2c566b62682744c99a2c1fd45b5b00d5a1de0"
+    "2": "sha256:a3a58ff2dc650530ffe5aad06eb2c566b62682744c99a2c1fd45b5b00d5a1de0",
+    "3": "sha256:7f87e3ecbde7e64d74da8dfa859d0c91a5d0b7c482ddd651dd503418c8822a0f"
   },
   "operation-state": {
     "1": "sha256:719c90a2ae87004ab11a3575cdf6f66e289e2e353f8224a5b79003650dbbf44e"
@@ -717,7 +720,8 @@
   },
   "operation-type": {
     "1": "sha256:91bccf4031daefea73d1139f441c61823ae59fb2f4aab6493290aa7c896b8c49",
-    "2": "sha256:60b0c2b811fe8caf4a00f2d5ba6ff0150260bb2d89535feaae10723d612f4769"
+    "2": "sha256:60b0c2b811fe8caf4a00f2d5ba6ff0150260bb2d89535feaae10723d612f4769",
+    "3": "sha256:ac55453a60ed7890d60bbd7fa2cd5d818350a120efa37824161728df0bae9561"
   },
   "provenance": {
     "1": "sha256:6ebe01c8fd2164c0e2154624637b9349372fa24a85511cb25f9762f14857e86b",

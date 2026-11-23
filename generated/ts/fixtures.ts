@@ -211,6 +211,16 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
         "updated_at": "2026-11-20T00:00:00.000Z",
         "finished_at": "2026-11-20T00:00:01.000Z"
       },
+      "parse-document": {
+        "id": "019a8f00-0000-7000-8000-000000000002",
+        "type": "ingestion.parse_document",
+        "state": "running",
+        "failure": null,
+        "proposal": null,
+        "created_at": "2026-11-20T00:00:00.000Z",
+        "updated_at": "2026-11-20T00:00:00.000Z",
+        "finished_at": null
+      },
       "succeeded": {
         "id": "019a8f00-0000-7000-8000-000000000002",
         "type": "system.echo",
@@ -251,6 +261,16 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
         "failure": null,
         "proposal": null,
         "created_at": "not-a-date",
+        "updated_at": "2026-11-20T00:00:00.000Z",
+        "finished_at": null
+      },
+      "unknown-ingestion-type": {
+        "id": "019a8f00-0000-7000-8000-000000000002",
+        "type": "ingestion.parse_documents",
+        "state": "running",
+        "failure": null,
+        "proposal": null,
+        "created_at": "2026-11-20T00:00:00.000Z",
         "updated_at": "2026-11-20T00:00:00.000Z",
         "finished_at": null
       }
@@ -21482,7 +21502,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
   "operation-request": {
     "valid": {
       "generate-captions": {
-        "schema_version": 2,
+        "schema_version": 3,
         "request_id": "00000000-0000-4000-8000-000000000020",
         "brand_id": "00000000-0000-4000-8000-000000000001",
         "operation_type": "content.generate_captions",
@@ -21883,7 +21903,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
         }
       },
       "no-dependencies": {
-        "schema_version": 2,
+        "schema_version": 3,
         "request_id": "3f2b8c1e-5d4a-4b6f-9a1c-2e7d8f0a1b2c",
         "brand_id": "5b6c7d8e-9f0a-4b1c-8d2e-3f4a5b6c7d8e",
         "operation_type": "system.echo",
@@ -21894,8 +21914,27 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
           "message": "hello"
         }
       },
+      "parse-document": {
+        "schema_version": 3,
+        "request_id": "3f2b8c1e-5d4a-4b6f-9a1c-2e7d8f0a1b2c",
+        "brand_id": "5b6c7d8e-9f0a-4b1c-8d2e-3f4a5b6c7d8e",
+        "operation_type": "ingestion.parse_document",
+        "snapshot_id": "9c4e2a7b-1f3d-4e5a-8b6c-0d9e8f7a6b5c",
+        "input_hash": "sha256:ae318a06d3ea8278737b6209191ebed269661da5df18ed9664ef90add582f490",
+        "depends_on": [
+          {
+            "record_type": "source_revision",
+            "record_id": "7a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d",
+            "revision": 3
+          }
+        ],
+        "input": {
+          "source_revision_id": "7a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d",
+          "text": "Nile Soap Co. accepts returns within 30 days."
+        }
+      },
       "system-echo": {
-        "schema_version": 2,
+        "schema_version": 3,
         "request_id": "3f2b8c1e-5d4a-4b6f-9a1c-2e7d8f0a1b2c",
         "brand_id": "5b6c7d8e-9f0a-4b1c-8d2e-3f4a5b6c7d8e",
         "operation_type": "system.echo",
@@ -21915,7 +21954,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
     },
     "invalid": {
       "bad-input-hash": {
-        "schema_version": 2,
+        "schema_version": 3,
         "request_id": "3f2b8c1e-5d4a-4b6f-9a1c-2e7d8f0a1b2c",
         "brand_id": "5b6c7d8e-9f0a-4b1c-8d2e-3f4a5b6c7d8e",
         "operation_type": "system.echo",
@@ -21933,7 +21972,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
         }
       },
       "extra-field": {
-        "schema_version": 2,
+        "schema_version": 3,
         "request_id": "3f2b8c1e-5d4a-4b6f-9a1c-2e7d8f0a1b2c",
         "brand_id": "5b6c7d8e-9f0a-4b1c-8d2e-3f4a5b6c7d8e",
         "operation_type": "system.echo",
@@ -21952,7 +21991,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
         "brand_name": "EL-OS"
       },
       "missing-brand-id": {
-        "schema_version": 2,
+        "schema_version": 3,
         "request_id": "3f2b8c1e-5d4a-4b6f-9a1c-2e7d8f0a1b2c",
         "operation_type": "system.echo",
         "snapshot_id": "9c4e2a7b-1f3d-4e5a-8b6c-0d9e8f7a6b5c",
@@ -21969,7 +22008,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
         }
       },
       "missing-request-id": {
-        "schema_version": 2,
+        "schema_version": 3,
         "brand_id": "5b6c7d8e-9f0a-4b1c-8d2e-3f4a5b6c7d8e",
         "operation_type": "system.echo",
         "snapshot_id": "9c4e2a7b-1f3d-4e5a-8b6c-0d9e8f7a6b5c",
@@ -21985,8 +22024,27 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
           "message": "hello"
         }
       },
-      "unknown-operation-type": {
+      "previous-schema-version": {
         "schema_version": 2,
+        "request_id": "3f2b8c1e-5d4a-4b6f-9a1c-2e7d8f0a1b2c",
+        "brand_id": "5b6c7d8e-9f0a-4b1c-8d2e-3f4a5b6c7d8e",
+        "operation_type": "ingestion.parse_document",
+        "snapshot_id": "9c4e2a7b-1f3d-4e5a-8b6c-0d9e8f7a6b5c",
+        "input_hash": "sha256:ae318a06d3ea8278737b6209191ebed269661da5df18ed9664ef90add582f490",
+        "depends_on": [
+          {
+            "record_type": "source_revision",
+            "record_id": "7a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d",
+            "revision": 3
+          }
+        ],
+        "input": {
+          "source_revision_id": "7a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d",
+          "text": "Nile Soap Co. accepts returns within 30 days."
+        }
+      },
+      "unknown-operation-type": {
+        "schema_version": 3,
         "request_id": "3f2b8c1e-5d4a-4b6f-9a1c-2e7d8f0a1b2c",
         "brand_id": "5b6c7d8e-9f0a-4b1c-8d2e-3f4a5b6c7d8e",
         "operation_type": "parse_document",
@@ -22025,7 +22083,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
   "operation-result": {
     "valid": {
       "generate-captions": {
-        "schema_version": 2,
+        "schema_version": 3,
         "request_id": "00000000-0000-4000-8000-000000000020",
         "brand_id": "00000000-0000-4000-8000-000000000001",
         "operation_type": "content.generate_captions",
@@ -22408,8 +22466,38 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
           ]
         }
       },
+      "parse-document": {
+        "schema_version": 3,
+        "operation_id": "op_01JCX8Z4K2",
+        "request_id": "3f2b8c1e-5d4a-4b6f-9a1c-2e7d8f0a1b2c",
+        "brand_id": "5b6c7d8e-9f0a-4b1c-8d2e-3f4a5b6c7d8e",
+        "operation_type": "ingestion.parse_document",
+        "snapshot_id": "9c4e2a7b-1f3d-4e5a-8b6c-0d9e8f7a6b5c",
+        "input_hash": "sha256:ae318a06d3ea8278737b6209191ebed269661da5df18ed9664ef90add582f490",
+        "output": {
+          "passages": [
+            {
+              "ordinal": 1,
+              "text": "Nile Soap Co. accepts returns within 30 days.",
+              "language": "en",
+              "locator": {
+                "paragraph": 1
+              }
+            }
+          ],
+          "language": "en",
+          "parser": "text",
+          "page_count": null,
+          "text_coverage": 1
+        },
+        "provenance": {
+          "prompt_version": null,
+          "model": null,
+          "pipeline_version": "fixture-0.1.0"
+        }
+      },
       "system-echo": {
-        "schema_version": 2,
+        "schema_version": 3,
         "operation_id": "op_01JCX8Z4K2",
         "request_id": "3f2b8c1e-5d4a-4b6f-9a1c-2e7d8f0a1b2c",
         "brand_id": "5b6c7d8e-9f0a-4b1c-8d2e-3f4a5b6c7d8e",
@@ -22428,7 +22516,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
     },
     "invalid": {
       "bad-input-hash": {
-        "schema_version": 2,
+        "schema_version": 3,
         "operation_id": "op_01JCX8Z4K2",
         "request_id": "3f2b8c1e-5d4a-4b6f-9a1c-2e7d8f0a1b2c",
         "brand_id": "5b6c7d8e-9f0a-4b1c-8d2e-3f4a5b6c7d8e",
@@ -22445,7 +22533,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
         }
       },
       "missing-provenance": {
-        "schema_version": 2,
+        "schema_version": 3,
         "operation_id": "op_01JCX8Z4K2",
         "request_id": "3f2b8c1e-5d4a-4b6f-9a1c-2e7d8f0a1b2c",
         "brand_id": "5b6c7d8e-9f0a-4b1c-8d2e-3f4a5b6c7d8e",
@@ -22457,7 +22545,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
         }
       },
       "output-not-object": {
-        "schema_version": 2,
+        "schema_version": 3,
         "operation_id": "op_01JCX8Z4K2",
         "request_id": "3f2b8c1e-5d4a-4b6f-9a1c-2e7d8f0a1b2c",
         "brand_id": "5b6c7d8e-9f0a-4b1c-8d2e-3f4a5b6c7d8e",
@@ -22469,6 +22557,36 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
           "prompt_version": null,
           "model": null,
           "pipeline_version": "mock-0.1.0"
+        }
+      },
+      "previous-schema-version": {
+        "schema_version": 2,
+        "operation_id": "op_01JCX8Z4K2",
+        "request_id": "3f2b8c1e-5d4a-4b6f-9a1c-2e7d8f0a1b2c",
+        "brand_id": "5b6c7d8e-9f0a-4b1c-8d2e-3f4a5b6c7d8e",
+        "operation_type": "ingestion.parse_document",
+        "snapshot_id": "9c4e2a7b-1f3d-4e5a-8b6c-0d9e8f7a6b5c",
+        "input_hash": "sha256:ae318a06d3ea8278737b6209191ebed269661da5df18ed9664ef90add582f490",
+        "output": {
+          "passages": [
+            {
+              "ordinal": 1,
+              "text": "Nile Soap Co. accepts returns within 30 days.",
+              "language": "en",
+              "locator": {
+                "paragraph": 1
+              }
+            }
+          ],
+          "language": "en",
+          "parser": "text",
+          "page_count": null,
+          "text_coverage": 1
+        },
+        "provenance": {
+          "prompt_version": null,
+          "model": null,
+          "pipeline_version": "fixture-0.1.0"
         }
       }
     }
@@ -22630,9 +22748,11 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
   "operation-type": {
     "valid": {
       "generate-captions": "content.generate_captions",
+      "parse-document": "ingestion.parse_document",
       "system-echo": "system.echo"
     },
     "invalid": {
+      "unknown-ingestion-type": "ingestion.parse_documents",
       "unknown-type": "parse_document"
     }
   },

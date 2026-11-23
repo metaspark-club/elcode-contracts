@@ -651,6 +651,16 @@ OPERATION_MODELS: dict[str, tuple[Any, Any]] = {
     "content.generate_visual_draft": (models.ContentGenerateVisualDraftInput, models.ContentGenerateVisualDraftOutput),
     "content.regenerate_background": (models.ContentRegenerateBackgroundInput, models.ContentRegenerateBackgroundOutput),
     "content.interpret_feedback": (models.ContentInterpretFeedbackInput, models.ContentInterpretFeedbackOutput),
+    "ingestion.parse_document": (models.IngestionParseDocumentInput, models.IngestionParseDocumentOutput),
+    "ingestion.screen_passages": (models.IngestionScreenPassagesInput, models.IngestionScreenPassagesOutput),
+    "ingestion.classify_source": (models.IngestionClassifySourceInput, models.IngestionClassifySourceOutput),
+    "ingestion.extract_evidence": (models.IngestionExtractEvidenceInput, models.IngestionExtractEvidenceOutput),
+    "ingestion.describe_photo": (models.IngestionDescribePhotoInput, models.IngestionDescribePhotoOutput),
+    "ingestion.embed_texts": (models.IngestionEmbedTextsInput, models.IngestionEmbedTextsOutput),
+    "ingestion.detect_conflicts": (models.IngestionDetectConflictsInput, models.IngestionDetectConflictsOutput),
+    "ingestion.generate_questions": (models.IngestionGenerateQuestionsInput, models.IngestionGenerateQuestionsOutput),
+    "ingestion.analyse_answers": (models.IngestionAnalyseAnswersInput, models.IngestionAnalyseAnswersOutput),
+    "ingestion.suggest_answers": (models.IngestionSuggestAnswersInput, models.IngestionSuggestAnswersOutput),
 }
 
 __all__ = [

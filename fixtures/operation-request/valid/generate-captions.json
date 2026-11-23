@@ -1,5 +1,5 @@
 {
-  "schema_version": 2,
+  "schema_version": 3,
   "request_id": "00000000-0000-4000-8000-000000000020",
   "brand_id": "00000000-0000-4000-8000-000000000001",
   "operation_type": "content.generate_captions",

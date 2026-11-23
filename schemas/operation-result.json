@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "operation-result.json",
-  "x-schema-version": 2,
+  "x-schema-version": 3,
   "title": "OperationResult",
   "description": "Response of GET /v1/operations/{id}/result once the operation has succeeded.",
   "type": "object",
@@ -20,7 +20,7 @@
   "properties": {
     "schema_version": {
       "description": "Version of this envelope.",
-      "const": 2
+      "const": 3
     },
     "operation_id": {
       "$ref": "operation-id.json"
