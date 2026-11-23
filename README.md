@@ -20,6 +20,7 @@ Plans, decisions and task state live in the planning repository, [`ELCODE-org/el
 
 | Name                                                        | Used for                                                                                                                                |
 | ----------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
+| `api-brand`, `api-brand-list`                               | Public API brand workspace create (201) and list responses                                                                              |
 | `api-operation-created`                                     | Public API create-operation response (202)                                                                                              |
 | `api-operation`                                             | Public API read and cancel responses, including failures and proposals                                                                  |
 | `api-error`                                                 | Public API error envelope with upper-case codes and `request_id`; readiness details only for `DEPENDENCIES_UNAVAILABLE`                 |

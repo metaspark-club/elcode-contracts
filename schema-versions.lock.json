@@ -1,6 +1,13 @@
 {
+  "api-brand": {
+    "1": "sha256:c7db905426c2bf47344613c666b52bab925f6ee39cc0cdfd0e54c6adf18b2a14"
+  },
+  "api-brand-list": {
+    "1": "sha256:e9e437e163c6ba3bd8468fa4f8b5a1a5ab16faa0effdab9ae7e199a31123b6c0"
+  },
   "api-error": {
-    "1": "sha256:7c9e3479dda0ce54804ffe9b2c0c31b5f103648c89d15c0745bd5de6bc41f6dd"
+    "1": "sha256:7c9e3479dda0ce54804ffe9b2c0c31b5f103648c89d15c0745bd5de6bc41f6dd",
+    "2": "sha256:a374d826ef8aa0ed34b5006a98e25213b1fb3afcc54acee8791bd9b294602ad7"
   },
   "api-health-live": {
     "1": "sha256:e6cc09ea8056cb12b2b4858fd77f5ffbee50b7453bab4395635f8140cb7a78f2"
