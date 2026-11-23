@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.2.1 - 2026-11-23
+
+### Added
+
+- `api-brand` and `api-brand-list` response schemas with fixtures and generated types and models.
+- `GET /brands` and `POST /brands` routes in the OpenAPI description (public API 0.2.0).
+
+### Changed
+
+- `api-error` lists the `BRAND_EXISTS` code.
+
 ## 0.2.0 - 2026-11-21
 
 ### Added

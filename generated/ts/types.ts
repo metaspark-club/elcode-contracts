@@ -5,6 +5,8 @@
  * Any payload described by these contracts.
  */
 export type AnyContract =
+  | ApiBrandList
+  | ApiBrand
   | ApiError
   | ApiHealthLive
   | ApiHealthReady
@@ -56,13 +58,28 @@ export type NotFailedState = 'queued' | 'running' | 'succeeded' | 'cancelled';
 export type OperationStatus = OperationStatusNotFailed | OperationStatusFailed;
 
 /**
+ * Public HTTP API list of every brand in the workspace, ordered by name.
+ */
+export interface ApiBrandList {
+  brands: ApiBrand[];
+}
+/**
+ * Public HTTP API brand workspace (D-25).
+ */
+export interface ApiBrand {
+  id: Uuid;
+  slug: string;
+  name: string;
+  created_at: string;
+}
+/**
  * Public HTTP API error envelope for the web app. Separate from the AI-service error schema. Only DEPENDENCIES_UNAVAILABLE may carry details, containing the readiness report.
  */
 export interface ApiError {
   error:
     | {
         /**
-         * Known public codes: NOT_FOUND, BAD_REQUEST, REVISION_CONFLICT, IDEMPOTENCY_CONFLICT, OPERATION_FINISHED, DEPENDENCIES_UNAVAILABLE, INTERNAL_SERVER_ERROR, PAYLOAD_TOO_LARGE, HTTP_ERROR. Framework HTTP status names may also be returned. New codes may be added in a minor release.
+         * Known public codes: NOT_FOUND, BAD_REQUEST, REVISION_CONFLICT, IDEMPOTENCY_CONFLICT, OPERATION_FINISHED, BRAND_EXISTS, DEPENDENCIES_UNAVAILABLE, INTERNAL_SERVER_ERROR, PAYLOAD_TOO_LARGE, HTTP_ERROR. Framework HTTP status names may also be returned. New codes may be added in a minor release.
          */
         code: string;
         message: string;

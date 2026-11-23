@@ -33,7 +33,7 @@ class Error(BaseModel):
     )
     code: StrictStr = Field(..., pattern="^[A-Z][A-Z0-9_]*$")
     """
-    Known public codes: NOT_FOUND, BAD_REQUEST, REVISION_CONFLICT, IDEMPOTENCY_CONFLICT, OPERATION_FINISHED, DEPENDENCIES_UNAVAILABLE, INTERNAL_SERVER_ERROR, PAYLOAD_TOO_LARGE, HTTP_ERROR. Framework HTTP status names may also be returned. New codes may be added in a minor release.
+    Known public codes: NOT_FOUND, BAD_REQUEST, REVISION_CONFLICT, IDEMPOTENCY_CONFLICT, OPERATION_FINISHED, BRAND_EXISTS, DEPENDENCIES_UNAVAILABLE, INTERNAL_SERVER_ERROR, PAYLOAD_TOO_LARGE, HTTP_ERROR. Framework HTTP status names may also be returned. New codes may be added in a minor release.
     """
     message: StrictStr
     request_id: StrictStr = Field(..., pattern="^[A-Za-z0-9_-]{1,128}$")
@@ -264,6 +264,20 @@ class Uuid(RootModel[StrictStr]):
     """
 
 
+class ApiBrand(BaseModel):
+    """
+    Public HTTP API brand workspace (D-25).
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+    id: Uuid
+    slug: StrictStr = Field(..., max_length=64, pattern="^[a-z0-9]+(?:-[a-z0-9]+)*$")
+    name: StrictStr = Field(..., max_length=80, min_length=1)
+    created_at: AwareDatetime
+
+
 class Error1(BaseModel):
     model_config = ConfigDict(
         extra="forbid",
@@ -449,6 +463,17 @@ class RevisionRef(BaseModel):
     """
     Revision number of that record, starting at 1.
     """
+
+
+class ApiBrandList(BaseModel):
+    """
+    Public HTTP API list of every brand in the workspace, ordered by name.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+    brands: list[ApiBrand]
 
 
 class OperationRequest(BaseModel):

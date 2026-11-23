@@ -9,8 +9,87 @@ export interface FixtureSet {
 }
 
 export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
+  "api-brand": {
+    "valid": {
+      "example": {
+        "id": "019a8f00-0000-7000-8000-000000000001",
+        "slug": "el-os",
+        "name": "EL-OS",
+        "created_at": "2026-11-23T00:00:00.000Z"
+      },
+      "two-word": {
+        "id": "019a8f00-0000-7000-8000-000000000002",
+        "slug": "el-os-sport",
+        "name": "EL-OS Sport",
+        "created_at": "2026-11-23T00:00:00.000Z"
+      }
+    },
+    "invalid": {
+      "empty-name": {
+        "id": "019a8f00-0000-7000-8000-000000000001",
+        "slug": "el-os",
+        "name": "",
+        "created_at": "2026-11-23T00:00:00.000Z"
+      },
+      "example": {
+        "id": "019a8f00-0000-7000-8000-000000000001",
+        "slug": "EL-OS",
+        "name": "EL-OS",
+        "created_at": "2026-11-23T00:00:00.000Z"
+      },
+      "extra-property": {
+        "id": "019a8f00-0000-7000-8000-000000000001",
+        "slug": "el-os",
+        "name": "EL-OS",
+        "created_at": "2026-11-23T00:00:00.000Z",
+        "revision": 1
+      }
+    }
+  },
+  "api-brand-list": {
+    "valid": {
+      "empty": {
+        "brands": []
+      },
+      "example": {
+        "brands": [
+          {
+            "id": "019a8f00-0000-7000-8000-000000000001",
+            "slug": "el-os",
+            "name": "EL-OS",
+            "created_at": "2026-11-23T00:00:00.000Z"
+          },
+          {
+            "id": "019a8f00-0000-7000-8000-000000000002",
+            "slug": "el-os-sport",
+            "name": "EL-OS Sport",
+            "created_at": "2026-11-23T00:00:00.000Z"
+          }
+        ]
+      }
+    },
+    "invalid": {
+      "bad-item": {
+        "brands": [
+          {
+            "id": "019a8f00-0000-7000-8000-000000000001",
+            "name": "EL-OS",
+            "created_at": "2026-11-23T00:00:00.000Z"
+          }
+        ]
+      },
+      "example": {}
+    }
+  },
   "api-error": {
     "valid": {
+      "brand-exists": {
+        "error": {
+          "code": "BRAND_EXISTS",
+          "message": "A brand with this name already exists.",
+          "request_id": "brand-exists"
+        }
+      },
       "dependencies-unavailable": {
         "error": {
           "code": "DEPENDENCIES_UNAVAILABLE",
