@@ -2867,7 +2867,7 @@ export interface IngestionAnalyseAnswersGap {
   detail: string;
 }
 /**
- * Input of ingestion.analyse_answers. Semantic rule: The request’s depends_on must contain exactly one answer_revision entry for each answer. Each entry’s record_id must equal that answer’s answer_id. The record_type name answer_revision is provisional until the API owner confirms it.
+ * Input of ingestion.analyse_answers. Semantic rule: The request’s depends_on must contain exactly one answer_revision entry for each answer. Each entry’s record_id must equal that answer’s answer_id.
  */
 export interface IngestionAnalyseAnswersInput {
   /**
@@ -3190,7 +3190,7 @@ export interface IngestionClassifySourceSectionHint {
  * Input of ingestion.describe_photo. Semantic rule: The request’s depends_on must contain a source_revision entry for the source. The entry must identify the revision named by source_revision_id.
  */
 export interface IngestionDescribePhotoInput {
-  source_revision_id: ContentId;
+  source_revision_id: Uuid;
   file_url: IngestionFileUrl;
   media_type: 'image/jpeg' | 'image/png' | 'image/webp';
   file_name?: string | null;
@@ -4824,7 +4824,7 @@ export interface IngestionGenerateQuestionsQuestion {
  * A document fetched from a signed file URL.
  */
 export interface IngestionParseDocumentFile {
-  source_revision_id: ContentId;
+  source_revision_id: Uuid;
   file_url: IngestionFileUrl;
   mime_type: string;
   file_name?: string | null;
@@ -4833,7 +4833,7 @@ export interface IngestionParseDocumentFile {
  * Replacement text attached to a source revision.
  */
 export interface IngestionParseDocumentText {
-  source_revision_id: ContentId;
+  source_revision_id: Uuid;
   text: string;
   file_name?: string | null;
 }

@@ -17053,7 +17053,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
   "ingestion-describe-photo-input": {
     "valid": {
       "happy-path": {
-        "source_revision_id": "src_nile_soap_photo_r01",
+        "source_revision_id": "8b2c3d4e-5f6a-4b7c-9d8e-0f1a2b3c4d5e",
         "file_url": "https://files.example.test/nile-soap/lavender-bars.webp?expires=300&signature=fixture",
         "media_type": "image/webp",
         "file_name": "lavender-bars.webp",
@@ -17069,8 +17069,22 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
     },
     "invalid": {
       "insecure-url": {
-        "source_revision_id": "src_nile_soap_photo_r01",
+        "source_revision_id": "8b2c3d4e-5f6a-4b7c-9d8e-0f1a2b3c4d5e",
         "file_url": "http://files.example.test/nile-soap/lavender-bars.webp?expires=300&signature=fixture",
+        "media_type": "image/webp",
+        "file_name": "lavender-bars.webp",
+        "caption": "Lavender bar collection",
+        "mood_words": [
+          "calm",
+          "earthy"
+        ],
+        "pillar_names": [
+          "Everyday routines"
+        ]
+      },
+      "source-revision-id-not-uuid": {
+        "source_revision_id": "src_nile_soap_photo_r01",
+        "file_url": "https://files.example.test/nile-soap/lavender-bars.webp?expires=300&signature=fixture",
         "media_type": "image/webp",
         "file_name": "lavender-bars.webp",
         "caption": "Lavender bar collection",
@@ -21156,7 +21170,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
   "ingestion-parse-document-file": {
     "valid": {
       "happy-path": {
-        "source_revision_id": "src_nile_soap_r03",
+        "source_revision_id": "7a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d",
         "file_url": "https://files.example.test/nile-soap/return-policy.pdf?expires=300&signature=fixture",
         "mime_type": "application/pdf",
         "file_name": "return-policy.pdf"
@@ -21164,7 +21178,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
     },
     "invalid": {
       "missing-mime-type": {
-        "source_revision_id": "src_nile_soap_r03",
+        "source_revision_id": "7a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d",
         "file_url": "https://files.example.test/nile-soap/return-policy.pdf?expires=300&signature=fixture"
       }
     }
@@ -21172,11 +21186,11 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
   "ingestion-parse-document-input": {
     "valid": {
       "replacement-text": {
-        "source_revision_id": "src_nile_soap_r03",
+        "source_revision_id": "7a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d",
         "text": "Nile Soap Co. accepts returns within 30 days."
       },
       "signed-file": {
-        "source_revision_id": "src_nile_soap_r03",
+        "source_revision_id": "7a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d",
         "file_url": "https://files.example.test/nile-soap/return-policy.pdf?expires=300&signature=fixture",
         "mime_type": "application/pdf",
         "file_name": "return-policy.pdf"
@@ -21184,7 +21198,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
     },
     "invalid": {
       "both-file-and-text": {
-        "source_revision_id": "src_nile_soap_r03",
+        "source_revision_id": "7a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d",
         "file_url": "https://files.example.test/nile-soap/return-policy.pdf?expires=300&signature=fixture",
         "mime_type": "application/pdf",
         "file_name": "return-policy.pdf",
@@ -21194,7 +21208,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
         "text": "Nile Soap Co. accepts returns within 30 days."
       },
       "neither-file-nor-text": {
-        "source_revision_id": "src_nile_soap_r03"
+        "source_revision_id": "7a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d"
       }
     }
   },
@@ -21251,14 +21265,18 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
   "ingestion-parse-document-text": {
     "valid": {
       "happy-path": {
-        "source_revision_id": "src_nile_soap_r03",
+        "source_revision_id": "7a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d",
         "text": "Nile Soap Co. accepts returns within 30 days."
       }
     },
     "invalid": {
       "empty-text": {
-        "source_revision_id": "src_nile_soap_r03",
+        "source_revision_id": "7a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d",
         "text": ""
+      },
+      "source-revision-id-not-uuid": {
+        "source_revision_id": "src_nile_soap_r03",
+        "text": "Nile Soap Co. accepts returns within 30 days."
       }
     }
   },
