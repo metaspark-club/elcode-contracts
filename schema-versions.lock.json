@@ -523,6 +523,99 @@
   "error": {
     "1": "sha256:4c90d4af5feda8b08bc5e7c213a96dff150112f8c42d2aaa3450698b5b87e40c"
   },
+  "ingestion-classify-source-input": {
+    "1": "sha256:f5f6b5817bb1d71011f54af6db2cee884f248c20e8453ff1ef6e21f352b792f0"
+  },
+  "ingestion-classify-source-output": {
+    "1": "sha256:3b31b71720467c06d1258f0db717f8c2d4545491f7eb9d12e043f3608c25c9ea"
+  },
+  "ingestion-classify-source-section-hint": {
+    "1": "sha256:b99f3222ed3b576a874e4a5a086a00f16e89cf76e10850052f7a471014eaac55"
+  },
+  "ingestion-describe-photo-input": {
+    "1": "sha256:2cdad84ce3d7edae766663f89395bdf97d6f8ac5b7d09afcbee67040ad424ff1"
+  },
+  "ingestion-describe-photo-output": {
+    "1": "sha256:657af857c5cbaaac768abd4b5fe215d05851a7b6eb71674e2d4bd3db384193c7"
+  },
+  "ingestion-describe-photo-people": {
+    "1": "sha256:8222803000a1333252692c282ae21899917a1a4e242ed62b438d6693a0bdbffd"
+  },
+  "ingestion-describe-photo-quality": {
+    "1": "sha256:55d4ab797db03bf9af1f421ede0479d3e6858128c4c5614a5f6f792983192339"
+  },
+  "ingestion-describe-photo-suggested-use": {
+    "1": "sha256:aba1cc3ae7acadae66779ae2b6039a0719e5280cc507c0d92703d2985074705c"
+  },
+  "ingestion-document-locator": {
+    "1": "sha256:c9ac0e6220034c724624d2838b2499fb4737e72936ad4221e18fd8a84401071a"
+  },
+  "ingestion-document-passage": {
+    "1": "sha256:73e90575e005f2b9ab74c10e6346b8d88e264ab64ae3d0c8a4472d39744e0638"
+  },
+  "ingestion-embed-texts-fields": {
+    "1": "sha256:31bbb0c1f482b61008d8fbcb0ad7f6dc4684f2c323e162c33153956b50bc35e5"
+  },
+  "ingestion-embed-texts-input": {
+    "1": "sha256:58f3a25f5804b867a748000d873f7c6ee1c51280ddd340a30bd736cdc2e703d1"
+  },
+  "ingestion-embed-texts-item": {
+    "1": "sha256:8e4f6fc1d22f2743b0490a04e02377076aef2ea9a0e2bea11b7041962ef07937"
+  },
+  "ingestion-embed-texts-output": {
+    "1": "sha256:b00fe31a2e58122d7859de65a2d153572e83c82dc670ce4d32c56428667d6eae"
+  },
+  "ingestion-embed-texts-result": {
+    "1": "sha256:7a6ef5aa22397d2a80c0f885e00bbe3abc32589366b6762dca4074922c12f5bc"
+  },
+  "ingestion-extract-evidence-field-hint": {
+    "1": "sha256:3d5acd33a6140d65933615e1d24254d1803262f0f34457717fd43307ff07d56f"
+  },
+  "ingestion-extract-evidence-input": {
+    "1": "sha256:460c236a10e6e97db3377dafd258e124e865e40c86865dc69e3220473bb8e244"
+  },
+  "ingestion-extract-evidence-item": {
+    "1": "sha256:1d1893bc1de7cfd4bb9e567ef643482fbeed560f35fa69a18cc133a4f8262984"
+  },
+  "ingestion-extract-evidence-output": {
+    "1": "sha256:da044425880141253c2ca94f2822e30a7f3ba1607a6d62bcd918df0c6e0987c8"
+  },
+  "ingestion-extract-evidence-passage": {
+    "1": "sha256:30757c0e3e1a77f9b3e0fe0259c3494aa5573d96b6879a514c7eb3e5dd8f64fd"
+  },
+  "ingestion-field-key": {
+    "1": "sha256:024f7b9c27ed4b28ef8763bb52611657c21eec0f963f0f91ec379a634d4f3349"
+  },
+  "ingestion-file-url": {
+    "1": "sha256:f4e5454563359f0e32613978bd95f4f3a0fcd3fded2dc813f480d23283e4543d"
+  },
+  "ingestion-labelled-passage": {
+    "1": "sha256:878762fad5ff4b3a338ade60756f7771111d81e9b58ae9ec5310162f98e621b9"
+  },
+  "ingestion-parse-document-file": {
+    "1": "sha256:a2eb49a8c904e9d1dea7afeed82664240b2a2bcf4be623b542026c6cf11564e8"
+  },
+  "ingestion-parse-document-input": {
+    "1": "sha256:ba5f4a967c3b8f7b73a909537299241649bbed49f8584823515ae05eaa7acf52"
+  },
+  "ingestion-parse-document-output": {
+    "1": "sha256:25b1e708fc8ed42a797b3e242db3d69b680b3656825d322764be427a61583953"
+  },
+  "ingestion-parse-document-text": {
+    "1": "sha256:6fe88b4ab0a20b9d374e61c911467922d5f799cd8c771edca2bf01f4d864466d"
+  },
+  "ingestion-passage-label": {
+    "1": "sha256:3b36328701d22052dc17202272960573f4ab8fe3c7b61e06565fbda487f7b95f"
+  },
+  "ingestion-screen-passages-input": {
+    "1": "sha256:14f03be199d948691728e89231cae0f7b5c4c3917f322bdeaab9a47238e7c988"
+  },
+  "ingestion-screen-passages-item": {
+    "1": "sha256:1f1d4e2408d58e41282a55cc7849758f4ab656ab8dfae70753c9f6ecd20e6c10"
+  },
+  "ingestion-screen-passages-output": {
+    "1": "sha256:f0e8e648ae178e434fe78dac11853732e6fd820dcd9e0c82479c8658fc1fe56b"
+  },
   "input-hash": {
     "1": "sha256:fd346aff6ebc24263de238baba5845f9ff249a66874afc9601dc2ef0ac64c7be"
   },

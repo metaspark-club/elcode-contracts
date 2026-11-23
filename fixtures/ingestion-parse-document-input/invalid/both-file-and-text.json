@@ -1,0 +1,7 @@
+{
+  "source_revision_id": "src_nile_soap_r03",
+  "file_url": "https://files.example.test/nile-soap/return-policy.pdf?expires=300&signature=fixture",
+  "mime_type": "application/pdf",
+  "file_name": "return-policy.pdf",
+  "text": "Nile Soap Co. accepts returns within 30 days."
+}

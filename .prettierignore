@@ -3,3 +3,8 @@ generated/
 .venv/
 pnpm-lock.yaml
 openapi/elcode-api.openapi.json
+
+# Keep the 1024-number embedding fixtures compact.
+fixtures/ingestion-embed-texts-output/valid/happy-path.json
+fixtures/ingestion-embed-texts-output/invalid/short-vector.json
+fixtures/ingestion-embed-texts-result/valid/happy-path.json
