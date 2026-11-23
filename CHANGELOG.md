@@ -8,6 +8,8 @@
 - The embedded context snapshot and provisional editable design document, plus provisional `generated_assets` records in both visual outputs.
 - The `unsupported_language` and `needs_input` error codes.
 - Optional `prices` in the caption brief, the `content-price` schema, and a C6 claim variant for prices supported by the brief.
+- Contracts and fixtures for `ingestion.parse_document`, `ingestion.screen_passages`, `ingestion.classify_source`, `ingestion.extract_evidence`, `ingestion.describe_photo`, `ingestion.embed_texts`, `ingestion.detect_conflicts`, `ingestion.generate_questions`, `ingestion.analyse_answers` and `ingestion.suggest_answers`, with generated TypeScript types and Pydantic models.
+- Non-retryable file errors `file_unreadable`, `no_text_layer`, `unsupported_file_type` and `file_too_large`.
 
 ### Changed
 
@@ -18,6 +20,7 @@
 - Operation-input fixtures embed the minimal ElCode snapshot; the full, sparse and second-brand snapshots remain `context-snapshot` fixtures.
 - Product prices come from the post brief, and `price` is no longer a fact type (D-23).
 - Facts, passages, photos and logos in the context snapshot carry a required `brand_id`, so the AI service can drop any item from another brand.
+- `operation-type` v3 includes the ten ingestion operations. `operation-request`, `operation-result` and `api-operation` move to v3, including the wire `schema_version` in AI requests and results.
 
 ## 0.2.1 - 2026-11-23
 
