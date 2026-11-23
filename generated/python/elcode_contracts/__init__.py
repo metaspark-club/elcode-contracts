@@ -250,6 +250,7 @@ from .models import (
     SystemEchoInput,
     SystemEchoOutput,
     Uuid,
+    ApiBrand,
     Error1,
     ApiError,
     ApiOperationCreated,
@@ -300,6 +301,7 @@ from .models import (
     OperationStatus,
     OperationSubmission,
     RevisionRef,
+    ApiBrandList,
     ContentGenerateCaptionsInputOpen,
     ContentGenerateCaptionsInputStructured,
     ContentGenerateCaptionsInput,
@@ -321,6 +323,8 @@ __version__ = "0.3.0"
 
 #: Model per schema name (the schema's file name without .json).
 SCHEMA_MODELS: dict[str, Any] = {
+    "api-brand-list": models.ApiBrandList,
+    "api-brand": models.ApiBrand,
     "api-error": models.ApiError,
     "api-health-live": models.ApiHealthLive,
     "api-health-ready": models.ApiHealthReady,
@@ -767,6 +771,7 @@ __all__ = [
     "SystemEchoInput",
     "SystemEchoOutput",
     "Uuid",
+    "ApiBrand",
     "Error1",
     "ApiError",
     "ApiOperationCreated",
@@ -817,6 +822,7 @@ __all__ = [
     "OperationStatus",
     "OperationSubmission",
     "RevisionRef",
+    "ApiBrandList",
     "ContentGenerateCaptionsInputOpen",
     "ContentGenerateCaptionsInputStructured",
     "ContentGenerateCaptionsInput",
