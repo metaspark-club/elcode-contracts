@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.2.0 - Unreleased
+## 0.3.0 - Unreleased
 
 ### Added
 
@@ -10,9 +10,23 @@
 
 ### Changed
 
-- Operation requests and results now require `brand_id` (breaking for 0.1.0 senders).
+- The AI operation envelope moves to `schema_version` 2 (requests, submissions, statuses and results). Operation requests and results now require `brand_id` (breaking for 0.1.0 and 0.2.0 senders).
 - Operation statuses can report the current or last pipeline `stage`. Result provenance can include per-call records, snapshot metadata and image seeds.
 - Content operations use envelope revision pins and snapshot IDs, and report `warnings`, `needs_input` and `injection_suspected` in their outputs.
+- `content-asset-id` accepts hyphens, so the app's `asset_<uuid>` ids are valid.
+- Operation-input fixtures embed the minimal ElCode snapshot; the full, sparse and second-brand snapshots remain `context-snapshot` fixtures.
+
+## 0.2.0 - 2026-11-21
+
+### Added
+
+- Generated OpenAPI description of the public HTTP API, shipped in the package.
+- Public `api-*` response schemas, fixtures, and generated TypeScript and Python models.
+- Redocly recommended OpenAPI lint, including relative schema reference resolution.
+
+### Changed
+
+- None to existing schemas.
 
 ## 0.1.0 - 2026-11-19
 

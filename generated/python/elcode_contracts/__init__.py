@@ -5,6 +5,16 @@ from typing import Any
 
 from . import models
 from .models import (
+    Error,
+    ApiHealthLive,
+    Status,
+    Postgres,
+    Redis,
+    S3,
+    Dependencies,
+    ApiHealthReady,
+    Failure,
+    State,
     ContentAssetId,
     ContentClarifyInputContext,
     Option,
@@ -108,7 +118,7 @@ from .models import (
     ContextSnapshotFieldsPConstraintsLegal,
     ContextSnapshotFieldsPNameGlossaryItem,
     ContextSnapshotFieldsPNameVariantsItem,
-    Status,
+    Status1,
     ContextSnapshotFieldsPOfferItemsItem,
     ContextSnapshotFieldsPValuesItem,
     ContextSnapshotFieldsS4KpiChannelItem,
@@ -240,6 +250,11 @@ from .models import (
     SystemEchoInput,
     SystemEchoOutput,
     Uuid,
+    Error1,
+    ApiError,
+    ApiOperationCreated,
+    Proposal,
+    ApiOperation,
     ContentClaimUsed,
     ContentClarifyInput,
     ContentClarifyOutput,
@@ -302,10 +317,15 @@ from .models import (
     ContentRegenerateBackgroundOutput,
 )
 
-__version__ = "0.2.0"
+__version__ = "0.3.0"
 
 #: Model per schema name (the schema's file name without .json).
 SCHEMA_MODELS: dict[str, Any] = {
+    "api-error": models.ApiError,
+    "api-health-live": models.ApiHealthLive,
+    "api-health-ready": models.ApiHealthReady,
+    "api-operation-created": models.ApiOperationCreated,
+    "api-operation": models.ApiOperation,
     "content-asset-id": models.ContentAssetId,
     "content-claim-used": models.ContentClaimUsed,
     "content-clarify-input-context": models.ContentClarifyInputContext,
@@ -502,6 +522,16 @@ OPERATION_MODELS: dict[str, tuple[Any, Any]] = {
 }
 
 __all__ = [
+    "Error",
+    "ApiHealthLive",
+    "Status",
+    "Postgres",
+    "Redis",
+    "S3",
+    "Dependencies",
+    "ApiHealthReady",
+    "Failure",
+    "State",
     "ContentAssetId",
     "ContentClarifyInputContext",
     "Option",
@@ -605,7 +635,7 @@ __all__ = [
     "ContextSnapshotFieldsPConstraintsLegal",
     "ContextSnapshotFieldsPNameGlossaryItem",
     "ContextSnapshotFieldsPNameVariantsItem",
-    "Status",
+    "Status1",
     "ContextSnapshotFieldsPOfferItemsItem",
     "ContextSnapshotFieldsPValuesItem",
     "ContextSnapshotFieldsS4KpiChannelItem",
@@ -737,6 +767,11 @@ __all__ = [
     "SystemEchoInput",
     "SystemEchoOutput",
     "Uuid",
+    "Error1",
+    "ApiError",
+    "ApiOperationCreated",
+    "Proposal",
+    "ApiOperation",
     "ContentClaimUsed",
     "ContentClarifyInput",
     "ContentClarifyOutput",
