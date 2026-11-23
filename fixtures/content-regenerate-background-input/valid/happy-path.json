@@ -330,6 +330,7 @@
     "fact_ledger": [
       {
         "fact_id": "fact_elcode_002",
+        "brand_id": "00000000-0000-4000-8000-000000000001",
         "statement": "EL-OS provides software designed around a client's needs.",
         "type": "offer",
         "source": "user_statement",
@@ -339,6 +340,7 @@
       },
       {
         "fact_id": "fact_elcode_005",
+        "brand_id": "00000000-0000-4000-8000-000000000001",
         "statement": "ElCode assembles and coordinates a multidisciplinary team for a client.",
         "type": "offer",
         "source": "user_statement",
@@ -351,6 +353,7 @@
       "facts": [
         {
           "fact_id": "fact_elcode_005",
+          "brand_id": "00000000-0000-4000-8000-000000000001",
           "statement": "ElCode assembles and coordinates a multidisciplinary team for a client.",
           "type": "offer",
           "source": "user_statement",
@@ -364,6 +367,7 @@
       "logos": [
         {
           "asset_id": "asset_elcode_logo",
+          "brand_id": "00000000-0000-4000-8000-000000000001",
           "kind": "logo",
           "source_revision_id": "src_elcode_logo_r1",
           "description": "Black ElCode wordmark.",

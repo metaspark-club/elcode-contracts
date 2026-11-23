@@ -3,7 +3,7 @@
   "$id": "content-generate-captions-audited-claim-other.json",
   "x-schema-version": 1,
   "title": "ContentGenerateCaptionsAuditedClaimOther",
-  "description": "C6’s verdict and suggested action for a claim in the caption.",
+  "description": "C6’s verdict and suggested action for a claim in the caption.\nSemantic rule: A price claim's verdict is never belief_ok.",
   "type": "object",
   "properties": {
     "span": {
@@ -11,7 +11,7 @@
       "minLength": 1
     },
     "type": {
-      "enum": ["offer", "number", "ownership", "comparison", "guarantee", "time", "other"]
+      "enum": ["offer", "price", "number", "ownership", "comparison", "guarantee", "time", "other"]
     },
     "verdict": {
       "enum": ["unsupported", "partial", "belief_ok"]

@@ -7,6 +7,7 @@
 - Contracts and fixtures for `content.generate_captions`, `content.rewrite_caption_field`, `content.clarify`, `content.generate_visual_draft`, `content.regenerate_background` and `content.interpret_feedback`, with generated TypeScript types and Pydantic models.
 - The embedded context snapshot and provisional editable design document, plus provisional `generated_assets` records in both visual outputs.
 - The `unsupported_language` and `needs_input` error codes.
+- Optional `prices` in the caption brief, the `content-price` schema, and a C6 claim variant for prices supported by the brief.
 
 ### Changed
 
@@ -15,6 +16,8 @@
 - Content operations use envelope revision pins and snapshot IDs, and report `warnings`, `needs_input` and `injection_suspected` in their outputs.
 - `content-asset-id` accepts hyphens, so the app's `asset_<uuid>` ids are valid.
 - Operation-input fixtures embed the minimal ElCode snapshot; the full, sparse and second-brand snapshots remain `context-snapshot` fixtures.
+- Product prices come from the post brief, and `price` is no longer a fact type (D-23).
+- Facts, passages, photos and logos in the context snapshot carry a required `brand_id`, so the AI service can drop any item from another brand.
 
 ## 0.2.1 - 2026-11-23
 

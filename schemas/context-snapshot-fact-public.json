@@ -3,11 +3,14 @@
   "$id": "context-snapshot-fact-public.json",
   "x-schema-version": 1,
   "title": "ContextSnapshotFactPublic",
-  "description": "An eligible, confirmed fact from the snapshot’s fact ledger.",
+  "description": "An eligible, confirmed fact from the snapshot’s fact ledger.\nSemantic rule: brand_id equals the snapshot's brand_id; a consumer drops and logs any item whose brand_id differs.",
   "type": "object",
   "properties": {
     "fact_id": {
       "$ref": "content-fact-id.json"
+    },
+    "brand_id": {
+      "$ref": "uuid.json"
     },
     "statement": {
       "type": "string",
@@ -16,7 +19,6 @@
     "type": {
       "enum": [
         "offer",
-        "price",
         "number",
         "proof",
         "policy",
@@ -64,6 +66,15 @@
       }
     }
   },
-  "required": ["fact_id", "statement", "type", "source", "status", "public_use", "support_level"],
+  "required": [
+    "fact_id",
+    "brand_id",
+    "statement",
+    "type",
+    "source",
+    "status",
+    "public_use",
+    "support_level"
+  ],
   "additionalProperties": false
 }

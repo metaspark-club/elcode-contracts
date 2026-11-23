@@ -385,6 +385,28 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
   },
   "content-generate-captions-audit": {
     "valid": {
+      "prices": {
+        "candidate": "A1",
+        "claims": [
+          {
+            "span": "The discovery workshop costs 1500.50 EGP.",
+            "type": "price",
+            "verdict": "supported",
+            "price_index": 0,
+            "fix": "keep",
+            "suggested_rewrite": null
+          },
+          {
+            "span": "Follow-up sessions cost 500 EGP.",
+            "type": "price",
+            "verdict": "unsupported",
+            "fact_id": null,
+            "fix": "remove",
+            "suggested_rewrite": null
+          }
+        ],
+        "pass": false
+      },
       "prior-audits": {
         "candidate": "A1",
         "claims": [
@@ -416,6 +438,14 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
       }
     },
     "invalid": {
+      "fact-backed-price": {
+        "span": "The discovery workshop costs 1500.50 EGP.",
+        "type": "price",
+        "verdict": "supported",
+        "fact_id": "fact_elcode_005",
+        "fix": "keep",
+        "suggested_rewrite": null
+      },
       "missing-required-field": {}
     }
   },
@@ -447,6 +477,28 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
     },
     "invalid": {
       "missing-required-field": {}
+    }
+  },
+  "content-generate-captions-audited-claim-price": {
+    "valid": {
+      "brief-price": {
+        "span": "The discovery workshop costs 1500.50 EGP.",
+        "type": "price",
+        "verdict": "supported",
+        "price_index": 0,
+        "fix": "keep",
+        "suggested_rewrite": null
+      }
+    },
+    "invalid": {
+      "negative-price-index": {
+        "span": "The discovery workshop costs 1500.50 EGP.",
+        "type": "price",
+        "verdict": "supported",
+        "price_index": -1,
+        "fix": "keep",
+        "suggested_rewrite": null
+      }
     }
   },
   "content-generate-captions-audited-claim-supported": {
@@ -878,6 +930,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
           "fact_ledger": [
             {
               "fact_id": "fact_elcode_002",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
               "statement": "EL-OS provides software designed around a client's needs.",
               "type": "offer",
               "source": "user_statement",
@@ -887,6 +940,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
             },
             {
               "fact_id": "fact_elcode_005",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
               "statement": "ElCode assembles and coordinates a multidisciplinary team for a client.",
               "type": "offer",
               "source": "user_statement",
@@ -899,6 +953,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
             "facts": [
               {
                 "fact_id": "fact_elcode_005",
+                "brand_id": "00000000-0000-4000-8000-000000000001",
                 "statement": "ElCode assembles and coordinates a multidisciplinary team for a client.",
                 "type": "offer",
                 "source": "user_statement",
@@ -912,6 +967,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
             "logos": [
               {
                 "asset_id": "asset_elcode_logo",
+                "brand_id": "00000000-0000-4000-8000-000000000001",
                 "kind": "logo",
                 "source_revision_id": "src_elcode_logo_r1",
                 "description": "Black ElCode wordmark.",
@@ -1247,6 +1303,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
           "fact_ledger": [
             {
               "fact_id": "fact_elcode_002",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
               "statement": "EL-OS provides software designed around a client's needs.",
               "type": "offer",
               "source": "user_statement",
@@ -1256,6 +1313,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
             },
             {
               "fact_id": "fact_elcode_005",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
               "statement": "ElCode assembles and coordinates a multidisciplinary team for a client.",
               "type": "offer",
               "source": "user_statement",
@@ -1268,6 +1326,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
             "facts": [
               {
                 "fact_id": "fact_elcode_005",
+                "brand_id": "00000000-0000-4000-8000-000000000001",
                 "statement": "ElCode assembles and coordinates a multidisciplinary team for a client.",
                 "type": "offer",
                 "source": "user_statement",
@@ -1281,6 +1340,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
             "logos": [
               {
                 "asset_id": "asset_elcode_logo",
+                "brand_id": "00000000-0000-4000-8000-000000000001",
                 "kind": "logo",
                 "source_revision_id": "src_elcode_logo_r1",
                 "description": "Black ElCode wordmark.",
@@ -1382,10 +1442,49 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
         "campaign_id": null,
         "objective_id": "O1",
         "cta_id": "CTA4"
+      },
+      "with-prices": {
+        "platform": "instagram",
+        "segment_id": "A",
+        "pillar_id": "p3",
+        "objective_id": "O1",
+        "prices": [
+          {
+            "item": "Discovery workshop",
+            "amount": 1500.5,
+            "currency": "EGP"
+          }
+        ]
       }
     },
     "invalid": {
-      "missing-required-field": {}
+      "lowercase-price-currency": {
+        "platform": "instagram",
+        "segment_id": "A",
+        "pillar_id": "p3",
+        "objective_id": "O1",
+        "prices": [
+          {
+            "item": "Discovery workshop",
+            "amount": 1500.5,
+            "currency": "egp"
+          }
+        ]
+      },
+      "missing-required-field": {},
+      "zero-price-amount": {
+        "platform": "instagram",
+        "segment_id": "A",
+        "pillar_id": "p3",
+        "objective_id": "O1",
+        "prices": [
+          {
+            "item": "Discovery workshop",
+            "amount": 0,
+            "currency": "EGP"
+          }
+        ]
+      }
     }
   },
   "content-generate-captions-input-open": {
@@ -1639,6 +1738,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
           "fact_ledger": [
             {
               "fact_id": "fact_elcode_002",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
               "statement": "EL-OS provides software designed around a client's needs.",
               "type": "offer",
               "source": "user_statement",
@@ -1648,6 +1748,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
             },
             {
               "fact_id": "fact_elcode_005",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
               "statement": "ElCode assembles and coordinates a multidisciplinary team for a client.",
               "type": "offer",
               "source": "user_statement",
@@ -1660,6 +1761,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
             "facts": [
               {
                 "fact_id": "fact_elcode_005",
+                "brand_id": "00000000-0000-4000-8000-000000000001",
                 "statement": "ElCode assembles and coordinates a multidisciplinary team for a client.",
                 "type": "offer",
                 "source": "user_statement",
@@ -1673,6 +1775,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
             "logos": [
               {
                 "asset_id": "asset_elcode_logo",
+                "brand_id": "00000000-0000-4000-8000-000000000001",
                 "kind": "logo",
                 "source_revision_id": "src_elcode_logo_r1",
                 "description": "Black ElCode wordmark.",
@@ -2023,6 +2126,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
           "fact_ledger": [
             {
               "fact_id": "fact_elcode_002",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
               "statement": "EL-OS provides software designed around a client's needs.",
               "type": "offer",
               "source": "user_statement",
@@ -2032,6 +2136,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
             },
             {
               "fact_id": "fact_elcode_005",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
               "statement": "ElCode assembles and coordinates a multidisciplinary team for a client.",
               "type": "offer",
               "source": "user_statement",
@@ -2044,6 +2149,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
             "facts": [
               {
                 "fact_id": "fact_elcode_005",
+                "brand_id": "00000000-0000-4000-8000-000000000001",
                 "statement": "ElCode assembles and coordinates a multidisciplinary team for a client.",
                 "type": "offer",
                 "source": "user_statement",
@@ -2057,6 +2163,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
             "logos": [
               {
                 "asset_id": "asset_elcode_logo",
+                "brand_id": "00000000-0000-4000-8000-000000000001",
                 "kind": "logo",
                 "source_revision_id": "src_elcode_logo_r1",
                 "description": "Black ElCode wordmark.",
@@ -3579,6 +3686,20 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
           }
         ],
         "pass": true
+      },
+      "brief-price": {
+        "candidate": "A1",
+        "claims": [
+          {
+            "span": "The discovery workshop costs 1500.50 EGP.",
+            "type": "price",
+            "verdict": "supported",
+            "price_index": 0,
+            "fix": "keep",
+            "suggested_rewrite": null
+          }
+        ],
+        "pass": true
       }
     },
     "invalid": {
@@ -3597,6 +3718,22 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
       }
     },
     "invalid": {
+      "belief-price": {
+        "span": "The discovery workshop costs 1500.50 EGP.",
+        "type": "price",
+        "verdict": "belief_ok",
+        "fact_id": null,
+        "fix": "keep",
+        "suggested_rewrite": null
+      },
+      "fact-backed-price": {
+        "span": "The discovery workshop costs 1500.50 EGP.",
+        "type": "price",
+        "verdict": "supported",
+        "fact_id": "fact_elcode_005",
+        "fix": "keep",
+        "suggested_rewrite": null
+      },
       "missing-required-field": {}
     }
   },
@@ -4236,6 +4373,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
           "fact_ledger": [
             {
               "fact_id": "fact_elcode_002",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
               "statement": "EL-OS provides software designed around a client's needs.",
               "type": "offer",
               "source": "user_statement",
@@ -4245,6 +4383,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
             },
             {
               "fact_id": "fact_elcode_005",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
               "statement": "ElCode assembles and coordinates a multidisciplinary team for a client.",
               "type": "offer",
               "source": "user_statement",
@@ -4257,6 +4396,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
             "facts": [
               {
                 "fact_id": "fact_elcode_005",
+                "brand_id": "00000000-0000-4000-8000-000000000001",
                 "statement": "ElCode assembles and coordinates a multidisciplinary team for a client.",
                 "type": "offer",
                 "source": "user_statement",
@@ -4270,6 +4410,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
             "logos": [
               {
                 "asset_id": "asset_elcode_logo",
+                "brand_id": "00000000-0000-4000-8000-000000000001",
                 "kind": "logo",
                 "source_revision_id": "src_elcode_logo_r1",
                 "description": "Black ElCode wordmark.",
@@ -5133,6 +5274,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
           "fact_ledger": [
             {
               "fact_id": "fact_elcode_002",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
               "statement": "EL-OS provides software designed around a client's needs.",
               "type": "offer",
               "source": "user_statement",
@@ -5142,6 +5284,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
             },
             {
               "fact_id": "fact_elcode_005",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
               "statement": "ElCode assembles and coordinates a multidisciplinary team for a client.",
               "type": "offer",
               "source": "user_statement",
@@ -5154,6 +5297,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
             "facts": [
               {
                 "fact_id": "fact_elcode_005",
+                "brand_id": "00000000-0000-4000-8000-000000000001",
                 "statement": "ElCode assembles and coordinates a multidisciplinary team for a client.",
                 "type": "offer",
                 "source": "user_statement",
@@ -5167,6 +5311,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
             "logos": [
               {
                 "asset_id": "asset_elcode_logo",
+                "brand_id": "00000000-0000-4000-8000-000000000001",
                 "kind": "logo",
                 "source_revision_id": "src_elcode_logo_r1",
                 "description": "Black ElCode wordmark.",
@@ -5415,6 +5560,22 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
     },
     "invalid": {
       "unknown-value": "not_supported"
+    }
+  },
+  "content-price": {
+    "valid": {
+      "post-price": {
+        "item": "Discovery workshop",
+        "amount": 1500.5,
+        "currency": "EGP"
+      }
+    },
+    "invalid": {
+      "zero-amount": {
+        "item": "Discovery workshop",
+        "amount": 0,
+        "currency": "EGP"
+      }
     }
   },
   "content-regenerate-background-input": {
@@ -5787,6 +5948,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
           "fact_ledger": [
             {
               "fact_id": "fact_elcode_002",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
               "statement": "EL-OS provides software designed around a client's needs.",
               "type": "offer",
               "source": "user_statement",
@@ -5796,6 +5958,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
             },
             {
               "fact_id": "fact_elcode_005",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
               "statement": "ElCode assembles and coordinates a multidisciplinary team for a client.",
               "type": "offer",
               "source": "user_statement",
@@ -5808,6 +5971,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
             "facts": [
               {
                 "fact_id": "fact_elcode_005",
+                "brand_id": "00000000-0000-4000-8000-000000000001",
                 "statement": "ElCode assembles and coordinates a multidisciplinary team for a client.",
                 "type": "offer",
                 "source": "user_statement",
@@ -5821,6 +5985,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
             "logos": [
               {
                 "asset_id": "asset_elcode_logo",
+                "brand_id": "00000000-0000-4000-8000-000000000001",
                 "kind": "logo",
                 "source_revision_id": "src_elcode_logo_r1",
                 "description": "Black ElCode wordmark.",
@@ -6311,6 +6476,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
           "fact_ledger": [
             {
               "fact_id": "fact_elcode_002",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
               "statement": "EL-OS provides software designed around a client's needs.",
               "type": "offer",
               "source": "user_statement",
@@ -6320,6 +6486,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
             },
             {
               "fact_id": "fact_elcode_005",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
               "statement": "ElCode assembles and coordinates a multidisciplinary team for a client.",
               "type": "offer",
               "source": "user_statement",
@@ -6332,6 +6499,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
             "facts": [
               {
                 "fact_id": "fact_elcode_005",
+                "brand_id": "00000000-0000-4000-8000-000000000001",
                 "statement": "ElCode assembles and coordinates a multidisciplinary team for a client.",
                 "type": "offer",
                 "source": "user_statement",
@@ -6345,6 +6513,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
             "logos": [
               {
                 "asset_id": "asset_elcode_logo",
+                "brand_id": "00000000-0000-4000-8000-000000000001",
                 "kind": "logo",
                 "source_revision_id": "src_elcode_logo_r1",
                 "description": "Black ElCode wordmark.",
@@ -6685,6 +6854,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
           "fact_ledger": [
             {
               "fact_id": "fact_elcode_002",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
               "statement": "EL-OS provides software designed around a client's needs.",
               "type": "offer",
               "source": "user_statement",
@@ -6694,6 +6864,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
             },
             {
               "fact_id": "fact_elcode_005",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
               "statement": "ElCode assembles and coordinates a multidisciplinary team for a client.",
               "type": "offer",
               "source": "user_statement",
@@ -6706,6 +6877,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
             "facts": [
               {
                 "fact_id": "fact_elcode_005",
+                "brand_id": "00000000-0000-4000-8000-000000000001",
                 "statement": "ElCode assembles and coordinates a multidisciplinary team for a client.",
                 "type": "offer",
                 "source": "user_statement",
@@ -6719,6 +6891,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
             "logos": [
               {
                 "asset_id": "asset_elcode_logo",
+                "brand_id": "00000000-0000-4000-8000-000000000001",
                 "kind": "logo",
                 "source_revision_id": "src_elcode_logo_r1",
                 "description": "Black ElCode wordmark.",
@@ -7067,6 +7240,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
           "fact_ledger": [
             {
               "fact_id": "fact_elcode_002",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
               "statement": "EL-OS provides software designed around a client's needs.",
               "type": "offer",
               "source": "user_statement",
@@ -7076,6 +7250,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
             },
             {
               "fact_id": "fact_elcode_005",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
               "statement": "ElCode assembles and coordinates a multidisciplinary team for a client.",
               "type": "offer",
               "source": "user_statement",
@@ -7088,6 +7263,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
             "facts": [
               {
                 "fact_id": "fact_elcode_005",
+                "brand_id": "00000000-0000-4000-8000-000000000001",
                 "statement": "ElCode assembles and coordinates a multidisciplinary team for a client.",
                 "type": "offer",
                 "source": "user_statement",
@@ -7101,6 +7277,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
             "logos": [
               {
                 "asset_id": "asset_elcode_logo",
+                "brand_id": "00000000-0000-4000-8000-000000000001",
                 "kind": "logo",
                 "source_revision_id": "src_elcode_logo_r1",
                 "description": "Black ElCode wordmark.",
@@ -7448,6 +7625,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
           "fact_ledger": [
             {
               "fact_id": "fact_elcode_002",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
               "statement": "EL-OS provides software designed around a client's needs.",
               "type": "offer",
               "source": "user_statement",
@@ -7457,6 +7635,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
             },
             {
               "fact_id": "fact_elcode_005",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
               "statement": "ElCode assembles and coordinates a multidisciplinary team for a client.",
               "type": "offer",
               "source": "user_statement",
@@ -7469,6 +7648,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
             "facts": [
               {
                 "fact_id": "fact_elcode_005",
+                "brand_id": "00000000-0000-4000-8000-000000000001",
                 "statement": "ElCode assembles and coordinates a multidisciplinary team for a client.",
                 "type": "offer",
                 "source": "user_statement",
@@ -7482,6 +7662,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
             "logos": [
               {
                 "asset_id": "asset_elcode_logo",
+                "brand_id": "00000000-0000-4000-8000-000000000001",
                 "kind": "logo",
                 "source_revision_id": "src_elcode_logo_r1",
                 "description": "Black ElCode wordmark.",
@@ -7917,7 +8098,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
           "s4.philosophy": "Bread belongs on the table, not on a pedestal.",
           "s4.positioning.category": "Neighbourhood bakery",
           "s4.positioning.statement": "For neighbours who want bread for the table or something to take to brunch, Bloom puts a small menu within reach at the counter or by preorder.",
-          "s4.pricing_policy": "Quote only prices supported by current approved menu facts.",
+          "s4.pricing_policy": "Quote only prices supplied in the post brief.",
           "s4.promise": "Offer a straightforward way to take a loaf or a pastry box home.",
           "s4.rtb": [
             {
@@ -8358,6 +8539,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
         "fact_ledger": [
           {
             "fact_id": "fact_bloom_001",
+            "brand_id": "00000000-0000-4000-8000-000000000002",
             "statement": "Bloom Bakery is in St Werburghs, Bristol.",
             "type": "proof",
             "source": "user_statement",
@@ -8367,6 +8549,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
           },
           {
             "fact_id": "fact_bloom_002",
+            "brand_id": "00000000-0000-4000-8000-000000000002",
             "statement": "Bloom Bakery sells country sourdough loaves at the counter.",
             "type": "offer",
             "source": "user_statement",
@@ -8376,6 +8559,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
           },
           {
             "fact_id": "fact_bloom_003",
+            "brand_id": "00000000-0000-4000-8000-000000000002",
             "statement": "The Saturday Box contains four pastries.",
             "type": "offer",
             "source": "user_statement",
@@ -8385,6 +8569,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
           },
           {
             "fact_id": "fact_bloom_004",
+            "brand_id": "00000000-0000-4000-8000-000000000002",
             "statement": "Saturday Boxes can be preordered by Instagram direct message.",
             "type": "policy",
             "source": "user_statement",
@@ -8394,6 +8579,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
           },
           {
             "fact_id": "fact_bloom_005",
+            "brand_id": "00000000-0000-4000-8000-000000000002",
             "statement": "Saturday Box pickup is at the Bloom Bakery counter on Saturdays.",
             "type": "policy",
             "source": "user_statement",
@@ -8403,6 +8589,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
           },
           {
             "fact_id": "fact_bloom_006",
+            "brand_id": "00000000-0000-4000-8000-000000000002",
             "statement": "Plain butter croissants are part of the pastry range.",
             "type": "offer",
             "source": "user_statement",
@@ -8412,6 +8599,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
           },
           {
             "fact_id": "fact_bloom_007",
+            "brand_id": "00000000-0000-4000-8000-000000000002",
             "statement": "Bloom bakes a seeded rye loaf.",
             "type": "offer",
             "source": "user_statement",
@@ -8421,6 +8609,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
           },
           {
             "fact_id": "fact_bloom_008",
+            "brand_id": "00000000-0000-4000-8000-000000000002",
             "statement": "Ingredient and allergen information is available at the counter.",
             "type": "policy",
             "source": "user_statement",
@@ -8430,6 +8619,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
           },
           {
             "fact_id": "fact_bloom_009",
+            "brand_id": "00000000-0000-4000-8000-000000000002",
             "statement": "The bakery is open Wednesday to Sunday.",
             "type": "policy",
             "source": "user_statement",
@@ -8439,6 +8629,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
           },
           {
             "fact_id": "fact_bloom_010",
+            "brand_id": "00000000-0000-4000-8000-000000000002",
             "statement": "Bloom confirms a Saturday Box preorder by replying with a pickup window.",
             "type": "policy",
             "source": "user_statement",
@@ -8451,6 +8642,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
           "facts": [
             {
               "fact_id": "fact_bloom_001",
+              "brand_id": "00000000-0000-4000-8000-000000000002",
               "statement": "Bloom Bakery is in St Werburghs, Bristol.",
               "type": "proof",
               "source": "user_statement",
@@ -8460,6 +8652,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
             },
             {
               "fact_id": "fact_bloom_002",
+              "brand_id": "00000000-0000-4000-8000-000000000002",
               "statement": "Bloom Bakery sells country sourdough loaves at the counter.",
               "type": "offer",
               "source": "user_statement",
@@ -8469,6 +8662,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
             },
             {
               "fact_id": "fact_bloom_003",
+              "brand_id": "00000000-0000-4000-8000-000000000002",
               "statement": "The Saturday Box contains four pastries.",
               "type": "offer",
               "source": "user_statement",
@@ -8478,6 +8672,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
             },
             {
               "fact_id": "fact_bloom_004",
+              "brand_id": "00000000-0000-4000-8000-000000000002",
               "statement": "Saturday Boxes can be preordered by Instagram direct message.",
               "type": "policy",
               "source": "user_statement",
@@ -8487,6 +8682,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
             },
             {
               "fact_id": "fact_bloom_005",
+              "brand_id": "00000000-0000-4000-8000-000000000002",
               "statement": "Saturday Box pickup is at the Bloom Bakery counter on Saturdays.",
               "type": "policy",
               "source": "user_statement",
@@ -8496,6 +8692,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
             },
             {
               "fact_id": "fact_bloom_006",
+              "brand_id": "00000000-0000-4000-8000-000000000002",
               "statement": "Plain butter croissants are part of the pastry range.",
               "type": "offer",
               "source": "user_statement",
@@ -8505,6 +8702,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
             },
             {
               "fact_id": "fact_bloom_007",
+              "brand_id": "00000000-0000-4000-8000-000000000002",
               "statement": "Bloom bakes a seeded rye loaf.",
               "type": "offer",
               "source": "user_statement",
@@ -8514,6 +8712,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
             },
             {
               "fact_id": "fact_bloom_008",
+              "brand_id": "00000000-0000-4000-8000-000000000002",
               "statement": "Ingredient and allergen information is available at the counter.",
               "type": "policy",
               "source": "user_statement",
@@ -8523,6 +8722,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
             },
             {
               "fact_id": "fact_bloom_009",
+              "brand_id": "00000000-0000-4000-8000-000000000002",
               "statement": "The bakery is open Wednesday to Sunday.",
               "type": "policy",
               "source": "user_statement",
@@ -8532,6 +8732,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
             },
             {
               "fact_id": "fact_bloom_010",
+              "brand_id": "00000000-0000-4000-8000-000000000002",
               "statement": "Bloom confirms a Saturday Box preorder by replying with a pickup window.",
               "type": "policy",
               "source": "user_statement",
@@ -8543,6 +8744,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
           "passages": [
             {
               "passage_id": "passage_bloom_01",
+              "brand_id": "00000000-0000-4000-8000-000000000002",
               "text": "Find our counter in St Werburghs, Bristol.",
               "source": {
                 "source_id": "src_bloom_counter_card",
@@ -8557,6 +8759,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
             },
             {
               "passage_id": "passage_bloom_02",
+              "brand_id": "00000000-0000-4000-8000-000000000002",
               "text": "The counter opens Wednesday through Sunday.",
               "source": {
                 "source_id": "src_bloom_counter_card",
@@ -8571,6 +8774,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
             },
             {
               "passage_id": "passage_bloom_03",
+              "brand_id": "00000000-0000-4000-8000-000000000002",
               "text": "Walk in for whole loaves or individual pastries.",
               "source": {
                 "source_id": "src_bloom_counter_card",
@@ -8585,6 +8789,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
             },
             {
               "passage_id": "passage_bloom_04",
+              "brand_id": "00000000-0000-4000-8000-000000000002",
               "text": "Ask at the counter to see the ingredient and allergen information.",
               "source": {
                 "source_id": "src_bloom_counter_card",
@@ -8599,6 +8804,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
             },
             {
               "passage_id": "passage_bloom_05",
+              "brand_id": "00000000-0000-4000-8000-000000000002",
               "text": "What is on the counter may change over the morning.",
               "source": {
                 "source_id": "src_bloom_counter_card",
@@ -8613,6 +8819,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
             },
             {
               "passage_id": "passage_bloom_06",
+              "brand_id": "00000000-0000-4000-8000-000000000002",
               "text": "Country sourdough is sold as a whole loaf at the counter.",
               "source": {
                 "source_id": "src_bloom_bread_menu",
@@ -8627,6 +8834,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
             },
             {
               "passage_id": "passage_bloom_07",
+              "brand_id": "00000000-0000-4000-8000-000000000002",
               "text": "Seeded rye also appears on our bread menu.",
               "source": {
                 "source_id": "src_bloom_bread_menu",
@@ -8641,6 +8849,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
             },
             {
               "passage_id": "passage_bloom_08",
+              "brand_id": "00000000-0000-4000-8000-000000000002",
               "text": "A torn corner of the country loaf makes the crumb easier to see than a clean slice.",
               "source": {
                 "source_id": "src_bloom_bread_menu",
@@ -8655,6 +8864,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
             },
             {
               "passage_id": "passage_bloom_09",
+              "brand_id": "00000000-0000-4000-8000-000000000002",
               "text": "For toast, slice what you need and leave the rest of the loaf whole.",
               "source": {
                 "source_id": "src_bloom_bread_menu",
@@ -8669,6 +8879,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
             },
             {
               "passage_id": "passage_bloom_10",
+              "brand_id": "00000000-0000-4000-8000-000000000002",
               "text": "Plain butter croissants are part of the pastry range.",
               "source": {
                 "source_id": "src_bloom_pastry_menu",
@@ -8683,6 +8894,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
             },
             {
               "passage_id": "passage_bloom_11",
+              "brand_id": "00000000-0000-4000-8000-000000000002",
               "text": "The pastry selection can change between baking days.",
               "source": {
                 "source_id": "src_bloom_pastry_menu",
@@ -8697,6 +8909,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
             },
             {
               "passage_id": "passage_bloom_12",
+              "brand_id": "00000000-0000-4000-8000-000000000002",
               "text": "Take an individual pastry from the counter or see the separate Saturday Box preorder notes.",
               "source": {
                 "source_id": "src_bloom_pastry_menu",
@@ -8711,6 +8924,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
             },
             {
               "passage_id": "passage_bloom_13",
+              "brand_id": "00000000-0000-4000-8000-000000000002",
               "text": "Each Saturday Box holds four pastries.",
               "source": {
                 "source_id": "src_bloom_box_pickup",
@@ -8725,6 +8939,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
             },
             {
               "passage_id": "passage_bloom_14",
+              "brand_id": "00000000-0000-4000-8000-000000000002",
               "text": "Saturday Boxes are ordered by Instagram direct message, not in public comments.",
               "source": {
                 "source_id": "src_bloom_box_pickup",
@@ -8739,6 +8954,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
             },
             {
               "passage_id": "passage_bloom_15",
+              "brand_id": "00000000-0000-4000-8000-000000000002",
               "text": "The reply confirms the reservation and gives a pickup window.",
               "source": {
                 "source_id": "src_bloom_box_pickup",
@@ -8753,6 +8969,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
             },
             {
               "passage_id": "passage_bloom_16",
+              "brand_id": "00000000-0000-4000-8000-000000000002",
               "text": "Bring your confirmation to the bakery counter on Saturday.",
               "source": {
                 "source_id": "src_bloom_box_pickup",
@@ -8767,6 +8984,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
             },
             {
               "passage_id": "passage_bloom_17",
+              "brand_id": "00000000-0000-4000-8000-000000000002",
               "text": "The box is collection only.",
               "source": {
                 "source_id": "src_bloom_box_pickup",
@@ -8781,6 +8999,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
             },
             {
               "passage_id": "passage_bloom_18",
+              "brand_id": "00000000-0000-4000-8000-000000000002",
               "text": "The pastries come in a card carton.",
               "source": {
                 "source_id": "src_bloom_box_pickup",
@@ -8795,6 +9014,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
             },
             {
               "passage_id": "passage_bloom_19",
+              "brand_id": "00000000-0000-4000-8000-000000000002",
               "text": "Bread belongs on the table, not on a pedestal.",
               "source": {
                 "source_id": "src_bloom_voice_notes",
@@ -8809,6 +9029,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
             },
             {
               "passage_id": "passage_bloom_20",
+              "brand_id": "00000000-0000-4000-8000-000000000002",
               "text": "Talk as if you were passing a bag to a neighbour. Start with a detail they can picture.",
               "source": {
                 "source_id": "src_bloom_voice_notes",
@@ -8825,6 +9046,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
           "photos": [
             {
               "asset_id": "asset_bloom_photo_01",
+              "brand_id": "00000000-0000-4000-8000-000000000002",
               "kind": "photo",
               "source_revision_id": "src_bloom_photo_01_r1",
               "description": "Torn country loaf on washed oat linen, with a loose scatter of crumbs.",
@@ -8839,6 +9061,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
             },
             {
               "asset_id": "asset_bloom_photo_02",
+              "brand_id": "00000000-0000-4000-8000-000000000002",
               "kind": "photo",
               "source_revision_id": "src_bloom_photo_02_r1",
               "description": "Stack of plain croissants cooling on a dark wire rack.",
@@ -8853,6 +9076,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
             },
             {
               "asset_id": "asset_bloom_photo_03",
+              "brand_id": "00000000-0000-4000-8000-000000000002",
               "kind": "photo",
               "source_revision_id": "src_bloom_photo_03_r1",
               "description": "Four pastries in an open card carton beside a folded napkin.",
@@ -8867,6 +9091,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
             },
             {
               "asset_id": "asset_bloom_photo_04",
+              "brand_id": "00000000-0000-4000-8000-000000000002",
               "kind": "photo",
               "source_revision_id": "src_bloom_photo_04_r1",
               "description": "A consenting baker dusts flour over a wooden bench.",
@@ -8883,6 +9108,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
             },
             {
               "asset_id": "asset_bloom_photo_05",
+              "brand_id": "00000000-0000-4000-8000-000000000002",
               "kind": "photo",
               "source_revision_id": "src_bloom_photo_05_r1",
               "description": "Morning window light across an empty bread shelf.",
@@ -8897,6 +9123,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
             },
             {
               "asset_id": "asset_bloom_photo_06",
+              "brand_id": "00000000-0000-4000-8000-000000000002",
               "kind": "photo",
               "source_revision_id": "src_bloom_photo_06_r1",
               "description": "Seeded rye with a clean slice resting against the loaf.",
@@ -8911,6 +9138,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
             },
             {
               "asset_id": "asset_bloom_photo_07",
+              "brand_id": "00000000-0000-4000-8000-000000000002",
               "kind": "photo",
               "source_revision_id": "src_bloom_photo_07_r1",
               "description": "Close-up of flaky layers on a plain butter croissant.",
@@ -8925,6 +9153,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
             },
             {
               "asset_id": "asset_bloom_photo_08",
+              "brand_id": "00000000-0000-4000-8000-000000000002",
               "kind": "photo",
               "source_revision_id": "src_bloom_photo_08_r1",
               "description": "Empty ceramic side plate on a worn pine table.",
@@ -8939,6 +9168,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
             },
             {
               "asset_id": "asset_bloom_photo_09",
+              "brand_id": "00000000-0000-4000-8000-000000000002",
               "kind": "photo",
               "source_revision_id": "src_bloom_photo_09_r1",
               "description": "Sourdough boule cooling on a brass-coloured trivet.",
@@ -8953,6 +9183,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
             },
             {
               "asset_id": "asset_bloom_photo_10",
+              "brand_id": "00000000-0000-4000-8000-000000000002",
               "kind": "photo",
               "source_revision_id": "src_bloom_photo_10_r1",
               "description": "Linen-lined proofing baskets stacked near the workbench.",
@@ -8967,6 +9198,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
             },
             {
               "asset_id": "asset_bloom_photo_11",
+              "brand_id": "00000000-0000-4000-8000-000000000002",
               "kind": "photo",
               "source_revision_id": "src_bloom_photo_11_r1",
               "description": "A bakery peel propped against a limewashed wall.",
@@ -8981,6 +9213,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
             },
             {
               "asset_id": "asset_bloom_photo_12",
+              "brand_id": "00000000-0000-4000-8000-000000000002",
               "kind": "photo",
               "source_revision_id": "src_bloom_photo_12_r1",
               "description": "Single croissant half on a crumpled piece of parchment.",
@@ -8995,6 +9228,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
             },
             {
               "asset_id": "asset_bloom_photo_13",
+              "brand_id": "00000000-0000-4000-8000-000000000002",
               "kind": "photo",
               "source_revision_id": "src_bloom_photo_13_r1",
               "description": "Closed card carton beside two empty mugs on a breakfast table.",
@@ -9009,6 +9243,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
             },
             {
               "asset_id": "asset_bloom_photo_14",
+              "brand_id": "00000000-0000-4000-8000-000000000002",
               "kind": "photo",
               "source_revision_id": "src_bloom_photo_14_r1",
               "description": "Soft braid of light across a clean maple counter.",
@@ -9023,6 +9258,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
             },
             {
               "asset_id": "asset_bloom_photo_15",
+              "brand_id": "00000000-0000-4000-8000-000000000002",
               "kind": "photo",
               "source_revision_id": "src_bloom_photo_15_r1",
               "description": "Consenting staff member sliding a tray onto the counter.",
@@ -9039,6 +9275,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
             },
             {
               "asset_id": "asset_bloom_photo_16",
+              "brand_id": "00000000-0000-4000-8000-000000000002",
               "kind": "photo",
               "source_revision_id": "src_bloom_photo_16_r1",
               "description": "Sliced seeded rye arranged in a short fan on a chopping board.",
@@ -9053,6 +9290,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
             },
             {
               "asset_id": "asset_bloom_photo_17",
+              "brand_id": "00000000-0000-4000-8000-000000000002",
               "kind": "photo",
               "source_revision_id": "src_bloom_photo_17_r1",
               "description": "An open loaf bag beside broad slices of toast.",
@@ -9067,6 +9305,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
             },
             {
               "asset_id": "asset_bloom_photo_18",
+              "brand_id": "00000000-0000-4000-8000-000000000002",
               "kind": "photo",
               "source_revision_id": "src_bloom_photo_18_r1",
               "description": "Flour dust and the outline of an empty bench scraper.",
@@ -9081,6 +9320,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
             },
             {
               "asset_id": "asset_bloom_photo_19",
+              "brand_id": "00000000-0000-4000-8000-000000000002",
               "kind": "photo",
               "source_revision_id": "src_bloom_photo_19_r1",
               "description": "A proofed loaf in its basket just before scoring.",
@@ -9095,6 +9335,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
             },
             {
               "asset_id": "asset_bloom_photo_20",
+              "brand_id": "00000000-0000-4000-8000-000000000002",
               "kind": "photo",
               "source_revision_id": "src_bloom_photo_20_r1",
               "description": "Two unmarked paper bags on the bakery window ledge.",
@@ -9111,6 +9352,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
           "logos": [
             {
               "asset_id": "asset_bloom_logo_wordmark_rye",
+              "brand_id": "00000000-0000-4000-8000-000000000002",
               "kind": "logo",
               "source_revision_id": "src_bloom_logo_wordmark_rye_r1",
               "description": "Wide Bloom Bakery wordmark. Dark Rye on Oat Milk for light surfaces.",
@@ -9119,6 +9361,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
             },
             {
               "asset_id": "asset_bloom_logo_stack_oat",
+              "brand_id": "00000000-0000-4000-8000-000000000002",
               "kind": "logo",
               "source_revision_id": "src_bloom_logo_stack_oat_r1",
               "description": "Stacked Bloom Bakery lettering with wheat sprig. Oat Milk for dark surfaces.",
@@ -9127,6 +9370,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
             },
             {
               "asset_id": "asset_bloom_logo_badge_jam",
+              "brand_id": "00000000-0000-4000-8000-000000000002",
               "kind": "logo",
               "source_revision_id": "src_bloom_logo_badge_jam_r1",
               "description": "Round Bloom Bakery counter badge. Blackberry Jam for weekend packaging.",
@@ -9135,6 +9379,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
             },
             {
               "asset_id": "asset_bloom_logo_sprig_ink",
+              "brand_id": "00000000-0000-4000-8000-000000000002",
               "kind": "logo",
               "source_revision_id": "src_bloom_logo_sprig_ink_r1",
               "description": "Wheat sprig without lettering. One-colour ink stamp for uncoated paper.",
@@ -9572,7 +9817,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
           "s4.philosophy": "Technology should adapt to people. Connection creates possibilities.",
           "s4.positioning.category": "Collaborative network for custom digital systems and creative projects",
           "s4.positioning.statement": "For small businesses and independent entrepreneurs, ElCode assembles skills around the work, rather than asking a client to build a multidisciplinary team.",
-          "s4.pricing_policy": "Do not publish prices, savings or transparent pricing claims without approved supporting facts.",
+          "s4.pricing_policy": "Publish prices only when supplied in the post brief. Savings and transparent pricing claims still require approved supporting facts.",
           "s4.promise": "Start with what people need to do, not with the tool they are expected to use.",
           "s4.rtb": [
             {
@@ -10191,6 +10436,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
         "fact_ledger": [
           {
             "fact_id": "fact_elcode_001",
+            "brand_id": "00000000-0000-4000-8000-000000000001",
             "statement": "ElCode is a collaborative network connecting people, skills and technology.",
             "type": "claim_of_belief",
             "source": "user_statement",
@@ -10203,6 +10449,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
           },
           {
             "fact_id": "fact_elcode_002",
+            "brand_id": "00000000-0000-4000-8000-000000000001",
             "statement": "EL-OS gives clients software designed around their needs.",
             "type": "offer",
             "source": "user_statement",
@@ -10215,6 +10462,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
           },
           {
             "fact_id": "fact_elcode_005",
+            "brand_id": "00000000-0000-4000-8000-000000000001",
             "statement": "ElCode assembles and coordinates a multidisciplinary team for a client.",
             "type": "offer",
             "source": "user_statement",
@@ -10227,6 +10475,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
           },
           {
             "fact_id": "fact_elcode_006",
+            "brand_id": "00000000-0000-4000-8000-000000000001",
             "statement": "Elco is the spider character in the ElCode brand.",
             "type": "proof",
             "source": "user_statement",
@@ -10239,6 +10488,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
           },
           {
             "fact_id": "fact_elcode_007",
+            "brand_id": "00000000-0000-4000-8000-000000000001",
             "statement": "Elco is also the project-lead role in the network.",
             "type": "proof",
             "source": "user_statement",
@@ -10251,6 +10501,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
           },
           {
             "fact_id": "fact_elcode_008",
+            "brand_id": "00000000-0000-4000-8000-000000000001",
             "statement": "ElCode publishes on LinkedIn and Instagram.",
             "type": "proof",
             "source": "user_statement",
@@ -10263,6 +10514,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
           },
           {
             "fact_id": "fact_elcode_009",
+            "brand_id": "00000000-0000-4000-8000-000000000001",
             "statement": "ElCode believes technology should adapt to people.",
             "type": "claim_of_belief",
             "source": "user_statement",
@@ -10275,6 +10527,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
           },
           {
             "fact_id": "fact_elcode_011",
+            "brand_id": "00000000-0000-4000-8000-000000000001",
             "statement": "ElCode believes talent deserves opportunity.",
             "type": "claim_of_belief",
             "source": "user_statement",
@@ -10287,6 +10540,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
           },
           {
             "fact_id": "fact_elcode_012",
+            "brand_id": "00000000-0000-4000-8000-000000000001",
             "statement": "EL-OS is designed as modular custom software.",
             "type": "offer",
             "source": "user_statement",
@@ -10299,6 +10553,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
           },
           {
             "fact_id": "fact_elcode_013",
+            "brand_id": "00000000-0000-4000-8000-000000000001",
             "statement": "Independent professionals can join the ElCode network.",
             "type": "offer",
             "source": "user_statement",
@@ -10311,6 +10566,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
           },
           {
             "fact_id": "fact_elcode_014",
+            "brand_id": "00000000-0000-4000-8000-000000000001",
             "statement": "Volunteers can collaborate on ElCode projects.",
             "type": "offer",
             "source": "user_statement",
@@ -10326,6 +10582,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
           "facts": [
             {
               "fact_id": "fact_elcode_001",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
               "statement": "ElCode is a collaborative network connecting people, skills and technology.",
               "type": "claim_of_belief",
               "source": "user_statement",
@@ -10338,6 +10595,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
             },
             {
               "fact_id": "fact_elcode_002",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
               "statement": "EL-OS gives clients software designed around their needs.",
               "type": "offer",
               "source": "user_statement",
@@ -10350,6 +10608,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
             },
             {
               "fact_id": "fact_elcode_005",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
               "statement": "ElCode assembles and coordinates a multidisciplinary team for a client.",
               "type": "offer",
               "source": "user_statement",
@@ -10362,6 +10621,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
             },
             {
               "fact_id": "fact_elcode_006",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
               "statement": "Elco is the spider character in the ElCode brand.",
               "type": "proof",
               "source": "user_statement",
@@ -10374,6 +10634,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
             },
             {
               "fact_id": "fact_elcode_007",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
               "statement": "Elco is also the project-lead role in the network.",
               "type": "proof",
               "source": "user_statement",
@@ -10386,6 +10647,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
             },
             {
               "fact_id": "fact_elcode_008",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
               "statement": "ElCode publishes on LinkedIn and Instagram.",
               "type": "proof",
               "source": "user_statement",
@@ -10398,6 +10660,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
             },
             {
               "fact_id": "fact_elcode_009",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
               "statement": "ElCode believes technology should adapt to people.",
               "type": "claim_of_belief",
               "source": "user_statement",
@@ -10410,6 +10673,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
             },
             {
               "fact_id": "fact_elcode_011",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
               "statement": "ElCode believes talent deserves opportunity.",
               "type": "claim_of_belief",
               "source": "user_statement",
@@ -10422,6 +10686,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
             },
             {
               "fact_id": "fact_elcode_012",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
               "statement": "EL-OS is designed as modular custom software.",
               "type": "offer",
               "source": "user_statement",
@@ -10434,6 +10699,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
             },
             {
               "fact_id": "fact_elcode_013",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
               "statement": "Independent professionals can join the ElCode network.",
               "type": "offer",
               "source": "user_statement",
@@ -10446,6 +10712,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
             },
             {
               "fact_id": "fact_elcode_014",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
               "statement": "Volunteers can collaborate on ElCode projects.",
               "type": "offer",
               "source": "user_statement",
@@ -10460,6 +10727,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
           "passages": [
             {
               "passage_id": "passage_elcode_01",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
               "text": "ElCode is a collaborative network connecting people, skills and technology to build alternative digital systems and creative projects.",
               "source": {
                 "source_id": "src_elcode_doc12",
@@ -10474,6 +10742,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
             },
             {
               "passage_id": "passage_elcode_02",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
               "text": "The network assembles multidisciplinary teams for clients. EL-OS is software built around a client’s needs.",
               "source": {
                 "source_id": "src_elcode_doc12",
@@ -10488,6 +10757,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
             },
             {
               "passage_id": "passage_elcode_03",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
               "text": "Elco connects people and resources. The name refers to both the spider character and the project-lead role.",
               "source": {
                 "source_id": "src_elcode_doc12",
@@ -10502,6 +10772,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
             },
             {
               "passage_id": "passage_elcode_04",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
               "text": "EL-OS is described as modular, expandable custom software. That description does not establish licence or ownership terms.",
               "source": {
                 "source_id": "src_elcode_doc12",
@@ -10516,6 +10787,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
             },
             {
               "passage_id": "passage_elcode_05",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
               "text": "Small businesses and independent entrepreneurs look for websites, custom software, automation and marketing strategy without building a large team.",
               "source": {
                 "source_id": "src_elcode_doc12",
@@ -10530,6 +10802,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
             },
             {
               "passage_id": "passage_elcode_06",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
               "text": "Fragmented tools, generic software and several providers to coordinate make it harder to get digital work done.",
               "source": {
                 "source_id": "src_elcode_doc12",
@@ -10544,6 +10817,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
             },
             {
               "passage_id": "passage_elcode_07",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
               "text": "Owners want a better digital presence, more control over technology and less time spent working around tools.",
               "source": {
                 "source_id": "src_elcode_doc12",
@@ -10558,6 +10832,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
             },
             {
               "passage_id": "passage_elcode_08",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
               "text": "Independent professionals are invited to join the network.",
               "source": {
                 "source_id": "src_elcode_doc12",
@@ -10572,6 +10847,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
             },
             {
               "passage_id": "passage_elcode_09",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
               "text": "Volunteer collaborators are invited to collaborate on projects.",
               "source": {
                 "source_id": "src_elcode_doc12",
@@ -10586,6 +10862,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
             },
             {
               "passage_id": "passage_elcode_10",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
               "text": "The brand voice is curious, collaborative, inventive, independent, thoughtful, optimistic and slightly unconventional.",
               "source": {
                 "source_id": "src_elcode_doc12",
@@ -10600,6 +10877,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
             },
             {
               "passage_id": "passage_elcode_11",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
               "text": "The collective voice makes complex ideas simple and demonstrates rather than exaggerates.",
               "source": {
                 "source_id": "src_elcode_doc12",
@@ -10614,6 +10892,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
             },
             {
               "passage_id": "passage_elcode_12",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
               "text": "“Build alternatives.” and “Connect people. Create possibilities.” are recurring phrases.",
               "source": {
                 "source_id": "src_elcode_doc12",
@@ -10628,6 +10907,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
             },
             {
               "passage_id": "passage_elcode_13",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
               "text": "A client can access the capabilities of a multidisciplinary team without having to build one themselves.",
               "source": {
                 "source_id": "src_elcode_doc12",
@@ -10642,6 +10922,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
             },
             {
               "passage_id": "passage_elcode_14",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
               "text": "Technology should adapt to people. People should own what they build. Talent deserves opportunity.",
               "source": {
                 "source_id": "src_elcode_doc12",
@@ -10656,6 +10937,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
             },
             {
               "passage_id": "passage_elcode_15",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
               "text": "The Network and Collaboration is a pillar that can speak to small businesses and independent entrepreneurs.",
               "source": {
                 "source_id": "src_elcode_doc12",
@@ -10670,6 +10952,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
             },
             {
               "passage_id": "passage_elcode_16",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
               "text": "The supplied package describes three identities: ElCode, Elco and EL-OS. It covers Instagram and LinkedIn.",
               "source": {
                 "source_id": "src_elcode_doc13",
@@ -10684,6 +10967,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
             },
             {
               "passage_id": "passage_elcode_17",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
               "text": "The brand palette is described in words: grey, black, orange and white.",
               "source": {
                 "source_id": "src_elcode_doc13",
@@ -10698,6 +10982,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
             },
             {
               "passage_id": "passage_elcode_18",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
               "text": "ElCode is the network name. Elco is a distinct name, not an alternate spelling of ElCode.",
               "source": {
                 "source_id": "src_elcode_doc13",
@@ -10712,6 +10997,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
             },
             {
               "passage_id": "passage_elcode_19",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
               "text": "Transparent pricing is an untested hypothesis; the package supplies no pricing information.",
               "source": {
                 "source_id": "src_elcode_doc13",
@@ -10726,6 +11012,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
             },
             {
               "passage_id": "passage_elcode_20",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
               "text": "ElCode assembles and coordinates a multidisciplinary team for a client.",
               "source": {
                 "source_id": "src_elcode_doc13",
@@ -10742,6 +11029,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
           "photos": [
             {
               "asset_id": "asset_elcode_photo_01",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
               "kind": "photo",
               "source_revision_id": "src_elcode_photo_01_r1",
               "description": "Blank cards linked by orange thread on a grey worktable.",
@@ -10756,6 +11044,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
             },
             {
               "asset_id": "asset_elcode_photo_02",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
               "kind": "photo",
               "source_revision_id": "src_elcode_photo_02_r1",
               "description": "Two consenting collaborators reviewing blank-backed sketches at a white wall.",
@@ -10772,6 +11061,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
             },
             {
               "asset_id": "asset_elcode_photo_03",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
               "kind": "photo",
               "source_revision_id": "src_elcode_photo_03_r1",
               "description": "Three grey paper shapes joined by one orange tab.",
@@ -10786,6 +11076,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
             },
             {
               "asset_id": "asset_elcode_photo_04",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
               "kind": "photo",
               "source_revision_id": "src_elcode_photo_04_r1",
               "description": "Laptop turned away from the camera beside a clean sketchbook.",
@@ -10800,6 +11091,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
             },
             {
               "asset_id": "asset_elcode_photo_05",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
               "kind": "photo",
               "source_revision_id": "src_elcode_photo_05_r1",
               "description": "Frosted window light across an unmarked drafting surface.",
@@ -10814,6 +11106,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
             },
             {
               "asset_id": "asset_elcode_photo_06",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
               "kind": "photo",
               "source_revision_id": "src_elcode_photo_06_r1",
               "description": "Orange clips arranged around a single white card on charcoal felt.",
@@ -10828,6 +11121,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
             },
             {
               "asset_id": "asset_elcode_photo_07",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
               "kind": "photo",
               "source_revision_id": "src_elcode_photo_07_r1",
               "description": "Wood cubes in a staggered stack with one open slot.",
@@ -10842,6 +11136,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
             },
             {
               "asset_id": "asset_elcode_photo_08",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
               "kind": "photo",
               "source_revision_id": "src_elcode_photo_08_r1",
               "description": "A consenting collaborator places a square on a tabletop workflow.",
@@ -10858,6 +11153,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
             },
             {
               "asset_id": "asset_elcode_photo_09",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
               "kind": "photo",
               "source_revision_id": "src_elcode_photo_09_r1",
               "description": "White paper folded into an accordion against a matte black surface.",
@@ -10872,6 +11168,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
             },
             {
               "asset_id": "asset_elcode_photo_10",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
               "kind": "photo",
               "source_revision_id": "src_elcode_photo_10_r1",
               "description": "A close crop of an orange seam joining two panels of felt.",
@@ -10886,6 +11183,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
             },
             {
               "asset_id": "asset_elcode_photo_11",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
               "kind": "photo",
               "source_revision_id": "src_elcode_photo_11_r1",
               "description": "Empty stools curved around a shared desk by a tall window.",
@@ -10900,6 +11198,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
             },
             {
               "asset_id": "asset_elcode_photo_12",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
               "kind": "photo",
               "source_revision_id": "src_elcode_photo_12_r1",
               "description": "Loose orange cord crossing a blank grid of squares on a pinboard.",
@@ -10914,6 +11213,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
             },
             {
               "asset_id": "asset_elcode_photo_13",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
               "kind": "photo",
               "source_revision_id": "src_elcode_photo_13_r1",
               "description": "Two pencils pointing at the same blank square on white paper.",
@@ -10928,6 +11228,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
             },
             {
               "asset_id": "asset_elcode_photo_14",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
               "kind": "photo",
               "source_revision_id": "src_elcode_photo_14_r1",
               "description": "Movable paper tiles beside a plain orange ruler.",
@@ -10942,6 +11243,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
             },
             {
               "asset_id": "asset_elcode_photo_15",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
               "kind": "photo",
               "source_revision_id": "src_elcode_photo_15_r1",
               "description": "Soft shadows of interlocking brackets on a concrete wall.",
@@ -10956,6 +11258,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
             },
             {
               "asset_id": "asset_elcode_photo_16",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
               "kind": "photo",
               "source_revision_id": "src_elcode_photo_16_r1",
               "description": "Clean whiteboard with four unlabelled nodes in orange marker.",
@@ -10970,6 +11273,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
             },
             {
               "asset_id": "asset_elcode_photo_17",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
               "kind": "photo",
               "source_revision_id": "src_elcode_photo_17_r1",
               "description": "Empty meeting chairs by a table of scattered cards.",
@@ -10984,6 +11288,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
             },
             {
               "asset_id": "asset_elcode_photo_18",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
               "kind": "photo",
               "source_revision_id": "src_elcode_photo_18_r1",
               "description": "Orange tracing paper layered over a grey grid.",
@@ -10998,6 +11303,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
             },
             {
               "asset_id": "asset_elcode_photo_19",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
               "kind": "photo",
               "source_revision_id": "src_elcode_photo_19_r1",
               "description": "An unbranded grey case split into removable compartments.",
@@ -11012,6 +11318,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
             },
             {
               "asset_id": "asset_elcode_photo_20",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
               "kind": "photo",
               "source_revision_id": "src_elcode_photo_20_r1",
               "description": "Plain dark sketchbook half-open on a sunlit studio shelf.",
@@ -11028,6 +11335,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
           "logos": [
             {
               "asset_id": "asset_elcode_logo",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
               "kind": "logo",
               "source_revision_id": "src_elcode_logo_r1",
               "description": "Black ElCode wordmark with an orange connector.",
@@ -11036,6 +11344,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
             },
             {
               "asset_id": "asset_elcode_logo_reversed",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
               "kind": "logo",
               "source_revision_id": "src_elcode_logo_reversed_r1",
               "description": "White ElCode wordmark for dark backgrounds.",
@@ -11044,6 +11353,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
             },
             {
               "asset_id": "asset_elcode_logo_elco",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
               "kind": "logo",
               "source_revision_id": "src_elcode_logo_elco_r1",
               "description": "Elco spider character mark with fine line legs.",
@@ -11052,6 +11362,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
             },
             {
               "asset_id": "asset_elcode_logo_el_os",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
               "kind": "logo",
               "source_revision_id": "src_elcode_logo_el_os_r1",
               "description": "Black EL-OS wordmark with a modular symbol.",
@@ -11583,6 +11894,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
         "fact_ledger": [
           {
             "fact_id": "fact_elcode_002",
+            "brand_id": "00000000-0000-4000-8000-000000000001",
             "statement": "EL-OS provides software designed around a client's needs.",
             "type": "offer",
             "source": "user_statement",
@@ -11592,6 +11904,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
           },
           {
             "fact_id": "fact_elcode_005",
+            "brand_id": "00000000-0000-4000-8000-000000000001",
             "statement": "ElCode assembles and coordinates a multidisciplinary team for a client.",
             "type": "offer",
             "source": "user_statement",
@@ -11604,6 +11917,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
           "facts": [
             {
               "fact_id": "fact_elcode_005",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
               "statement": "ElCode assembles and coordinates a multidisciplinary team for a client.",
               "type": "offer",
               "source": "user_statement",
@@ -11617,6 +11931,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
           "logos": [
             {
               "asset_id": "asset_elcode_logo",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
               "kind": "logo",
               "source_revision_id": "src_elcode_logo_r1",
               "description": "Black ElCode wordmark.",
@@ -11968,7 +12283,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
           "s4.philosophy": "Technology should adapt to people. Connection creates possibilities.",
           "s4.positioning.category": "Collaborative network for custom digital systems and creative projects",
           "s4.positioning.statement": "For small businesses and independent entrepreneurs, ElCode assembles skills around the work, rather than asking a client to build a multidisciplinary team.",
-          "s4.pricing_policy": "Do not publish prices, savings or transparent pricing claims without approved supporting facts.",
+          "s4.pricing_policy": "Publish prices only when supplied in the post brief. Savings and transparent pricing claims still require approved supporting facts.",
           "s4.promise": "Start with what people need to do, not with the tool they are expected to use.",
           "s4.rtb": [
             {
@@ -12542,6 +12857,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
         "fact_ledger": [
           {
             "fact_id": "fact_elcode_002",
+            "brand_id": "00000000-0000-4000-8000-000000000001",
             "statement": "EL-OS gives clients software designed around their needs.",
             "type": "offer",
             "source": "user_statement",
@@ -12554,6 +12870,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
           },
           {
             "fact_id": "fact_elcode_005",
+            "brand_id": "00000000-0000-4000-8000-000000000001",
             "statement": "ElCode assembles and coordinates a multidisciplinary team for a client.",
             "type": "offer",
             "source": "user_statement",
@@ -12569,6 +12886,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
           "facts": [
             {
               "fact_id": "fact_elcode_002",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
               "statement": "EL-OS gives clients software designed around their needs.",
               "type": "offer",
               "source": "user_statement",
@@ -12581,6 +12899,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
             },
             {
               "fact_id": "fact_elcode_005",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
               "statement": "ElCode assembles and coordinates a multidisciplinary team for a client.",
               "type": "offer",
               "source": "user_statement",
@@ -12595,6 +12914,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
           "passages": [
             {
               "passage_id": "passage_elcode_01",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
               "text": "ElCode is a collaborative network connecting people, skills and technology to build alternative digital systems and creative projects.",
               "source": {
                 "source_id": "src_elcode_doc12",
@@ -12609,6 +12929,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
             },
             {
               "passage_id": "passage_elcode_02",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
               "text": "The network assembles multidisciplinary teams for clients. EL-OS is software built around a client’s needs.",
               "source": {
                 "source_id": "src_elcode_doc12",
@@ -12623,6 +12944,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
             },
             {
               "passage_id": "passage_elcode_03",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
               "text": "Elco connects people and resources. The name refers to both the spider character and the project-lead role.",
               "source": {
                 "source_id": "src_elcode_doc12",
@@ -12637,6 +12959,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
             },
             {
               "passage_id": "passage_elcode_04",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
               "text": "EL-OS is described as modular, expandable custom software. That description does not establish licence or ownership terms.",
               "source": {
                 "source_id": "src_elcode_doc12",
@@ -12651,6 +12974,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
             },
             {
               "passage_id": "passage_elcode_05",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
               "text": "Small businesses and independent entrepreneurs look for websites, custom software, automation and marketing strategy without building a large team.",
               "source": {
                 "source_id": "src_elcode_doc12",
@@ -12665,6 +12989,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
             },
             {
               "passage_id": "passage_elcode_06",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
               "text": "Fragmented tools, generic software and several providers to coordinate make it harder to get digital work done.",
               "source": {
                 "source_id": "src_elcode_doc12",
@@ -12679,6 +13004,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
             },
             {
               "passage_id": "passage_elcode_07",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
               "text": "Owners want a better digital presence, more control over technology and less time spent working around tools.",
               "source": {
                 "source_id": "src_elcode_doc12",
@@ -12693,6 +13019,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
             },
             {
               "passage_id": "passage_elcode_08",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
               "text": "Independent professionals are invited to join the network.",
               "source": {
                 "source_id": "src_elcode_doc12",
@@ -12707,6 +13034,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
             },
             {
               "passage_id": "passage_elcode_09",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
               "text": "Volunteer collaborators are invited to collaborate on projects.",
               "source": {
                 "source_id": "src_elcode_doc12",
@@ -12721,6 +13049,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
             },
             {
               "passage_id": "passage_elcode_10",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
               "text": "The brand voice is curious, collaborative, inventive, independent, thoughtful, optimistic and slightly unconventional.",
               "source": {
                 "source_id": "src_elcode_doc12",
@@ -12735,6 +13064,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
             },
             {
               "passage_id": "passage_elcode_11",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
               "text": "The collective voice makes complex ideas simple and demonstrates rather than exaggerates.",
               "source": {
                 "source_id": "src_elcode_doc12",
@@ -12749,6 +13079,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
             },
             {
               "passage_id": "passage_elcode_12",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
               "text": "“Build alternatives.” and “Connect people. Create possibilities.” are recurring phrases.",
               "source": {
                 "source_id": "src_elcode_doc12",
@@ -12763,6 +13094,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
             },
             {
               "passage_id": "passage_elcode_13",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
               "text": "A client can access the capabilities of a multidisciplinary team without having to build one themselves.",
               "source": {
                 "source_id": "src_elcode_doc12",
@@ -12777,6 +13109,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
             },
             {
               "passage_id": "passage_elcode_14",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
               "text": "Technology should adapt to people. People should own what they build. Talent deserves opportunity.",
               "source": {
                 "source_id": "src_elcode_doc12",
@@ -12791,6 +13124,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
             },
             {
               "passage_id": "passage_elcode_15",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
               "text": "The Network and Collaboration is a pillar that can speak to small businesses and independent entrepreneurs.",
               "source": {
                 "source_id": "src_elcode_doc12",
@@ -12805,6 +13139,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
             },
             {
               "passage_id": "passage_elcode_16",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
               "text": "The supplied package describes three identities: ElCode, Elco and EL-OS. It covers Instagram and LinkedIn.",
               "source": {
                 "source_id": "src_elcode_doc13",
@@ -12819,6 +13154,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
             },
             {
               "passage_id": "passage_elcode_17",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
               "text": "The brand palette is described in words: grey, black, orange and white.",
               "source": {
                 "source_id": "src_elcode_doc13",
@@ -12833,6 +13169,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
             },
             {
               "passage_id": "passage_elcode_18",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
               "text": "ElCode is the network name. Elco is a distinct name, not an alternate spelling of ElCode.",
               "source": {
                 "source_id": "src_elcode_doc13",
@@ -12847,6 +13184,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
             },
             {
               "passage_id": "passage_elcode_19",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
               "text": "Transparent pricing is an untested hypothesis; the package supplies no pricing information.",
               "source": {
                 "source_id": "src_elcode_doc13",
@@ -12861,6 +13199,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
             },
             {
               "passage_id": "passage_elcode_20",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
               "text": "ElCode assembles and coordinates a multidisciplinary team for a client.",
               "source": {
                 "source_id": "src_elcode_doc13",
@@ -12877,6 +13216,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
           "photos": [
             {
               "asset_id": "asset_elcode_photo_01",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
               "kind": "photo",
               "source_revision_id": "src_elcode_photo_01_r1",
               "description": "Blank cards linked by orange thread on a grey worktable.",
@@ -12891,6 +13231,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
             },
             {
               "asset_id": "asset_elcode_photo_02",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
               "kind": "photo",
               "source_revision_id": "src_elcode_photo_02_r1",
               "description": "Two consenting collaborators reviewing blank-backed sketches at a white wall.",
@@ -12907,6 +13248,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
             },
             {
               "asset_id": "asset_elcode_photo_03",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
               "kind": "photo",
               "source_revision_id": "src_elcode_photo_03_r1",
               "description": "Three grey paper shapes joined by one orange tab.",
@@ -12921,6 +13263,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
             },
             {
               "asset_id": "asset_elcode_photo_04",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
               "kind": "photo",
               "source_revision_id": "src_elcode_photo_04_r1",
               "description": "Laptop turned away from the camera beside a clean sketchbook.",
@@ -12935,6 +13278,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
             },
             {
               "asset_id": "asset_elcode_photo_05",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
               "kind": "photo",
               "source_revision_id": "src_elcode_photo_05_r1",
               "description": "Frosted window light across an unmarked drafting surface.",
@@ -12949,6 +13293,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
             },
             {
               "asset_id": "asset_elcode_photo_06",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
               "kind": "photo",
               "source_revision_id": "src_elcode_photo_06_r1",
               "description": "Orange clips arranged around a single white card on charcoal felt.",
@@ -12963,6 +13308,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
             },
             {
               "asset_id": "asset_elcode_photo_07",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
               "kind": "photo",
               "source_revision_id": "src_elcode_photo_07_r1",
               "description": "Wood cubes in a staggered stack with one open slot.",
@@ -12977,6 +13323,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
             },
             {
               "asset_id": "asset_elcode_photo_08",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
               "kind": "photo",
               "source_revision_id": "src_elcode_photo_08_r1",
               "description": "A consenting collaborator places a square on a tabletop workflow.",
@@ -12993,6 +13340,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
             },
             {
               "asset_id": "asset_elcode_photo_09",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
               "kind": "photo",
               "source_revision_id": "src_elcode_photo_09_r1",
               "description": "White paper folded into an accordion against a matte black surface.",
@@ -13007,6 +13355,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
             },
             {
               "asset_id": "asset_elcode_photo_10",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
               "kind": "photo",
               "source_revision_id": "src_elcode_photo_10_r1",
               "description": "A close crop of an orange seam joining two panels of felt.",
@@ -13021,6 +13370,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
             },
             {
               "asset_id": "asset_elcode_photo_11",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
               "kind": "photo",
               "source_revision_id": "src_elcode_photo_11_r1",
               "description": "Empty stools curved around a shared desk by a tall window.",
@@ -13035,6 +13385,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
             },
             {
               "asset_id": "asset_elcode_photo_12",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
               "kind": "photo",
               "source_revision_id": "src_elcode_photo_12_r1",
               "description": "Loose orange cord crossing a blank grid of squares on a pinboard.",
@@ -13049,6 +13400,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
             },
             {
               "asset_id": "asset_elcode_photo_13",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
               "kind": "photo",
               "source_revision_id": "src_elcode_photo_13_r1",
               "description": "Two pencils pointing at the same blank square on white paper.",
@@ -13063,6 +13415,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
             },
             {
               "asset_id": "asset_elcode_photo_14",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
               "kind": "photo",
               "source_revision_id": "src_elcode_photo_14_r1",
               "description": "Movable paper tiles beside a plain orange ruler.",
@@ -13077,6 +13430,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
             },
             {
               "asset_id": "asset_elcode_photo_15",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
               "kind": "photo",
               "source_revision_id": "src_elcode_photo_15_r1",
               "description": "Soft shadows of interlocking brackets on a concrete wall.",
@@ -13091,6 +13445,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
             },
             {
               "asset_id": "asset_elcode_photo_16",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
               "kind": "photo",
               "source_revision_id": "src_elcode_photo_16_r1",
               "description": "Clean whiteboard with four unlabelled nodes in orange marker.",
@@ -13105,6 +13460,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
             },
             {
               "asset_id": "asset_elcode_photo_17",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
               "kind": "photo",
               "source_revision_id": "src_elcode_photo_17_r1",
               "description": "Empty meeting chairs by a table of scattered cards.",
@@ -13119,6 +13475,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
             },
             {
               "asset_id": "asset_elcode_photo_18",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
               "kind": "photo",
               "source_revision_id": "src_elcode_photo_18_r1",
               "description": "Orange tracing paper layered over a grey grid.",
@@ -13133,6 +13490,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
             },
             {
               "asset_id": "asset_elcode_photo_19",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
               "kind": "photo",
               "source_revision_id": "src_elcode_photo_19_r1",
               "description": "An unbranded grey case split into removable compartments.",
@@ -13147,6 +13505,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
             },
             {
               "asset_id": "asset_elcode_photo_20",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
               "kind": "photo",
               "source_revision_id": "src_elcode_photo_20_r1",
               "description": "Plain dark sketchbook half-open on a sunlit studio shelf.",
@@ -13163,6 +13522,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
           "logos": [
             {
               "asset_id": "asset_elcode_logo",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
               "kind": "logo",
               "source_revision_id": "src_elcode_logo_r1",
               "description": "Black ElCode wordmark with an orange connector.",
@@ -13171,6 +13531,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
             },
             {
               "asset_id": "asset_elcode_logo_reversed",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
               "kind": "logo",
               "source_revision_id": "src_elcode_logo_reversed_r1",
               "description": "White ElCode wordmark for dark backgrounds.",
@@ -13179,6 +13540,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
             },
             {
               "asset_id": "asset_elcode_logo_elco",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
               "kind": "logo",
               "source_revision_id": "src_elcode_logo_elco_r1",
               "description": "Elco spider character mark with fine line legs.",
@@ -13187,6 +13549,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
             },
             {
               "asset_id": "asset_elcode_logo_el_os",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
               "kind": "logo",
               "source_revision_id": "src_elcode_logo_el_os_r1",
               "description": "Black EL-OS wordmark with a modular symbol.",
@@ -13473,6 +13836,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
     "valid": {
       "fact-ledger": {
         "fact_id": "fact_elcode_001",
+        "brand_id": "00000000-0000-4000-8000-000000000001",
         "statement": "ElCode is a collaborative network connecting people, skills and technology.",
         "type": "claim_of_belief",
         "source": "user_statement",
@@ -13492,6 +13856,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
     "valid": {
       "example": {
         "fact_id": "fact_elcode_002",
+        "brand_id": "00000000-0000-4000-8000-000000000001",
         "statement": "Example",
         "type": "offer",
         "source": "user_statement",
@@ -13502,13 +13867,25 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
       }
     },
     "invalid": {
-      "missing-required-field": {}
+      "missing-required-field": {},
+      "price-fact": {
+        "fact_id": "fact_elcode_005",
+        "brand_id": "00000000-0000-4000-8000-000000000001",
+        "statement": "The discovery workshop costs 1500.50 EGP.",
+        "type": "price",
+        "source": "user_statement",
+        "status": "confirmed",
+        "public_use": "conditional",
+        "condition": "Only for first-time customers.",
+        "support_level": "stated"
+      }
     }
   },
   "context-snapshot-fact-public": {
     "valid": {
       "fact-ledger": {
         "fact_id": "fact_elcode_001",
+        "brand_id": "00000000-0000-4000-8000-000000000001",
         "statement": "ElCode is a collaborative network connecting people, skills and technology.",
         "type": "claim_of_belief",
         "source": "user_statement",
@@ -13521,7 +13898,17 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
       }
     },
     "invalid": {
-      "missing-required-field": {}
+      "missing-required-field": {},
+      "price-fact": {
+        "fact_id": "fact_elcode_005",
+        "brand_id": "00000000-0000-4000-8000-000000000001",
+        "statement": "The discovery workshop costs 1500.50 EGP.",
+        "type": "price",
+        "source": "user_statement",
+        "status": "confirmed",
+        "public_use": "yes",
+        "support_level": "stated"
+      }
     }
   },
   "context-snapshot-fields": {
@@ -13787,7 +14174,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
         "s4.philosophy": "Technology should adapt to people. Connection creates possibilities.",
         "s4.positioning.category": "Collaborative network for custom digital systems and creative projects",
         "s4.positioning.statement": "For small businesses and independent entrepreneurs, ElCode assembles skills around the work, rather than asking a client to build a multidisciplinary team.",
-        "s4.pricing_policy": "Do not publish prices, savings or transparent pricing claims without approved supporting facts.",
+        "s4.pricing_policy": "Publish prices only when supplied in the post brief. Savings and transparent pricing claims still require approved supporting facts.",
         "s4.promise": "Start with what people need to do, not with the tool they are expected to use.",
         "s4.rtb": [
           {
@@ -14918,6 +15305,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
     "valid": {
       "logos": {
         "asset_id": "asset_elcode_logo",
+        "brand_id": "00000000-0000-4000-8000-000000000001",
         "kind": "logo",
         "source_revision_id": "src_elcode_logo_r1",
         "description": "Black ElCode wordmark with an orange connector.",
@@ -14967,6 +15355,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
     "valid": {
       "passages": {
         "passage_id": "passage_elcode_01",
+        "brand_id": "00000000-0000-4000-8000-000000000001",
         "text": "ElCode is a collaborative network connecting people, skills and technology to build alternative digital systems and creative projects.",
         "source": {
           "source_id": "src_elcode_doc12",
@@ -14981,6 +15370,21 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
       }
     },
     "invalid": {
+      "invalid-brand-id": {
+        "passage_id": "passage_elcode_01",
+        "brand_id": "brand_elcode",
+        "text": "ElCode is a collaborative network connecting people, skills and technology to build alternative digital systems and creative projects.",
+        "source": {
+          "source_id": "src_elcode_doc12",
+          "source_revision_id": "src_elcode_doc12_r1",
+          "locator": "2.8 profile"
+        },
+        "language": "en",
+        "evidence_ids": [
+          "ev_elcode_01"
+        ],
+        "instruction_like": false
+      },
       "missing-required-field": {}
     }
   },
@@ -14988,6 +15392,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
     "valid": {
       "photos": {
         "asset_id": "asset_elcode_photo_01",
+        "brand_id": "00000000-0000-4000-8000-000000000001",
         "kind": "photo",
         "source_revision_id": "src_elcode_photo_01_r1",
         "description": "Blank cards linked by orange thread on a grey worktable.",
@@ -15002,6 +15407,20 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
       }
     },
     "invalid": {
+      "missing-brand-id": {
+        "asset_id": "asset_elcode_photo_01",
+        "kind": "photo",
+        "source_revision_id": "src_elcode_photo_01_r1",
+        "description": "Blank cards linked by orange thread on a grey worktable.",
+        "mood": [
+          "precise"
+        ],
+        "tags": [
+          "network"
+        ],
+        "flags": [],
+        "people_consent": "not_applicable"
+      },
       "missing-required-field": {}
     }
   },
@@ -15059,6 +15478,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
         "facts": [
           {
             "fact_id": "fact_elcode_001",
+            "brand_id": "00000000-0000-4000-8000-000000000001",
             "statement": "ElCode is a collaborative network connecting people, skills and technology.",
             "type": "claim_of_belief",
             "source": "user_statement",
@@ -15071,6 +15491,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
           },
           {
             "fact_id": "fact_elcode_002",
+            "brand_id": "00000000-0000-4000-8000-000000000001",
             "statement": "EL-OS gives clients software designed around their needs.",
             "type": "offer",
             "source": "user_statement",
@@ -15083,6 +15504,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
           },
           {
             "fact_id": "fact_elcode_005",
+            "brand_id": "00000000-0000-4000-8000-000000000001",
             "statement": "ElCode assembles and coordinates a multidisciplinary team for a client.",
             "type": "offer",
             "source": "user_statement",
@@ -15095,6 +15517,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
           },
           {
             "fact_id": "fact_elcode_006",
+            "brand_id": "00000000-0000-4000-8000-000000000001",
             "statement": "Elco is the spider character in the ElCode brand.",
             "type": "proof",
             "source": "user_statement",
@@ -15107,6 +15530,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
           },
           {
             "fact_id": "fact_elcode_007",
+            "brand_id": "00000000-0000-4000-8000-000000000001",
             "statement": "Elco is also the project-lead role in the network.",
             "type": "proof",
             "source": "user_statement",
@@ -15119,6 +15543,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
           },
           {
             "fact_id": "fact_elcode_008",
+            "brand_id": "00000000-0000-4000-8000-000000000001",
             "statement": "ElCode publishes on LinkedIn and Instagram.",
             "type": "proof",
             "source": "user_statement",
@@ -15131,6 +15556,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
           },
           {
             "fact_id": "fact_elcode_009",
+            "brand_id": "00000000-0000-4000-8000-000000000001",
             "statement": "ElCode believes technology should adapt to people.",
             "type": "claim_of_belief",
             "source": "user_statement",
@@ -15143,6 +15569,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
           },
           {
             "fact_id": "fact_elcode_011",
+            "brand_id": "00000000-0000-4000-8000-000000000001",
             "statement": "ElCode believes talent deserves opportunity.",
             "type": "claim_of_belief",
             "source": "user_statement",
@@ -15155,6 +15582,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
           },
           {
             "fact_id": "fact_elcode_012",
+            "brand_id": "00000000-0000-4000-8000-000000000001",
             "statement": "EL-OS is designed as modular custom software.",
             "type": "offer",
             "source": "user_statement",
@@ -15167,6 +15595,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
           },
           {
             "fact_id": "fact_elcode_013",
+            "brand_id": "00000000-0000-4000-8000-000000000001",
             "statement": "Independent professionals can join the ElCode network.",
             "type": "offer",
             "source": "user_statement",
@@ -15179,6 +15608,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
           },
           {
             "fact_id": "fact_elcode_014",
+            "brand_id": "00000000-0000-4000-8000-000000000001",
             "statement": "Volunteers can collaborate on ElCode projects.",
             "type": "offer",
             "source": "user_statement",
@@ -15193,6 +15623,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
         "passages": [
           {
             "passage_id": "passage_elcode_01",
+            "brand_id": "00000000-0000-4000-8000-000000000001",
             "text": "ElCode is a collaborative network connecting people, skills and technology to build alternative digital systems and creative projects.",
             "source": {
               "source_id": "src_elcode_doc12",
@@ -15207,6 +15638,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
           },
           {
             "passage_id": "passage_elcode_02",
+            "brand_id": "00000000-0000-4000-8000-000000000001",
             "text": "The network assembles multidisciplinary teams for clients. EL-OS is software built around a client’s needs.",
             "source": {
               "source_id": "src_elcode_doc12",
@@ -15221,6 +15653,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
           },
           {
             "passage_id": "passage_elcode_03",
+            "brand_id": "00000000-0000-4000-8000-000000000001",
             "text": "Elco connects people and resources. The name refers to both the spider character and the project-lead role.",
             "source": {
               "source_id": "src_elcode_doc12",
@@ -15235,6 +15668,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
           },
           {
             "passage_id": "passage_elcode_04",
+            "brand_id": "00000000-0000-4000-8000-000000000001",
             "text": "EL-OS is described as modular, expandable custom software. That description does not establish licence or ownership terms.",
             "source": {
               "source_id": "src_elcode_doc12",
@@ -15249,6 +15683,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
           },
           {
             "passage_id": "passage_elcode_05",
+            "brand_id": "00000000-0000-4000-8000-000000000001",
             "text": "Small businesses and independent entrepreneurs look for websites, custom software, automation and marketing strategy without building a large team.",
             "source": {
               "source_id": "src_elcode_doc12",
@@ -15263,6 +15698,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
           },
           {
             "passage_id": "passage_elcode_06",
+            "brand_id": "00000000-0000-4000-8000-000000000001",
             "text": "Fragmented tools, generic software and several providers to coordinate make it harder to get digital work done.",
             "source": {
               "source_id": "src_elcode_doc12",
@@ -15277,6 +15713,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
           },
           {
             "passage_id": "passage_elcode_07",
+            "brand_id": "00000000-0000-4000-8000-000000000001",
             "text": "Owners want a better digital presence, more control over technology and less time spent working around tools.",
             "source": {
               "source_id": "src_elcode_doc12",
@@ -15291,6 +15728,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
           },
           {
             "passage_id": "passage_elcode_08",
+            "brand_id": "00000000-0000-4000-8000-000000000001",
             "text": "Independent professionals are invited to join the network.",
             "source": {
               "source_id": "src_elcode_doc12",
@@ -15305,6 +15743,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
           },
           {
             "passage_id": "passage_elcode_09",
+            "brand_id": "00000000-0000-4000-8000-000000000001",
             "text": "Volunteer collaborators are invited to collaborate on projects.",
             "source": {
               "source_id": "src_elcode_doc12",
@@ -15319,6 +15758,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
           },
           {
             "passage_id": "passage_elcode_10",
+            "brand_id": "00000000-0000-4000-8000-000000000001",
             "text": "The brand voice is curious, collaborative, inventive, independent, thoughtful, optimistic and slightly unconventional.",
             "source": {
               "source_id": "src_elcode_doc12",
@@ -15333,6 +15773,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
           },
           {
             "passage_id": "passage_elcode_11",
+            "brand_id": "00000000-0000-4000-8000-000000000001",
             "text": "The collective voice makes complex ideas simple and demonstrates rather than exaggerates.",
             "source": {
               "source_id": "src_elcode_doc12",
@@ -15347,6 +15788,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
           },
           {
             "passage_id": "passage_elcode_12",
+            "brand_id": "00000000-0000-4000-8000-000000000001",
             "text": "“Build alternatives.” and “Connect people. Create possibilities.” are recurring phrases.",
             "source": {
               "source_id": "src_elcode_doc12",
@@ -15361,6 +15803,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
           },
           {
             "passage_id": "passage_elcode_13",
+            "brand_id": "00000000-0000-4000-8000-000000000001",
             "text": "A client can access the capabilities of a multidisciplinary team without having to build one themselves.",
             "source": {
               "source_id": "src_elcode_doc12",
@@ -15375,6 +15818,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
           },
           {
             "passage_id": "passage_elcode_14",
+            "brand_id": "00000000-0000-4000-8000-000000000001",
             "text": "Technology should adapt to people. People should own what they build. Talent deserves opportunity.",
             "source": {
               "source_id": "src_elcode_doc12",
@@ -15389,6 +15833,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
           },
           {
             "passage_id": "passage_elcode_15",
+            "brand_id": "00000000-0000-4000-8000-000000000001",
             "text": "The Network and Collaboration is a pillar that can speak to small businesses and independent entrepreneurs.",
             "source": {
               "source_id": "src_elcode_doc12",
@@ -15403,6 +15848,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
           },
           {
             "passage_id": "passage_elcode_16",
+            "brand_id": "00000000-0000-4000-8000-000000000001",
             "text": "The supplied package describes three identities: ElCode, Elco and EL-OS. It covers Instagram and LinkedIn.",
             "source": {
               "source_id": "src_elcode_doc13",
@@ -15417,6 +15863,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
           },
           {
             "passage_id": "passage_elcode_17",
+            "brand_id": "00000000-0000-4000-8000-000000000001",
             "text": "The brand palette is described in words: grey, black, orange and white.",
             "source": {
               "source_id": "src_elcode_doc13",
@@ -15431,6 +15878,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
           },
           {
             "passage_id": "passage_elcode_18",
+            "brand_id": "00000000-0000-4000-8000-000000000001",
             "text": "ElCode is the network name. Elco is a distinct name, not an alternate spelling of ElCode.",
             "source": {
               "source_id": "src_elcode_doc13",
@@ -15445,6 +15893,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
           },
           {
             "passage_id": "passage_elcode_19",
+            "brand_id": "00000000-0000-4000-8000-000000000001",
             "text": "Transparent pricing is an untested hypothesis; the package supplies no pricing information.",
             "source": {
               "source_id": "src_elcode_doc13",
@@ -15459,6 +15908,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
           },
           {
             "passage_id": "passage_elcode_20",
+            "brand_id": "00000000-0000-4000-8000-000000000001",
             "text": "ElCode assembles and coordinates a multidisciplinary team for a client.",
             "source": {
               "source_id": "src_elcode_doc13",
@@ -15475,6 +15925,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
         "photos": [
           {
             "asset_id": "asset_elcode_photo_01",
+            "brand_id": "00000000-0000-4000-8000-000000000001",
             "kind": "photo",
             "source_revision_id": "src_elcode_photo_01_r1",
             "description": "Blank cards linked by orange thread on a grey worktable.",
@@ -15489,6 +15940,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
           },
           {
             "asset_id": "asset_elcode_photo_02",
+            "brand_id": "00000000-0000-4000-8000-000000000001",
             "kind": "photo",
             "source_revision_id": "src_elcode_photo_02_r1",
             "description": "Two consenting collaborators reviewing blank-backed sketches at a white wall.",
@@ -15505,6 +15957,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
           },
           {
             "asset_id": "asset_elcode_photo_03",
+            "brand_id": "00000000-0000-4000-8000-000000000001",
             "kind": "photo",
             "source_revision_id": "src_elcode_photo_03_r1",
             "description": "Three grey paper shapes joined by one orange tab.",
@@ -15519,6 +15972,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
           },
           {
             "asset_id": "asset_elcode_photo_04",
+            "brand_id": "00000000-0000-4000-8000-000000000001",
             "kind": "photo",
             "source_revision_id": "src_elcode_photo_04_r1",
             "description": "Laptop turned away from the camera beside a clean sketchbook.",
@@ -15533,6 +15987,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
           },
           {
             "asset_id": "asset_elcode_photo_05",
+            "brand_id": "00000000-0000-4000-8000-000000000001",
             "kind": "photo",
             "source_revision_id": "src_elcode_photo_05_r1",
             "description": "Frosted window light across an unmarked drafting surface.",
@@ -15547,6 +16002,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
           },
           {
             "asset_id": "asset_elcode_photo_06",
+            "brand_id": "00000000-0000-4000-8000-000000000001",
             "kind": "photo",
             "source_revision_id": "src_elcode_photo_06_r1",
             "description": "Orange clips arranged around a single white card on charcoal felt.",
@@ -15561,6 +16017,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
           },
           {
             "asset_id": "asset_elcode_photo_07",
+            "brand_id": "00000000-0000-4000-8000-000000000001",
             "kind": "photo",
             "source_revision_id": "src_elcode_photo_07_r1",
             "description": "Wood cubes in a staggered stack with one open slot.",
@@ -15575,6 +16032,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
           },
           {
             "asset_id": "asset_elcode_photo_08",
+            "brand_id": "00000000-0000-4000-8000-000000000001",
             "kind": "photo",
             "source_revision_id": "src_elcode_photo_08_r1",
             "description": "A consenting collaborator places a square on a tabletop workflow.",
@@ -15591,6 +16049,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
           },
           {
             "asset_id": "asset_elcode_photo_09",
+            "brand_id": "00000000-0000-4000-8000-000000000001",
             "kind": "photo",
             "source_revision_id": "src_elcode_photo_09_r1",
             "description": "White paper folded into an accordion against a matte black surface.",
@@ -15605,6 +16064,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
           },
           {
             "asset_id": "asset_elcode_photo_10",
+            "brand_id": "00000000-0000-4000-8000-000000000001",
             "kind": "photo",
             "source_revision_id": "src_elcode_photo_10_r1",
             "description": "A close crop of an orange seam joining two panels of felt.",
@@ -15619,6 +16079,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
           },
           {
             "asset_id": "asset_elcode_photo_11",
+            "brand_id": "00000000-0000-4000-8000-000000000001",
             "kind": "photo",
             "source_revision_id": "src_elcode_photo_11_r1",
             "description": "Empty stools curved around a shared desk by a tall window.",
@@ -15633,6 +16094,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
           },
           {
             "asset_id": "asset_elcode_photo_12",
+            "brand_id": "00000000-0000-4000-8000-000000000001",
             "kind": "photo",
             "source_revision_id": "src_elcode_photo_12_r1",
             "description": "Loose orange cord crossing a blank grid of squares on a pinboard.",
@@ -15647,6 +16109,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
           },
           {
             "asset_id": "asset_elcode_photo_13",
+            "brand_id": "00000000-0000-4000-8000-000000000001",
             "kind": "photo",
             "source_revision_id": "src_elcode_photo_13_r1",
             "description": "Two pencils pointing at the same blank square on white paper.",
@@ -15661,6 +16124,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
           },
           {
             "asset_id": "asset_elcode_photo_14",
+            "brand_id": "00000000-0000-4000-8000-000000000001",
             "kind": "photo",
             "source_revision_id": "src_elcode_photo_14_r1",
             "description": "Movable paper tiles beside a plain orange ruler.",
@@ -15675,6 +16139,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
           },
           {
             "asset_id": "asset_elcode_photo_15",
+            "brand_id": "00000000-0000-4000-8000-000000000001",
             "kind": "photo",
             "source_revision_id": "src_elcode_photo_15_r1",
             "description": "Soft shadows of interlocking brackets on a concrete wall.",
@@ -15689,6 +16154,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
           },
           {
             "asset_id": "asset_elcode_photo_16",
+            "brand_id": "00000000-0000-4000-8000-000000000001",
             "kind": "photo",
             "source_revision_id": "src_elcode_photo_16_r1",
             "description": "Clean whiteboard with four unlabelled nodes in orange marker.",
@@ -15703,6 +16169,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
           },
           {
             "asset_id": "asset_elcode_photo_17",
+            "brand_id": "00000000-0000-4000-8000-000000000001",
             "kind": "photo",
             "source_revision_id": "src_elcode_photo_17_r1",
             "description": "Empty meeting chairs by a table of scattered cards.",
@@ -15717,6 +16184,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
           },
           {
             "asset_id": "asset_elcode_photo_18",
+            "brand_id": "00000000-0000-4000-8000-000000000001",
             "kind": "photo",
             "source_revision_id": "src_elcode_photo_18_r1",
             "description": "Orange tracing paper layered over a grey grid.",
@@ -15731,6 +16199,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
           },
           {
             "asset_id": "asset_elcode_photo_19",
+            "brand_id": "00000000-0000-4000-8000-000000000001",
             "kind": "photo",
             "source_revision_id": "src_elcode_photo_19_r1",
             "description": "An unbranded grey case split into removable compartments.",
@@ -15745,6 +16214,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
           },
           {
             "asset_id": "asset_elcode_photo_20",
+            "brand_id": "00000000-0000-4000-8000-000000000001",
             "kind": "photo",
             "source_revision_id": "src_elcode_photo_20_r1",
             "description": "Plain dark sketchbook half-open on a sunlit studio shelf.",
@@ -15761,6 +16231,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
         "logos": [
           {
             "asset_id": "asset_elcode_logo",
+            "brand_id": "00000000-0000-4000-8000-000000000001",
             "kind": "logo",
             "source_revision_id": "src_elcode_logo_r1",
             "description": "Black ElCode wordmark with an orange connector.",
@@ -15769,6 +16240,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
           },
           {
             "asset_id": "asset_elcode_logo_reversed",
+            "brand_id": "00000000-0000-4000-8000-000000000001",
             "kind": "logo",
             "source_revision_id": "src_elcode_logo_reversed_r1",
             "description": "White ElCode wordmark for dark backgrounds.",
@@ -15777,6 +16249,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
           },
           {
             "asset_id": "asset_elcode_logo_elco",
+            "brand_id": "00000000-0000-4000-8000-000000000001",
             "kind": "logo",
             "source_revision_id": "src_elcode_logo_elco_r1",
             "description": "Elco spider character mark with fine line legs.",
@@ -15785,6 +16258,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
           },
           {
             "asset_id": "asset_elcode_logo_el_os",
+            "brand_id": "00000000-0000-4000-8000-000000000001",
             "kind": "logo",
             "source_revision_id": "src_elcode_logo_el_os_r1",
             "description": "Black EL-OS wordmark with a modular symbol.",
@@ -16602,6 +17076,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
             "fact_ledger": [
               {
                 "fact_id": "fact_elcode_002",
+                "brand_id": "00000000-0000-4000-8000-000000000001",
                 "statement": "EL-OS provides software designed around a client's needs.",
                 "type": "offer",
                 "source": "user_statement",
@@ -16611,6 +17086,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
               },
               {
                 "fact_id": "fact_elcode_005",
+                "brand_id": "00000000-0000-4000-8000-000000000001",
                 "statement": "ElCode assembles and coordinates a multidisciplinary team for a client.",
                 "type": "offer",
                 "source": "user_statement",
@@ -16623,6 +17099,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
               "facts": [
                 {
                   "fact_id": "fact_elcode_005",
+                  "brand_id": "00000000-0000-4000-8000-000000000001",
                   "statement": "ElCode assembles and coordinates a multidisciplinary team for a client.",
                   "type": "offer",
                   "source": "user_statement",
@@ -16636,6 +17113,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
               "logos": [
                 {
                   "asset_id": "asset_elcode_logo",
+                  "brand_id": "00000000-0000-4000-8000-000000000001",
                   "kind": "logo",
                   "source_revision_id": "src_elcode_logo_r1",
                   "description": "Black ElCode wordmark.",

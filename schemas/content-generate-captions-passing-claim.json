@@ -9,6 +9,9 @@
       "$ref": "content-generate-captions-audited-claim-supported.json"
     },
     {
+      "$ref": "content-generate-captions-audited-claim-price.json"
+    },
+    {
       "$ref": "content-generate-captions-audited-claim-belief.json"
     }
   ]

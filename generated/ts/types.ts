@@ -23,6 +23,7 @@ export type AnyContract =
   | ContentGenerateCaptionsAudit
   | ContentGenerateCaptionsAuditedClaimBelief
   | ContentGenerateCaptionsAuditedClaimOther
+  | ContentGenerateCaptionsAuditedClaimPrice
   | ContentGenerateCaptionsAuditedClaimSupported
   | ContentGenerateCaptionsAuditedClaim
   | ContentGenerateCaptionsBrief
@@ -88,6 +89,7 @@ export type AnyContract =
   | ContentLanguage
   | ContentNeedsInputItem
   | ContentPlatform
+  | ContentPrice
   | ContentRegenerateBackgroundInput
   | ContentRegenerateBackgroundOutput
   | ContentRewriteCaptionFieldInputCaption
@@ -249,7 +251,9 @@ export type ContentId = string;
  * C6’s verdict and suggested action for a claim in the caption.
  */
 export type ContentGenerateCaptionsAuditedClaim =
-  ContentGenerateCaptionsAuditedClaimSupported | ContentGenerateCaptionsAuditedClaimOther;
+  | ContentGenerateCaptionsAuditedClaimSupported
+  | ContentGenerateCaptionsAuditedClaimPrice
+  | ContentGenerateCaptionsAuditedClaimOther;
 /**
  * Channel supported by the content contracts.
  */
@@ -280,7 +284,9 @@ export type ContentGenerateCaptionsInput =
  * A supported claim or a permitted statement of belief.
  */
 export type ContentGenerateCaptionsPassingClaim =
-  ContentGenerateCaptionsAuditedClaimSupported | ContentGenerateCaptionsAuditedClaimBelief;
+  | ContentGenerateCaptionsAuditedClaimSupported
+  | ContentGenerateCaptionsAuditedClaimPrice
+  | ContentGenerateCaptionsAuditedClaimBelief;
 /**
  * PROVISIONAL — C0 clarification or C1–C7 caption proposals. C6 prior audits may explain a removed claim; displayed candidates must pass their final audit. Semantic rule: When exactly two candidates are returned, warnings must be non-empty.
  */
@@ -474,6 +480,7 @@ export interface ProvenanceSnapshot {
 }
 /**
  * A span of content backed by a fact in the brand’s fact ledger.
+ * Semantic rule: brief prices are not listed here; only ledger facts are.
  */
 export interface ContentClaimUsed {
   fact_id: ContentFactId;
@@ -546,11 +553,26 @@ export interface ContentGenerateCaptionsAuditedClaimSupported {
   suggested_rewrite: string | null;
 }
 /**
+ * C6’s verdict and suggested action for a supported price claim in the caption.
+ * Semantic rule: price_index is a zero-based index into the input brief's prices.
+ * Semantic rule: The span's amount and currency must match that entry.
+ * Semantic rule: A price is never supported by a fact_id.
+ */
+export interface ContentGenerateCaptionsAuditedClaimPrice {
+  span: string;
+  type: 'price';
+  verdict: 'supported';
+  price_index: number;
+  fix: 'keep' | 'remove';
+  suggested_rewrite: string | null;
+}
+/**
  * C6’s verdict and suggested action for a claim in the caption.
+ * Semantic rule: A price claim's verdict is never belief_ok.
  */
 export interface ContentGenerateCaptionsAuditedClaimOther {
   span: string;
-  type: 'offer' | 'number' | 'ownership' | 'comparison' | 'guarantee' | 'time' | 'other';
+  type: 'offer' | 'price' | 'number' | 'ownership' | 'comparison' | 'guarantee' | 'time' | 'other';
   verdict: 'unsupported' | 'partial' | 'belief_ok';
   fact_id: ContentFactId | null;
   fix: 'keep' | 'remove' | 'rephrase_as_belief' | 'add_fact';
@@ -704,6 +726,7 @@ export interface ContentGenerateCaptionsEvidenceSelection {
 }
 /**
  * The structured brief supplied by the app for caption generation.
+ * Semantic rule: Prices are given per post and are the only source that may support a price in a caption.
  */
 export interface ContentGenerateCaptionsInputBrief {
   platform: ContentPlatform;
@@ -713,6 +736,245 @@ export interface ContentGenerateCaptionsInputBrief {
   campaign_id?: ContentId | null;
   objective_id: ContentId | null;
   cta_id?: ContentId | null;
+  /**
+   * @minItems 1
+   * @maxItems 20
+   */
+  prices?:
+    | [ContentPrice]
+    | [ContentPrice, ContentPrice]
+    | [ContentPrice, ContentPrice, ContentPrice]
+    | [ContentPrice, ContentPrice, ContentPrice, ContentPrice]
+    | [ContentPrice, ContentPrice, ContentPrice, ContentPrice, ContentPrice]
+    | [ContentPrice, ContentPrice, ContentPrice, ContentPrice, ContentPrice, ContentPrice]
+    | [
+        ContentPrice,
+        ContentPrice,
+        ContentPrice,
+        ContentPrice,
+        ContentPrice,
+        ContentPrice,
+        ContentPrice
+      ]
+    | [
+        ContentPrice,
+        ContentPrice,
+        ContentPrice,
+        ContentPrice,
+        ContentPrice,
+        ContentPrice,
+        ContentPrice,
+        ContentPrice
+      ]
+    | [
+        ContentPrice,
+        ContentPrice,
+        ContentPrice,
+        ContentPrice,
+        ContentPrice,
+        ContentPrice,
+        ContentPrice,
+        ContentPrice,
+        ContentPrice
+      ]
+    | [
+        ContentPrice,
+        ContentPrice,
+        ContentPrice,
+        ContentPrice,
+        ContentPrice,
+        ContentPrice,
+        ContentPrice,
+        ContentPrice,
+        ContentPrice,
+        ContentPrice
+      ]
+    | [
+        ContentPrice,
+        ContentPrice,
+        ContentPrice,
+        ContentPrice,
+        ContentPrice,
+        ContentPrice,
+        ContentPrice,
+        ContentPrice,
+        ContentPrice,
+        ContentPrice,
+        ContentPrice
+      ]
+    | [
+        ContentPrice,
+        ContentPrice,
+        ContentPrice,
+        ContentPrice,
+        ContentPrice,
+        ContentPrice,
+        ContentPrice,
+        ContentPrice,
+        ContentPrice,
+        ContentPrice,
+        ContentPrice,
+        ContentPrice
+      ]
+    | [
+        ContentPrice,
+        ContentPrice,
+        ContentPrice,
+        ContentPrice,
+        ContentPrice,
+        ContentPrice,
+        ContentPrice,
+        ContentPrice,
+        ContentPrice,
+        ContentPrice,
+        ContentPrice,
+        ContentPrice,
+        ContentPrice
+      ]
+    | [
+        ContentPrice,
+        ContentPrice,
+        ContentPrice,
+        ContentPrice,
+        ContentPrice,
+        ContentPrice,
+        ContentPrice,
+        ContentPrice,
+        ContentPrice,
+        ContentPrice,
+        ContentPrice,
+        ContentPrice,
+        ContentPrice,
+        ContentPrice
+      ]
+    | [
+        ContentPrice,
+        ContentPrice,
+        ContentPrice,
+        ContentPrice,
+        ContentPrice,
+        ContentPrice,
+        ContentPrice,
+        ContentPrice,
+        ContentPrice,
+        ContentPrice,
+        ContentPrice,
+        ContentPrice,
+        ContentPrice,
+        ContentPrice,
+        ContentPrice
+      ]
+    | [
+        ContentPrice,
+        ContentPrice,
+        ContentPrice,
+        ContentPrice,
+        ContentPrice,
+        ContentPrice,
+        ContentPrice,
+        ContentPrice,
+        ContentPrice,
+        ContentPrice,
+        ContentPrice,
+        ContentPrice,
+        ContentPrice,
+        ContentPrice,
+        ContentPrice,
+        ContentPrice
+      ]
+    | [
+        ContentPrice,
+        ContentPrice,
+        ContentPrice,
+        ContentPrice,
+        ContentPrice,
+        ContentPrice,
+        ContentPrice,
+        ContentPrice,
+        ContentPrice,
+        ContentPrice,
+        ContentPrice,
+        ContentPrice,
+        ContentPrice,
+        ContentPrice,
+        ContentPrice,
+        ContentPrice,
+        ContentPrice
+      ]
+    | [
+        ContentPrice,
+        ContentPrice,
+        ContentPrice,
+        ContentPrice,
+        ContentPrice,
+        ContentPrice,
+        ContentPrice,
+        ContentPrice,
+        ContentPrice,
+        ContentPrice,
+        ContentPrice,
+        ContentPrice,
+        ContentPrice,
+        ContentPrice,
+        ContentPrice,
+        ContentPrice,
+        ContentPrice,
+        ContentPrice
+      ]
+    | [
+        ContentPrice,
+        ContentPrice,
+        ContentPrice,
+        ContentPrice,
+        ContentPrice,
+        ContentPrice,
+        ContentPrice,
+        ContentPrice,
+        ContentPrice,
+        ContentPrice,
+        ContentPrice,
+        ContentPrice,
+        ContentPrice,
+        ContentPrice,
+        ContentPrice,
+        ContentPrice,
+        ContentPrice,
+        ContentPrice,
+        ContentPrice
+      ]
+    | [
+        ContentPrice,
+        ContentPrice,
+        ContentPrice,
+        ContentPrice,
+        ContentPrice,
+        ContentPrice,
+        ContentPrice,
+        ContentPrice,
+        ContentPrice,
+        ContentPrice,
+        ContentPrice,
+        ContentPrice,
+        ContentPrice,
+        ContentPrice,
+        ContentPrice,
+        ContentPrice,
+        ContentPrice,
+        ContentPrice,
+        ContentPrice,
+        ContentPrice
+      ];
+}
+/**
+ * A price the user gave for this post.
+ */
+export interface ContentPrice {
+  item: string;
+  amount: number;
+  /**
+   * ISO 4217 currency code.
+   */
+  currency: string;
 }
 /**
  * PROVISIONAL — Start an English caption operation from a pinned structured brief or open request. Semantic rule: The request’s depends_on must contain package_version and brief_revision entries. Semantic rule: The embedded snapshot’s brand_id and snapshot_id must match the request envelope.
@@ -1554,13 +1816,14 @@ export interface ContextSnapshotFieldsS7SeriesItem {
 }
 /**
  * An eligible, confirmed fact from the snapshot’s fact ledger.
+ * Semantic rule: brand_id equals the snapshot's brand_id; a consumer drops and logs any item whose brand_id differs.
  */
 export interface ContextSnapshotFactPublic {
   fact_id: ContentFactId;
+  brand_id: Uuid;
   statement: string;
   type:
     | 'offer'
-    | 'price'
     | 'number'
     | 'proof'
     | 'policy'
@@ -1588,13 +1851,14 @@ export interface ContextSnapshotSourceLocator {
 }
 /**
  * An eligible, confirmed fact from the snapshot’s fact ledger.
+ * Semantic rule: brand_id equals the snapshot's brand_id; a consumer drops and logs any item whose brand_id differs.
  */
 export interface ContextSnapshotFactConditional {
   fact_id: ContentFactId;
+  brand_id: Uuid;
   statement: string;
   type:
     | 'offer'
-    | 'price'
     | 'number'
     | 'proof'
     | 'policy'
@@ -1623,9 +1887,11 @@ export interface ContextSnapshotRetrievalCandidates {
 }
 /**
  * An eligible retrieved passage from a pinned source revision.
+ * Semantic rule: brand_id equals the snapshot's brand_id; a consumer drops and logs any item whose brand_id differs.
  */
 export interface ContextSnapshotPassage {
   passage_id: ContentId;
+  brand_id: Uuid;
   text: string;
   source: ContextSnapshotSourceLocator;
   language: ContentLanguage;
@@ -1634,9 +1900,11 @@ export interface ContextSnapshotPassage {
 }
 /**
  * An eligible photo from the asset registry.
+ * Semantic rule: brand_id equals the snapshot's brand_id; a consumer drops and logs any item whose brand_id differs.
  */
 export interface ContextSnapshotPhoto {
   asset_id: ContentAssetId;
+  brand_id: Uuid;
   kind: 'photo';
   source_revision_id: ContentId;
   description: string;
@@ -1648,9 +1916,11 @@ export interface ContextSnapshotPhoto {
 }
 /**
  * An eligible logo from the asset registry.
+ * Semantic rule: brand_id equals the snapshot's brand_id; a consumer drops and logs any item whose brand_id differs.
  */
 export interface ContextSnapshotLogo {
   asset_id: ContentAssetId;
+  brand_id: Uuid;
   kind: 'logo';
   source_revision_id: ContentId;
   description: string;

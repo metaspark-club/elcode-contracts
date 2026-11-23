@@ -3,11 +3,14 @@
   "$id": "context-snapshot-logo.json",
   "x-schema-version": 1,
   "title": "ContextSnapshotLogo",
-  "description": "An eligible logo from the asset registry.",
+  "description": "An eligible logo from the asset registry.\nSemantic rule: brand_id equals the snapshot's brand_id; a consumer drops and logs any item whose brand_id differs.",
   "type": "object",
   "properties": {
     "asset_id": {
       "$ref": "content-asset-id.json"
+    },
+    "brand_id": {
+      "$ref": "uuid.json"
     },
     "kind": {
       "const": "logo"
@@ -47,6 +50,14 @@
       "$ref": "content-asset-id.json"
     }
   },
-  "required": ["asset_id", "kind", "source_revision_id", "description", "flags", "people_consent"],
+  "required": [
+    "asset_id",
+    "brand_id",
+    "kind",
+    "source_revision_id",
+    "description",
+    "flags",
+    "people_consent"
+  ],
   "additionalProperties": false
 }

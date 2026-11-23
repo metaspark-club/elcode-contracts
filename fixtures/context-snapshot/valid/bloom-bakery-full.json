@@ -186,7 +186,7 @@
     "s4.philosophy": "Bread belongs on the table, not on a pedestal.",
     "s4.positioning.category": "Neighbourhood bakery",
     "s4.positioning.statement": "For neighbours who want bread for the table or something to take to brunch, Bloom puts a small menu within reach at the counter or by preorder.",
-    "s4.pricing_policy": "Quote only prices supported by current approved menu facts.",
+    "s4.pricing_policy": "Quote only prices supplied in the post brief.",
     "s4.promise": "Offer a straightforward way to take a loaf or a pastry box home.",
     "s4.rtb": [
       {
@@ -533,6 +533,7 @@
   "fact_ledger": [
     {
       "fact_id": "fact_bloom_001",
+      "brand_id": "00000000-0000-4000-8000-000000000002",
       "statement": "Bloom Bakery is in St Werburghs, Bristol.",
       "type": "proof",
       "source": "user_statement",
@@ -542,6 +543,7 @@
     },
     {
       "fact_id": "fact_bloom_002",
+      "brand_id": "00000000-0000-4000-8000-000000000002",
       "statement": "Bloom Bakery sells country sourdough loaves at the counter.",
       "type": "offer",
       "source": "user_statement",
@@ -551,6 +553,7 @@
     },
     {
       "fact_id": "fact_bloom_003",
+      "brand_id": "00000000-0000-4000-8000-000000000002",
       "statement": "The Saturday Box contains four pastries.",
       "type": "offer",
       "source": "user_statement",
@@ -560,6 +563,7 @@
     },
     {
       "fact_id": "fact_bloom_004",
+      "brand_id": "00000000-0000-4000-8000-000000000002",
       "statement": "Saturday Boxes can be preordered by Instagram direct message.",
       "type": "policy",
       "source": "user_statement",
@@ -569,6 +573,7 @@
     },
     {
       "fact_id": "fact_bloom_005",
+      "brand_id": "00000000-0000-4000-8000-000000000002",
       "statement": "Saturday Box pickup is at the Bloom Bakery counter on Saturdays.",
       "type": "policy",
       "source": "user_statement",
@@ -578,6 +583,7 @@
     },
     {
       "fact_id": "fact_bloom_006",
+      "brand_id": "00000000-0000-4000-8000-000000000002",
       "statement": "Plain butter croissants are part of the pastry range.",
       "type": "offer",
       "source": "user_statement",
@@ -587,6 +593,7 @@
     },
     {
       "fact_id": "fact_bloom_007",
+      "brand_id": "00000000-0000-4000-8000-000000000002",
       "statement": "Bloom bakes a seeded rye loaf.",
       "type": "offer",
       "source": "user_statement",
@@ -596,6 +603,7 @@
     },
     {
       "fact_id": "fact_bloom_008",
+      "brand_id": "00000000-0000-4000-8000-000000000002",
       "statement": "Ingredient and allergen information is available at the counter.",
       "type": "policy",
       "source": "user_statement",
@@ -605,6 +613,7 @@
     },
     {
       "fact_id": "fact_bloom_009",
+      "brand_id": "00000000-0000-4000-8000-000000000002",
       "statement": "The bakery is open Wednesday to Sunday.",
       "type": "policy",
       "source": "user_statement",
@@ -614,6 +623,7 @@
     },
     {
       "fact_id": "fact_bloom_010",
+      "brand_id": "00000000-0000-4000-8000-000000000002",
       "statement": "Bloom confirms a Saturday Box preorder by replying with a pickup window.",
       "type": "policy",
       "source": "user_statement",
@@ -626,6 +636,7 @@
     "facts": [
       {
         "fact_id": "fact_bloom_001",
+        "brand_id": "00000000-0000-4000-8000-000000000002",
         "statement": "Bloom Bakery is in St Werburghs, Bristol.",
         "type": "proof",
         "source": "user_statement",
@@ -635,6 +646,7 @@
       },
       {
         "fact_id": "fact_bloom_002",
+        "brand_id": "00000000-0000-4000-8000-000000000002",
         "statement": "Bloom Bakery sells country sourdough loaves at the counter.",
         "type": "offer",
         "source": "user_statement",
@@ -644,6 +656,7 @@
       },
       {
         "fact_id": "fact_bloom_003",
+        "brand_id": "00000000-0000-4000-8000-000000000002",
         "statement": "The Saturday Box contains four pastries.",
         "type": "offer",
         "source": "user_statement",
@@ -653,6 +666,7 @@
       },
       {
         "fact_id": "fact_bloom_004",
+        "brand_id": "00000000-0000-4000-8000-000000000002",
         "statement": "Saturday Boxes can be preordered by Instagram direct message.",
         "type": "policy",
         "source": "user_statement",
@@ -662,6 +676,7 @@
       },
       {
         "fact_id": "fact_bloom_005",
+        "brand_id": "00000000-0000-4000-8000-000000000002",
         "statement": "Saturday Box pickup is at the Bloom Bakery counter on Saturdays.",
         "type": "policy",
         "source": "user_statement",
@@ -671,6 +686,7 @@
       },
       {
         "fact_id": "fact_bloom_006",
+        "brand_id": "00000000-0000-4000-8000-000000000002",
         "statement": "Plain butter croissants are part of the pastry range.",
         "type": "offer",
         "source": "user_statement",
@@ -680,6 +696,7 @@
       },
       {
         "fact_id": "fact_bloom_007",
+        "brand_id": "00000000-0000-4000-8000-000000000002",
         "statement": "Bloom bakes a seeded rye loaf.",
         "type": "offer",
         "source": "user_statement",
@@ -689,6 +706,7 @@
       },
       {
         "fact_id": "fact_bloom_008",
+        "brand_id": "00000000-0000-4000-8000-000000000002",
         "statement": "Ingredient and allergen information is available at the counter.",
         "type": "policy",
         "source": "user_statement",
@@ -698,6 +716,7 @@
       },
       {
         "fact_id": "fact_bloom_009",
+        "brand_id": "00000000-0000-4000-8000-000000000002",
         "statement": "The bakery is open Wednesday to Sunday.",
         "type": "policy",
         "source": "user_statement",
@@ -707,6 +726,7 @@
       },
       {
         "fact_id": "fact_bloom_010",
+        "brand_id": "00000000-0000-4000-8000-000000000002",
         "statement": "Bloom confirms a Saturday Box preorder by replying with a pickup window.",
         "type": "policy",
         "source": "user_statement",
@@ -718,6 +738,7 @@
     "passages": [
       {
         "passage_id": "passage_bloom_01",
+        "brand_id": "00000000-0000-4000-8000-000000000002",
         "text": "Find our counter in St Werburghs, Bristol.",
         "source": {
           "source_id": "src_bloom_counter_card",
@@ -730,6 +751,7 @@
       },
       {
         "passage_id": "passage_bloom_02",
+        "brand_id": "00000000-0000-4000-8000-000000000002",
         "text": "The counter opens Wednesday through Sunday.",
         "source": {
           "source_id": "src_bloom_counter_card",
@@ -742,6 +764,7 @@
       },
       {
         "passage_id": "passage_bloom_03",
+        "brand_id": "00000000-0000-4000-8000-000000000002",
         "text": "Walk in for whole loaves or individual pastries.",
         "source": {
           "source_id": "src_bloom_counter_card",
@@ -754,6 +777,7 @@
       },
       {
         "passage_id": "passage_bloom_04",
+        "brand_id": "00000000-0000-4000-8000-000000000002",
         "text": "Ask at the counter to see the ingredient and allergen information.",
         "source": {
           "source_id": "src_bloom_counter_card",
@@ -766,6 +790,7 @@
       },
       {
         "passage_id": "passage_bloom_05",
+        "brand_id": "00000000-0000-4000-8000-000000000002",
         "text": "What is on the counter may change over the morning.",
         "source": {
           "source_id": "src_bloom_counter_card",
@@ -778,6 +803,7 @@
       },
       {
         "passage_id": "passage_bloom_06",
+        "brand_id": "00000000-0000-4000-8000-000000000002",
         "text": "Country sourdough is sold as a whole loaf at the counter.",
         "source": {
           "source_id": "src_bloom_bread_menu",
@@ -790,6 +816,7 @@
       },
       {
         "passage_id": "passage_bloom_07",
+        "brand_id": "00000000-0000-4000-8000-000000000002",
         "text": "Seeded rye also appears on our bread menu.",
         "source": {
           "source_id": "src_bloom_bread_menu",
@@ -802,6 +829,7 @@
       },
       {
         "passage_id": "passage_bloom_08",
+        "brand_id": "00000000-0000-4000-8000-000000000002",
         "text": "A torn corner of the country loaf makes the crumb easier to see than a clean slice.",
         "source": {
           "source_id": "src_bloom_bread_menu",
@@ -814,6 +842,7 @@
       },
       {
         "passage_id": "passage_bloom_09",
+        "brand_id": "00000000-0000-4000-8000-000000000002",
         "text": "For toast, slice what you need and leave the rest of the loaf whole.",
         "source": {
           "source_id": "src_bloom_bread_menu",
@@ -826,6 +855,7 @@
       },
       {
         "passage_id": "passage_bloom_10",
+        "brand_id": "00000000-0000-4000-8000-000000000002",
         "text": "Plain butter croissants are part of the pastry range.",
         "source": {
           "source_id": "src_bloom_pastry_menu",
@@ -838,6 +868,7 @@
       },
       {
         "passage_id": "passage_bloom_11",
+        "brand_id": "00000000-0000-4000-8000-000000000002",
         "text": "The pastry selection can change between baking days.",
         "source": {
           "source_id": "src_bloom_pastry_menu",
@@ -850,6 +881,7 @@
       },
       {
         "passage_id": "passage_bloom_12",
+        "brand_id": "00000000-0000-4000-8000-000000000002",
         "text": "Take an individual pastry from the counter or see the separate Saturday Box preorder notes.",
         "source": {
           "source_id": "src_bloom_pastry_menu",
@@ -862,6 +894,7 @@
       },
       {
         "passage_id": "passage_bloom_13",
+        "brand_id": "00000000-0000-4000-8000-000000000002",
         "text": "Each Saturday Box holds four pastries.",
         "source": {
           "source_id": "src_bloom_box_pickup",
@@ -874,6 +907,7 @@
       },
       {
         "passage_id": "passage_bloom_14",
+        "brand_id": "00000000-0000-4000-8000-000000000002",
         "text": "Saturday Boxes are ordered by Instagram direct message, not in public comments.",
         "source": {
           "source_id": "src_bloom_box_pickup",
@@ -886,6 +920,7 @@
       },
       {
         "passage_id": "passage_bloom_15",
+        "brand_id": "00000000-0000-4000-8000-000000000002",
         "text": "The reply confirms the reservation and gives a pickup window.",
         "source": {
           "source_id": "src_bloom_box_pickup",
@@ -898,6 +933,7 @@
       },
       {
         "passage_id": "passage_bloom_16",
+        "brand_id": "00000000-0000-4000-8000-000000000002",
         "text": "Bring your confirmation to the bakery counter on Saturday.",
         "source": {
           "source_id": "src_bloom_box_pickup",
@@ -910,6 +946,7 @@
       },
       {
         "passage_id": "passage_bloom_17",
+        "brand_id": "00000000-0000-4000-8000-000000000002",
         "text": "The box is collection only.",
         "source": {
           "source_id": "src_bloom_box_pickup",
@@ -922,6 +959,7 @@
       },
       {
         "passage_id": "passage_bloom_18",
+        "brand_id": "00000000-0000-4000-8000-000000000002",
         "text": "The pastries come in a card carton.",
         "source": {
           "source_id": "src_bloom_box_pickup",
@@ -934,6 +972,7 @@
       },
       {
         "passage_id": "passage_bloom_19",
+        "brand_id": "00000000-0000-4000-8000-000000000002",
         "text": "Bread belongs on the table, not on a pedestal.",
         "source": {
           "source_id": "src_bloom_voice_notes",
@@ -946,6 +985,7 @@
       },
       {
         "passage_id": "passage_bloom_20",
+        "brand_id": "00000000-0000-4000-8000-000000000002",
         "text": "Talk as if you were passing a bag to a neighbour. Start with a detail they can picture.",
         "source": {
           "source_id": "src_bloom_voice_notes",
@@ -960,6 +1000,7 @@
     "photos": [
       {
         "asset_id": "asset_bloom_photo_01",
+        "brand_id": "00000000-0000-4000-8000-000000000002",
         "kind": "photo",
         "source_revision_id": "src_bloom_photo_01_r1",
         "description": "Torn country loaf on washed oat linen, with a loose scatter of crumbs.",
@@ -970,6 +1011,7 @@
       },
       {
         "asset_id": "asset_bloom_photo_02",
+        "brand_id": "00000000-0000-4000-8000-000000000002",
         "kind": "photo",
         "source_revision_id": "src_bloom_photo_02_r1",
         "description": "Stack of plain croissants cooling on a dark wire rack.",
@@ -980,6 +1022,7 @@
       },
       {
         "asset_id": "asset_bloom_photo_03",
+        "brand_id": "00000000-0000-4000-8000-000000000002",
         "kind": "photo",
         "source_revision_id": "src_bloom_photo_03_r1",
         "description": "Four pastries in an open card carton beside a folded napkin.",
@@ -990,6 +1033,7 @@
       },
       {
         "asset_id": "asset_bloom_photo_04",
+        "brand_id": "00000000-0000-4000-8000-000000000002",
         "kind": "photo",
         "source_revision_id": "src_bloom_photo_04_r1",
         "description": "A consenting baker dusts flour over a wooden bench.",
@@ -1000,6 +1044,7 @@
       },
       {
         "asset_id": "asset_bloom_photo_05",
+        "brand_id": "00000000-0000-4000-8000-000000000002",
         "kind": "photo",
         "source_revision_id": "src_bloom_photo_05_r1",
         "description": "Morning window light across an empty bread shelf.",
@@ -1010,6 +1055,7 @@
       },
       {
         "asset_id": "asset_bloom_photo_06",
+        "brand_id": "00000000-0000-4000-8000-000000000002",
         "kind": "photo",
         "source_revision_id": "src_bloom_photo_06_r1",
         "description": "Seeded rye with a clean slice resting against the loaf.",
@@ -1020,6 +1066,7 @@
       },
       {
         "asset_id": "asset_bloom_photo_07",
+        "brand_id": "00000000-0000-4000-8000-000000000002",
         "kind": "photo",
         "source_revision_id": "src_bloom_photo_07_r1",
         "description": "Close-up of flaky layers on a plain butter croissant.",
@@ -1030,6 +1077,7 @@
       },
       {
         "asset_id": "asset_bloom_photo_08",
+        "brand_id": "00000000-0000-4000-8000-000000000002",
         "kind": "photo",
         "source_revision_id": "src_bloom_photo_08_r1",
         "description": "Empty ceramic side plate on a worn pine table.",
@@ -1040,6 +1088,7 @@
       },
       {
         "asset_id": "asset_bloom_photo_09",
+        "brand_id": "00000000-0000-4000-8000-000000000002",
         "kind": "photo",
         "source_revision_id": "src_bloom_photo_09_r1",
         "description": "Sourdough boule cooling on a brass-coloured trivet.",
@@ -1050,6 +1099,7 @@
       },
       {
         "asset_id": "asset_bloom_photo_10",
+        "brand_id": "00000000-0000-4000-8000-000000000002",
         "kind": "photo",
         "source_revision_id": "src_bloom_photo_10_r1",
         "description": "Linen-lined proofing baskets stacked near the workbench.",
@@ -1060,6 +1110,7 @@
       },
       {
         "asset_id": "asset_bloom_photo_11",
+        "brand_id": "00000000-0000-4000-8000-000000000002",
         "kind": "photo",
         "source_revision_id": "src_bloom_photo_11_r1",
         "description": "A bakery peel propped against a limewashed wall.",
@@ -1070,6 +1121,7 @@
       },
       {
         "asset_id": "asset_bloom_photo_12",
+        "brand_id": "00000000-0000-4000-8000-000000000002",
         "kind": "photo",
         "source_revision_id": "src_bloom_photo_12_r1",
         "description": "Single croissant half on a crumpled piece of parchment.",
@@ -1080,6 +1132,7 @@
       },
       {
         "asset_id": "asset_bloom_photo_13",
+        "brand_id": "00000000-0000-4000-8000-000000000002",
         "kind": "photo",
         "source_revision_id": "src_bloom_photo_13_r1",
         "description": "Closed card carton beside two empty mugs on a breakfast table.",
@@ -1090,6 +1143,7 @@
       },
       {
         "asset_id": "asset_bloom_photo_14",
+        "brand_id": "00000000-0000-4000-8000-000000000002",
         "kind": "photo",
         "source_revision_id": "src_bloom_photo_14_r1",
         "description": "Soft braid of light across a clean maple counter.",
@@ -1100,6 +1154,7 @@
       },
       {
         "asset_id": "asset_bloom_photo_15",
+        "brand_id": "00000000-0000-4000-8000-000000000002",
         "kind": "photo",
         "source_revision_id": "src_bloom_photo_15_r1",
         "description": "Consenting staff member sliding a tray onto the counter.",
@@ -1110,6 +1165,7 @@
       },
       {
         "asset_id": "asset_bloom_photo_16",
+        "brand_id": "00000000-0000-4000-8000-000000000002",
         "kind": "photo",
         "source_revision_id": "src_bloom_photo_16_r1",
         "description": "Sliced seeded rye arranged in a short fan on a chopping board.",
@@ -1120,6 +1176,7 @@
       },
       {
         "asset_id": "asset_bloom_photo_17",
+        "brand_id": "00000000-0000-4000-8000-000000000002",
         "kind": "photo",
         "source_revision_id": "src_bloom_photo_17_r1",
         "description": "An open loaf bag beside broad slices of toast.",
@@ -1130,6 +1187,7 @@
       },
       {
         "asset_id": "asset_bloom_photo_18",
+        "brand_id": "00000000-0000-4000-8000-000000000002",
         "kind": "photo",
         "source_revision_id": "src_bloom_photo_18_r1",
         "description": "Flour dust and the outline of an empty bench scraper.",
@@ -1140,6 +1198,7 @@
       },
       {
         "asset_id": "asset_bloom_photo_19",
+        "brand_id": "00000000-0000-4000-8000-000000000002",
         "kind": "photo",
         "source_revision_id": "src_bloom_photo_19_r1",
         "description": "A proofed loaf in its basket just before scoring.",
@@ -1150,6 +1209,7 @@
       },
       {
         "asset_id": "asset_bloom_photo_20",
+        "brand_id": "00000000-0000-4000-8000-000000000002",
         "kind": "photo",
         "source_revision_id": "src_bloom_photo_20_r1",
         "description": "Two unmarked paper bags on the bakery window ledge.",
@@ -1162,6 +1222,7 @@
     "logos": [
       {
         "asset_id": "asset_bloom_logo_wordmark_rye",
+        "brand_id": "00000000-0000-4000-8000-000000000002",
         "kind": "logo",
         "source_revision_id": "src_bloom_logo_wordmark_rye_r1",
         "description": "Wide Bloom Bakery wordmark. Dark Rye on Oat Milk for light surfaces.",
@@ -1170,6 +1231,7 @@
       },
       {
         "asset_id": "asset_bloom_logo_stack_oat",
+        "brand_id": "00000000-0000-4000-8000-000000000002",
         "kind": "logo",
         "source_revision_id": "src_bloom_logo_stack_oat_r1",
         "description": "Stacked Bloom Bakery lettering with wheat sprig. Oat Milk for dark surfaces.",
@@ -1178,6 +1240,7 @@
       },
       {
         "asset_id": "asset_bloom_logo_badge_jam",
+        "brand_id": "00000000-0000-4000-8000-000000000002",
         "kind": "logo",
         "source_revision_id": "src_bloom_logo_badge_jam_r1",
         "description": "Round Bloom Bakery counter badge. Blackberry Jam for weekend packaging.",
@@ -1186,6 +1249,7 @@
       },
       {
         "asset_id": "asset_bloom_logo_sprig_ink",
+        "brand_id": "00000000-0000-4000-8000-000000000002",
         "kind": "logo",
         "source_revision_id": "src_bloom_logo_sprig_ink_r1",
         "description": "Wheat sprig without lettering. One-colour ink stamp for uncoated paper.",

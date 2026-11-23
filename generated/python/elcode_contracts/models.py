@@ -211,6 +211,17 @@ class ContentGenerateCaptionsAuditedClaimBelief(BaseModel):
     suggested_rewrite: SuggestedRewrite | None
 
 
+class Type1(Enum):
+    offer = "offer"
+    price = "price"
+    number = "number"
+    ownership = "ownership"
+    comparison = "comparison"
+    guarantee = "guarantee"
+    time = "time"
+    other = "other"
+
+
 class Verdict(Enum):
     unsupported = "unsupported"
     partial = "partial"
@@ -220,17 +231,59 @@ class Verdict(Enum):
 class ContentGenerateCaptionsAuditedClaimOther(BaseModel):
     """
     C6’s verdict and suggested action for a claim in the caption.
+    Semantic rule: A price claim's verdict is never belief_ok.
     """
 
     model_config = ConfigDict(
         extra="forbid",
     )
     span: StrictStr = Field(..., min_length=1)
-    type: Type
+    type: Type1
     verdict: Verdict
     fact_id: ContentFactId | None
     fix: Fix
     suggested_rewrite: SuggestedRewrite | None
+
+
+class Fix2(Enum):
+    keep = "keep"
+    remove = "remove"
+
+
+class ContentGenerateCaptionsAuditedClaimPrice(BaseModel):
+    """
+    C6’s verdict and suggested action for a supported price claim in the caption.
+    Semantic rule: price_index is a zero-based index into the input brief's prices.
+    Semantic rule: The span's amount and currency must match that entry.
+    Semantic rule: A price is never supported by a fact_id.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+    span: StrictStr = Field(..., min_length=1)
+    type: Literal["price"]
+    verdict: Literal["supported"]
+    price_index: StrictInt = Field(..., ge=0)
+    fix: Fix2
+    suggested_rewrite: SuggestedRewrite | None
+
+
+class Type2(Enum):
+    offer = "offer"
+    number = "number"
+    ownership = "ownership"
+    comparison = "comparison"
+    guarantee = "guarantee"
+    time = "time"
+    other = "other"
+
+
+class Fix3(Enum):
+    keep = "keep"
+    remove = "remove"
+    rephrase_as_belief = "rephrase_as_belief"
+    add_fact = "add_fact"
 
 
 class ContentGenerateCaptionsAuditedClaimSupported(BaseModel):
@@ -242,21 +295,23 @@ class ContentGenerateCaptionsAuditedClaimSupported(BaseModel):
         extra="forbid",
     )
     span: StrictStr = Field(..., min_length=1)
-    type: Type
+    type: Type2
     verdict: Literal["supported"]
     fact_id: ContentFactId
-    fix: Fix
+    fix: Fix3
     suggested_rewrite: SuggestedRewrite | None
 
 
 class ContentGenerateCaptionsAuditedClaim(
     RootModel[
         ContentGenerateCaptionsAuditedClaimSupported
+        | ContentGenerateCaptionsAuditedClaimPrice
         | ContentGenerateCaptionsAuditedClaimOther
     ]
 ):
     root: (
         ContentGenerateCaptionsAuditedClaimSupported
+        | ContentGenerateCaptionsAuditedClaimPrice
         | ContentGenerateCaptionsAuditedClaimOther
     ) = Field(..., title="ContentGenerateCaptionsAuditedClaim")
     """
@@ -350,11 +405,13 @@ class ClarifyingQuestion(RootModel[StrictStr]):
 class ContentGenerateCaptionsPassingClaim(
     RootModel[
         ContentGenerateCaptionsAuditedClaimSupported
+        | ContentGenerateCaptionsAuditedClaimPrice
         | ContentGenerateCaptionsAuditedClaimBelief
     ]
 ):
     root: (
         ContentGenerateCaptionsAuditedClaimSupported
+        | ContentGenerateCaptionsAuditedClaimPrice
         | ContentGenerateCaptionsAuditedClaimBelief
     ) = Field(..., title="ContentGenerateCaptionsPassingClaim")
     """
@@ -875,6 +932,22 @@ class ContentPlatform(Enum):
     instagram = "instagram"
 
 
+class ContentPrice(BaseModel):
+    """
+    A price the user gave for this post.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+    item: StrictStr = Field(..., max_length=120, min_length=1)
+    amount: float = Field(..., gt=0.0)
+    currency: StrictStr = Field(..., pattern="^[A-Z]{3}$")
+    """
+    ISO 4217 currency code.
+    """
+
+
 class FieldRole(Enum):
     hook = "hook"
     cta = "cta"
@@ -995,7 +1068,6 @@ class ContextSnapshotExemplar(BaseModel):
 
 class Type5(Enum):
     offer = "offer"
-    price = "price"
     number = "number"
     proof = "proof"
     policy = "policy"
@@ -1731,25 +1803,6 @@ class PeopleConsent(Enum):
     not_applicable = "not_applicable"
 
 
-class ContextSnapshotLogo(BaseModel):
-    """
-    An eligible logo from the asset registry.
-    """
-
-    model_config = ConfigDict(
-        extra="forbid",
-    )
-    asset_id: ContentAssetId
-    kind: Literal["logo"]
-    source_revision_id: ContentId
-    description: StrictStr = Field(..., min_length=1)
-    mood: list[MoodItem] | None = None
-    tags: list[Tag] | None = None
-    flags: list[Flag]
-    people_consent: PeopleConsent
-    mask_asset_id: ContentAssetId | None = None
-
-
 class ContextSnapshotMessage(BaseModel):
     """
     A key message in the brand strategy package.
@@ -1792,25 +1845,6 @@ class ContextSnapshotObjective(BaseModel):
     metric: StrictStr | None = Field(None, min_length=1)
     baseline_target: ContextSnapshotObjectiveBaselineTarget | None = None
     channel: list[ContentPlatform] | None = None
-
-
-class ContextSnapshotPhoto(BaseModel):
-    """
-    An eligible photo from the asset registry.
-    """
-
-    model_config = ConfigDict(
-        extra="forbid",
-    )
-    asset_id: ContentAssetId
-    kind: Literal["photo"]
-    source_revision_id: ContentId
-    description: StrictStr = Field(..., min_length=1)
-    mood: list[MoodItem] | None = None
-    tags: list[Tag] | None = None
-    flags: list[Flag]
-    people_consent: PeopleConsent
-    mask_asset_id: ContentAssetId | None = None
 
 
 class Topic(RootModel[StrictStr]):
@@ -2489,6 +2523,7 @@ class ApiOperation(BaseModel):
 class ContentClaimUsed(BaseModel):
     """
     A span of content backed by a fact in the brand’s fact ledger.
+    Semantic rule: brief prices are not listed here; only ledger facts are.
     """
 
     model_config = ConfigDict(
@@ -2673,6 +2708,7 @@ class ContentGenerateCaptionsEvidenceSelection(BaseModel):
 class ContentGenerateCaptionsInputBrief(BaseModel):
     """
     The structured brief supplied by the app for caption generation.
+    Semantic rule: Prices are given per post and are the only source that may support a price in a caption.
     """
 
     model_config = ConfigDict(
@@ -2685,6 +2721,7 @@ class ContentGenerateCaptionsInputBrief(BaseModel):
     campaign_id: ContentId | None = None
     objective_id: ContentId | None
     cta_id: ContentId | None = None
+    prices: list[ContentPrice] | None = Field(None, max_length=20, min_length=1)
 
 
 class ContentGenerateCaptionsIntent(BaseModel):
@@ -2942,12 +2979,14 @@ class ContentRewriteCaptionFieldOutput(BaseModel):
 class ContextSnapshotFactConditional(BaseModel):
     """
     An eligible, confirmed fact from the snapshot’s fact ledger.
+    Semantic rule: brand_id equals the snapshot's brand_id; a consumer drops and logs any item whose brand_id differs.
     """
 
     model_config = ConfigDict(
         extra="forbid",
     )
     fact_id: ContentFactId
+    brand_id: Uuid
     statement: StrictStr = Field(..., min_length=1)
     type: Type5
     source: Literal["user_statement"] | ContextSnapshotSourceLocator
@@ -2963,12 +3002,14 @@ class ContextSnapshotFactConditional(BaseModel):
 class ContextSnapshotFactPublic(BaseModel):
     """
     An eligible, confirmed fact from the snapshot’s fact ledger.
+    Semantic rule: brand_id equals the snapshot's brand_id; a consumer drops and logs any item whose brand_id differs.
     """
 
     model_config = ConfigDict(
         extra="forbid",
     )
     fact_id: ContentFactId
+    brand_id: Uuid
     statement: StrictStr = Field(..., min_length=1)
     type: Type5
     source: Literal["user_statement"] | ContextSnapshotSourceLocator
@@ -3276,20 +3317,64 @@ class ContextSnapshotFields(BaseModel):
     s7_ugc_policy: StrictStr | None = Field(None, alias="s7.ugc_policy", min_length=1)
 
 
+class ContextSnapshotLogo(BaseModel):
+    """
+    An eligible logo from the asset registry.
+    Semantic rule: brand_id equals the snapshot's brand_id; a consumer drops and logs any item whose brand_id differs.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+    asset_id: ContentAssetId
+    brand_id: Uuid
+    kind: Literal["logo"]
+    source_revision_id: ContentId
+    description: StrictStr = Field(..., min_length=1)
+    mood: list[MoodItem] | None = None
+    tags: list[Tag] | None = None
+    flags: list[Flag]
+    people_consent: PeopleConsent
+    mask_asset_id: ContentAssetId | None = None
+
+
 class ContextSnapshotPassage(BaseModel):
     """
     An eligible retrieved passage from a pinned source revision.
+    Semantic rule: brand_id equals the snapshot's brand_id; a consumer drops and logs any item whose brand_id differs.
     """
 
     model_config = ConfigDict(
         extra="forbid",
     )
     passage_id: ContentId
+    brand_id: Uuid
     text: StrictStr = Field(..., min_length=1)
     source: ContextSnapshotSourceLocator
     language: ContentLanguage
     evidence_ids: list[ContentId] | None = None
     instruction_like: Literal[False]
+
+
+class ContextSnapshotPhoto(BaseModel):
+    """
+    An eligible photo from the asset registry.
+    Semantic rule: brand_id equals the snapshot's brand_id; a consumer drops and logs any item whose brand_id differs.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+    asset_id: ContentAssetId
+    brand_id: Uuid
+    kind: Literal["photo"]
+    source_revision_id: ContentId
+    description: StrictStr = Field(..., min_length=1)
+    mood: list[MoodItem] | None = None
+    tags: list[Tag] | None = None
+    flags: list[Flag]
+    people_consent: PeopleConsent
+    mask_asset_id: ContentAssetId | None = None
 
 
 class ContextSnapshotRetrievalCandidates(BaseModel):
