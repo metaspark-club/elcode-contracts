@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "content-generate-captions-input-structured.json",
-  "x-schema-version": 1,
+  "x-schema-version": 2,
   "title": "ContentGenerateCaptionsInputStructured",
   "description": "PROVISIONAL — Start an English caption operation from a pinned structured brief or open request. Semantic rule: The request’s depends_on must contain package_version and brief_revision entries. Semantic rule: The embedded snapshot’s brand_id and snapshot_id must match the request envelope.",
   "type": "object",

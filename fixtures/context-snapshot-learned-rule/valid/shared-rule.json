@@ -1,0 +1,9 @@
+{
+  "rule_id": "rule_elcode_no_dark_backgrounds",
+  "brand_id": "00000000-0000-4000-8000-000000000001",
+  "text": "Avoid dark backgrounds behind the logo.",
+  "evidence_count": 0,
+  "confidence": 0,
+  "status": "proposed",
+  "domain": null
+}

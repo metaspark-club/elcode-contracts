@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+### Changed
+
+- **Breaking:** `context-snapshot` v2 types `learned_rules` items with the new `context-snapshot-learned-rule` schema instead of requiring an empty array. An empty list stays valid. The snapshot's `schema_version` is now `2`, and every content input that embeds it moves to v2.
+
+### Added
+
+- `context-snapshot-learned-rule`: `rule_id`, `brand_id`, `text`, `evidence_count` (integer ≥ 0), `confidence` (0–1), `status` (`proposed` | `active` | `retired`) and `domain` (`caption` | `visual` | null), with valid and invalid fixtures.
+
 ### Deprecated
 
 - `openapi/elcode-api.openapi.json`, the `api-*` schemas (`api-brand`, `api-brand-list`, `api-error`, `api-health-live`, `api-health-ready`, `api-operation`, `api-operation-created`) and their fixtures. The HTTP API description and its response schemas now live in `elcode-api`, and the web app generates its types from there (D-28). They are no longer updated and are removed in the next AI release.

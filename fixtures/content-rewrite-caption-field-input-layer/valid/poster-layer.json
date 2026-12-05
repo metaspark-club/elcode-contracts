@@ -7,7 +7,7 @@
   "caption": "Need different skills for one project?\n\nWe assemble and coordinate a multidisciplinary team for you.\n\nTell us what you're trying to build.",
   "language": "en",
   "snapshot": {
-    "schema_version": 1,
+    "schema_version": 2,
     "brand_id": "00000000-0000-4000-8000-000000000001",
     "language": "en",
     "package_version": 2,

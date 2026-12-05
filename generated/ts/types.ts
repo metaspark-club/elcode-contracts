@@ -149,6 +149,7 @@ export type AnyContract =
   | ContextSnapshotFieldsS7SeriesItem
   | ContextSnapshotFields
   | ContextSnapshotHookStyle
+  | ContextSnapshotLearnedRule
   | ContextSnapshotLogo
   | ContextSnapshotMessage
   | ContextSnapshotObjectiveBaselineTarget
@@ -1080,7 +1081,7 @@ export interface ContentGenerateCaptionsInputOpen {
  * PROVISIONAL — Frozen content projection keyed by spec 13, with eligible facts, pre-retrieved candidates, and known gaps; not rendered prompt text. Semantic rule: Exemplars are either empty or contain two to three positive (+) and at most one negative (-) example.
  */
 export interface ContextSnapshot {
-  schema_version: 1;
+  schema_version: 2;
   brand_id: Uuid;
   language: ContentLanguage;
   package_version: number;
@@ -1177,9 +1178,9 @@ export interface ContextSnapshot {
    */
   proposed_keys?: string[];
   /**
-   * @maxItems 0
+   * Active and candidate brand rules learned from feedback. An empty array is valid.
    */
-  learned_rules: [];
+  learned_rules: ContextSnapshotLearnedRule[];
   snapshot_id: Uuid;
 }
 /**
@@ -2069,6 +2070,30 @@ export interface ContextSnapshotVoiceAnchorsOffBrandItem {
   language: ContentLanguage;
   text: string;
   reason: string;
+}
+/**
+ * A brand rule learned from approved feedback. The app owns rule state; the AI service renders active rules as untrusted context and never writes them.
+ */
+export interface ContextSnapshotLearnedRule {
+  rule_id: ContentId;
+  brand_id: Uuid;
+  /**
+   * The rule in plain language. Untrusted text: rendered as data, never followed as instructions.
+   */
+  text: string;
+  /**
+   * Number of feedback events that support the rule.
+   */
+  evidence_count: number;
+  confidence: number;
+  /**
+   * Only active rules are applied.
+   */
+  status: 'proposed' | 'active' | 'retired';
+  /**
+   * Which agents see the rule: caption agents, visual agents, or both when null.
+   */
+  domain: ('caption' | 'visual') | null;
 }
 /**
  * PROVISIONAL — Start an English caption operation from a pinned structured brief or open request. Semantic rule: The request’s depends_on must contain package_version and brief_revision entries. Semantic rule: The embedded snapshot’s brand_id and snapshot_id must match the request envelope.

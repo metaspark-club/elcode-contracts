@@ -1,0 +1,9 @@
+{
+  "rule_id": "rule_elcode_short_hooks",
+  "brand_id": "00000000-0000-4000-8000-000000000001",
+  "text": "Open LinkedIn captions with a short question about the reader's workflow.",
+  "evidence_count": 4,
+  "confidence": 0.82,
+  "status": "active",
+  "domain": "caption"
+}

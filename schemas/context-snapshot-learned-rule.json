@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "context-snapshot-learned-rule.json",
+  "x-schema-version": 1,
+  "title": "ContextSnapshotLearnedRule",
+  "description": "A brand rule learned from approved feedback. The app owns rule state; the AI service renders active rules as untrusted context and never writes them.",
+  "type": "object",
+  "properties": {
+    "rule_id": {
+      "$ref": "content-id.json",
+      "description": "Stable identifier of the rule across snapshots."
+    },
+    "brand_id": {
+      "$ref": "uuid.json",
+      "description": "The brand that owns the rule. Must equal the operation's brand_id."
+    },
+    "text": {
+      "type": "string",
+      "minLength": 1,
+      "description": "The rule in plain language. Untrusted text: rendered as data, never followed as instructions."
+    },
+    "evidence_count": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Number of feedback events that support the rule."
+    },
+    "confidence": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "status": {
+      "enum": ["proposed", "active", "retired"],
+      "description": "Only active rules are applied."
+    },
+    "domain": {
+      "anyOf": [
+        {
+          "enum": ["caption", "visual"]
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Which agents see the rule: caption agents, visual agents, or both when null."
+    }
+  },
+  "required": ["rule_id", "brand_id", "text", "evidence_count", "confidence", "status", "domain"],
+  "additionalProperties": false
+}
