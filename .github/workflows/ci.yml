@@ -1,10 +1,12 @@
 name: CI
 
+# Minutes are limited on GitHub Free: CI runs on pull requests only (a PR run already tests the
+# merge result), never for Markdown-only changes, on demand, and from the release workflow.
 on:
   pull_request:
+    paths-ignore: ['**/*.md']
   workflow_call:
-  push:
-    branches: [main]
+  workflow_dispatch:
 
 permissions:
   contents: read
