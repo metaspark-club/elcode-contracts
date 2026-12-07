@@ -764,7 +764,8 @@
     "2": "sha256:b1b58685323a49cf54e560e7ea7337ce4422f8528435c4ab01732e0c4bbbce77"
   },
   "poster-template": {
-    "1": "sha256:79e6d00bf1c3822c8c7df3c13fd5885386332c0499e4a6ff2b0db448ff7a6a67"
+    "1": "sha256:79e6d00bf1c3822c8c7df3c13fd5885386332c0499e4a6ff2b0db448ff7a6a67",
+    "2": "sha256:0cb25e013cdb197af3a6c854ab3c542a16c5c37a26dd073dd98f42edca88f2bf"
   },
   "poster-template-bbox": {
     "1": "sha256:a4b81bdc21ff5501fbbea102e11f79f6a215c873820b7c3e10ce931d3bc23d56"
@@ -774,6 +775,9 @@
   },
   "poster-template-cutout-slot": {
     "1": "sha256:5b386ca36dcb82fe1038dbbf79e65d77bec8b7a8ec948857d90e1d292e5f9acb"
+  },
+  "poster-template-decoration": {
+    "1": "sha256:c8a11a9cef5603718b250ff300a3fbd319e55e1c9e9918067252149ddadf703d"
   },
   "poster-template-logo-zone": {
     "1": "sha256:b979a11acf526dda5e605e310e7309cbe2fdad9ce56ca23cfd33aea2e87fe9b4"
@@ -791,7 +795,8 @@
     "1": "sha256:10c1e7f083d3ec2ec9eb42de972f42dc998ad0ded00aa50c02036182e3c43349"
   },
   "poster-template-text-slot": {
-    "1": "sha256:806d1265d40ffbacda7e9edaba60faf1ba30b26ef88e7180aa6617a057f4ee41"
+    "1": "sha256:806d1265d40ffbacda7e9edaba60faf1ba30b26ef88e7180aa6617a057f4ee41",
+    "2": "sha256:3ba637acaf14ec74424e8c1687200c54f17f8d707183cbe862bae31a7c6cc829"
   },
   "provenance": {
     "1": "sha256:6ebe01c8fd2164c0e2154624637b9349372fa24a85511cb25f9762f14857e86b",

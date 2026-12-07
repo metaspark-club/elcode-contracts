@@ -253,6 +253,7 @@ export type AnyContract =
   | PosterTemplateBbox
   | PosterTemplateCanvas
   | PosterTemplateCutoutSlot
+  | PosterTemplateDecoration
   | PosterTemplateLogoZone
   | PosterTemplateMargins
   | PosterTemplatePanel
@@ -5527,6 +5528,24 @@ export interface PosterTemplateCutoutSlot {
   fit: 'contain';
 }
 /**
+ * An ordered brand-colour shape above the background and template photo and below text. Its bbox must be inside the artboard.
+ */
+export interface PosterTemplateDecoration {
+  bbox: PosterTemplateBbox;
+  /**
+   * Convex polygon vertices in drawing order, in fractions of the bbox. Omit for a rectangle.
+   *
+   * @minItems 3
+   * @maxItems 32
+   */
+  points?: [DesignPoint, DesignPoint, DesignPoint, ...DesignPoint[]];
+  colour_role: 'background' | 'text' | 'accent' | 'neutral';
+  /**
+   * Defaults to 1.
+   */
+  opacity?: number;
+}
+/**
  * The poster logo anchor and bounding box.
  */
 export interface PosterTemplateLogoZone {
@@ -5580,6 +5599,15 @@ export interface PosterTemplateTextSlot {
   line_height: number;
   align: 'left' | 'center' | 'right';
   valign: 'top' | 'middle' | 'bottom';
+  weight?: number;
+  italic?: boolean;
+  case?: 'none' | 'upper';
+  letter_spacing?: number;
+  colour_role?: 'background' | 'text' | 'accent' | 'neutral';
+  /**
+   * An optional solid chip fitted around the rendered text inside the slot bbox.
+   */
+  backing_colour_role?: 'background' | 'text' | 'accent' | 'neutral';
 }
 /**
  * A brand-agnostic poster template in 1080 × 1350 artboard units. The template consumer checks geometry, including containment, overlap and text fit.
@@ -5630,6 +5658,12 @@ export interface PosterTemplate {
    */
   text_safe_zones: [PosterTemplateBbox, ...PosterTemplateBbox[]];
   max_total_words: number;
+  /**
+   * Shapes in back-to-front drawing order, after any legacy panel or scrim.
+   *
+   * @maxItems 24
+   */
+  decorations?: PosterTemplateDecoration[];
 }
 /**
  * Input of system.echo, a harmless test operation used to check the whole pipeline.

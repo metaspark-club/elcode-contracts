@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.5.0 - 2026-12-08
+
+### Added
+
+- Optional brand-role decorations, text styling and backing chips for poster templates.
+
+### Changed
+
+- Redesigned six posters with distinct sports-inspired compositions and bumped their template versions to 2.0.0.
+- Bumped the poster-template and poster-template-text-slot schema versions to 2. Existing template payloads remain valid.
+
 ## 0.4.0 - 2026-12-07
 
 ### Added
