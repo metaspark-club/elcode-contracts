@@ -204,7 +204,7 @@ Use `pnpm install --frozen-lockfile` in CI.
 Install the models from the release tag (D-17).
 
 ```sh
-pip install "git+https://github.com/ELCODE-org/elcode-contracts@v0.4.0#subdirectory=generated/python"
+pip install "git+https://github.com/ELCODE-org/elcode-contracts@v0.5.0#subdirectory=generated/python"
 ```
 
 The AI team needs read access to `ELCODE-org/elcode-contracts`. In the AI team's CI, configure Git to authenticate the clone with a token that has `Contents: read` on that repository, such as a GitHub App installation token with that access.
