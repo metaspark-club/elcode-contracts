@@ -4567,7 +4567,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
         },
         "rationale": "Keep the headline high and use a simple network diagram to illustrate collaboration.",
         "design_document": {
-          "schema_version": 1,
+          "schema_version": 2,
           "post_id": "post_elcode_demo",
           "version": 1,
           "language": "en",
@@ -4730,14 +4730,235 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
             "model_version": "fixture-image-1",
             "width": 1080,
             "height": 1350
+          },
+          {
+            "asset_id": "asset_gen_7421c5d9723577b53699",
+            "s3_key": "generated/brand_elcode/op_elcode_generate_visual_draft_happy_path/seed_43_upscaled.png",
+            "seed": 43,
+            "model": "fixture-image",
+            "model_version": "fixture-image-1",
+            "width": 1080,
+            "height": 1350
           }
         ],
         "warnings": [],
         "needs_input": [],
-        "injection_suspected": false
+        "injection_suspected": false,
+        "background_candidates": [
+          "asset_gen_18f3caa04771bcfbde2b",
+          "asset_gen_7421c5d9723577b53699"
+        ]
       }
     },
     "invalid": {
+      "duplicate-background-candidate": {
+        "poster_copy": {
+          "slots": {
+            "headline": {
+              "text": "Need different skills for one project?",
+              "source_span": "Need different skills for one project?",
+              "modified": false,
+              "meaning_risk": "none",
+              "review_required": false
+            },
+            "subhead": null,
+            "cta": {
+              "text": "Tell us",
+              "source_span": "Tell us what you're trying to build.",
+              "modified": true,
+              "meaning_risk": "low",
+              "review_required": true
+            },
+            "tag": null
+          },
+          "total_words": 8,
+          "meaning_risk": "low",
+          "notes": "Review the shortened CTA before approval."
+        },
+        "rationale": "Keep the headline high and use a simple network diagram to illustrate collaboration.",
+        "design_document": {
+          "schema_version": 2,
+          "post_id": "post_elcode_demo",
+          "version": 1,
+          "language": "en",
+          "canvas": {
+            "w": 1080,
+            "h": 1350,
+            "format": "instagram_static_4_5",
+            "template": "template_elcode_network_v1"
+          },
+          "tokens_ref": "pkg_elcode_v2",
+          "layers": [
+            {
+              "id": "layer_bg",
+              "type": "image",
+              "role": "background",
+              "bbox": {
+                "x": 0,
+                "y": 0,
+                "w": 1080,
+                "h": 1350
+              },
+              "props": {
+                "asset_id": "asset_gen_18f3caa04771bcfbde2b",
+                "fit": "cover",
+                "opacity": 1
+              },
+              "last_changed_by": "ai",
+              "provenance": {
+                "node": "image",
+                "model": "fixture-image",
+                "seed": 41,
+                "prompt": "generate_visual_draft.v1@0.1.0",
+                "bundle_version": 2
+              }
+            },
+            {
+              "id": "layer_headline",
+              "type": "text",
+              "role": "headline",
+              "bbox": {
+                "x": 100,
+                "y": 140,
+                "w": 875,
+                "h": 190
+              },
+              "props": {
+                "text": "Need different skills for one project?",
+                "font_family": "Inter",
+                "font_weight": 600,
+                "font_size": 58,
+                "colour": "#161616",
+                "align": "left",
+                "opacity": 1
+              },
+              "last_changed_by": "ai",
+              "provenance": {
+                "node": "compose",
+                "model": "deterministic",
+                "seed": null,
+                "prompt": null,
+                "bundle_version": 2
+              }
+            },
+            {
+              "id": "layer_cta",
+              "type": "text",
+              "role": "cta",
+              "bbox": {
+                "x": 100,
+                "y": 370,
+                "w": 875,
+                "h": 190
+              },
+              "props": {
+                "text": "Tell us",
+                "font_family": "Inter",
+                "font_weight": 600,
+                "font_size": 28,
+                "colour": "#161616",
+                "align": "left",
+                "opacity": 1
+              },
+              "last_changed_by": "ai",
+              "provenance": {
+                "node": "compose",
+                "model": "deterministic",
+                "seed": null,
+                "prompt": null,
+                "bundle_version": 2
+              }
+            },
+            {
+              "id": "layer_logo",
+              "type": "image",
+              "role": "logo",
+              "bbox": {
+                "x": 100,
+                "y": 1170,
+                "w": 150,
+                "h": 62
+              },
+              "props": {
+                "asset_id": "asset_elcode_logo",
+                "fit": "contain",
+                "opacity": 1
+              },
+              "last_changed_by": "ai",
+              "provenance": {
+                "node": "compose",
+                "model": "deterministic",
+                "seed": null,
+                "prompt": null,
+                "bundle_version": 2
+              }
+            }
+          ]
+        },
+        "vision_scores": [
+          {
+            "asset_id": "asset_gen_18f3caa04771bcfbde2b",
+            "score": {
+              "checks": {
+                "baked_text": {
+                  "found": false,
+                  "where": null
+                },
+                "calm_regions_clear": {
+                  "clear": true,
+                  "issues": []
+                },
+                "palette_adherence": 5,
+                "mood_match": 4,
+                "clutter": 1,
+                "artifacts": {
+                  "found": false,
+                  "where": null
+                },
+                "forbidden_motif": {
+                  "found": false,
+                  "which": null
+                },
+                "subject_clash": {
+                  "found": false
+                }
+              },
+              "overall": 91,
+              "pass": true,
+              "retry_advice": null
+            }
+          }
+        ],
+        "alt_text": "Network diagram beneath the headline “Need different skills for one project?” and CTA “Tell us”.",
+        "background_fallback_used": false,
+        "generated_assets": [
+          {
+            "asset_id": "asset_gen_18f3caa04771bcfbde2b",
+            "s3_key": "generated/brand_elcode/op_elcode_generate_visual_draft_happy_path/seed_41_upscaled.png",
+            "seed": 41,
+            "model": "fixture-image",
+            "model_version": "fixture-image-1",
+            "width": 1080,
+            "height": 1350
+          },
+          {
+            "asset_id": "asset_gen_7421c5d9723577b53699",
+            "s3_key": "generated/brand_elcode/op_elcode_generate_visual_draft_happy_path/seed_43_upscaled.png",
+            "seed": 43,
+            "model": "fixture-image",
+            "model_version": "fixture-image-1",
+            "width": 1080,
+            "height": 1350
+          }
+        ],
+        "warnings": [],
+        "needs_input": [],
+        "injection_suspected": false,
+        "background_candidates": [
+          "asset_gen_18f3caa04771bcfbde2b",
+          "asset_gen_18f3caa04771bcfbde2b"
+        ]
+      },
       "missing-required-field": {}
     }
   },
@@ -5042,6 +5263,85 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
               "colour": "#161616",
               "align": "left",
               "opacity": 1
+            }
+          },
+          {
+            "layer_id": "layer_triangle",
+            "role": "decoration",
+            "type": "shape",
+            "bbox": {
+              "x": -90,
+              "y": 1170,
+              "w": 1250,
+              "h": 360
+            },
+            "props": {
+              "fill": "#E16929",
+              "opacity": 0.8,
+              "kind": "polygon",
+              "points": [
+                {
+                  "x": 0,
+                  "y": 1
+                },
+                {
+                  "x": 0.5,
+                  "y": 0
+                },
+                {
+                  "x": 1,
+                  "y": 1
+                }
+              ],
+              "gradient": {
+                "angle": 45,
+                "stops": [
+                  {
+                    "offset": 0,
+                    "colour": "#E16929",
+                    "opacity": 1
+                  },
+                  {
+                    "offset": 1,
+                    "colour": "#F8C991",
+                    "opacity": 0.85
+                  }
+                ]
+              },
+              "stroke": {
+                "colour": "#161616",
+                "width": 2.5
+              },
+              "radius": 0
+            }
+          },
+          {
+            "layer_id": "layer_note",
+            "role": "text",
+            "type": "text",
+            "bbox": {
+              "x": 100,
+              "y": 140,
+              "w": 875,
+              "h": 190
+            },
+            "props": {
+              "text": "Build something together",
+              "font_family": "Inter",
+              "font_weight": 600,
+              "font_size": 58,
+              "colour": "#161616",
+              "align": "left",
+              "opacity": 1,
+              "lines": [
+                "Build something",
+                "together"
+              ],
+              "italic": true,
+              "letter_spacing": -0.75,
+              "text_case": "upper",
+              "valign": "middle",
+              "autofit": true
             }
           }
         ],
@@ -5425,6 +5725,56 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
   },
   "content-interpret-feedback-input-design-summary-item": {
     "valid": {
+      "decoration": {
+        "layer_id": "layer_triangle",
+        "role": "decoration",
+        "type": "shape",
+        "bbox": {
+          "x": -90,
+          "y": 1170,
+          "w": 1250,
+          "h": 360
+        },
+        "props": {
+          "fill": "#E16929",
+          "opacity": 0.8,
+          "kind": "polygon",
+          "points": [
+            {
+              "x": 0,
+              "y": 1
+            },
+            {
+              "x": 0.5,
+              "y": 0
+            },
+            {
+              "x": 1,
+              "y": 1
+            }
+          ],
+          "gradient": {
+            "angle": 45,
+            "stops": [
+              {
+                "offset": 0,
+                "colour": "#E16929",
+                "opacity": 1
+              },
+              {
+                "offset": 1,
+                "colour": "#F8C991",
+                "opacity": 0.85
+              }
+            ]
+          },
+          "stroke": {
+            "colour": "#161616",
+            "width": 2.5
+          },
+          "radius": 0
+        }
+      },
       "design-summary": {
         "layer_id": "layer_headline",
         "role": "headline",
@@ -5602,7 +5952,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
     "valid": {
       "happy-path": {
         "design_document": {
-          "schema_version": 1,
+          "schema_version": 2,
           "post_id": "post_elcode_demo",
           "version": 1,
           "language": "en",
@@ -6101,7 +6451,7 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
     "valid": {
       "happy-path": {
         "design_document": {
-          "schema_version": 1,
+          "schema_version": 2,
           "post_id": "post_elcode_demo",
           "version": 1,
           "language": "en",
@@ -6233,10 +6583,281 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
         ],
         "warnings": [],
         "needs_input": [],
-        "injection_suspected": false
+        "injection_suspected": false,
+        "background_candidates": [
+          "asset_gen_ab1c207054a29bdfa057"
+        ]
+      },
+      "solid-background-fallback": {
+        "design_document": {
+          "schema_version": 2,
+          "post_id": "post_elcode_demo",
+          "version": 1,
+          "language": "en",
+          "canvas": {
+            "w": 1080,
+            "h": 1350,
+            "format": "instagram_static_4_5",
+            "template": "template_elcode_network_v1"
+          },
+          "tokens_ref": "pkg_elcode_v2",
+          "layers": [
+            {
+              "id": "layer_bg",
+              "type": "shape",
+              "role": "background",
+              "bbox": {
+                "x": 0,
+                "y": 0,
+                "w": 1080,
+                "h": 1350
+              },
+              "props": {
+                "fill": "#D9D9D9",
+                "opacity": 1
+              },
+              "last_changed_by": "ai",
+              "provenance": {
+                "node": "compose",
+                "model": "deterministic",
+                "seed": null,
+                "prompt": null,
+                "bundle_version": 2
+              }
+            },
+            {
+              "id": "layer_headline",
+              "type": "text",
+              "role": "headline",
+              "bbox": {
+                "x": 100,
+                "y": 140,
+                "w": 875,
+                "h": 190
+              },
+              "props": {
+                "text": "Need different skills for one project?",
+                "font_family": "Inter",
+                "font_weight": 600,
+                "font_size": 58,
+                "colour": "#161616",
+                "align": "left",
+                "opacity": 1
+              },
+              "last_changed_by": "ai",
+              "provenance": {
+                "node": "compose",
+                "model": "deterministic",
+                "seed": null,
+                "prompt": null,
+                "bundle_version": 2
+              }
+            },
+            {
+              "id": "layer_cta",
+              "type": "text",
+              "role": "cta",
+              "bbox": {
+                "x": 100,
+                "y": 370,
+                "w": 875,
+                "h": 190
+              },
+              "props": {
+                "text": "Tell us",
+                "font_family": "Inter",
+                "font_weight": 600,
+                "font_size": 28,
+                "colour": "#161616",
+                "align": "left",
+                "opacity": 1
+              },
+              "last_changed_by": "ai",
+              "provenance": {
+                "node": "compose",
+                "model": "deterministic",
+                "seed": null,
+                "prompt": null,
+                "bundle_version": 2
+              }
+            },
+            {
+              "id": "layer_logo",
+              "type": "image",
+              "role": "logo",
+              "bbox": {
+                "x": 100,
+                "y": 1170,
+                "w": 150,
+                "h": 62
+              },
+              "props": {
+                "asset_id": "asset_elcode_logo",
+                "fit": "contain",
+                "opacity": 1
+              },
+              "last_changed_by": "ai",
+              "provenance": {
+                "node": "compose",
+                "model": "deterministic",
+                "seed": null,
+                "prompt": null,
+                "bundle_version": 2
+              }
+            }
+          ]
+        },
+        "background_fallback_used": true,
+        "generated_assets": [],
+        "warnings": [
+          "A solid brand background was used."
+        ],
+        "needs_input": [],
+        "injection_suspected": false,
+        "background_candidates": []
       }
     },
     "invalid": {
+      "duplicate-background-candidate": {
+        "design_document": {
+          "schema_version": 2,
+          "post_id": "post_elcode_demo",
+          "version": 1,
+          "language": "en",
+          "canvas": {
+            "w": 1080,
+            "h": 1350,
+            "format": "instagram_static_4_5",
+            "template": "template_elcode_network_v1"
+          },
+          "tokens_ref": "pkg_elcode_v2",
+          "layers": [
+            {
+              "id": "layer_bg",
+              "type": "image",
+              "role": "background",
+              "bbox": {
+                "x": 0,
+                "y": 0,
+                "w": 1080,
+                "h": 1350
+              },
+              "props": {
+                "asset_id": "asset_gen_ab1c207054a29bdfa057",
+                "fit": "cover",
+                "opacity": 1
+              },
+              "last_changed_by": "ai",
+              "provenance": {
+                "node": "image",
+                "model": "fixture-image",
+                "seed": 42,
+                "prompt": "regenerate_background.v1@0.1.0",
+                "bundle_version": 2
+              }
+            },
+            {
+              "id": "layer_headline",
+              "type": "text",
+              "role": "headline",
+              "bbox": {
+                "x": 100,
+                "y": 140,
+                "w": 875,
+                "h": 190
+              },
+              "props": {
+                "text": "Need different skills for one project?",
+                "font_family": "Inter",
+                "font_weight": 600,
+                "font_size": 58,
+                "colour": "#161616",
+                "align": "left",
+                "opacity": 1
+              },
+              "last_changed_by": "ai",
+              "provenance": {
+                "node": "compose",
+                "model": "deterministic",
+                "seed": null,
+                "prompt": null,
+                "bundle_version": 2
+              }
+            },
+            {
+              "id": "layer_cta",
+              "type": "text",
+              "role": "cta",
+              "bbox": {
+                "x": 100,
+                "y": 370,
+                "w": 875,
+                "h": 190
+              },
+              "props": {
+                "text": "Tell us",
+                "font_family": "Inter",
+                "font_weight": 600,
+                "font_size": 28,
+                "colour": "#161616",
+                "align": "left",
+                "opacity": 1
+              },
+              "last_changed_by": "ai",
+              "provenance": {
+                "node": "compose",
+                "model": "deterministic",
+                "seed": null,
+                "prompt": null,
+                "bundle_version": 2
+              }
+            },
+            {
+              "id": "layer_logo",
+              "type": "image",
+              "role": "logo",
+              "bbox": {
+                "x": 100,
+                "y": 1170,
+                "w": 150,
+                "h": 62
+              },
+              "props": {
+                "asset_id": "asset_elcode_logo",
+                "fit": "contain",
+                "opacity": 1
+              },
+              "last_changed_by": "ai",
+              "provenance": {
+                "node": "compose",
+                "model": "deterministic",
+                "seed": null,
+                "prompt": null,
+                "bundle_version": 2
+              }
+            }
+          ]
+        },
+        "background_fallback_used": false,
+        "generated_assets": [
+          {
+            "asset_id": "asset_gen_ab1c207054a29bdfa057",
+            "s3_key": "generated/brand_elcode/op_elcode_regenerate_background_happy_path/seed_42_upscaled.png",
+            "seed": 42,
+            "model": "fixture-image",
+            "model_version": "fixture-image-1",
+            "width": 1080,
+            "height": 1350
+          }
+        ],
+        "warnings": [],
+        "needs_input": [],
+        "injection_suspected": false,
+        "background_candidates": [
+          "asset_gen_ab1c207054a29bdfa057",
+          "asset_gen_ab1c207054a29bdfa057"
+        ]
+      },
       "missing-required-field": {}
     }
   },
@@ -16440,10 +17061,22 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
         "y": 0,
         "w": 1080,
         "h": 1350
+      },
+      "off-canvas": {
+        "x": -90,
+        "y": 1170,
+        "w": 1250,
+        "h": 360
       }
     },
     "invalid": {
-      "missing-required-field": {}
+      "missing-required-field": {},
+      "outside-editor-range": {
+        "x": -2161,
+        "y": 1170,
+        "w": 1250,
+        "h": 360
+      }
     }
   },
   "design-canvas": {
@@ -16459,10 +17092,237 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
       "missing-required-field": {}
     }
   },
+  "design-crop": {
+    "valid": {
+      "example": {
+        "x": 0.1,
+        "y": 0.25,
+        "w": 0.8,
+        "h": 0.5
+      }
+    },
+    "invalid": {
+      "zero-width": {
+        "x": 0.1,
+        "y": 0.25,
+        "w": 0,
+        "h": 0.5
+      }
+    }
+  },
   "design-document": {
     "valid": {
+      "editor-format-2": {
+        "schema_version": 2,
+        "post_id": "post_elcode_demo",
+        "version": 2,
+        "language": "en",
+        "canvas": {
+          "w": 1080,
+          "h": 1350,
+          "format": "instagram_static_4_5",
+          "template": "template_elcode_network_v1"
+        },
+        "tokens_ref": "pkg_elcode_v2",
+        "layers": [
+          {
+            "id": "layer_bg",
+            "type": "image",
+            "role": "background",
+            "bbox": {
+              "x": 0,
+              "y": 0,
+              "w": 1080,
+              "h": 1350
+            },
+            "props": {
+              "asset_id": "asset_gen_18f3caa04771bcfbde2b",
+              "fit": "cover",
+              "opacity": 1,
+              "crop": {
+                "x": 0.1,
+                "y": 0.25,
+                "w": 0.8,
+                "h": 0.5
+              },
+              "radius": 20,
+              "flip_x": true,
+              "flip_y": false
+            },
+            "last_changed_by": "ai",
+            "provenance": {
+              "node": "image",
+              "model": "fixture-image",
+              "seed": 41,
+              "prompt": "generate_visual_draft.v1@0.1.0",
+              "bundle_version": 2
+            },
+            "name": "Cropped background",
+            "locked": true
+          },
+          {
+            "id": "layer_triangle",
+            "type": "shape",
+            "role": "decoration",
+            "bbox": {
+              "x": -90,
+              "y": 1170,
+              "w": 1250,
+              "h": 360
+            },
+            "props": {
+              "fill": "#E16929",
+              "opacity": 0.8,
+              "kind": "polygon",
+              "points": [
+                {
+                  "x": 0,
+                  "y": 1
+                },
+                {
+                  "x": 0.5,
+                  "y": 0
+                },
+                {
+                  "x": 1,
+                  "y": 1
+                }
+              ],
+              "gradient": {
+                "angle": 45,
+                "stops": [
+                  {
+                    "offset": 0,
+                    "colour": "#E16929",
+                    "opacity": 1
+                  },
+                  {
+                    "offset": 1,
+                    "colour": "#F8C991",
+                    "opacity": 0.85
+                  }
+                ]
+              },
+              "stroke": {
+                "colour": "#161616",
+                "width": 2.5
+              },
+              "radius": 0
+            },
+            "last_changed_by": "user",
+            "provenance": {
+              "node": "user",
+              "model": "deterministic",
+              "seed": null,
+              "prompt": null,
+              "bundle_version": 2
+            },
+            "name": "Triangle",
+            "rotation": 15,
+            "shadow": {
+              "dx": -6,
+              "dy": 12.5,
+              "blur": 24,
+              "colour": "#28263F",
+              "opacity": 0.35
+            }
+          },
+          {
+            "id": "layer_note",
+            "type": "text",
+            "role": "text",
+            "bbox": {
+              "x": 100,
+              "y": 140,
+              "w": 875,
+              "h": 190
+            },
+            "props": {
+              "text": "Build something together",
+              "font_family": "Inter",
+              "font_weight": 600,
+              "font_size": 58,
+              "colour": "#161616",
+              "align": "left",
+              "opacity": 1,
+              "lines": [
+                "Build something",
+                "together"
+              ],
+              "italic": true,
+              "letter_spacing": -0.75,
+              "text_case": "upper",
+              "valign": "middle",
+              "autofit": true
+            },
+            "last_changed_by": "user",
+            "provenance": {
+              "node": "user",
+              "model": "deterministic",
+              "seed": null,
+              "prompt": null,
+              "bundle_version": 2
+            },
+            "name": "Editor note",
+            "rotation": -12.5,
+            "hidden": true
+          },
+          {
+            "id": "layer_cta",
+            "type": "text",
+            "role": "cta",
+            "bbox": {
+              "x": 100,
+              "y": 370,
+              "w": 875,
+              "h": 190
+            },
+            "props": {
+              "text": "Tell us",
+              "font_family": "Inter",
+              "font_weight": 600,
+              "font_size": 28,
+              "colour": "#161616",
+              "align": "left",
+              "opacity": 1
+            },
+            "last_changed_by": "ai",
+            "provenance": {
+              "node": "compose",
+              "model": "deterministic",
+              "seed": null,
+              "prompt": null,
+              "bundle_version": 2
+            }
+          },
+          {
+            "id": "layer_logo",
+            "type": "image",
+            "role": "logo",
+            "bbox": {
+              "x": 100,
+              "y": 1170,
+              "w": 150,
+              "h": 62
+            },
+            "props": {
+              "asset_id": "asset_elcode_logo",
+              "fit": "contain",
+              "opacity": 1
+            },
+            "last_changed_by": "ai",
+            "provenance": {
+              "node": "compose",
+              "model": "deterministic",
+              "seed": null,
+              "prompt": null,
+              "bundle_version": 2
+            }
+          }
+        ]
+      },
       "visual-draft": {
-        "schema_version": 1,
+        "schema_version": 2,
         "post_id": "post_elcode_demo",
         "version": 1,
         "language": "en",
@@ -16582,11 +17442,191 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
       }
     },
     "invalid": {
-      "missing-required-field": {}
+      "missing-required-field": {},
+      "previous-format": {
+        "schema_version": 1,
+        "post_id": "post_elcode_demo",
+        "version": 1,
+        "language": "en",
+        "canvas": {
+          "w": 1080,
+          "h": 1350,
+          "format": "instagram_static_4_5",
+          "template": "template_elcode_network_v1"
+        },
+        "tokens_ref": "pkg_elcode_v2",
+        "layers": [
+          {
+            "id": "layer_bg",
+            "type": "image",
+            "role": "background",
+            "bbox": {
+              "x": 0,
+              "y": 0,
+              "w": 1080,
+              "h": 1350
+            },
+            "props": {
+              "asset_id": "asset_gen_18f3caa04771bcfbde2b",
+              "fit": "cover",
+              "opacity": 1
+            },
+            "last_changed_by": "ai",
+            "provenance": {
+              "node": "image",
+              "model": "fixture-image",
+              "seed": 41,
+              "prompt": "generate_visual_draft.v1@0.1.0",
+              "bundle_version": 2
+            }
+          },
+          {
+            "id": "layer_headline",
+            "type": "text",
+            "role": "headline",
+            "bbox": {
+              "x": 100,
+              "y": 140,
+              "w": 875,
+              "h": 190
+            },
+            "props": {
+              "text": "Need different skills for one project?",
+              "font_family": "Inter",
+              "font_weight": 600,
+              "font_size": 58,
+              "colour": "#161616",
+              "align": "left",
+              "opacity": 1
+            },
+            "last_changed_by": "ai",
+            "provenance": {
+              "node": "compose",
+              "model": "deterministic",
+              "seed": null,
+              "prompt": null,
+              "bundle_version": 2
+            }
+          },
+          {
+            "id": "layer_cta",
+            "type": "text",
+            "role": "cta",
+            "bbox": {
+              "x": 100,
+              "y": 370,
+              "w": 875,
+              "h": 190
+            },
+            "props": {
+              "text": "Tell us",
+              "font_family": "Inter",
+              "font_weight": 600,
+              "font_size": 28,
+              "colour": "#161616",
+              "align": "left",
+              "opacity": 1
+            },
+            "last_changed_by": "ai",
+            "provenance": {
+              "node": "compose",
+              "model": "deterministic",
+              "seed": null,
+              "prompt": null,
+              "bundle_version": 2
+            }
+          },
+          {
+            "id": "layer_logo",
+            "type": "image",
+            "role": "logo",
+            "bbox": {
+              "x": 100,
+              "y": 1170,
+              "w": 150,
+              "h": 62
+            },
+            "props": {
+              "asset_id": "asset_elcode_logo",
+              "fit": "contain",
+              "opacity": 1
+            },
+            "last_changed_by": "ai",
+            "provenance": {
+              "node": "compose",
+              "model": "deterministic",
+              "seed": null,
+              "prompt": null,
+              "bundle_version": 2
+            }
+          }
+        ]
+      }
+    }
+  },
+  "design-gradient": {
+    "valid": {
+      "example": {
+        "angle": 45,
+        "stops": [
+          {
+            "offset": 0,
+            "colour": "#E16929",
+            "opacity": 1
+          },
+          {
+            "offset": 1,
+            "colour": "#F8C991",
+            "opacity": 0.85
+          }
+        ]
+      }
+    },
+    "invalid": {
+      "too-few-stops": {
+        "angle": 45,
+        "stops": [
+          {
+            "offset": 0,
+            "colour": "#E16929",
+            "opacity": 1
+          }
+        ]
+      }
+    }
+  },
+  "design-gradient-stop": {
+    "valid": {
+      "example": {
+        "offset": 0,
+        "colour": "#E16929",
+        "opacity": 1
+      }
+    },
+    "invalid": {
+      "negative-offset": {
+        "offset": -0.01,
+        "colour": "#E16929",
+        "opacity": 1
+      }
     }
   },
   "design-image-props": {
     "valid": {
+      "cropped-image": {
+        "asset_id": "asset_gen_18f3caa04771bcfbde2b",
+        "fit": "cover",
+        "opacity": 1,
+        "crop": {
+          "x": 0.1,
+          "y": 0.25,
+          "w": 0.8,
+          "h": 0.5
+        },
+        "radius": 20,
+        "flip_x": true,
+        "flip_y": false
+      },
       "props": {
         "asset_id": "asset_gen_18f3caa04771bcfbde2b",
         "fit": "cover",
@@ -16594,11 +17634,92 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
       }
     },
     "invalid": {
+      "invalid-radius": {
+        "asset_id": "asset_gen_18f3caa04771bcfbde2b",
+        "fit": "cover",
+        "opacity": 1,
+        "crop": {
+          "x": 0.1,
+          "y": 0.25,
+          "w": 0.8,
+          "h": 0.5
+        },
+        "radius": -1,
+        "flip_x": true,
+        "flip_y": false
+      },
       "missing-required-field": {}
     }
   },
   "design-layer": {
     "valid": {
+      "decoration": {
+        "id": "layer_triangle",
+        "type": "shape",
+        "role": "decoration",
+        "bbox": {
+          "x": -90,
+          "y": 1170,
+          "w": 1250,
+          "h": 360
+        },
+        "props": {
+          "fill": "#E16929",
+          "opacity": 0.8,
+          "kind": "polygon",
+          "points": [
+            {
+              "x": 0,
+              "y": 1
+            },
+            {
+              "x": 0.5,
+              "y": 0
+            },
+            {
+              "x": 1,
+              "y": 1
+            }
+          ],
+          "gradient": {
+            "angle": 45,
+            "stops": [
+              {
+                "offset": 0,
+                "colour": "#E16929",
+                "opacity": 1
+              },
+              {
+                "offset": 1,
+                "colour": "#F8C991",
+                "opacity": 0.85
+              }
+            ]
+          },
+          "stroke": {
+            "colour": "#161616",
+            "width": 2.5
+          },
+          "radius": 0
+        },
+        "last_changed_by": "user",
+        "provenance": {
+          "node": "user",
+          "model": "deterministic",
+          "seed": null,
+          "prompt": null,
+          "bundle_version": 2
+        },
+        "name": "Triangle",
+        "rotation": 15,
+        "shadow": {
+          "dx": -6,
+          "dy": 12.5,
+          "blur": 24,
+          "colour": "#28263F",
+          "opacity": 0.35
+        }
+      },
       "layers": {
         "id": "layer_bg",
         "type": "image",
@@ -16625,11 +17746,113 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
       }
     },
     "invalid": {
+      "invalid-rotation": {
+        "id": "layer_triangle",
+        "type": "shape",
+        "role": "decoration",
+        "bbox": {
+          "x": -90,
+          "y": 1170,
+          "w": 1250,
+          "h": 360
+        },
+        "props": {
+          "fill": "#E16929",
+          "opacity": 0.8,
+          "kind": "polygon",
+          "points": [
+            {
+              "x": 0,
+              "y": 1
+            },
+            {
+              "x": 0.5,
+              "y": 0
+            },
+            {
+              "x": 1,
+              "y": 1
+            }
+          ],
+          "gradient": {
+            "angle": 45,
+            "stops": [
+              {
+                "offset": 0,
+                "colour": "#E16929",
+                "opacity": 1
+              },
+              {
+                "offset": 1,
+                "colour": "#F8C991",
+                "opacity": 0.85
+              }
+            ]
+          },
+          "stroke": {
+            "colour": "#161616",
+            "width": 2.5
+          },
+          "radius": 0
+        },
+        "last_changed_by": "user",
+        "provenance": {
+          "node": "user",
+          "model": "deterministic",
+          "seed": null,
+          "prompt": null,
+          "bundle_version": 2
+        },
+        "name": "Triangle",
+        "rotation": 181,
+        "shadow": {
+          "dx": -6,
+          "dy": 12.5,
+          "blur": 24,
+          "colour": "#28263F",
+          "opacity": 0.35
+        }
+      },
       "missing-required-field": {}
     }
   },
   "design-layer-image": {
     "valid": {
+      "cropped-background": {
+        "id": "layer_bg",
+        "type": "image",
+        "role": "background",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "w": 1080,
+          "h": 1350
+        },
+        "props": {
+          "asset_id": "asset_gen_18f3caa04771bcfbde2b",
+          "fit": "cover",
+          "opacity": 1,
+          "crop": {
+            "x": 0.1,
+            "y": 0.25,
+            "w": 0.8,
+            "h": 0.5
+          },
+          "radius": 20,
+          "flip_x": true,
+          "flip_y": false
+        },
+        "last_changed_by": "ai",
+        "provenance": {
+          "node": "image",
+          "model": "fixture-image",
+          "seed": 41,
+          "prompt": "generate_visual_draft.v1@0.1.0",
+          "bundle_version": 2
+        },
+        "name": "Cropped background",
+        "locked": true
+      },
       "layers": {
         "id": "layer_bg",
         "type": "image",
@@ -16656,6 +17879,41 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
       }
     },
     "invalid": {
+      "empty-name": {
+        "id": "layer_bg",
+        "type": "image",
+        "role": "background",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "w": 1080,
+          "h": 1350
+        },
+        "props": {
+          "asset_id": "asset_gen_18f3caa04771bcfbde2b",
+          "fit": "cover",
+          "opacity": 1,
+          "crop": {
+            "x": 0.1,
+            "y": 0.25,
+            "w": 0.8,
+            "h": 0.5
+          },
+          "radius": 20,
+          "flip_x": true,
+          "flip_y": false
+        },
+        "last_changed_by": "ai",
+        "provenance": {
+          "node": "image",
+          "model": "fixture-image",
+          "seed": 41,
+          "prompt": "generate_visual_draft.v1@0.1.0",
+          "bundle_version": 2
+        },
+        "name": "",
+        "locked": true
+      },
       "missing-required-field": {}
     }
   },
@@ -16667,6 +17925,13 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
         "seed": 41,
         "prompt": "generate_visual_draft.v1@0.1.0",
         "bundle_version": 2
+      },
+      "user-created": {
+        "node": "user",
+        "model": "deterministic",
+        "seed": null,
+        "prompt": null,
+        "bundle_version": 2
       }
     },
     "invalid": {
@@ -16675,6 +17940,73 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
   },
   "design-layer-shape": {
     "valid": {
+      "decoration": {
+        "id": "layer_triangle",
+        "type": "shape",
+        "role": "decoration",
+        "bbox": {
+          "x": -90,
+          "y": 1170,
+          "w": 1250,
+          "h": 360
+        },
+        "props": {
+          "fill": "#E16929",
+          "opacity": 0.8,
+          "kind": "polygon",
+          "points": [
+            {
+              "x": 0,
+              "y": 1
+            },
+            {
+              "x": 0.5,
+              "y": 0
+            },
+            {
+              "x": 1,
+              "y": 1
+            }
+          ],
+          "gradient": {
+            "angle": 45,
+            "stops": [
+              {
+                "offset": 0,
+                "colour": "#E16929",
+                "opacity": 1
+              },
+              {
+                "offset": 1,
+                "colour": "#F8C991",
+                "opacity": 0.85
+              }
+            ]
+          },
+          "stroke": {
+            "colour": "#161616",
+            "width": 2.5
+          },
+          "radius": 0
+        },
+        "last_changed_by": "user",
+        "provenance": {
+          "node": "user",
+          "model": "deterministic",
+          "seed": null,
+          "prompt": null,
+          "bundle_version": 2
+        },
+        "name": "Triangle",
+        "rotation": 15,
+        "shadow": {
+          "dx": -6,
+          "dy": 12.5,
+          "blur": 24,
+          "colour": "#28263F",
+          "opacity": 0.35
+        }
+      },
       "example": {
         "id": "offer_elcode_el_os",
         "type": "shape",
@@ -16700,11 +18032,118 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
       }
     },
     "invalid": {
+      "invalid-shadow": {
+        "id": "layer_triangle",
+        "type": "shape",
+        "role": "decoration",
+        "bbox": {
+          "x": -90,
+          "y": 1170,
+          "w": 1250,
+          "h": 360
+        },
+        "props": {
+          "fill": "#E16929",
+          "opacity": 0.8,
+          "kind": "polygon",
+          "points": [
+            {
+              "x": 0,
+              "y": 1
+            },
+            {
+              "x": 0.5,
+              "y": 0
+            },
+            {
+              "x": 1,
+              "y": 1
+            }
+          ],
+          "gradient": {
+            "angle": 45,
+            "stops": [
+              {
+                "offset": 0,
+                "colour": "#E16929",
+                "opacity": 1
+              },
+              {
+                "offset": 1,
+                "colour": "#F8C991",
+                "opacity": 0.85
+              }
+            ]
+          },
+          "stroke": {
+            "colour": "#161616",
+            "width": 2.5
+          },
+          "radius": 0
+        },
+        "last_changed_by": "user",
+        "provenance": {
+          "node": "user",
+          "model": "deterministic",
+          "seed": null,
+          "prompt": null,
+          "bundle_version": 2
+        },
+        "name": "Triangle",
+        "rotation": 15,
+        "shadow": {
+          "dx": -6,
+          "dy": 12.5,
+          "blur": 201,
+          "colour": "#28263F",
+          "opacity": 0.35
+        }
+      },
       "missing-required-field": {}
     }
   },
   "design-layer-text": {
     "valid": {
+      "editor-text": {
+        "id": "layer_note",
+        "type": "text",
+        "role": "text",
+        "bbox": {
+          "x": 100,
+          "y": 140,
+          "w": 875,
+          "h": 190
+        },
+        "props": {
+          "text": "Build something together",
+          "font_family": "Inter",
+          "font_weight": 600,
+          "font_size": 58,
+          "colour": "#161616",
+          "align": "left",
+          "opacity": 1,
+          "lines": [
+            "Build something",
+            "together"
+          ],
+          "italic": true,
+          "letter_spacing": -0.75,
+          "text_case": "upper",
+          "valign": "middle",
+          "autofit": true
+        },
+        "last_changed_by": "user",
+        "provenance": {
+          "node": "user",
+          "model": "deterministic",
+          "seed": null,
+          "prompt": null,
+          "bundle_version": 2
+        },
+        "name": "Editor note",
+        "rotation": -12.5,
+        "hidden": true
+      },
       "layers": {
         "id": "layer_headline",
         "type": "text",
@@ -16735,7 +18174,191 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
       }
     },
     "invalid": {
-      "missing-required-field": {}
+      "missing-required-field": {},
+      "non-boolean-hidden": {
+        "id": "layer_note",
+        "type": "text",
+        "role": "text",
+        "bbox": {
+          "x": 100,
+          "y": 140,
+          "w": 875,
+          "h": 190
+        },
+        "props": {
+          "text": "Build something together",
+          "font_family": "Inter",
+          "font_weight": 600,
+          "font_size": 58,
+          "colour": "#161616",
+          "align": "left",
+          "opacity": 1,
+          "lines": [
+            "Build something",
+            "together"
+          ],
+          "italic": true,
+          "letter_spacing": -0.75,
+          "text_case": "upper",
+          "valign": "middle",
+          "autofit": true
+        },
+        "last_changed_by": "user",
+        "provenance": {
+          "node": "user",
+          "model": "deterministic",
+          "seed": null,
+          "prompt": null,
+          "bundle_version": 2
+        },
+        "name": "Editor note",
+        "rotation": -12.5,
+        "hidden": "yes"
+      }
+    }
+  },
+  "design-non-polygon-props": {
+    "valid": {
+      "example": {
+        "fill": "#E16929",
+        "opacity": 1,
+        "kind": "ellipse"
+      }
+    },
+    "invalid": {
+      "unexpected-points": {
+        "fill": "#E16929",
+        "opacity": 1,
+        "kind": "ellipse",
+        "points": [
+          {
+            "x": 0,
+            "y": 1
+          },
+          {
+            "x": 0.5,
+            "y": 0
+          },
+          {
+            "x": 1,
+            "y": 1
+          }
+        ]
+      }
+    }
+  },
+  "design-point": {
+    "valid": {
+      "example": {
+        "x": 0.5,
+        "y": 0
+      }
+    },
+    "invalid": {
+      "outside-bbox": {
+        "x": 1.01,
+        "y": 0
+      }
+    }
+  },
+  "design-polygon-props": {
+    "valid": {
+      "example": {
+        "fill": "#E16929",
+        "opacity": 0.8,
+        "kind": "polygon",
+        "points": [
+          {
+            "x": 0,
+            "y": 1
+          },
+          {
+            "x": 0.5,
+            "y": 0
+          },
+          {
+            "x": 1,
+            "y": 1
+          }
+        ],
+        "gradient": {
+          "angle": 45,
+          "stops": [
+            {
+              "offset": 0,
+              "colour": "#E16929",
+              "opacity": 1
+            },
+            {
+              "offset": 1,
+              "colour": "#F8C991",
+              "opacity": 0.85
+            }
+          ]
+        },
+        "stroke": {
+          "colour": "#161616",
+          "width": 2.5
+        },
+        "radius": 0
+      }
+    },
+    "invalid": {
+      "too-few-points": {
+        "fill": "#E16929",
+        "opacity": 0.8,
+        "kind": "polygon",
+        "points": [
+          {
+            "x": 0,
+            "y": 1
+          },
+          {
+            "x": 0.5,
+            "y": 0
+          }
+        ],
+        "gradient": {
+          "angle": 45,
+          "stops": [
+            {
+              "offset": 0,
+              "colour": "#E16929",
+              "opacity": 1
+            },
+            {
+              "offset": 1,
+              "colour": "#F8C991",
+              "opacity": 0.85
+            }
+          ]
+        },
+        "stroke": {
+          "colour": "#161616",
+          "width": 2.5
+        },
+        "radius": 0
+      }
+    }
+  },
+  "design-shadow": {
+    "valid": {
+      "example": {
+        "dx": -6,
+        "dy": 12.5,
+        "blur": 24,
+        "colour": "#28263F",
+        "opacity": 0.35
+      }
+    },
+    "invalid": {
+      "offset-out-of-range": {
+        "dx": -201,
+        "dy": 12.5,
+        "blur": 24,
+        "colour": "#28263F",
+        "opacity": 0.35
+      }
     }
   },
   "design-shape-props": {
@@ -16743,14 +18366,225 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
       "example": {
         "fill": "#D9D9D9",
         "opacity": 0
+      },
+      "gradient-polygon": {
+        "fill": "#E16929",
+        "opacity": 0.8,
+        "kind": "polygon",
+        "points": [
+          {
+            "x": 0,
+            "y": 1
+          },
+          {
+            "x": 0.5,
+            "y": 0
+          },
+          {
+            "x": 1,
+            "y": 1
+          }
+        ],
+        "gradient": {
+          "angle": 45,
+          "stops": [
+            {
+              "offset": 0,
+              "colour": "#E16929",
+              "opacity": 1
+            },
+            {
+              "offset": 1,
+              "colour": "#F8C991",
+              "opacity": 0.85
+            }
+          ]
+        },
+        "stroke": {
+          "colour": "#161616",
+          "width": 2.5
+        },
+        "radius": 0
       }
     },
     "invalid": {
-      "missing-required-field": {}
+      "gradient-without-fill": {
+        "opacity": 0.8,
+        "kind": "polygon",
+        "points": [
+          {
+            "x": 0,
+            "y": 1
+          },
+          {
+            "x": 0.5,
+            "y": 0
+          },
+          {
+            "x": 1,
+            "y": 1
+          }
+        ],
+        "gradient": {
+          "angle": 45,
+          "stops": [
+            {
+              "offset": 0,
+              "colour": "#E16929",
+              "opacity": 1
+            },
+            {
+              "offset": 1,
+              "colour": "#F8C991",
+              "opacity": 0.85
+            }
+          ]
+        },
+        "stroke": {
+          "colour": "#161616",
+          "width": 2.5
+        },
+        "radius": 0
+      },
+      "missing-required-field": {},
+      "omitted-kind-with-points": {
+        "fill": "#E16929",
+        "opacity": 0.8,
+        "points": [
+          {
+            "x": 0,
+            "y": 1
+          },
+          {
+            "x": 0.5,
+            "y": 0
+          },
+          {
+            "x": 1,
+            "y": 1
+          }
+        ],
+        "gradient": {
+          "angle": 45,
+          "stops": [
+            {
+              "offset": 0,
+              "colour": "#E16929",
+              "opacity": 1
+            },
+            {
+              "offset": 1,
+              "colour": "#F8C991",
+              "opacity": 0.85
+            }
+          ]
+        },
+        "stroke": {
+          "colour": "#161616",
+          "width": 2.5
+        },
+        "radius": 0
+      },
+      "polygon-without-points": {
+        "fill": "#E16929",
+        "opacity": 0.8,
+        "kind": "polygon",
+        "gradient": {
+          "angle": 45,
+          "stops": [
+            {
+              "offset": 0,
+              "colour": "#E16929",
+              "opacity": 1
+            },
+            {
+              "offset": 1,
+              "colour": "#F8C991",
+              "opacity": 0.85
+            }
+          ]
+        },
+        "stroke": {
+          "colour": "#161616",
+          "width": 2.5
+        },
+        "radius": 0
+      },
+      "rectangle-with-points": {
+        "fill": "#E16929",
+        "opacity": 0.8,
+        "kind": "rect",
+        "points": [
+          {
+            "x": 0,
+            "y": 1
+          },
+          {
+            "x": 0.5,
+            "y": 0
+          },
+          {
+            "x": 1,
+            "y": 1
+          }
+        ],
+        "gradient": {
+          "angle": 45,
+          "stops": [
+            {
+              "offset": 0,
+              "colour": "#E16929",
+              "opacity": 1
+            },
+            {
+              "offset": 1,
+              "colour": "#F8C991",
+              "opacity": 0.85
+            }
+          ]
+        },
+        "stroke": {
+          "colour": "#161616",
+          "width": 2.5
+        },
+        "radius": 0
+      }
+    }
+  },
+  "design-stroke": {
+    "valid": {
+      "example": {
+        "colour": "#161616",
+        "width": 2.5
+      }
+    },
+    "invalid": {
+      "zero-width": {
+        "colour": "#161616",
+        "width": 0
+      }
     }
   },
   "design-text-props": {
     "valid": {
+      "computed-lines": {
+        "text": "Build something together",
+        "font_family": "Inter",
+        "font_weight": 600,
+        "font_size": 58,
+        "colour": "#161616",
+        "align": "left",
+        "opacity": 1,
+        "lines": [
+          "Build something",
+          "together"
+        ],
+        "italic": true,
+        "letter_spacing": -0.75,
+        "text_case": "upper",
+        "valign": "middle",
+        "autofit": true
+      },
       "props": {
         "text": "Need different skills for one project?",
         "font_family": "Inter",
@@ -16762,6 +18596,21 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
       }
     },
     "invalid": {
+      "empty-lines": {
+        "text": "Build something together",
+        "font_family": "Inter",
+        "font_weight": 600,
+        "font_size": 58,
+        "colour": "#161616",
+        "align": "left",
+        "opacity": 1,
+        "lines": [],
+        "italic": true,
+        "letter_spacing": -0.75,
+        "text_case": "upper",
+        "valign": "middle",
+        "autofit": true
+      },
       "missing-required-field": {}
     }
   },
@@ -22834,6 +24683,511 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
     "invalid": {
       "unknown-ingestion-type": "ingestion.parse_documents",
       "unknown-type": "parse_document"
+    }
+  },
+  "poster-template": {
+    "valid": {
+      "template-cutout-hero-v1": {
+        "template_id": "template_cutout_hero_v1",
+        "version": "1.0.0",
+        "name": "Cut-out hero",
+        "description": "Place a masked brand photo in the open middle over a generated background, with a headline above and space for a CTA and logo below.",
+        "canvas": {
+          "w": 1080,
+          "h": 1350,
+          "format": "instagram_static_4_5"
+        },
+        "margins": {
+          "top": 80,
+          "right": 80,
+          "bottom": 80,
+          "left": 80
+        },
+        "background_modes": [
+          "generate"
+        ],
+        "preferred_background_mode": "generate",
+        "text_slots": [
+          {
+            "role": "headline",
+            "required": true,
+            "bbox": {
+              "x": 80,
+              "y": 150,
+              "w": 920,
+              "h": 260
+            },
+            "max_chars": 38,
+            "max_lines": 2,
+            "font_role": "headline",
+            "font_size_min": 64,
+            "font_size_max": 96,
+            "line_height": 1.1,
+            "align": "left",
+            "valign": "top"
+          },
+          {
+            "role": "cta",
+            "required": false,
+            "bbox": {
+              "x": 80,
+              "y": 1150,
+              "w": 560,
+              "h": 100
+            },
+            "max_chars": 24,
+            "max_lines": 1,
+            "font_role": "body",
+            "font_size_min": 32,
+            "font_size_max": 44,
+            "line_height": 1.25,
+            "align": "left",
+            "valign": "middle"
+          }
+        ],
+        "logo_zone": {
+          "anchor": "bottom_end",
+          "bbox": {
+            "x": 800,
+            "y": 1170,
+            "w": 200,
+            "h": 100
+          }
+        },
+        "photo_slot": null,
+        "panel": null,
+        "scrim": {
+          "mode": "gradient",
+          "bbox": {
+            "x": 0,
+            "y": 0,
+            "w": 1080,
+            "h": 620
+          },
+          "colour_role": "background",
+          "opacity": 0.35
+        },
+        "text_safe_zones": [
+          {
+            "x": 80,
+            "y": 80,
+            "w": 920,
+            "h": 330
+          },
+          {
+            "x": 80,
+            "y": 1150,
+            "w": 920,
+            "h": 120
+          }
+        ],
+        "max_total_words": 13,
+        "cutout_slot": {
+          "bbox": {
+            "x": 160,
+            "y": 420,
+            "w": 760,
+            "h": 680
+          },
+          "fit": "contain"
+        }
+      },
+      "template-photo-hero-v1": {
+        "template_id": "template_photo_hero_v1",
+        "version": "1.0.0",
+        "name": "Photo hero",
+        "description": "Place the subject in the full-width upper photo and keep the bottom caption strip calm for the headline, action and logo.",
+        "canvas": {
+          "w": 1080,
+          "h": 1350,
+          "format": "instagram_static_4_5"
+        },
+        "margins": {
+          "top": 80,
+          "right": 80,
+          "bottom": 80,
+          "left": 80
+        },
+        "background_modes": [
+          "asset",
+          "generate"
+        ],
+        "preferred_background_mode": "asset",
+        "text_slots": [
+          {
+            "role": "headline",
+            "required": true,
+            "bbox": {
+              "x": 80,
+              "y": 970,
+              "w": 920,
+              "h": 220
+            },
+            "max_chars": 38,
+            "max_lines": 2,
+            "font_role": "headline",
+            "font_size_min": 64,
+            "font_size_max": 96,
+            "line_height": 1.1,
+            "align": "left",
+            "valign": "top"
+          },
+          {
+            "role": "cta",
+            "required": false,
+            "bbox": {
+              "x": 80,
+              "y": 1210,
+              "w": 560,
+              "h": 60
+            },
+            "max_chars": 24,
+            "max_lines": 1,
+            "font_role": "body",
+            "font_size_min": 32,
+            "font_size_max": 44,
+            "line_height": 1.25,
+            "align": "left",
+            "valign": "middle"
+          }
+        ],
+        "logo_zone": {
+          "anchor": "bottom_end",
+          "bbox": {
+            "x": 800,
+            "y": 1190,
+            "w": 200,
+            "h": 80
+          }
+        },
+        "photo_slot": {
+          "bbox": {
+            "x": 0,
+            "y": 0,
+            "w": 1080,
+            "h": 960
+          },
+          "fit": "cover"
+        },
+        "panel": {
+          "bbox": {
+            "x": 0,
+            "y": 960,
+            "w": 1080,
+            "h": 390
+          },
+          "colour_role": "background"
+        },
+        "scrim": {
+          "mode": "none",
+          "bbox": null,
+          "colour_role": "background",
+          "opacity": 0
+        },
+        "text_safe_zones": [
+          {
+            "x": 80,
+            "y": 970,
+            "w": 920,
+            "h": 300
+          }
+        ],
+        "max_total_words": 12
+      }
+    },
+    "invalid": {
+      "duplicate-background-mode": {
+        "template_id": "template_photo_hero_v1",
+        "version": "1.0.0",
+        "name": "Photo hero",
+        "description": "Place the subject in the full-width upper photo and keep the bottom caption strip calm for the headline, action and logo.",
+        "canvas": {
+          "w": 1080,
+          "h": 1350,
+          "format": "instagram_static_4_5"
+        },
+        "margins": {
+          "top": 80,
+          "right": 80,
+          "bottom": 80,
+          "left": 80
+        },
+        "background_modes": [
+          "asset",
+          "asset"
+        ],
+        "preferred_background_mode": "asset",
+        "text_slots": [
+          {
+            "role": "headline",
+            "required": true,
+            "bbox": {
+              "x": 80,
+              "y": 970,
+              "w": 920,
+              "h": 220
+            },
+            "max_chars": 38,
+            "max_lines": 2,
+            "font_role": "headline",
+            "font_size_min": 64,
+            "font_size_max": 96,
+            "line_height": 1.1,
+            "align": "left",
+            "valign": "top"
+          },
+          {
+            "role": "cta",
+            "required": false,
+            "bbox": {
+              "x": 80,
+              "y": 1210,
+              "w": 560,
+              "h": 60
+            },
+            "max_chars": 24,
+            "max_lines": 1,
+            "font_role": "body",
+            "font_size_min": 32,
+            "font_size_max": 44,
+            "line_height": 1.25,
+            "align": "left",
+            "valign": "middle"
+          }
+        ],
+        "logo_zone": {
+          "anchor": "bottom_end",
+          "bbox": {
+            "x": 800,
+            "y": 1190,
+            "w": 200,
+            "h": 80
+          }
+        },
+        "photo_slot": {
+          "bbox": {
+            "x": 0,
+            "y": 0,
+            "w": 1080,
+            "h": 960
+          },
+          "fit": "cover"
+        },
+        "panel": {
+          "bbox": {
+            "x": 0,
+            "y": 960,
+            "w": 1080,
+            "h": 390
+          },
+          "colour_role": "background"
+        },
+        "scrim": {
+          "mode": "none",
+          "bbox": null,
+          "colour_role": "background",
+          "opacity": 0
+        },
+        "text_safe_zones": [
+          {
+            "x": 80,
+            "y": 970,
+            "w": 920,
+            "h": 300
+          }
+        ],
+        "max_total_words": 12
+      }
+    }
+  },
+  "poster-template-bbox": {
+    "valid": {
+      "example": {
+        "x": 80,
+        "y": 970,
+        "w": 920,
+        "h": 220
+      }
+    },
+    "invalid": {
+      "missing-x": {
+        "y": 970,
+        "w": 920,
+        "h": 220
+      }
+    }
+  },
+  "poster-template-canvas": {
+    "valid": {
+      "example": {
+        "w": 1080,
+        "h": 1350,
+        "format": "instagram_static_4_5"
+      }
+    },
+    "invalid": {
+      "missing-w": {
+        "h": 1350,
+        "format": "instagram_static_4_5"
+      }
+    }
+  },
+  "poster-template-cutout-slot": {
+    "valid": {
+      "example": {
+        "bbox": {
+          "x": 160,
+          "y": 420,
+          "w": 760,
+          "h": 680
+        },
+        "fit": "contain"
+      }
+    },
+    "invalid": {
+      "cover-fit": {
+        "bbox": {
+          "x": 160,
+          "y": 420,
+          "w": 760,
+          "h": 680
+        },
+        "fit": "cover"
+      }
+    }
+  },
+  "poster-template-logo-zone": {
+    "valid": {
+      "example": {
+        "anchor": "bottom_end",
+        "bbox": {
+          "x": 800,
+          "y": 1190,
+          "w": 200,
+          "h": 80
+        }
+      }
+    },
+    "invalid": {
+      "missing-anchor": {
+        "bbox": {
+          "x": 800,
+          "y": 1190,
+          "w": 200,
+          "h": 80
+        }
+      }
+    }
+  },
+  "poster-template-margins": {
+    "valid": {
+      "example": {
+        "top": 80,
+        "right": 80,
+        "bottom": 80,
+        "left": 80
+      }
+    },
+    "invalid": {
+      "missing-top": {
+        "right": 80,
+        "bottom": 80,
+        "left": 80
+      }
+    }
+  },
+  "poster-template-panel": {
+    "valid": {
+      "example": {
+        "bbox": {
+          "x": 0,
+          "y": 960,
+          "w": 1080,
+          "h": 390
+        },
+        "colour_role": "background"
+      }
+    },
+    "invalid": {
+      "missing-bbox": {
+        "colour_role": "background"
+      }
+    }
+  },
+  "poster-template-photo-slot": {
+    "valid": {
+      "example": {
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "w": 1080,
+          "h": 960
+        },
+        "fit": "cover"
+      }
+    },
+    "invalid": {
+      "missing-bbox": {
+        "fit": "cover"
+      }
+    }
+  },
+  "poster-template-scrim": {
+    "valid": {
+      "example": {
+        "mode": "none",
+        "bbox": null,
+        "colour_role": "background",
+        "opacity": 0
+      }
+    },
+    "invalid": {
+      "missing-mode": {
+        "bbox": null,
+        "colour_role": "background",
+        "opacity": 0
+      }
+    }
+  },
+  "poster-template-text-slot": {
+    "valid": {
+      "example": {
+        "role": "headline",
+        "required": true,
+        "bbox": {
+          "x": 80,
+          "y": 970,
+          "w": 920,
+          "h": 220
+        },
+        "max_chars": 38,
+        "max_lines": 2,
+        "font_role": "headline",
+        "font_size_min": 64,
+        "font_size_max": 96,
+        "line_height": 1.1,
+        "align": "left",
+        "valign": "top"
+      }
+    },
+    "invalid": {
+      "missing-role": {
+        "required": true,
+        "bbox": {
+          "x": 80,
+          "y": 970,
+          "w": 920,
+          "h": 220
+        },
+        "max_chars": 38,
+        "max_lines": 2,
+        "font_role": "headline",
+        "font_size_min": 64,
+        "font_size_max": 96,
+        "line_height": 1.1,
+        "align": "left",
+        "valign": "top"
+      }
     }
   },
   "provenance": {

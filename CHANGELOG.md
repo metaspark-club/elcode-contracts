@@ -1,6 +1,15 @@
 # Changelog
 
-## Unreleased
+## 0.4.0 - 2026-12-07
+
+### Added
+
+- Seven poster templates, their catalogue and shared validation schemas.
+
+### Changed
+
+- Design documents now require format 2. Layers support rotation, visibility, locking, shadows, off-canvas bounds, text layout, image crops and polygon shapes with gradients.
+- Visual draft and background regeneration outputs now require an ordered `background_candidates` list.
 
 ### Deprecated
 

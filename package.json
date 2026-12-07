@@ -1,6 +1,6 @@
 {
   "name": "@elcode-org/contracts",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "Shared contracts for ELCODE Marketing Intelligence: JSON Schemas, fixtures, generated TypeScript types and a validate() helper.",
   "license": "UNLICENSED",
   "private": false,
@@ -24,13 +24,15 @@
     "./schemas/*": "./schemas/*",
     "./fixtures/*": "./fixtures/*",
     "./package.json": "./package.json",
-    "./openapi/*": "./openapi/*"
+    "./openapi/*": "./openapi/*",
+    "./templates/*": "./templates/*"
   },
   "files": [
     "dist",
     "schemas",
     "fixtures",
-    "openapi"
+    "openapi",
+    "templates"
   ],
   "scripts": {
     "generate": "node scripts/generate.ts",

@@ -169,14 +169,22 @@ export type AnyContract =
   | ContextSnapshot
   | DesignBbox
   | DesignCanvas
+  | DesignCrop
   | DesignDocument
+  | DesignGradientStop
+  | DesignGradient
   | DesignImageProps
   | DesignLayerImage
   | DesignLayerProvenance
   | DesignLayerShape
   | DesignLayerText
   | DesignLayer
+  | DesignNonPolygonProps
+  | DesignPoint
+  | DesignPolygonProps
+  | DesignShadow
   | DesignShapeProps
+  | DesignStroke
   | DesignTextProps
   | ErrorInfo
   | IngestionAnalyseAnswersAnswer
@@ -242,6 +250,16 @@ export type AnyContract =
   | OperationStatus
   | OperationSubmission
   | OperationType
+  | PosterTemplateBbox
+  | PosterTemplateCanvas
+  | PosterTemplateCutoutSlot
+  | PosterTemplateLogoZone
+  | PosterTemplateMargins
+  | PosterTemplatePanel
+  | PosterTemplatePhotoSlot
+  | PosterTemplateScrim
+  | PosterTemplateTextSlot
+  | PosterTemplate
   | ProvenanceCall
   | ProvenanceSnapshot
   | Provenance
@@ -361,6 +379,10 @@ export type ContentGenerateCaptionsOutput =
  * An editable image, text or shape layer in a design.
  */
 export type DesignLayer = DesignLayerImage | DesignLayerText | DesignLayerShape;
+/**
+ * Rendering properties for a shape layer. Points are required exactly when kind is polygon.
+ */
+export type DesignShapeProps = DesignNonPolygonProps | DesignPolygonProps;
 /**
  * PROVISIONAL — Rewrite one caption field or one poster text layer, with exact revision pins. Semantic rule: The request’s depends_on must contain package_version and caption_revision entries; it must contain a design_revision entry for a layer target and must not contain one for a caption target. Semantic rule: The embedded snapshot’s brand_id and snapshot_id must match the request envelope.
  */
@@ -2440,7 +2462,7 @@ export interface ContentGenerateVisualDraftVisionScoreChecksSubjectClash {
   found: boolean;
 }
 /**
- * PROVISIONAL — V0 poster copy, V1 rationale, design proposal, V3 scores and V4 alt text. Full V1 and V2 shapes are internal references only. Semantic rule: When background_fallback_used is true, warnings must be non-empty.
+ * V0 poster copy, V1 rationale, design proposal, V3 scores and V4 alt text. Full V1 and V2 shapes are internal references only. Semantic rule: When background_fallback_used is true, warnings must be non-empty.
  */
 export interface ContentGenerateVisualDraftOutput {
   poster_copy: ContentGenerateVisualDraftPosterCopy;
@@ -2456,6 +2478,17 @@ export interface ContentGenerateVisualDraftOutput {
    * Whether prompt injection was suspected in untrusted input.
    */
   injection_suspected: boolean;
+  /**
+   * Semantic rules: Every ID appears in generated_assets. The first ID is the asset used by the design background layer. The array is empty when the design uses no generated background.
+   *
+   * @minItems 0
+   * @maxItems 3
+   */
+  background_candidates:
+    | []
+    | [ContentAssetId]
+    | [ContentAssetId, ContentAssetId]
+    | [ContentAssetId, ContentAssetId, ContentAssetId];
 }
 /**
  * V0’s proposed copy for the editable text slots of a visual draft.
@@ -2486,10 +2519,10 @@ export interface ContentGenerateVisualDraftPosterSlot {
   review_required: boolean;
 }
 /**
- * PROVISIONAL — Editable 1080 × 1350 draft from diagram 03; layers run back to front and use asset IDs, not URLs. It mirrors the app’s design format; the app team owns its final shape. Semantic rule: There must be exactly one background layer, and it must be the first layer.
+ * Editable 1080 × 1350 design in format 2. Layers run back to front and use asset IDs. Semantic rule: There must be exactly one background layer, and it must be the first layer.
  */
 export interface DesignDocument {
-  schema_version: 1;
+  schema_version: 2;
   post_id: ContentId;
   version: number;
   language: ContentLanguage;
@@ -2510,7 +2543,7 @@ export interface DesignCanvas {
   template: ContentId;
 }
 /**
- * An editable image, text or shape layer in a design.
+ * An editable image layer in a design.
  */
 export interface DesignLayerImage {
   id: ContentId;
@@ -2520,9 +2553,17 @@ export interface DesignLayerImage {
   props: DesignImageProps;
   last_changed_by: 'ai' | 'user' | 'system';
   provenance: DesignLayerProvenance;
+  name?: string;
+  /**
+   * Rotation in degrees. Omission means 0 degrees.
+   */
+  rotation?: number;
+  hidden?: boolean;
+  locked?: boolean;
+  shadow?: DesignShadow;
 }
 /**
- * The pixel position and dimensions of a layer on a 1080 × 1350 canvas.
+ * The pixel position and dimensions of a layer, which may extend beyond the 1080 × 1350 canvas.
  */
 export interface DesignBbox {
   x: number;
@@ -2539,9 +2580,22 @@ export interface DesignImageProps {
   fit: 'cover' | 'contain';
   opacity: number;
   alt?: string;
+  crop?: DesignCrop;
+  radius?: number;
+  flip_x?: boolean;
+  flip_y?: boolean;
 }
 /**
- * The pipeline step, model and prompt behind a layer.
+ * Crop rectangle in fractions of the source image. Semantic rule: x + w and y + h must each be at most 1.
+ */
+export interface DesignCrop {
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+}
+/**
+ * The origin of a layer. For a layer created in the editor, use node user and model deterministic, with seed and prompt set to null and bundle_version set to the bundle used by the design.
  */
 export interface DesignLayerProvenance {
   node: ContentId;
@@ -2551,16 +2605,34 @@ export interface DesignLayerProvenance {
   bundle_version: number;
 }
 /**
- * An editable image, text or shape layer in a design.
+ * Layer shadow offsets and blur in canvas units.
+ */
+export interface DesignShadow {
+  dx: number;
+  dy: number;
+  blur: number;
+  colour: ContentHexColour;
+  opacity: number;
+}
+/**
+ * An editable text layer in a design.
  */
 export interface DesignLayerText {
   id: ContentId;
   type: 'text';
-  role: 'headline' | 'subhead' | 'cta' | 'tag' | 'disclaimer';
+  role: 'headline' | 'subhead' | 'cta' | 'tag' | 'disclaimer' | 'text';
   bbox: DesignBbox;
   props: DesignTextProps;
   last_changed_by: 'ai' | 'user' | 'system';
   provenance: DesignLayerProvenance;
+  name?: string;
+  /**
+   * Rotation in degrees. Omission means 0 degrees.
+   */
+  rotation?: number;
+  hidden?: boolean;
+  locked?: boolean;
+  shadow?: DesignShadow;
 }
 /**
  * Rendering properties for a text layer.
@@ -2575,25 +2647,137 @@ export interface DesignTextProps {
   align: 'left' | 'center' | 'right';
   line_height?: number;
   opacity: number;
+  /**
+   * Computed line breaks. Semantic rule: The lines contain the same words as text in the same order.
+   *
+   * @minItems 1
+   */
+  lines?: [string, ...string[]];
+  italic?: boolean;
+  letter_spacing?: number;
+  text_case?: 'none' | 'upper';
+  valign?: 'top' | 'middle' | 'bottom';
+  autofit?: boolean;
 }
 /**
- * An editable image, text or shape layer in a design.
+ * An editable shape layer in a design.
  */
 export interface DesignLayerShape {
   id: ContentId;
   type: 'shape';
-  role: 'background' | 'scrim' | 'graphic';
+  role: 'background' | 'scrim' | 'graphic' | 'decoration';
   bbox: DesignBbox;
   props: DesignShapeProps;
   last_changed_by: 'ai' | 'user' | 'system';
   provenance: DesignLayerProvenance;
+  name?: string;
+  /**
+   * Rotation in degrees. Omission means 0 degrees.
+   */
+  rotation?: number;
+  hidden?: boolean;
+  locked?: boolean;
+  shadow?: DesignShadow;
 }
 /**
- * Rendering properties for a solid shape layer.
+ * Rendering properties for a rectangle, ellipse or line.
  */
-export interface DesignShapeProps {
+export interface DesignNonPolygonProps {
   fill: ContentHexColour;
   opacity: number;
+  gradient?: DesignGradient;
+  stroke?: DesignStroke;
+  radius?: number;
+  /**
+   * Omission means rect.
+   */
+  kind?: 'rect' | 'ellipse' | 'line';
+}
+/**
+ * Linear fill gradient with its angle in degrees.
+ */
+export interface DesignGradient {
+  angle: number;
+  /**
+   * @minItems 2
+   * @maxItems 8
+   */
+  stops:
+    | [DesignGradientStop, DesignGradientStop]
+    | [DesignGradientStop, DesignGradientStop, DesignGradientStop]
+    | [DesignGradientStop, DesignGradientStop, DesignGradientStop, DesignGradientStop]
+    | [
+        DesignGradientStop,
+        DesignGradientStop,
+        DesignGradientStop,
+        DesignGradientStop,
+        DesignGradientStop
+      ]
+    | [
+        DesignGradientStop,
+        DesignGradientStop,
+        DesignGradientStop,
+        DesignGradientStop,
+        DesignGradientStop,
+        DesignGradientStop
+      ]
+    | [
+        DesignGradientStop,
+        DesignGradientStop,
+        DesignGradientStop,
+        DesignGradientStop,
+        DesignGradientStop,
+        DesignGradientStop,
+        DesignGradientStop
+      ]
+    | [
+        DesignGradientStop,
+        DesignGradientStop,
+        DesignGradientStop,
+        DesignGradientStop,
+        DesignGradientStop,
+        DesignGradientStop,
+        DesignGradientStop,
+        DesignGradientStop
+      ];
+}
+/**
+ * A colour and opacity at a fractional position along the gradient.
+ */
+export interface DesignGradientStop {
+  offset: number;
+  colour: ContentHexColour;
+  opacity: number;
+}
+/**
+ * Shape outline colour and width in canvas units.
+ */
+export interface DesignStroke {
+  colour: ContentHexColour;
+  width: number;
+}
+/**
+ * Rendering properties for a polygon.
+ */
+export interface DesignPolygonProps {
+  fill: ContentHexColour;
+  opacity: number;
+  gradient?: DesignGradient;
+  stroke?: DesignStroke;
+  radius?: number;
+  kind: 'polygon';
+  /**
+   * @minItems 3
+   * @maxItems 32
+   */
+  points: [DesignPoint, DesignPoint, DesignPoint, ...DesignPoint[]];
+}
+/**
+ * A polygon vertex in fractions of its layer bounding box.
+ */
+export interface DesignPoint {
+  x: number;
+  y: number;
 }
 /**
  * PROVISIONAL (decision #142): a generated image this result refers to by asset_id. The app registers asset_id -> s3_key before showing the design. asset_id = 'asset_gen_' + the first 20 hex chars of sha256(s3_key).
@@ -2623,7 +2807,9 @@ export interface ContentInterpretFeedbackInputDesignSummaryItem {
     | 'tag'
     | 'photo'
     | 'graphic'
-    | 'disclaimer';
+    | 'disclaimer'
+    | 'text'
+    | 'decoration';
   type: 'image' | 'text' | 'shape';
   bbox?: DesignBbox;
   props: DesignImageProps | DesignTextProps | DesignShapeProps;
@@ -2706,7 +2892,7 @@ export interface ContentInterpretFeedbackPropertyPatchSet {
   h?: number;
 }
 /**
- * PROVISIONAL — Regenerate the background of a pinned design, using its approved caption revision and snapshot. Semantic rule: The request’s depends_on must contain package_version, caption_revision and design_revision entries. Semantic rule: The embedded snapshot’s brand_id and snapshot_id must match the request envelope.
+ * Regenerate the background of a pinned design, using its approved caption revision and snapshot. Semantic rule: The request’s depends_on must contain package_version, caption_revision and design_revision entries. Semantic rule: The embedded snapshot’s brand_id and snapshot_id must match the request envelope.
  */
 export interface ContentRegenerateBackgroundInput {
   design_document: DesignDocument;
@@ -2715,7 +2901,7 @@ export interface ContentRegenerateBackgroundInput {
   snapshot: ContextSnapshot;
 }
 /**
- * PROVISIONAL — Only the background layer may differ from the input design; cross-document comparison is an app-side check. Semantic rule: When background_fallback_used is true, warnings must be non-empty.
+ * Only the background layer may differ from the input design; cross-document comparison is an app-side check. Semantic rule: When background_fallback_used is true, warnings must be non-empty.
  */
 export interface ContentRegenerateBackgroundOutput {
   design_document: DesignDocument;
@@ -2727,6 +2913,17 @@ export interface ContentRegenerateBackgroundOutput {
    * Whether prompt injection was suspected in untrusted input.
    */
   injection_suspected: boolean;
+  /**
+   * Semantic rules: Every ID appears in generated_assets. The first ID is the asset used by the design background layer. The array is empty when the design uses no generated background.
+   *
+   * @minItems 0
+   * @maxItems 3
+   */
+  background_candidates:
+    | []
+    | [ContentAssetId]
+    | [ContentAssetId, ContentAssetId]
+    | [ContentAssetId, ContentAssetId, ContentAssetId];
 }
 /**
  * PROVISIONAL — Rewrite one caption field or one poster text layer, with exact revision pins. Semantic rule: The request’s depends_on must contain package_version and caption_revision entries; it must contain a design_revision entry for a layer target and must not contain one for a caption target. Semantic rule: The embedded snapshot’s brand_id and snapshot_id must match the request envelope.
@@ -5304,6 +5501,135 @@ export interface OperationSubmission {
    * True when this call created the operation; false when an existing one was returned.
    */
   created: boolean;
+}
+/**
+ * Pixel position and dimensions within the template artboard. Containment is checked by the template consumer.
+ */
+export interface PosterTemplateBbox {
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+}
+/**
+ * The fixed 1080 × 1350 poster template artboard.
+ */
+export interface PosterTemplateCanvas {
+  w: 1080;
+  h: 1350;
+  format: 'instagram_static_4_5';
+}
+/**
+ * Where a masked subject photo sits over the background.
+ */
+export interface PosterTemplateCutoutSlot {
+  bbox: PosterTemplateBbox;
+  fit: 'contain';
+}
+/**
+ * The poster logo anchor and bounding box.
+ */
+export interface PosterTemplateLogoZone {
+  anchor: 'top_start' | 'top_end' | 'bottom_start' | 'bottom_end';
+  bbox: PosterTemplateBbox;
+}
+/**
+ * The poster template artboard margins in pixels.
+ */
+export interface PosterTemplateMargins {
+  top: number;
+  right: number;
+  bottom: number;
+  left: number;
+}
+/**
+ * A solid brand-colour block behind the text.
+ */
+export interface PosterTemplatePanel {
+  bbox: PosterTemplateBbox;
+  colour_role: 'background' | 'text' | 'accent' | 'neutral';
+}
+/**
+ * The layout of a brand photo that occupies part of the poster.
+ */
+export interface PosterTemplatePhotoSlot {
+  bbox: PosterTemplateBbox;
+  fit: 'cover' | 'contain';
+}
+/**
+ * The background scrim mode, placement, colour role and opacity.
+ */
+export interface PosterTemplateScrim {
+  mode: 'none' | 'band' | 'gradient';
+  bbox: PosterTemplateBbox | null;
+  colour_role: 'background' | 'text' | 'accent' | 'neutral';
+  opacity: number;
+}
+/**
+ * Text layout and fit limits for a poster template slot.
+ */
+export interface PosterTemplateTextSlot {
+  role: 'headline' | 'subhead' | 'cta' | 'tag';
+  required: boolean;
+  bbox: PosterTemplateBbox;
+  max_chars: number;
+  max_lines: number;
+  font_role: 'headline' | 'body';
+  font_size_min: number;
+  font_size_max: number;
+  line_height: number;
+  align: 'left' | 'center' | 'right';
+  valign: 'top' | 'middle' | 'bottom';
+}
+/**
+ * A brand-agnostic poster template in 1080 × 1350 artboard units. The template consumer checks geometry, including containment, overlap and text fit.
+ */
+export interface PosterTemplate {
+  template_id: string;
+  version: string;
+  name: string;
+  description: string;
+  canvas: PosterTemplateCanvas;
+  margins: PosterTemplateMargins;
+  /**
+   * Supported non-fallback modes, in the request's background_mode vocabulary. A solid brand fallback (decision #31) is always allowed and not listed.
+   *
+   * @minItems 1
+   */
+  background_modes: ['generate' | 'asset', ...('generate' | 'asset')[]];
+  preferred_background_mode: 'generate' | 'asset';
+  /**
+   * @minItems 1
+   * @maxItems 4
+   */
+  text_slots:
+    | [PosterTemplateTextSlot]
+    | [PosterTemplateTextSlot, PosterTemplateTextSlot]
+    | [PosterTemplateTextSlot, PosterTemplateTextSlot, PosterTemplateTextSlot]
+    | [
+        PosterTemplateTextSlot,
+        PosterTemplateTextSlot,
+        PosterTemplateTextSlot,
+        PosterTemplateTextSlot
+      ];
+  logo_zone: PosterTemplateLogoZone;
+  /**
+   * Where a selected brand photo sits when it is not the full background (photo-hero, split). Null when the photo, if any, is the full-bleed background.
+   */
+  photo_slot: PosterTemplatePhotoSlot | null;
+  cutout_slot?: PosterTemplateCutoutSlot;
+  /**
+   * A solid colour block behind text (split colour block, caption strip). colour_role names a brand s6.colours role.
+   */
+  panel: PosterTemplatePanel | null;
+  scrim: PosterTemplateScrim;
+  /**
+   * Calm, low-detail regions the background must keep clear (V1 calm_regions, V3 calm_regions_clear). Every text slot lies inside one zone or inside the panel.
+   *
+   * @minItems 1
+   */
+  text_safe_zones: [PosterTemplateBbox, ...PosterTemplateBbox[]];
+  max_total_words: number;
 }
 /**
  * Input of system.echo, a harmless test operation used to check the whole pipeline.
