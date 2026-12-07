@@ -1,0 +1,12 @@
+"""Field validators used by the generated contract models."""
+
+from collections.abc import Hashable
+
+from pydantic import RootModel, ValidationInfo
+
+
+def require_unique_items[T: Hashable | RootModel](items: list[T], _info: ValidationInfo) -> list[T]:
+    keys = {item.root if isinstance(item, RootModel) else item for item in items}
+    if len(keys) != len(items):
+        raise ValueError("items must be unique")
+    return items

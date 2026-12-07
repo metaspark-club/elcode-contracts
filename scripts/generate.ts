@@ -2,7 +2,7 @@
 // (Pydantic v2 models as an installable package) from schemas/ and fixtures/.
 // Generated files are never edited by hand; CI fails when they differ from a fresh run.
 import { execFileSync } from 'node:child_process';
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
@@ -136,6 +136,18 @@ async function generateTypeScript(files: SchemaFile[]): Promise<void> {
 }
 
 function generatePython(files: SchemaFile[]): void {
+  // Pydantic needs an explicit validator to reject duplicates while preserving array order.
+  const uniqueFields = {
+    ContentGenerateVisualDraftOutput: 'background_candidates',
+    ContentRegenerateBackgroundOutput: 'background_candidates',
+    PosterTemplate: 'background_modes',
+  };
+  const validators = Object.fromEntries(
+    Object.entries(uniqueFields).map(([model, field]) => [
+      model,
+      { validators: [{ field, function: 'elcode_contracts._validators.require_unique_items' }] },
+    ]),
+  );
   let exported: string[];
   const work = mkdtempSync(join(tmpdir(), 'elcode-contracts-'));
   try {
@@ -158,6 +170,8 @@ function generatePython(files: SchemaFile[]): void {
         '--use-standard-collections',
         '--use-union-operator',
         '--field-constraints',
+        '--validators',
+        JSON.stringify(validators),
         '--strict-types',
         'str',
         'int',
@@ -213,6 +227,10 @@ function generatePython(files: SchemaFile[]): void {
       `__all__ = [\n${[...exported, 'SCHEMA_MODELS', 'OPERATION_MODELS'].map((name) => `    ${JSON.stringify(name)},\n`).join('')}]\n`,
   );
   writeLf(join(pyPackageDir, 'py.typed'), '');
+  writeLf(
+    join(pyPackageDir, '_validators.py'),
+    `# ${BANNER}\n${readFileSync(join(repoRoot, 'python/validators.py'), 'utf8')}`,
+  );
   writeLf(
     join(pyRoot, 'pyproject.toml'),
     `# ${BANNER}\n[build-system]\nrequires = ["setuptools>=77"]\nbuild-backend = "setuptools.build_meta"\n\n` +

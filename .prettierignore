@@ -4,6 +4,9 @@ generated/
 pnpm-lock.yaml
 openapi/elcode-api.openapi.json
 
+# Preserve the imported poster templates and catalogue byte for byte.
+templates/*.json
+
 # Keep the 1024-number embedding fixtures compact.
 fixtures/ingestion-embed-texts-output/valid/happy-path.json
 fixtures/ingestion-embed-texts-output/invalid/short-vector.json

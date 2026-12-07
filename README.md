@@ -11,6 +11,7 @@ Plans, decisions and task state live in the planning repository, [`ELCODE-org/el
 | `openapi/`                                               | Deprecated (D-28): the former public HTTP API description, now owned by `elcode-api`       |
 | `schemas/`                                               | The JSON Schemas. One file per shape; files refer to each other by file name               |
 | `fixtures/<schema>/valid/`, `fixtures/<schema>/invalid/` | Example payloads for every schema, used by the tests here and by consumers' contract tests |
+| `templates/`                                             | Seven poster templates and their catalogue                                                 |
 | `generated/ts/`                                          | TypeScript types, the schemas and fixtures as modules, the operation registry. Generated   |
 | `generated/python/`                                      | The `elcode-contracts` Python package with the Pydantic models. Generated                  |
 | `src/index.ts`                                           | The package entry point: types, `validate()` and the operation helpers                     |
@@ -56,8 +57,11 @@ Every operation type in `operation-type` has an input and an output schema named
 | Ingestion operations  | `ingestion-analyse-answers-input`, `ingestion-analyse-answers-output`                                                                                                                                                                             | Extract statements and claims from answers and identify remaining gaps. Pinned: one `answer_revision` entry per answer |
 | Ingestion operations  | `ingestion-suggest-answers-input`, `ingestion-suggest-answers-output`                                                                                                                                                                             | Suggest evidence-backed answers to existing questions. Pinned: `source_revision` entries for the evidence              |
 | Context snapshot      | `context-snapshot`, `context-snapshot-*`                                                                                                                                                                                                          | Frozen brand package fields, eligible facts and assets, voice examples and known gaps; embedded in the input           |
-| Design document       | `design-document`, `design-canvas`, `design-layer` and its variants, `design-bbox`, `design-layer-provenance`, `design-image-props`, `design-text-props`, `design-shape-props`                                                                    | Provisional editable design format owned by the app team                                                               |
+| Design document       | `design-document`, `design-layer` and other `design-*` schemas                                                                                                                                                                                    | Editable format 2 for posters, including off-canvas layers                                                             |
+| Poster templates      | `poster-template` and its component schemas                                                                                                                                                                                                       | Brand-agnostic poster layouts                                                                                          |
 | Shared content blocks | `content-id`, `content-fact-id`, `content-asset-id`, `content-hash`, `content-date`, `content-hex-colour`, `content-language`, `content-platform`, `content-warning`, `content-needs-input-item`, `content-claim-used`, `content-generated-asset` | Reusable scalars, claim references, diagnostics and generated asset records                                            |
+
+Format 2 keeps layers in back-to-front order with exactly one background layer at the start. Visual outputs list up to three generated background asset IDs in `background_candidates`, with the selected asset first. Use an empty list when the design uses no generated background.
 
 ## Using it
 
@@ -72,7 +76,7 @@ const result = validate('operation-result', body);
 if (!result.valid) console.log(result.errors); // [{ path: '/input_hash', message: '...', keyword: 'pattern' }]
 ```
 
-Exports: every generated type, `validate(schemaName, data)`, `validateOperationInput(type, input)`, `validateOperationOutput(type, output)`, `schemas`, `schemaNames`, `operationSchemas` and `fixtures`. The raw files are also available as `@elcode-org/contracts/schemas/<name>.json` and `@elcode-org/contracts/fixtures/...`.
+Exports: every generated type, `validate(schemaName, data)`, `validateOperationInput(type, input)`, `validateOperationOutput(type, output)`, `schemas`, `schemaNames`, `operationSchemas` and `fixtures`. The raw files are also available as `@elcode-org/contracts/schemas/<name>.json`, `@elcode-org/contracts/fixtures/...` and `@elcode-org/contracts/templates/<file>.json`. Use `templates/catalogue.json` to discover the shipped template IDs.
 
 ### Python (AI service)
 
@@ -190,7 +194,7 @@ For local development, set `NODE_AUTH_TOKEN` to a personal access token (classic
 Install the exact version and commit the lockfile.
 
 ```sh
-pnpm add -E @elcode-org/contracts@0.3.0
+pnpm add -E @elcode-org/contracts@0.4.0
 ```
 
 Use `pnpm install --frozen-lockfile` in CI.
@@ -200,7 +204,7 @@ Use `pnpm install --frozen-lockfile` in CI.
 Install the models from the release tag (D-17).
 
 ```sh
-pip install "git+https://github.com/ELCODE-org/elcode-contracts@v0.3.0#subdirectory=generated/python"
+pip install "git+https://github.com/ELCODE-org/elcode-contracts@v0.4.0#subdirectory=generated/python"
 ```
 
 The AI team needs read access to `ELCODE-org/elcode-contracts`. In the AI team's CI, configure Git to authenticate the clone with a token that has `Contents: read` on that repository, such as a GitHub App installation token with that access.
