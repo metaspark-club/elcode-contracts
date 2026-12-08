@@ -221,6 +221,16 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
         "updated_at": "2026-11-20T00:00:00.000Z",
         "finished_at": null
       },
+      "remove-background": {
+        "id": "019a8f00-0000-7000-8000-000000000002",
+        "type": "content.remove_background",
+        "state": "running",
+        "failure": null,
+        "proposal": null,
+        "created_at": "2026-11-20T00:00:00.000Z",
+        "updated_at": "2026-11-20T00:00:00.000Z",
+        "finished_at": null
+      },
       "succeeded": {
         "id": "019a8f00-0000-7000-8000-000000000002",
         "type": "system.echo",
@@ -267,6 +277,16 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
       "unknown-ingestion-type": {
         "id": "019a8f00-0000-7000-8000-000000000002",
         "type": "ingestion.parse_documents",
+        "state": "running",
+        "failure": null,
+        "proposal": null,
+        "created_at": "2026-11-20T00:00:00.000Z",
+        "updated_at": "2026-11-20T00:00:00.000Z",
+        "finished_at": null
+      },
+      "unknown-remove-background-type": {
+        "id": "019a8f00-0000-7000-8000-000000000002",
+        "type": "content.remove_background_mask",
         "state": "running",
         "failure": null,
         "proposal": null,
@@ -4516,9 +4536,309 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
           "content_hash": "53ee54715a664a43c663b55a9960d2c70ab296400f8e1b9e7de19fa1c08f8e7f",
           "snapshot_id": "00000000-0000-4000-8000-000000000012"
         }
+      },
+      "with-photo-sources": {
+        "approved_caption": {
+          "post_id": "post_elcode_demo",
+          "caption": "Need different skills for one project?\n\nWe assemble and coordinate a multidisciplinary team for you.\n\nTell us what you're trying to build.",
+          "claims_used": [
+            {
+              "fact_id": "fact_elcode_005",
+              "text_span": "We assemble and coordinate a multidisciplinary team for you."
+            }
+          ]
+        },
+        "brief": {
+          "pillar_id": "p3",
+          "pillar_reason": "The brief is about bringing different skills together.",
+          "segment_id": "A",
+          "objective_id": "O1",
+          "message_id": "M1",
+          "cta_id": "CTA4",
+          "central_message": "Access different skills without building a team yourself.",
+          "angles": [
+            {
+              "id": "A1",
+              "name": "One team, many skills",
+              "hook_style": "question",
+              "emotional_lever": "relief",
+              "approach": "Ask about coordination, then introduce the network.",
+              "allowed_fact_ids": [
+                "fact_elcode_005"
+              ],
+              "must_avoid": [
+                "Pricing"
+              ]
+            },
+            {
+              "id": "A2",
+              "name": "Start with the problem",
+              "hook_style": "bold_claim",
+              "emotional_lever": "curiosity",
+              "approach": "Lead with a problem rather than a job title.",
+              "allowed_fact_ids": [],
+              "must_avoid": [
+                "Claims about project outcomes"
+              ]
+            },
+            {
+              "id": "A3",
+              "name": "A different starting point",
+              "hook_style": "contrarian",
+              "emotional_lever": "belonging",
+              "approach": "Frame collaboration as an alternative to building a department.",
+              "allowed_fact_ids": [],
+              "must_avoid": [
+                "Hiring comparisons"
+              ]
+            }
+          ],
+          "avoid_repeating": [
+            "Start from the work people actually do."
+          ],
+          "warnings": [],
+          "needs_input": []
+        },
+        "campaign_id": null,
+        "template_preference": "template_elcode_network_v1",
+        "background_mode": "generate",
+        "selected_asset_ids": [
+          "asset_elcode_team_photo"
+        ],
+        "language": "en",
+        "snapshot": {
+          "schema_version": 1,
+          "brand_id": "00000000-0000-4000-8000-000000000001",
+          "language": "en",
+          "package_version": 2,
+          "fields": {
+            "p.name.display": "ElCode"
+          },
+          "fact_ledger": [
+            {
+              "fact_id": "fact_elcode_002",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
+              "statement": "EL-OS provides software designed around a client's needs.",
+              "type": "offer",
+              "source": "user_statement",
+              "status": "confirmed",
+              "public_use": "yes",
+              "support_level": "stated"
+            },
+            {
+              "fact_id": "fact_elcode_005",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
+              "statement": "ElCode assembles and coordinates a multidisciplinary team for a client.",
+              "type": "offer",
+              "source": "user_statement",
+              "status": "confirmed",
+              "public_use": "yes",
+              "support_level": "stated"
+            }
+          ],
+          "retrieval_candidates": {
+            "facts": [
+              {
+                "fact_id": "fact_elcode_005",
+                "brand_id": "00000000-0000-4000-8000-000000000001",
+                "statement": "ElCode assembles and coordinates a multidisciplinary team for a client.",
+                "type": "offer",
+                "source": "user_statement",
+                "status": "confirmed",
+                "public_use": "yes",
+                "support_level": "stated"
+              }
+            ],
+            "passages": [],
+            "photos": [
+              {
+                "asset_id": "asset_elcode_team_photo",
+                "brand_id": "00000000-0000-4000-8000-000000000001",
+                "kind": "photo",
+                "source_revision_id": "7a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d",
+                "description": "Team photo.",
+                "flags": [],
+                "people_consent": "yes"
+              }
+            ],
+            "logos": []
+          },
+          "exemplars": [],
+          "recent_posts": [],
+          "voice_anchors": {
+            "golden": [],
+            "off_brand": []
+          },
+          "template_catalogue_version": "templates_elcode_v1",
+          "missing_context": [
+            "s5.vocab.banned",
+            "s4.offers"
+          ],
+          "learned_rules": [],
+          "content_hash": "6693d2caed456490995e737275fa2360a586d7ae7c76013b1fbfb66b6b5788c8",
+          "snapshot_id": "00000000-0000-4000-8000-000000000012"
+        },
+        "photo_sources": [
+          {
+            "asset_id": "asset_elcode_team_photo",
+            "s3_key": "sources/elcode/7a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d/team-photo.png"
+          }
+        ]
       }
     },
     "invalid": {
+      "duplicate-photo-source": {
+        "approved_caption": {
+          "post_id": "post_elcode_demo",
+          "caption": "Need different skills for one project?\n\nWe assemble and coordinate a multidisciplinary team for you.\n\nTell us what you're trying to build.",
+          "claims_used": [
+            {
+              "fact_id": "fact_elcode_005",
+              "text_span": "We assemble and coordinate a multidisciplinary team for you."
+            }
+          ]
+        },
+        "brief": {
+          "pillar_id": "p3",
+          "pillar_reason": "The brief is about bringing different skills together.",
+          "segment_id": "A",
+          "objective_id": "O1",
+          "message_id": "M1",
+          "cta_id": "CTA4",
+          "central_message": "Access different skills without building a team yourself.",
+          "angles": [
+            {
+              "id": "A1",
+              "name": "One team, many skills",
+              "hook_style": "question",
+              "emotional_lever": "relief",
+              "approach": "Ask about coordination, then introduce the network.",
+              "allowed_fact_ids": [
+                "fact_elcode_005"
+              ],
+              "must_avoid": [
+                "Pricing"
+              ]
+            },
+            {
+              "id": "A2",
+              "name": "Start with the problem",
+              "hook_style": "bold_claim",
+              "emotional_lever": "curiosity",
+              "approach": "Lead with a problem rather than a job title.",
+              "allowed_fact_ids": [],
+              "must_avoid": [
+                "Claims about project outcomes"
+              ]
+            },
+            {
+              "id": "A3",
+              "name": "A different starting point",
+              "hook_style": "contrarian",
+              "emotional_lever": "belonging",
+              "approach": "Frame collaboration as an alternative to building a department.",
+              "allowed_fact_ids": [],
+              "must_avoid": [
+                "Hiring comparisons"
+              ]
+            }
+          ],
+          "avoid_repeating": [
+            "Start from the work people actually do."
+          ],
+          "warnings": [],
+          "needs_input": []
+        },
+        "campaign_id": null,
+        "template_preference": "template_elcode_network_v1",
+        "background_mode": "generate",
+        "selected_asset_ids": [
+          "asset_elcode_team_photo"
+        ],
+        "language": "en",
+        "snapshot": {
+          "schema_version": 1,
+          "brand_id": "00000000-0000-4000-8000-000000000001",
+          "language": "en",
+          "package_version": 2,
+          "fields": {
+            "p.name.display": "ElCode"
+          },
+          "fact_ledger": [
+            {
+              "fact_id": "fact_elcode_002",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
+              "statement": "EL-OS provides software designed around a client's needs.",
+              "type": "offer",
+              "source": "user_statement",
+              "status": "confirmed",
+              "public_use": "yes",
+              "support_level": "stated"
+            },
+            {
+              "fact_id": "fact_elcode_005",
+              "brand_id": "00000000-0000-4000-8000-000000000001",
+              "statement": "ElCode assembles and coordinates a multidisciplinary team for a client.",
+              "type": "offer",
+              "source": "user_statement",
+              "status": "confirmed",
+              "public_use": "yes",
+              "support_level": "stated"
+            }
+          ],
+          "retrieval_candidates": {
+            "facts": [
+              {
+                "fact_id": "fact_elcode_005",
+                "brand_id": "00000000-0000-4000-8000-000000000001",
+                "statement": "ElCode assembles and coordinates a multidisciplinary team for a client.",
+                "type": "offer",
+                "source": "user_statement",
+                "status": "confirmed",
+                "public_use": "yes",
+                "support_level": "stated"
+              }
+            ],
+            "passages": [],
+            "photos": [
+              {
+                "asset_id": "asset_elcode_team_photo",
+                "brand_id": "00000000-0000-4000-8000-000000000001",
+                "kind": "photo",
+                "source_revision_id": "7a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d",
+                "description": "Team photo.",
+                "flags": [],
+                "people_consent": "yes"
+              }
+            ],
+            "logos": []
+          },
+          "exemplars": [],
+          "recent_posts": [],
+          "voice_anchors": {
+            "golden": [],
+            "off_brand": []
+          },
+          "template_catalogue_version": "templates_elcode_v1",
+          "missing_context": [
+            "s5.vocab.banned",
+            "s4.offers"
+          ],
+          "learned_rules": [],
+          "content_hash": "6693d2caed456490995e737275fa2360a586d7ae7c76013b1fbfb66b6b5788c8",
+          "snapshot_id": "00000000-0000-4000-8000-000000000012"
+        },
+        "photo_sources": [
+          {
+            "asset_id": "asset_elcode_team_photo",
+            "s3_key": "sources/elcode/7a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d/team-photo.png"
+          },
+          {
+            "s3_key": "sources/elcode/7a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d/team-photo.png",
+            "asset_id": "asset_elcode_team_photo"
+          }
+        ]
+      },
       "missing-required-field": {}
     }
   },
@@ -4537,6 +4857,20 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
     },
     "invalid": {
       "missing-required-field": {}
+    }
+  },
+  "content-generate-visual-draft-input-photo-source": {
+    "valid": {
+      "photo-source": {
+        "asset_id": "asset_elcode_team_photo",
+        "s3_key": "sources/elcode/7a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d/team-photo.png"
+      }
+    },
+    "invalid": {
+      "empty-s3-key": {
+        "asset_id": "asset_elcode_team_photo",
+        "s3_key": ""
+      }
     }
   },
   "content-generate-visual-draft-output": {
@@ -6859,6 +7193,54 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
         ]
       },
       "missing-required-field": {}
+    }
+  },
+  "content-remove-background-input": {
+    "valid": {
+      "happy-path": {
+        "asset_id": "asset_elcode_team_photo",
+        "s3_key": "sources/elcode/7a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d/team-photo.png",
+        "source_revision_id": "7a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d"
+      },
+      "with-language": {
+        "asset_id": "asset_elcode_team_photo",
+        "s3_key": "sources/elcode/7a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d/team-photo.png",
+        "source_revision_id": "7a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d",
+        "language": "en"
+      }
+    },
+    "invalid": {
+      "missing-source-revision": {
+        "asset_id": "asset_elcode_team_photo",
+        "s3_key": "sources/elcode/7a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d/team-photo.png"
+      },
+      "null-language": {
+        "asset_id": "asset_elcode_team_photo",
+        "s3_key": "sources/elcode/7a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d/team-photo.png",
+        "source_revision_id": "7a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d",
+        "language": null
+      }
+    }
+  },
+  "content-remove-background-output": {
+    "valid": {
+      "happy-path": {
+        "mask_asset": {
+          "asset_id": "asset_gen_9aa5fcd09e6af1240bb7",
+          "s3_key": "generated/elcode/op_elcode_remove_background/mask.png",
+          "seed": 0,
+          "model": "fixture-mask",
+          "model_version": "fixture-mask-1",
+          "width": 1080,
+          "height": 1350
+        },
+        "warnings": []
+      }
+    },
+    "invalid": {
+      "missing-mask-asset": {
+        "warnings": []
+      }
     }
   },
   "content-rewrite-caption-field-input": {
@@ -23862,6 +24244,26 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
           "text": "Nile Soap Co. accepts returns within 30 days."
         }
       },
+      "remove-background": {
+        "schema_version": 2,
+        "request_id": "3f2b8c1e-5d4a-4b6f-9a1c-2e7d8f0a1b2c",
+        "brand_id": "00000000-0000-4000-8000-000000000001",
+        "operation_type": "content.remove_background",
+        "snapshot_id": "00000000-0000-4000-8000-000000000012",
+        "input_hash": "sha256:a49e3c53286b4bb69743ec2a8aeaa7efeb552e4c05a6de3a21f08f7fa5151a2b",
+        "depends_on": [
+          {
+            "record_type": "source_revision",
+            "record_id": "7a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d",
+            "revision": 1
+          }
+        ],
+        "input": {
+          "asset_id": "asset_elcode_team_photo",
+          "s3_key": "sources/elcode/7a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d/team-photo.png",
+          "source_revision_id": "7a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d"
+        }
+      },
       "system-echo": {
         "schema_version": 2,
         "request_id": "3f2b8c1e-5d4a-4b6f-9a1c-2e7d8f0a1b2c",
@@ -23970,6 +24372,26 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
         "input": {
           "source_revision_id": "7a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d",
           "text": "Nile Soap Co. accepts returns within 30 days."
+        }
+      },
+      "remove-background-wrong-wire-version": {
+        "schema_version": 3,
+        "request_id": "3f2b8c1e-5d4a-4b6f-9a1c-2e7d8f0a1b2c",
+        "brand_id": "00000000-0000-4000-8000-000000000001",
+        "operation_type": "content.remove_background",
+        "snapshot_id": "00000000-0000-4000-8000-000000000012",
+        "input_hash": "sha256:a49e3c53286b4bb69743ec2a8aeaa7efeb552e4c05a6de3a21f08f7fa5151a2b",
+        "depends_on": [
+          {
+            "record_type": "source_revision",
+            "record_id": "7a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d",
+            "revision": 1
+          }
+        ],
+        "input": {
+          "asset_id": "asset_elcode_team_photo",
+          "s3_key": "sources/elcode/7a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d/team-photo.png",
+          "source_revision_id": "7a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d"
         }
       },
       "unknown-operation-type": {
@@ -24425,6 +24847,32 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
           "pipeline_version": "fixture-0.1.0"
         }
       },
+      "remove-background": {
+        "schema_version": 2,
+        "operation_id": "op_elcode_remove_background",
+        "request_id": "3f2b8c1e-5d4a-4b6f-9a1c-2e7d8f0a1b2c",
+        "brand_id": "00000000-0000-4000-8000-000000000001",
+        "operation_type": "content.remove_background",
+        "snapshot_id": "00000000-0000-4000-8000-000000000012",
+        "input_hash": "sha256:a49e3c53286b4bb69743ec2a8aeaa7efeb552e4c05a6de3a21f08f7fa5151a2b",
+        "output": {
+          "mask_asset": {
+            "asset_id": "asset_gen_9aa5fcd09e6af1240bb7",
+            "s3_key": "generated/elcode/op_elcode_remove_background/mask.png",
+            "seed": 0,
+            "model": "fixture-mask",
+            "model_version": "fixture-mask-1",
+            "width": 1080,
+            "height": 1350
+          },
+          "warnings": []
+        },
+        "provenance": {
+          "prompt_version": null,
+          "model": "fixture-mask",
+          "pipeline_version": "fixture-0.6.0"
+        }
+      },
       "system-echo": {
         "schema_version": 2,
         "operation_id": "op_01JCX8Z4K2",
@@ -24516,6 +24964,32 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
           "prompt_version": null,
           "model": null,
           "pipeline_version": "fixture-0.1.0"
+        }
+      },
+      "remove-background-wrong-wire-version": {
+        "schema_version": 3,
+        "operation_id": "op_elcode_remove_background",
+        "request_id": "3f2b8c1e-5d4a-4b6f-9a1c-2e7d8f0a1b2c",
+        "brand_id": "00000000-0000-4000-8000-000000000001",
+        "operation_type": "content.remove_background",
+        "snapshot_id": "00000000-0000-4000-8000-000000000012",
+        "input_hash": "sha256:a49e3c53286b4bb69743ec2a8aeaa7efeb552e4c05a6de3a21f08f7fa5151a2b",
+        "output": {
+          "mask_asset": {
+            "asset_id": "asset_gen_9aa5fcd09e6af1240bb7",
+            "s3_key": "generated/elcode/op_elcode_remove_background/mask.png",
+            "seed": 0,
+            "model": "fixture-mask",
+            "model_version": "fixture-mask-1",
+            "width": 1080,
+            "height": 1350
+          },
+          "warnings": []
+        },
+        "provenance": {
+          "prompt_version": null,
+          "model": "fixture-mask",
+          "pipeline_version": "fixture-0.6.0"
         }
       }
     }
@@ -24678,10 +25152,12 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
     "valid": {
       "generate-captions": "content.generate_captions",
       "parse-document": "ingestion.parse_document",
+      "remove-background": "content.remove_background",
       "system-echo": "system.echo"
     },
     "invalid": {
       "unknown-ingestion-type": "ingestion.parse_documents",
+      "unknown-remove-background-type": "content.remove_background_mask",
       "unknown-type": "parse_document"
     }
   },

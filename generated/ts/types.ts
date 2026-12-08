@@ -61,6 +61,7 @@ export type AnyContract =
   | ContentGenerateCaptionsVoiceScoreDimensions
   | ContentGenerateCaptionsVoiceScore
   | ContentGenerateVisualDraftInputApprovedCaption
+  | ContentGenerateVisualDraftInputPhotoSource
   | ContentGenerateVisualDraftInput
   | ContentGenerateVisualDraftOutputVisionScoresItem
   | ContentGenerateVisualDraftOutput
@@ -92,6 +93,8 @@ export type AnyContract =
   | ContentPrice
   | ContentRegenerateBackgroundInput
   | ContentRegenerateBackgroundOutput
+  | ContentRemoveBackgroundInput
+  | ContentRemoveBackgroundOutput
   | ContentRewriteCaptionFieldInputCaption
   | ContentRewriteCaptionFieldInputLayer
   | ContentRewriteCaptionFieldInput
@@ -282,6 +285,7 @@ export type OperationType =
   | 'content.clarify'
   | 'content.generate_visual_draft'
   | 'content.regenerate_background'
+  | 'content.remove_background'
   | 'content.interpret_feedback'
   | 'ingestion.parse_document'
   | 'ingestion.screen_passages'
@@ -2383,6 +2387,10 @@ export interface ContentGenerateVisualDraftInputApprovedCaption {
   caption: string;
   claims_used: ContentClaimUsed[];
 }
+export interface ContentGenerateVisualDraftInputPhotoSource {
+  asset_id: ContentAssetId;
+  s3_key: string;
+}
 /**
  * PROVISIONAL — Generate a design proposal from an exact approved caption revision, pinned brief context, and eligible asset IDs. Semantic rule: The request’s depends_on must contain package_version, brief_revision and caption_revision entries. Semantic rule: The embedded snapshot’s brand_id and snapshot_id must match the request envelope.
  */
@@ -2396,6 +2404,10 @@ export interface ContentGenerateVisualDraftInput {
   template_preference: ContentId | null;
   background_mode: 'generate' | 'asset' | 'solid';
   selected_asset_ids: ContentAssetId[];
+  /**
+   * Semantic rules: Every asset_id identifies a photo in the snapshot's retrieval candidates. Each s3_key is the object-storage key of that photo revision in the shared bucket. Services use the key only to read the photo.
+   */
+  photo_sources?: ContentGenerateVisualDraftInputPhotoSource[];
   language: ContentLanguage;
   snapshot: ContextSnapshot;
 }
@@ -2925,6 +2937,19 @@ export interface ContentRegenerateBackgroundOutput {
     | [ContentAssetId]
     | [ContentAssetId, ContentAssetId]
     | [ContentAssetId, ContentAssetId, ContentAssetId];
+}
+/**
+ * Remove the background from a pinned photo. Semantic rule: The request's depends_on must contain a source_revision pin for the photo whose record_id equals source_revision_id. The s3_key is the object-storage key of that photo revision in the shared bucket and is used only to read the photo.
+ */
+export interface ContentRemoveBackgroundInput {
+  asset_id: ContentAssetId;
+  s3_key: string;
+  source_revision_id: ContentId;
+  language?: ContentLanguage;
+}
+export interface ContentRemoveBackgroundOutput {
+  mask_asset: ContentGeneratedAsset;
+  warnings: ContentWarning[];
 }
 /**
  * PROVISIONAL — Rewrite one caption field or one poster text layer, with exact revision pins. Semantic rule: The request’s depends_on must contain package_version and caption_revision entries; it must contain a design_revision entry for a layer target and must not contain one for a caption target. Semantic rule: The embedded snapshot’s brand_id and snapshot_id must match the request envelope.
