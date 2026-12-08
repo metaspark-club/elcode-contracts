@@ -13,6 +13,7 @@ export const operationSchemas: Readonly<
   "content.clarify": { input: 'content-clarify-input', output: 'content-clarify-output' },
   "content.generate_visual_draft": { input: 'content-generate-visual-draft-input', output: 'content-generate-visual-draft-output' },
   "content.regenerate_background": { input: 'content-regenerate-background-input', output: 'content-regenerate-background-output' },
+  "content.remove_background": { input: 'content-remove-background-input', output: 'content-remove-background-output' },
   "content.interpret_feedback": { input: 'content-interpret-feedback-input', output: 'content-interpret-feedback-output' },
   "ingestion.parse_document": { input: 'ingestion-parse-document-input', output: 'ingestion-parse-document-output' },
   "ingestion.screen_passages": { input: 'ingestion-screen-passages-input', output: 'ingestion-screen-passages-output' },

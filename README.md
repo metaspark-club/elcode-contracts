@@ -44,6 +44,7 @@ Every operation type in `operation-type` has an input and an output schema named
 | Content operations    | `content-clarify-input`, `content-clarify-output`                                                                                                                                                                                                 | Ask a focused question with selectable options; no snapshot                                                            |
 | Content operations    | `content-generate-visual-draft-input`, `content-generate-visual-draft-output`                                                                                                                                                                     | Propose an editable visual from an approved caption                                                                    |
 | Content operations    | `content-regenerate-background-input`, `content-regenerate-background-output`                                                                                                                                                                     | Replace only the background of a pinned design                                                                         |
+| Content operations    | `content-remove-background-input`, `content-remove-background-output`                                                                                                                                                                             | Generate a mask from a photo pinned by a `source_revision` dependency                                                  |
 | Content operations    | `content-interpret-feedback-input`, `content-interpret-feedback-output`                                                                                                                                                                           | Route a comment and optionally propose a property patch without applying it                                            |
 | Content operations    | Other schemas with the operation's stem (for example, `content-generate-captions-candidate`)                                                                                                                                                      | Operation-specific building blocks and variants                                                                        |
 | Ingestion operations  | `ingestion-parse-document-input`, `ingestion-parse-document-output`                                                                                                                                                                               | Parse an uploaded document or replacement text into passages                                                           |
@@ -132,7 +133,7 @@ input_model, output_model = OPERATION_MODELS[request.operation_type.value]
 Follow "Contract changes across repositories" in the planning repo's `.agents/workflow.md`. In this repository:
 
 1. Edit the schema in `schemas/`. Changes to AI formats are reviewed by the AI team.
-2. Increase its `x-schema-version`, and that of every schema that refers to it, directly or through another file. The test suite fails if a schema, or anything it refers to, changes while its version stays the same. Envelopes also carry the version in their `schema_version` field.
+2. Increase its `x-schema-version`, and that of every schema that refers to it, directly or through another file. The test suite fails if a schema, or anything it refers to, changes while its version stays the same. The request and result `schema_version` fields track the wire protocol and stay at version 2 for additive operation registry changes.
 3. Add or update fixtures: at least one valid and one invalid example.
 4. Run `pnpm schemas:lock`, which records the new version's hash (it never rewrites an old one), then `pnpm generate`.
 5. Run the checks below and open a PR. CI fails if the generated files differ from a fresh `pnpm generate`.
@@ -204,7 +205,7 @@ Use `pnpm install --frozen-lockfile` in CI.
 Install the models from the release tag (D-17).
 
 ```sh
-pip install "git+https://github.com/ELCODE-org/elcode-contracts@v0.5.0#subdirectory=generated/python"
+pip install "git+https://github.com/ELCODE-org/elcode-contracts@v0.6.0#subdirectory=generated/python"
 ```
 
 The AI team needs read access to `ELCODE-org/elcode-contracts`. In the AI team's CI, configure Git to authenticate the clone with a token that has `Contents: read` on that repository, such as a GitHub App installation token with that access.

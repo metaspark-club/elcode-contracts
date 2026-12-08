@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.6.0 - 2026-12-08
+
+### Added
+
+- Optional photo sources for visual drafts, with shared-bucket keys for reading the snapshot's pinned photos.
+- The `content.remove_background` operation, which returns a generated mask asset for a pinned photo revision.
+
+### Changed
+
+- Updated the operation registry and its dependent schema lock versions. AI requests and results continue to use wire version 2.
+
 ## 0.5.0 - 2026-12-08
 
 ### Added

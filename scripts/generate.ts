@@ -138,16 +138,24 @@ async function generateTypeScript(files: SchemaFile[]): Promise<void> {
 function generatePython(files: SchemaFile[]): void {
   // Pydantic needs an explicit validator to reject duplicates while preserving array order.
   const uniqueFields = {
+    ContentGenerateVisualDraftInput: 'photo_sources',
     ContentGenerateVisualDraftOutput: 'background_candidates',
     ContentRegenerateBackgroundOutput: 'background_candidates',
     PosterTemplate: 'background_modes',
   };
-  const validators = Object.fromEntries(
-    Object.entries(uniqueFields).map(([model, field]) => [
-      model,
-      { validators: [{ field, function: 'elcode_contracts._validators.require_unique_items' }] },
-    ]),
-  );
+  const validators = {
+    ...Object.fromEntries(
+      Object.entries(uniqueFields).map(([model, field]) => [
+        model,
+        { validators: [{ field, function: 'elcode_contracts._validators.require_unique_items' }] },
+      ]),
+    ),
+    ContentRemoveBackgroundInput: {
+      validators: [
+        { field: 'language', function: 'elcode_contracts._validators.require_non_null' },
+      ],
+    },
+  };
   let exported: string[];
   const work = mkdtempSync(join(tmpdir(), 'elcode-contracts-'));
   try {

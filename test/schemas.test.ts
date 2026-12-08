@@ -49,11 +49,13 @@ describe('schema files', () => {
     });
   }
 
-  it('envelopes carry schema_version equal to their own version', () => {
+  it('envelopes carry their wire protocol version', () => {
     for (const { name, schema, version } of schemaFiles) {
       const properties = schema.properties;
       if (!isObject(properties) || !isObject(properties.schema_version)) continue;
-      assert.equal(properties.schema_version.const, version, name);
+      // The request and result lock versions also track changes to the operation registry.
+      const wireVersion = name === 'operation-request' || name === 'operation-result' ? 2 : version;
+      assert.equal(properties.schema_version.const, wireVersion, name);
     }
   });
 });
