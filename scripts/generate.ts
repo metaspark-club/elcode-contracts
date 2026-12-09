@@ -112,17 +112,39 @@ async function generateTypeScript(files: SchemaFile[]): Promise<void> {
       `export const schemas: Readonly<Record<SchemaName, Readonly<Record<string, unknown>>>> = {\n${schemaEntries}\n};\n`,
   );
 
-  const ops = operationTypes(files)
-    .map((type) => {
-      const stem = operationFileStem(type);
-      return `  ${JSON.stringify(type)}: { input: '${stem}-input', output: '${stem}-output' },`;
-    })
+  const operations = operationTypes(files).map((type) => {
+    const stem = operationFileStem(type);
+    const titleOf = (name: string) => {
+      const title = files.find((file) => file.name === name)?.title;
+      if (!title) throw new Error(`missing schema ${name} for ${type}`);
+      return title;
+    };
+    return { type, stem, input: titleOf(`${stem}-input`), output: titleOf(`${stem}-output`) };
+  });
+  const ops = operations
+    .map(
+      ({ type, stem }) =>
+        `  ${JSON.stringify(type)}: { input: '${stem}-input', output: '${stem}-output' },`,
+    )
     .join('\n');
+  const typeMap = (side: 'input' | 'output') =>
+    operations
+      .map((operation) => `  ${JSON.stringify(operation.type)}: ${operation[side]};`)
+      .join('\n');
+  const typeImports = [...new Set(operations.flatMap(({ input, output }) => [input, output]))]
+    .sort()
+    .map((title) => `  ${title},\n`)
+    .join('');
   writeLf(
     join(tsDir, 'operations.ts'),
-    `${header}import type { SchemaName } from './schemas.ts';\nimport type { OperationType } from './types.ts';\n\n` +
+    `${header}import type { SchemaName } from './schemas.ts';\n` +
+      `import type {\n${typeImports}  OperationType,\n} from './types.ts';\n\n` +
       `/** Input and output schema names for each operation type. */\n` +
-      `export const operationSchemas: Readonly<\n  Record<OperationType, { readonly input: SchemaName; readonly output: SchemaName }>\n> = {\n${ops}\n};\n`,
+      `export const operationSchemas: Readonly<\n  Record<OperationType, { readonly input: SchemaName; readonly output: SchemaName }>\n> = {\n${ops}\n};\n\n` +
+      `/** The generated input type for each operation type. */\n` +
+      `export interface OperationInputs {\n${typeMap('input')}\n}\n\n` +
+      `/** The generated output type for each operation type. */\n` +
+      `export interface OperationOutputs {\n${typeMap('output')}\n}\n`,
   );
 
   const fixtures = loadFixtures();

@@ -1,6 +1,6 @@
 {
   "name": "@elcode-org/contracts",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "description": "Shared contracts for ELCODE Marketing Intelligence: JSON Schemas, fixtures, generated TypeScript types and a validate() helper.",
   "license": "UNLICENSED",
   "private": false,

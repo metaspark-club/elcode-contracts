@@ -4,12 +4,23 @@ import { describe, it } from 'node:test';
 
 import {
   fixtures,
+  isOperationInput,
+  isOperationOutput,
   operationSchemas,
   validate,
   validateOperationInput,
   validateOperationOutput,
+  type OperationInputs,
+  type OperationOutputs,
   type OperationType,
+  type SystemEchoOutput,
 } from '../src/index.ts';
+
+// Compile-time checks: the type maps have exactly one entry per operation type.
+type Same<A, B> = [A] extends [B] ? ([B] extends [A] ? true : false) : false;
+const inputKeysMatch: Same<keyof OperationInputs, OperationType> = true;
+const outputKeysMatch: Same<keyof OperationOutputs, OperationType> = true;
+const echoOutputMapped: Same<OperationOutputs['system.echo'], SystemEchoOutput> = true;
 
 describe('validate()', () => {
   it('reports where and why data is invalid', () => {
@@ -71,5 +82,46 @@ describe('operation input and output', () => {
       () => validateOperationInput('parse_document' as never, {}),
       /unknown operation/i,
     );
+  });
+});
+
+describe('typed operation guards', () => {
+  it('maps every operation type', () => {
+    assert.deepEqual([inputKeysMatch, outputKeysMatch, echoOutputMapped], [true, true, true]);
+  });
+
+  it('narrows valid output to its contract type', () => {
+    const value: unknown = { message: 'hello' };
+    assert.equal(isOperationOutput('system.echo', value), true);
+    if (isOperationOutput('system.echo', value)) {
+      const typed: SystemEchoOutput = value;
+      assert.equal(typed.message, 'hello');
+    }
+    assert.equal(isOperationOutput('system.echo', {}), false);
+  });
+
+  it('narrows valid input to its contract type', () => {
+    assert.equal(isOperationInput('system.echo', { message: 'hello' }), true);
+    assert.equal(isOperationInput('system.echo', { text: 'hello' }), false);
+  });
+
+  it('agrees with the validators on every operation fixture', () => {
+    for (const type of Object.keys(operationSchemas) as OperationType[]) {
+      const { input, output } = operationSchemas[type];
+      for (const [name, guard, set] of [
+        ['input', isOperationInput, fixtures[input]],
+        ['output', isOperationOutput, fixtures[output]],
+      ] as const) {
+        assert.ok(set, `${type} ${name} has fixtures`);
+        for (const fixture of Object.values(set.valid))
+          assert.equal(guard(type, fixture), true, `${type} valid ${name}`);
+        for (const fixture of Object.values(set.invalid))
+          assert.equal(guard(type, fixture), false, `${type} invalid ${name}`);
+      }
+    }
+  });
+
+  it('rejects an unknown operation type', () => {
+    assert.throws(() => isOperationOutput('parse_document' as never, {}), /unknown operation/i);
   });
 });
