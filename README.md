@@ -71,13 +71,16 @@ Format 2 keeps layers in back-to-front order with exactly one background layer a
 Install the package as described in [Consumer setup](#consumer-setup).
 
 ```ts
-import { validate, validateOperationOutput, type OperationRequest } from '@elcode-org/contracts';
+import { isOperationOutput, validate, type OperationRequest } from '@elcode-org/contracts';
 
 const result = validate('operation-result', body);
 if (!result.valid) console.log(result.errors); // [{ path: '/input_hash', message: '...', keyword: 'pattern' }]
+
+// A type guard: valid output is narrowed to the operation's generated output type.
+if (isOperationOutput('system.echo', output)) console.log(output.message); // output: SystemEchoOutput
 ```
 
-Exports: every generated type, `validate(schemaName, data)`, `validateOperationInput(type, input)`, `validateOperationOutput(type, output)`, `schemas`, `schemaNames`, `operationSchemas` and `fixtures`. The raw files are also available as `@elcode-org/contracts/schemas/<name>.json`, `@elcode-org/contracts/fixtures/...` and `@elcode-org/contracts/templates/<file>.json`. Use `templates/catalogue.json` to discover the shipped template IDs.
+Exports: every generated type, `validate(schemaName, data)`, `validateOperationInput(type, input)`, `validateOperationOutput(type, output)`, the type guards `isOperationInput(type, input)` and `isOperationOutput(type, output)` with the type maps `OperationInputs` and `OperationOutputs`, `schemas`, `schemaNames`, `operationSchemas` and `fixtures`. The raw files are also available as `@elcode-org/contracts/schemas/<name>.json`, `@elcode-org/contracts/fixtures/...` and `@elcode-org/contracts/templates/<file>.json`. Use `templates/catalogue.json` to discover the shipped template IDs.
 
 ### Python (AI service)
 
@@ -205,7 +208,7 @@ Use `pnpm install --frozen-lockfile` in CI.
 Install the models from the release tag (D-17).
 
 ```sh
-pip install "git+https://github.com/ELCODE-org/elcode-contracts@v0.6.0#subdirectory=generated/python"
+pip install "git+https://github.com/ELCODE-org/elcode-contracts@v0.7.0#subdirectory=generated/python"
 ```
 
 The AI team needs read access to `ELCODE-org/elcode-contracts`. In the AI team's CI, configure Git to authenticate the clone with a token that has `Contents: read` on that repository, such as a GitHub App installation token with that access.

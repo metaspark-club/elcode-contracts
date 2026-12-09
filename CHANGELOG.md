@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.7.0 - 2026-12-09
+
+### Added
+
+- `OperationInputs` and `OperationOutputs`: the generated input and output type for each operation type, built from the same table as `operationSchemas`.
+- `isOperationInput(type, value)` and `isOperationOutput(type, value)`: type guards that validate like `validateOperationInput` and `validateOperationOutput` and narrow the value to the operation's generated type.
+
 ## 0.6.0 - 2026-12-08
 
 ### Added

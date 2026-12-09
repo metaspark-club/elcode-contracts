@@ -2,13 +2,21 @@
 import { Ajv2020, type ValidateFunction } from 'ajv/dist/2020.js';
 import { isDateTime } from './date-time.ts';
 
-import { operationSchemas } from '../generated/ts/operations.ts';
+import {
+  operationSchemas,
+  type OperationInputs,
+  type OperationOutputs,
+} from '../generated/ts/operations.ts';
 import { schemaNames, schemas, type SchemaName } from '../generated/ts/schemas.ts';
 import type { OperationType } from '../generated/ts/types.ts';
 
 export type * from '../generated/ts/types.ts';
 export { fixtures, type FixtureSet } from '../generated/ts/fixtures.ts';
-export { operationSchemas } from '../generated/ts/operations.ts';
+export {
+  operationSchemas,
+  type OperationInputs,
+  type OperationOutputs,
+} from '../generated/ts/operations.ts';
 export { schemaNames, schemas, type SchemaName } from '../generated/ts/schemas.ts';
 
 /** One problem found by validation. `path` is a JSON Pointer into the data, `''` for the root. */
@@ -65,4 +73,20 @@ export function validateOperationInput(type: OperationType, input: unknown): Val
 /** Validates an operation's `output` against the output schema for its type. */
 export function validateOperationOutput(type: OperationType, output: unknown): ValidationResult {
   return validate(schemasFor(type).output, output);
+}
+
+/** Whether `input` is valid input for `type`. If so, it has that operation's generated input type. */
+export function isOperationInput<T extends OperationType>(
+  type: T,
+  input: unknown,
+): input is OperationInputs[T] {
+  return validateOperationInput(type, input).valid;
+}
+
+/** Whether `output` is valid output for `type`. If so, it has that operation's generated output type. */
+export function isOperationOutput<T extends OperationType>(
+  type: T,
+  output: unknown,
+): output is OperationOutputs[T] {
+  return validateOperationOutput(type, output).valid;
 }
