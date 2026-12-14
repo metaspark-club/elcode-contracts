@@ -1,0 +1,21 @@
+{
+  "schema_version": 2,
+  "operation_id": "op_01JCX8Z4K2",
+  "request_id": "3f2b8c1e-5d4a-4b6f-9a1c-2e7d8f0a1b2c",
+  "state": "cancelled",
+  "usage": {
+    "duration_ms": 5020,
+    "entries": [
+      {
+        "kind": "text",
+        "model": "Qwen3.8-27B-FP8",
+        "requests": 1,
+        "unpriced_requests": 0,
+        "input_tokens": 3000,
+        "output_tokens": 120,
+        "cost": "0.011",
+        "currency": "EGP"
+      }
+    ]
+  }
+}

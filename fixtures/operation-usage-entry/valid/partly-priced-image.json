@@ -1,0 +1,10 @@
+{
+  "kind": "image",
+  "model": "black-forest-labs/FLUX.2-klein-4B",
+  "requests": 3,
+  "unpriced_requests": 1,
+  "input_tokens": null,
+  "output_tokens": null,
+  "cost": "1.29",
+  "currency": "EGP"
+}

@@ -32,6 +32,7 @@ Plans, decisions and task state live in the planning repository, [`ELCODE-org/el
 | `operation-result`                                          | Response to `GET /v1/operations/{id}/result`                                                                                               |
 | `error`                                                     | AI-service error format                                                                                                                    |
 | `provenance`                                                | Prompt, model and pipeline versions behind a result                                                                                        |
+| `operation-usage`, `operation-usage-entry`                  | Optional `usage` on a finished status: processing time, and per model the sends, tokens and the provider's reported cost                   |
 | `operation-type`, `operation-state`, `revision-ref`, `uuid` | Shared building blocks                                                                                                                     |
 | `system-echo-input`, `system-echo-output`                   | `system.echo`, a harmless test operation that checks the whole pipeline                                                                    |
 
@@ -208,7 +209,7 @@ Use `pnpm install --frozen-lockfile` in CI.
 Install the models from the release tag (D-17).
 
 ```sh
-pip install "git+https://github.com/ELCODE-org/elcode-contracts@v0.7.0#subdirectory=generated/python"
+pip install "git+https://github.com/ELCODE-org/elcode-contracts@v0.8.0#subdirectory=generated/python"
 ```
 
 The AI team needs read access to `ELCODE-org/elcode-contracts`. In the AI team's CI, configure Git to authenticate the clone with a token that has `Contents: read` on that repository, such as a GitHub App installation token with that access.

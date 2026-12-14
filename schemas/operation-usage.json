@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "operation-usage.json",
+  "x-schema-version": 1,
+  "title": "OperationUsage",
+  "description": "What a finished operation used, reported by the AI service with its final status (succeeded, failed or cancelled). Optional: a status without usage means the service did not report it, never that it cost nothing.\nSemantic rule: sent only with a finished state; consumers ignore it on queued or running.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["duration_ms", "entries"],
+  "properties": {
+    "duration_ms": {
+      "description": "The service's own processing time for the operation, in milliseconds, across its attempts.",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 2147483647
+    },
+    "entries": {
+      "description": "One entry per model and kind. Empty when the operation made no model call.",
+      "type": "array",
+      "maxItems": 50,
+      "items": {
+        "$ref": "operation-usage-entry.json"
+      }
+    }
+  }
+}

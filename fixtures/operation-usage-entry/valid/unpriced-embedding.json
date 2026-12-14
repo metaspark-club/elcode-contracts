@@ -1,0 +1,10 @@
+{
+  "kind": "embedding",
+  "model": "bge-m3",
+  "requests": 1,
+  "unpriced_requests": 1,
+  "input_tokens": null,
+  "output_tokens": null,
+  "cost": null,
+  "currency": null
+}
