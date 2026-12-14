@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "operation-status-not-failed.json",
-  "x-schema-version": 2,
+  "x-schema-version": 3,
   "title": "OperationStatusNotFailed",
   "description": "Operation status in any state except failed. Never carries an error.",
   "type": "object",
@@ -29,6 +29,10 @@
       "type": "integer",
       "minimum": 0,
       "maximum": 100
+    },
+    "usage": {
+      "description": "What the operation used, when the service reports it. Sent with a finished state only.",
+      "$ref": "operation-usage.json"
     },
     "stage": {
       "description": "Optional name of the pipeline step, in snake_case, for example strategist, checking_claims or generating_background. Content pipelines loop, so a stage is more honest than a percentage alone. Consumers may ignore it.",

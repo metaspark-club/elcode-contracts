@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.8.0 - 2026-12-14
+
+### Added
+
+- `operation-usage` and `operation-usage-entry`: what a finished operation used, as the AI service reports it. The service's processing time, and per model and kind (`text`, `vision`, `image`, `embedding`) the sends including repairs and failures, the reported tokens and the provider's reported cost as a decimal string with its ISO 4217 currency. A missing cost is null, never zero, and `unpriced_requests` counts the sends without one (D-49).
+
+### Changed
+
+- `operation-status-not-failed` and `operation-status-failed` (and `operation-status`) accept an optional `usage` object, sent with a finished state only. Bumped to schema version 3. The wire version stays 2, and a status without `usage` is unchanged.
+- **Order for services:** a consumer on 0.7.0 or earlier rejects a status that carries `usage`. The API installs 0.8.0 before any AI service sends it.
+
 ## 0.7.0 - 2026-12-09
 
 ### Added

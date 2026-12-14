@@ -1,0 +1,25 @@
+{
+  "duration_ms": 121400,
+  "entries": [
+    {
+      "kind": "text",
+      "model": "Qwen3.8-27B-FP8",
+      "requests": 7,
+      "unpriced_requests": 0,
+      "input_tokens": 30412,
+      "output_tokens": 8530,
+      "cost": "0.2875",
+      "currency": "EGP"
+    },
+    {
+      "kind": "vision",
+      "model": "gemma-4-31b-it",
+      "requests": 1,
+      "unpriced_requests": 0,
+      "input_tokens": 2100,
+      "output_tokens": 310,
+      "cost": "0.0121",
+      "currency": "EGP"
+    }
+  ]
+}

@@ -2876,6 +2876,84 @@ class OperationType(StrEnum):
     ingestion_suggest_answers = "ingestion.suggest_answers"
 
 
+class UsageKind(StrEnum):
+    """
+    What the model was used for.
+    """
+
+    text = "text"
+    vision = "vision"
+    image = "image"
+    embedding = "embedding"
+
+
+class OperationUsageEntry(BaseModel):
+    """
+    What one model of one kind used for an operation, over every send it made, including repairs and failed sends.
+    Semantic rule: unpriced_requests is at most requests.
+    Semantic rule: cost and currency are both null or both set; cost is null when no send was priced.
+    Semantic rule: cost totals only the priced sends; unpriced_requests counts the rest, so a cost with unpriced_requests above zero is incomplete.
+    Semantic rule: an operation has at most one entry per kind and model.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+    kind: UsageKind = Field(..., title="UsageKind")
+    """
+    What the model was used for.
+    """
+    model: StrictStr = Field(..., max_length=200, min_length=1)
+    """
+    Model name and version as the provider reported it.
+    """
+    requests: StrictInt = Field(..., ge=1, le=100000)
+    """
+    Sends to the model, including repairs, retries and failed sends.
+    """
+    unpriced_requests: StrictInt = Field(..., ge=0, le=100000)
+    """
+    Sends for which the provider reported no cost.
+    """
+    input_tokens: StrictInt | None = Field(..., ge=0, le=9007199254740991)
+    """
+    Input tokens the provider reported over all sends, or null when it reported none.
+    """
+    output_tokens: StrictInt | None = Field(..., ge=0, le=9007199254740991)
+    """
+    Output tokens the provider reported over all sends, or null when it reported none.
+    """
+    cost: StrictStr | None = Field(
+        ..., pattern="^(0|[1-9][0-9]{0,11})(\\.[0-9]{1,10})?$"
+    )
+    """
+    The provider's reported charge for the priced sends, as a decimal string such as 0.0425, or null. Never an estimate.
+    """
+    currency: StrictStr | None = Field(..., pattern="^[A-Z]{3}$")
+    """
+    ISO 4217 code of cost, for example EGP, or null when cost is null.
+    """
+
+
+class OperationUsage(BaseModel):
+    """
+    What a finished operation used, reported by the AI service with its final status (succeeded, failed or cancelled). Optional: a status without usage means the service did not report it, never that it cost nothing.
+    Semantic rule: sent only with a finished state; consumers ignore it on queued or running.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+    duration_ms: StrictInt = Field(..., ge=0, le=2147483647)
+    """
+    The service's own processing time for the operation, in milliseconds, across its attempts.
+    """
+    entries: list[OperationUsageEntry] = Field(..., max_length=50)
+    """
+    One entry per model and kind. Empty when the operation made no model call.
+    """
+
+
 class PosterTemplateBbox(BaseModel):
     """
     Pixel position and dimensions within the template artboard. Containment is checked by the template consumer.
@@ -4772,6 +4850,10 @@ class OperationStatusFailed(BaseModel):
     Always failed.
     """
     error: ErrorInfo
+    usage: OperationUsage | None = None
+    """
+    What the operation used, when the service reports it. Sent with a finished state only.
+    """
     stage: StrictStr | None = Field(None, pattern="^[a-z][a-z0-9_]{0,63}$")
     """
     Optional name of the pipeline step, in snake_case, for example strategist, checking_claims or generating_background. Content pipelines loop, so a stage is more honest than a percentage alone. Consumers may ignore it.
@@ -4799,6 +4881,10 @@ class OperationStatusNotFailed(BaseModel):
     progress_percent: StrictInt | None = Field(None, ge=0, le=100)
     """
     Optional progress while running.
+    """
+    usage: OperationUsage | None = None
+    """
+    What the operation used, when the service reports it. Sent with a finished state only.
     """
     stage: StrictStr | None = Field(None, pattern="^[a-z][a-z0-9_]{0,63}$")
     """

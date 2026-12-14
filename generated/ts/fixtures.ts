@@ -25005,6 +25005,32 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
   },
   "operation-status": {
     "valid": {
+      "failed-with-usage": {
+        "schema_version": 2,
+        "operation_id": "op_01JCX8Z4K2",
+        "request_id": "3f2b8c1e-5d4a-4b6f-9a1c-2e7d8f0a1b2c",
+        "state": "failed",
+        "error": {
+          "code": "unavailable",
+          "message": "The model provider was unavailable.",
+          "retryable": false
+        },
+        "usage": {
+          "duration_ms": 30210,
+          "entries": [
+            {
+              "kind": "text",
+              "model": "Qwen3.8-27B-FP8",
+              "requests": 2,
+              "unpriced_requests": 0,
+              "input_tokens": 4100,
+              "output_tokens": 0,
+              "cost": "0.0091",
+              "currency": "EGP"
+            }
+          ]
+        }
+      },
       "failed": {
         "schema_version": 2,
         "operation_id": "op_01JCX8Z4K2",
@@ -25030,6 +25056,37 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
         "request_id": "3f2b8c1e-5d4a-4b6f-9a1c-2e7d8f0a1b2c",
         "state": "running",
         "progress_percent": 40
+      },
+      "succeeded-with-usage": {
+        "schema_version": 2,
+        "operation_id": "op_01JCX8Z4K2",
+        "request_id": "3f2b8c1e-5d4a-4b6f-9a1c-2e7d8f0a1b2c",
+        "state": "succeeded",
+        "usage": {
+          "duration_ms": 121400,
+          "entries": [
+            {
+              "kind": "text",
+              "model": "Qwen3.8-27B-FP8",
+              "requests": 7,
+              "unpriced_requests": 0,
+              "input_tokens": 30412,
+              "output_tokens": 8530,
+              "cost": "0.2875",
+              "currency": "EGP"
+            },
+            {
+              "kind": "image",
+              "model": "black-forest-labs/FLUX.2-klein-4B",
+              "requests": 3,
+              "unpriced_requests": 1,
+              "input_tokens": null,
+              "output_tokens": null,
+              "cost": "1.29",
+              "currency": "EGP"
+            }
+          ]
+        }
       },
       "succeeded": {
         "schema_version": 2,
@@ -25063,6 +25120,27 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
           "message": "The AI service is starting.",
           "retryable": true
         }
+      },
+      "usage-with-number-cost": {
+        "schema_version": 2,
+        "operation_id": "op_01JCX8Z4K2",
+        "request_id": "3f2b8c1e-5d4a-4b6f-9a1c-2e7d8f0a1b2c",
+        "state": "succeeded",
+        "usage": {
+          "duration_ms": 10,
+          "entries": [
+            {
+              "kind": "text",
+              "model": "Qwen3.8-27B-FP8",
+              "requests": 7,
+              "unpriced_requests": 0,
+              "input_tokens": 30412,
+              "output_tokens": 8530,
+              "cost": 0.5,
+              "currency": "EGP"
+            }
+          ]
+        }
       }
     }
   },
@@ -25078,6 +25156,32 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
           "message": "The model returned output that does not match the schema.",
           "retryable": false
         }
+      },
+      "with-usage": {
+        "schema_version": 2,
+        "operation_id": "op_01JCX8Z4K2",
+        "request_id": "3f2b8c1e-5d4a-4b6f-9a1c-2e7d8f0a1b2c",
+        "state": "failed",
+        "error": {
+          "code": "invalid_output",
+          "message": "The model returned output that does not match the schema.",
+          "retryable": false
+        },
+        "usage": {
+          "duration_ms": 45000,
+          "entries": [
+            {
+              "kind": "text",
+              "model": "Qwen3.8-27B-FP8",
+              "requests": 7,
+              "unpriced_requests": 0,
+              "input_tokens": 30412,
+              "output_tokens": 8530,
+              "cost": "0.2875",
+              "currency": "EGP"
+            }
+          ]
+        }
       }
     },
     "invalid": {
@@ -25086,11 +25190,47 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
         "operation_id": "op_01JCX8Z4K2",
         "request_id": "3f2b8c1e-5d4a-4b6f-9a1c-2e7d8f0a1b2c",
         "state": "failed"
+      },
+      "usage-with-negative-duration": {
+        "schema_version": 2,
+        "operation_id": "op_01JCX8Z4K2",
+        "request_id": "3f2b8c1e-5d4a-4b6f-9a1c-2e7d8f0a1b2c",
+        "state": "failed",
+        "error": {
+          "code": "internal",
+          "message": "Internal error.",
+          "retryable": false
+        },
+        "usage": {
+          "duration_ms": -1,
+          "entries": []
+        }
       }
     }
   },
   "operation-status-not-failed": {
     "valid": {
+      "cancelled-with-usage": {
+        "schema_version": 2,
+        "operation_id": "op_01JCX8Z4K2",
+        "request_id": "3f2b8c1e-5d4a-4b6f-9a1c-2e7d8f0a1b2c",
+        "state": "cancelled",
+        "usage": {
+          "duration_ms": 5020,
+          "entries": [
+            {
+              "kind": "text",
+              "model": "Qwen3.8-27B-FP8",
+              "requests": 1,
+              "unpriced_requests": 0,
+              "input_tokens": 3000,
+              "output_tokens": 120,
+              "cost": "0.011",
+              "currency": "EGP"
+            }
+          ]
+        }
+      },
       "queued": {
         "schema_version": 2,
         "operation_id": "op_01JCX8Z4K2",
@@ -25112,6 +25252,15 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
         "state": "running",
         "progress_percent": 40,
         "stage": "Checking claims"
+      },
+      "usage-without-duration": {
+        "schema_version": 2,
+        "operation_id": "op_01JCX8Z4K2",
+        "request_id": "3f2b8c1e-5d4a-4b6f-9a1c-2e7d8f0a1b2c",
+        "state": "succeeded",
+        "usage": {
+          "entries": []
+        }
       }
     }
   },
@@ -25159,6 +25308,139 @@ export const fixtures: Readonly<Partial<Record<SchemaName, FixtureSet>>> = {
       "unknown-ingestion-type": "ingestion.parse_documents",
       "unknown-remove-background-type": "content.remove_background_mask",
       "unknown-type": "parse_document"
+    }
+  },
+  "operation-usage": {
+    "valid": {
+      "caption-run": {
+        "duration_ms": 121400,
+        "entries": [
+          {
+            "kind": "text",
+            "model": "Qwen3.8-27B-FP8",
+            "requests": 7,
+            "unpriced_requests": 0,
+            "input_tokens": 30412,
+            "output_tokens": 8530,
+            "cost": "0.2875",
+            "currency": "EGP"
+          },
+          {
+            "kind": "vision",
+            "model": "gemma-4-31b-it",
+            "requests": 1,
+            "unpriced_requests": 0,
+            "input_tokens": 2100,
+            "output_tokens": 310,
+            "cost": "0.0121",
+            "currency": "EGP"
+          }
+        ]
+      },
+      "no-model-calls": {
+        "duration_ms": 840,
+        "entries": []
+      }
+    },
+    "invalid": {
+      "duration-above-int32": {
+        "duration_ms": 2147483648,
+        "entries": []
+      },
+      "extra-property": {
+        "duration_ms": 840,
+        "entries": [],
+        "total_cost": "1.00"
+      },
+      "missing-entries": {
+        "duration_ms": 840
+      }
+    }
+  },
+  "operation-usage-entry": {
+    "valid": {
+      "partly-priced-image": {
+        "kind": "image",
+        "model": "black-forest-labs/FLUX.2-klein-4B",
+        "requests": 3,
+        "unpriced_requests": 1,
+        "input_tokens": null,
+        "output_tokens": null,
+        "cost": "1.29",
+        "currency": "EGP"
+      },
+      "priced-text": {
+        "kind": "text",
+        "model": "Qwen3.8-27B-FP8",
+        "requests": 7,
+        "unpriced_requests": 0,
+        "input_tokens": 30412,
+        "output_tokens": 8530,
+        "cost": "0.2875",
+        "currency": "EGP"
+      },
+      "unpriced-embedding": {
+        "kind": "embedding",
+        "model": "bge-m3",
+        "requests": 1,
+        "unpriced_requests": 1,
+        "input_tokens": null,
+        "output_tokens": null,
+        "cost": null,
+        "currency": null
+      }
+    },
+    "invalid": {
+      "lowercase-currency": {
+        "kind": "text",
+        "model": "Qwen3.8-27B-FP8",
+        "requests": 7,
+        "unpriced_requests": 0,
+        "input_tokens": 30412,
+        "output_tokens": 8530,
+        "cost": "0.2875",
+        "currency": "egp"
+      },
+      "negative-tokens": {
+        "kind": "text",
+        "model": "Qwen3.8-27B-FP8",
+        "requests": 7,
+        "unpriced_requests": 0,
+        "input_tokens": -1,
+        "output_tokens": 8530,
+        "cost": "0.2875",
+        "currency": "EGP"
+      },
+      "number-cost": {
+        "kind": "text",
+        "model": "Qwen3.8-27B-FP8",
+        "requests": 7,
+        "unpriced_requests": 0,
+        "input_tokens": 30412,
+        "output_tokens": 8530,
+        "cost": 0.2875,
+        "currency": "EGP"
+      },
+      "unknown-kind": {
+        "kind": "audio",
+        "model": "Qwen3.8-27B-FP8",
+        "requests": 7,
+        "unpriced_requests": 0,
+        "input_tokens": 30412,
+        "output_tokens": 8530,
+        "cost": "0.2875",
+        "currency": "EGP"
+      },
+      "zero-requests": {
+        "kind": "text",
+        "model": "Qwen3.8-27B-FP8",
+        "requests": 0,
+        "unpriced_requests": 0,
+        "input_tokens": 30412,
+        "output_tokens": 8530,
+        "cost": "0.2875",
+        "currency": "EGP"
+      }
     }
   },
   "poster-template": {

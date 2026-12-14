@@ -253,6 +253,8 @@ export type AnyContract =
   | OperationStatus
   | OperationSubmission
   | OperationType
+  | OperationUsageEntry
+  | OperationUsage
   | PosterTemplateBbox
   | PosterTemplateCanvas
   | PosterTemplateCutoutSlot
@@ -413,6 +415,10 @@ export type IngestionParseDocumentInput = IngestionParseDocumentFile | Ingestion
  * The AI service's own ID for an operation. Opaque to the API.
  */
 export type OperationId = string;
+/**
+ * What the model was used for.
+ */
+export type UsageKind = 'text' | 'vision' | 'image' | 'embedding';
 /**
  * Every operation state except failed.
  */
@@ -5487,10 +5493,65 @@ export interface OperationStatusFailed {
    */
   state: 'failed';
   error: ErrorInfo;
+  usage?: OperationUsage;
   /**
    * Optional name of the pipeline step, in snake_case, for example strategist, checking_claims or generating_background. Content pipelines loop, so a stage is more honest than a percentage alone. Consumers may ignore it.
    */
   stage?: string;
+}
+/**
+ * What a finished operation used, reported by the AI service with its final status (succeeded, failed or cancelled). Optional: a status without usage means the service did not report it, never that it cost nothing.
+ * Semantic rule: sent only with a finished state; consumers ignore it on queued or running.
+ */
+export interface OperationUsage {
+  /**
+   * The service's own processing time for the operation, in milliseconds, across its attempts.
+   */
+  duration_ms: number;
+  /**
+   * One entry per model and kind. Empty when the operation made no model call.
+   *
+   * @maxItems 50
+   */
+  entries: OperationUsageEntry[];
+}
+/**
+ * What one model of one kind used for an operation, over every send it made, including repairs and failed sends.
+ * Semantic rule: unpriced_requests is at most requests.
+ * Semantic rule: cost and currency are both null or both set; cost is null when no send was priced.
+ * Semantic rule: cost totals only the priced sends; unpriced_requests counts the rest, so a cost with unpriced_requests above zero is incomplete.
+ * Semantic rule: an operation has at most one entry per kind and model.
+ */
+export interface OperationUsageEntry {
+  kind: UsageKind;
+  /**
+   * Model name and version as the provider reported it.
+   */
+  model: string;
+  /**
+   * Sends to the model, including repairs, retries and failed sends.
+   */
+  requests: number;
+  /**
+   * Sends for which the provider reported no cost.
+   */
+  unpriced_requests: number;
+  /**
+   * Input tokens the provider reported over all sends, or null when it reported none.
+   */
+  input_tokens: number | null;
+  /**
+   * Output tokens the provider reported over all sends, or null when it reported none.
+   */
+  output_tokens: number | null;
+  /**
+   * The provider's reported charge for the priced sends, as a decimal string such as 0.0425, or null. Never an estimate.
+   */
+  cost: string | null;
+  /**
+   * ISO 4217 code of cost, for example EGP, or null when cost is null.
+   */
+  currency: string | null;
 }
 /**
  * Operation status in any state except failed. Never carries an error.
@@ -5507,6 +5568,7 @@ export interface OperationStatusNotFailed {
    * Optional progress while running.
    */
   progress_percent?: number;
+  usage?: OperationUsage;
   /**
    * Optional name of the pipeline step, in snake_case, for example strategist, checking_claims or generating_background. Content pipelines loop, so a stage is more honest than a percentage alone. Consumers may ignore it.
    */

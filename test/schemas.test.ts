@@ -49,12 +49,20 @@ describe('schema files', () => {
     });
   }
 
+  const additiveOnWire2 = new Set([
+    'operation-request',
+    'operation-result',
+    'operation-status-failed',
+    'operation-status-not-failed',
+  ]);
+
   it('envelopes carry their wire protocol version', () => {
     for (const { name, schema, version } of schemaFiles) {
       const properties = schema.properties;
       if (!isObject(properties) || !isObject(properties.schema_version)) continue;
-      // The request and result lock versions also track changes to the operation registry.
-      const wireVersion = name === 'operation-request' || name === 'operation-result' ? 2 : version;
+      // The request and result lock versions also track changes to the operation registry, and
+      // the status lock versions track the optional `usage` (0.8.0). Additive changes keep wire 2.
+      const wireVersion = additiveOnWire2.has(name) ? 2 : version;
       assert.equal(properties.schema_version.const, wireVersion, name);
     }
   });

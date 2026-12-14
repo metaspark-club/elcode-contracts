@@ -295,6 +295,9 @@ from .models import (
     OperationState,
     NotFailedState,
     OperationType,
+    UsageKind,
+    OperationUsageEntry,
+    OperationUsage,
     PosterTemplateBbox,
     PosterTemplateCanvas,
     PosterTemplateCutoutSlot,
@@ -426,7 +429,7 @@ from .models import (
     ContentRegenerateBackgroundOutput,
 )
 
-__version__ = "0.7.0"
+__version__ = "0.8.0"
 
 #: Model per schema name (the schema's file name without .json).
 SCHEMA_MODELS: dict[str, Any] = {
@@ -678,6 +681,8 @@ SCHEMA_MODELS: dict[str, Any] = {
     "operation-status": models.OperationStatus,
     "operation-submission": models.OperationSubmission,
     "operation-type": models.OperationType,
+    "operation-usage-entry": models.OperationUsageEntry,
+    "operation-usage": models.OperationUsage,
     "poster-template-bbox": models.PosterTemplateBbox,
     "poster-template-canvas": models.PosterTemplateCanvas,
     "poster-template-cutout-slot": models.PosterTemplateCutoutSlot,
@@ -1011,6 +1016,9 @@ __all__ = [
     "OperationState",
     "NotFailedState",
     "OperationType",
+    "UsageKind",
+    "OperationUsageEntry",
+    "OperationUsage",
     "PosterTemplateBbox",
     "PosterTemplateCanvas",
     "PosterTemplateCutoutSlot",

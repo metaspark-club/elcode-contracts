@@ -1,0 +1,26 @@
+{
+  "schema_version": 2,
+  "operation_id": "op_01JCX8Z4K2",
+  "request_id": "3f2b8c1e-5d4a-4b6f-9a1c-2e7d8f0a1b2c",
+  "state": "failed",
+  "error": {
+    "code": "unavailable",
+    "message": "The model provider was unavailable.",
+    "retryable": false
+  },
+  "usage": {
+    "duration_ms": 30210,
+    "entries": [
+      {
+        "kind": "text",
+        "model": "Qwen3.8-27B-FP8",
+        "requests": 2,
+        "unpriced_requests": 0,
+        "input_tokens": 4100,
+        "output_tokens": 0,
+        "cost": "0.0091",
+        "currency": "EGP"
+      }
+    ]
+  }
+}
